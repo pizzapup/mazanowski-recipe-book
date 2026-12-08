@@ -19,6 +19,8 @@ const phraseKey = (s) => words(s).join(' ');
 
 // Rows a typed label can refer to: exact name/variant forms first, then word overlap.
 export function findRows(label, rows) {
+  const byId = rows.find((r) => r.id && r.id.toLowerCase() === String(label).trim().toLowerCase());
+  if (byId) return [byId]; // {i7} points at one exact row
   const n = phraseKey(label);
   if (!n) return [];
   const real = rows.filter((r) => !r.altKind && r.name);
@@ -102,6 +104,16 @@ function parseTemp(t, preheat) {
   return m ? { value: +m[1], unit: (m[2] || 'F').toUpperCase(), preheat, text: `${m[1]}°${(m[2] || 'F').toUpperCase()}` } : { text: t.trim(), preheat };
 }
 
+// How a row reads inside a sentence: "lemon" + juice -> "lemon juice", "broth" + chicken -> "chicken broth", "red pepper" + medium -> "red pepper"
+const FORM_VARIANTS = new Set(['juice', 'zest', 'flakes', 'powder', 'breast', 'breasts', 'thigh', 'thighs', 'wing', 'wings', 'leg', 'legs', 'paste', 'extract', 'oil', 'sauce', 'canned', 'ground', 'dried', 'fresh', 'frozen', 'smoked']);
+const FRONT_NAMES = new Set(['broth', 'stock', 'bouillon', 'soup']);
+export function stepName(r) {
+  const v = (r.variant || '').toLowerCase();
+  if (!v) return r.name;
+  if (FRONT_NAMES.has(r.name)) return `${v} ${r.name}`;
+  if (['canned', 'ground', 'dried', 'fresh', 'frozen', 'smoked'].includes(v)) return `${v} ${r.name}`;
+  return FORM_VARIANTS.has(v) ? `${r.name} ${v}` : r.name;
+}
 const stripQuotes = (s) => s.replace(/[“”"]/g, '').trim();
 const ARROW = /\s*(?:-+>|—+>|–+>|→|=>)\s*/;
 
@@ -162,7 +174,10 @@ export function compileStep(markup, rows, opts = {}) {
         if (!found.length) warnings.push(`No ingredient matches "${t}"`);
         found.forEach((r) => ids.push(r.id));
       }
-      raw.push({ t: 'ing', label: (eq ? label : targets.join(' + ')).replace(/\s*\([^)]*$/, ''), ids: [...new Set(ids)], amount, auto: false });
+      let shown = (eq ? label : targets.join(' + ')).replace(/\s*\([^)]*$/, '');
+      const idRow = targets.length === 1 && !eq && rows.find((r) => r.id && r.id.toLowerCase() === targets[0].trim().toLowerCase());
+      if (idRow) shown = stepName(idRow);
+      raw.push({ t: 'ing', label: shown, ids: [...new Set(ids)], amount, auto: false });
     }
   }
   if (last < src.length) raw.push({ t: 'text', v: src.slice(last) });
@@ -189,7 +204,13 @@ export function compileStep(markup, rows, opts = {}) {
       for (const m of plainBits.matchAll(DUR_RE)) durations.push({ ...parseDuration(m[0]), auto: true });
       if (/overnight/i.test(plainBits)) durations.push({ ...parseDuration('overnight'), auto: true });
     }
-    if (!explicit.u) for (const m of plainBits.matchAll(UTENSIL_RE)) equipment.push(norm(m[0]));
+    if (!explicit.u)
+      for (const m of plainBits.matchAll(UTENSIL_RE)) {
+        const before = plainBits.slice(Math.max(0, m.index - 12), m.index).toLowerCase();
+        // "Whisk together" / "broil or grill" use the word as a verb, not a tool
+        if (/^(?:whisk|grill|broiler|microwave|steamer)$/i.test(m[0]) && !/\b(?:the|a|an|on|in|your|under|to|use)\s+$/.test(before)) continue;
+        equipment.push(norm(m[0]));
+      }
     if (!explicit.t) {
       for (const m of plainBits.matchAll(TEMP_RE)) temps.push({ ...parseTemp(m[0], /preheat|heat (the )?oven/i.test(plainBits)), auto: true });
     }
@@ -201,7 +222,10 @@ export function compileStep(markup, rows, opts = {}) {
     if (s.t === 'ing' && i > lastTextIdx) lastTextIdx = Math.max(lastTextIdx, i);
   });
   segments.forEach((s, i) => {
-    if (s.t === 'comp') s.annotation = i > lastTextIdx || s.makes != null;
+    if (s.t !== 'comp') return;
+    const prevText = segments.slice(0, i).reverse().find((x) => x.t === 'text' && x.v.trim());
+    // a label after the last sentence ("... set aside. {{peppers}}") is an annotation; "with the {{filling}}." is prose
+    s.annotation = s.makes != null || (i > lastTextIdx + 0 && (!prevText || /[.!?;:]\s*$/.test(prevText.v))) || (i > lastTextIdx && !prevText);
   });
 
   const bit = (s) =>
@@ -213,26 +237,153 @@ export function compileStep(markup, rows, opts = {}) {
   return {
     markup: String(markup ?? ''), text, segments, refs,
     uses: uniq(comps.flatMap((c) => c.uses)), makes: comps.find((c) => c.makes)?.makes ?? null,
-    durations, equipment: uniq(equipment), temps, warnings,
+    durations, equipment: uniq(equipment).filter((e, _, all) => !all.some((o) => o !== e && o.endsWith(' ' + e))), temps, warnings,
   };
 }
 
-// Compile every step and derive usage / equipment / components for a recipe.
+export const isHeader = (m) => /^\s*##\s*\S/.test(String(m ?? ''));
+export const headerTitle = (m) => String(m).replace(/^\s*##\s*/, '').trim();
+
+// Compile every step and derive usage / equipment / components / sections for a recipe.
+// A markup entry starting with "## " is a section heading, not a step; sections group the steps that follow it.
 export function analyzeSteps(markups, rows, opts) {
-  const steps = markups.map((m) => compileStep(m, rows, opts));
+  const steps = [];
+  const sections = [];
+  let cur = null;
+  let hasHeader = false;
+  for (const m of markups) {
+    if (isHeader(m)) {
+      hasHeader = true;
+      cur = { title: headerTitle(m), steps: [] };
+      sections.push(cur);
+      continue;
+    }
+    if (!cur) sections.push((cur = { title: '', steps: [] }));
+    const c = compileStep(m, rows, opts);
+    c.section = sections.indexOf(cur);
+    cur.steps.push(steps.length);
+    steps.push(c);
+  }
   const usage = new Map(); // row id -> [{step, amount}]
   steps.forEach((s, i) =>
     s.refs.forEach((r) => r.ids.forEach((id) => usage.set(id, [...(usage.get(id) || []), { step: i + 1, amount: r.amount?.text || null }])))
   );
-  const equipment = [...new Set(steps.flatMap((s) => s.equipment))];
+  const equipment = [...new Set(steps.flatMap((s) => s.equipment))].filter((e, _, all) => !all.some((o) => o !== e && o.endsWith(' ' + e)));
   const comps = new Map();
   steps.forEach((s, i) => {
-    for (const u of s.uses) comps.set(u.toLowerCase(), { name: u, madeIn: null, usedIn: [...(comps.get(u.toLowerCase())?.usedIn || []), i + 1], madeIn: comps.get(u.toLowerCase())?.madeIn ?? null });
+    for (const u of s.uses) comps.set(u.toLowerCase(), { name: u, madeIn: comps.get(u.toLowerCase())?.madeIn ?? null, usedIn: [...(comps.get(u.toLowerCase())?.usedIn || []), i + 1] });
     if (s.makes) comps.set(s.makes.toLowerCase(), { name: s.makes, usedIn: comps.get(s.makes.toLowerCase())?.usedIn || [], madeIn: i + 1 });
   });
   const preheat = steps.flatMap((s) => s.temps).find((t) => t.preheat && t.value) || null;
   const unused = rows.filter((r) => !r.altKind && r.name && !usage.has(r.id));
-  return { steps, usage, equipment, components: [...comps.values()], preheat, unused };
+  // per-section ingredient subsets (first use order), with the portion a step names, and what each section makes / needs
+  const madeEarlier = new Set();
+  const outSections = sections.map((sec, si) => {
+    const ing = new Map();
+    const produces = [], needs = [], equip = new Set();
+    let minutes = 0;
+    for (const i of sec.steps) {
+      const st = steps[i];
+      for (const r of st.refs)
+        for (const id of r.ids) {
+          const e = ing.get(id) || { id, amounts: [], whole: false };
+          if (r.amount) e.amounts.push(r.amount.text);
+          else e.whole = true;
+          ing.set(id, e);
+        }
+      if (st.makes) produces.push(st.makes);
+      for (const u of st.uses) if (!produces.some((p) => p.toLowerCase() === u.toLowerCase()) && !needs.includes(u)) needs.push(u);
+      st.equipment.forEach((e) => equip.add(e));
+      const d = st.durations.find((x) => x.maxMinutes != null && x.maxMinutes < 720);
+      if (d) minutes += d.maxMinutes;
+    }
+    return { title: sec.title, steps: sec.steps, ingredients: [...ing.values()].map((e) => ({ id: e.id, amount: e.amounts.length ? e.amounts.join(' + ') : null, whole: e.whole })), produces: [...new Set(produces)], needs, equipment: [...equip], minutes: minutes || null };
+  });
+  return { steps, usage, equipment, components: [...comps.values()], preheat, unused, sections: hasHeader ? outSections : [], hasSections: hasHeader };
+}
+
+// ---- assisted restructure: merge fragment steps and group steps into sections ----
+const COMPONENT_NOUNS = 'sauce|filling|marinade|topping|crust|dressing|batter|glaze|stuffing|gravy|syrup|frosting|icing|dough|custard|streusel|crumble|sponge|ganache|roux|salsa|dip|meringue';
+const COMP_RE = new RegExp(`\\b(?:(\\w+)\\s+)?(${COMPONENT_NOUNS})\\b`, 'i');
+const NOT_ADJ = new Set(['the', 'a', 'an', 'to', 'until', 'in', 'and', 'of', 'with', 'for', 'over', 'into', 'that', 'this', 'your', 'it', 'its', 'remaining', 'reserved', 'hot', 'cold', 'warm', 'add', 'pour', 'stir', 'mix', 'heat', 'half', 'whipped', 'sour', 'heavy', 'cup', 'cups', 'tbsp', 'more', 'some', 'little', 'bit', 'other', 'on', 'or', 'at', 'from', 'then', 'is', 'are', 'ing', 'each', 'both']);
+const PREP_VERB = /^(preheat|heat the oven|chop|slice|dice|mince|peel|grate|trim|wash|rinse|thaw|soften|measure|grease|line|cut|shred|pat|season|marinate|combine|whisk|mix|blend|cream|beat|sift)\b/i;
+const HEAT_VERB = /^(melt|saut|fry|cook|boil|simmer|brown|bring|heat|bake|roast|broil|grill|steam|sear|toast|reduce|add (?:the )?(?:meat|oil))\b/i;
+const FRAGMENT_START = /^(set (?:it |them )?aside|reserve|keep warm|transfer|drain|and\b|remove (?:from|and|to|it|them|the (?:meat|chicken|onions?|peppers|vegetables)))/i;
+const FOLLOWUP = /^(stir|cook|simmer|whisk|mix|blend|beat|chill|refrigerate|cool|let|reduce|bring|boil|heat)\b/i;
+const ASSEMBLE = /^(to assemble|assemble|layer|arrange|stuff|spoon|pour|spread|place|put|combine|fold|cover|top|sprinkle|mix with|toss)\b/i;
+const FINISH = /^(bake|broil|roast|grill|serve|garnish|top with|cut|slice)\b/i;
+const wordCount = (t) => t.split(/\s+/).filter(Boolean).length;
+const capWords = (t) => t.replace(/\b\w/g, (c) => c.toUpperCase());
+const endSentence = (t) => (/[.!?]$/.test(t.trim()) ? t.trim() : t.trim() + '.');
+
+export function proposeStructure(markups, rows, opts = {}) {
+  const changes = [];
+  let items = markups.filter((m) => !isHeader(m)).map((m) => ({ m: String(m), c: compileStep(m, rows) }));
+  const hadHeaders = markups.some(isHeader);
+  // 1. merge fragments into the step they belong to ("Sauté..." + "Remove and set aside.")
+  const merged = [];
+  for (const it of items) {
+    const prev = merged[merged.length - 1];
+    const t = it.c.text;
+    const frag = prev && wordCount(t) <= 9 && FRAGMENT_START.test(t) && !/^serve/i.test(t);
+    const follow = prev && wordCount(t) <= 7 && it.c.refs.length === 0 && FOLLOWUP.test(t) && /^(add|pour|stir in|melt|combine|mix in|beat)\b/i.test(prev.c.text) && wordCount(prev.c.text) <= 14;
+    if (frag || follow) {
+      changes.push(`merged "${t}" into "${prev.c.text.slice(0, 50)}${prev.c.text.length > 50 ? '…' : ''}"`);
+      const joined = endSentence(prev.m) + ' ' + it.m.trim();
+      merged[merged.length - 1] = { m: joined, c: compileStep(joined, rows), parts: (prev.parts || 1) + 1 };
+    } else merged.push({ ...it, parts: 1 });
+  }
+  if (hadHeaders) return { steps: markups.filter((m) => !isHeader(m)).length === merged.length ? markups : mergeKeepHeaders(markups, merged), changes, sections: [], note: 'kept your existing section headings' };
+
+  // 2. decide where sections start
+  const startsAt = new Map(); // index -> title
+  const seen = new Set();
+  const made = new Set();
+  const name = (m) => {
+    const adj = m[1] && !NOT_ADJ.has(m[1].toLowerCase()) ? m[1] + ' ' : '';
+    return capWords(adj + m[2]);
+  };
+  let phase = 'start';
+  merged.forEach((it, i) => {
+    const t = it.c.text;
+    const comp = COMP_RE.exec(t);
+    const makes = it.c.makes;
+    const uses = it.c.uses.filter((u) => made.has(u.toLowerCase()));
+    let title = null;
+    if (makes && !made.has(makes.toLowerCase()) && !/^(chicken|peppers?)$/i.test(makes)) title = capWords(makes);
+    else if (comp && !seen.has(comp[2].toLowerCase()) && (/^(for|make|prepare|to make)\b/i.test(t) || /^[A-Za-z ]{3,25}:/.test(t) || /\b(?:whisk|mix|combine|stir|blend|beat|cream)\b/i.test(t.split(/[.;]/)[0])) && !/^(pour|spoon|top|cover|serve|spread)\b/i.test(t)) title = name(comp);
+    if (comp) seen.add(comp[2].toLowerCase());
+    if (makes) made.add(makes.toLowerCase());
+    if (!title && /^(to assemble|assemble)\b/i.test(t)) title = 'Assemble';
+    else if (!title && phase !== 'assemble' && phase !== 'finish' && ASSEMBLE.test(t) && (uses.length || /\b(sauce|filling|marinade|mixture|noodles|layers?)\b/i.test(t)) && i >= 3) title = 'Assemble';
+    else if (!title && phase !== 'finish' && /^(bake|broil|roast|grill)\b/i.test(t) && i >= 3) title = /^bake/i.test(t) ? 'Bake' : /^grill/i.test(t) ? 'Grill' : 'Cook';
+    else if (!title && phase !== 'finish' && /^(serve|garnish)\b/i.test(t) && i > 0) title = 'Serve';
+    if (title) {
+      const key = title.toLowerCase();
+      if ([...startsAt.values()].some((v) => v.toLowerCase() === key)) return; // never repeat a title
+      startsAt.set(i, title);
+      phase = /^assemble/i.test(title) ? 'assemble' : /^(bake|grill|cook|serve)$/i.test(title) ? 'finish' : 'component';
+    }
+  });
+  // leading steps before the first section
+  const firstStart = startsAt.size ? Math.min(...startsAt.keys()) : -1;
+  if (firstStart > 0) {
+    const lead = merged.slice(0, firstStart);
+    startsAt.set(0, lead.filter((x) => PREP_VERB.test(x.c.text)).length >= Math.ceil(lead.length / 2) ? 'Prep' : 'Getting started');
+  } else if (firstStart === 0) {
+    // already titled
+  }
+  const out = [];
+  merged.forEach((it, i) => {
+    if (startsAt.has(i) && startsAt.size > 1) out.push('## ' + startsAt.get(i));
+    out.push(it.m);
+  });
+  if (startsAt.size > 1) changes.push(`grouped into ${startsAt.size} sections: ${[...startsAt.values()].join(', ')}`);
+  return { steps: out, changes, sections: [...startsAt.values()] };
+}
+function mergeKeepHeaders(markups, merged) {
+  // existing headings are kept; fragment merging inside them is not attempted
+  return markups;
 }
 
 // ---- combining the same ingredient used in several rows ----

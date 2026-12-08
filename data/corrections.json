@@ -1,457 +1,473 @@
 {
-  "splitBefore": [
-    "Dill Dip",
-    "Beer Bread",
-    "Nappa Cabbage Salad",
-    "Chicken Dried Beef",
-    "Delicate, Hard Glaze",
-    "Sue Hughes Rich Chocolate Dessert",
-    "Chocolate Scotcheroos",
-    "Delicious Ginger Snaps"
-  ],
-  "nameMerges": {
-    "all purpose flour": "all-purpose flour",
-    "powder sugar": "powdered sugar",
-    "areen pepper": "green pepper"
-  },
-  "recipes": {
-    "marinated-chicken-in-pepper-cream-sauce-over-fettuccine": {
-      "ingredients": [
-        {
-          "id": "i1",
-          "quantity": 2,
-          "name": "chicken",
-          "variant": "breast",
-          "prep": "skinless chicken breast",
-          "original": "2 bs. boneless, skinless chicken breast"
-        },
-        {
-          "id": "i2",
-          "quantity": 0.5,
-          "unit": "cup",
-          "name": "broth",
-          "variant": "chicken",
-          "original": "1/2 cup chicken broth"
-        },
-        {
-          "id": "i3",
-          "quantity": 3,
-          "unit": "fl oz",
-          "name": "lemon",
-          "variant": "juice",
-          "original": "3 bs. lemon juice"
-        },
-        {
-          "id": "i4",
-          "quantity": 2,
-          "unit": "cup",
-          "name": "heavy cream",
-          "original": "2 cups heavy cream"
-        },
-        {
-          "id": "i5",
-          "quantity": 1.5,
-          "unit": "cup",
-          "name": "olive oil",
-          "original": "112. cup olive oil"
-        },
-        {
-          "id": "i6",
-          "quantity": 1,
-          "unit": "cup",
-          "name": "mushroom",
-          "prep": "sliced",
-          "original": "1 cup sliced mushrooms"
-        },
-        {
-          "id": "i7",
-          "quantity": 0.25,
-          "unit": "cup",
-          "name": "basil",
-          "prep": "minced",
-          "original": "1/4 cup fresh minced basil"
-        },
-        {
-          "id": "i8",
-          "quantity": 0.5,
-          "unit": "tsp",
-          "name": "salt",
-          "original": "1/2 tsp. salt"
-        },
-        {
-          "id": "i9",
-          "quantity": 3,
-          "unit": "tbsp",
-          "name": "red pepper flakes",
-          "prep": "crushed",
-          "tags": [
-            "pepper"
-          ],
-          "original": "3 tbs. red pepper flakes, crushed"
-        },
-        {
-          "id": "i10",
-          "quantity": 0.75,
-          "unit": "cup",
-          "name": "parmesan",
-          "prep": "grated",
-          "original": "3/4 cup freshly grated parmesan"
-        },
-        {
-          "id": "i11",
-          "quantity": 2,
-          "unit": "tsp",
-          "name": "garlic",
-          "prep": "minced",
-          "original": "2 tsp. garlic, minced"
-        },
-        {
-          "id": "i12",
-          "quantity": 0.25,
-          "unit": "cup",
-          "name": "basil",
-          "prep": "chopped",
-          "original": "1/4 cup fresh chopped basil"
-        },
-        {
-          "id": "i13",
-          "quantity": 5,
-          "unit": "tbsp",
-          "name": "butter",
-          "prep": "divided",
-          "original": "5 tbs. butter, divided"
-        },
-        {
-          "id": "i14",
-          "quantity": 1,
-          "name": "red pepper",
-          "variant": "medium",
-          "prep": "julienne",
-          "tags": [
-            "pepper"
-          ],
-          "original": "1 med. red pepper, julienne"
-        },
-        {
-          "id": "i15",
-          "quantity": 1,
-          "name": "yellow pepper",
-          "variant": "medium",
-          "prep": "julienne",
-          "tags": [
-            "pepper"
-          ],
-          "original": "1 med. vellow pepper, julienne"
-        },
-        {
-          "id": "i16",
-          "quantity": 1,
-          "name": "squash",
-          "variant": "small",
-          "altKind": "substitute",
-          "alternativeTo": [
-            "i14",
-            "i15"
-          ],
-          "original": "(can substitute 1 small zucchini, 1 sm. squash)"
-        },
-        {
-          "id": "i17",
-          "quantity": 0.5,
-          "unit": "cup",
-          "name": "white wine",
-          "variant": "dry",
-          "original": "1/2 dry white wine"
-        },
-        {
-          "id": "i18",
-          "group": "Meat filling",
-          "quantity": 4,
-          "unit": "clove",
-          "name": "garlic",
-          "original": "4 cloves garlic"
-        },
-        {
-          "id": "i19",
-          "group": "Meat filling",
-          "quantity": 0.5,
-          "unit": "tsp",
-          "name": "oregano",
-          "original": "1/2 tsp. oregano"
-        },
-        {
-          "id": "i20",
-          "group": "Meat filling",
-          "quantity": 1,
-          "name": "onion",
-          "variant": "medium",
-          "original": "1 med. onion"
-        },
-        {
-          "id": "i21",
-          "group": "Meat filling",
-          "amountMode": "to taste",
-          "name": "salt",
-          "original": "salt and pepper"
-        },
-        {
-          "id": "i45",
-          "group": "Meat filling",
-          "amountMode": "to taste",
-          "name": "pepper",
-          "original": "salt and pepper"
-        },
-        {
-          "id": "i22",
-          "group": "Meat filling",
-          "quantity": 2,
-          "unit": "tbsp",
-          "name": "butter",
-          "original": "2 tbs. butter"
-        },
-        {
-          "id": "i23",
-          "group": "Meat filling",
-          "quantity": 2,
-          "name": "egg",
-          "prep": "beaten",
-          "original": "2 eggs, beaten"
-        },
-        {
-          "id": "i24",
-          "group": "Meat filling",
-          "quantity": 2,
-          "unit": "tbsp",
-          "name": "olive oil",
-          "original": "2 tbs. olive oil"
-        },
-        {
-          "id": "i25",
-          "group": "Meat filling",
-          "quantity": 2,
-          "unit": "tbsp",
-          "name": "heavy cream",
-          "original": "2 tbs. heavy cream"
-        },
-        {
-          "id": "i26",
-          "group": "Meat filling",
-          "quantity": 1,
-          "unit": "lb",
-          "name": "ground chuck",
-          "original": "1 lb. ground chuck"
-        },
-        {
-          "id": "i27",
-          "group": "Meat filling",
-          "quantity": 2,
-          "unit": "package",
-          "name": "fettuccine noodles",
-          "prep": "cooked, drained",
-          "note": "?",
-          "original": "2 pkgs. manicotti noodles, cooked and drained"
-        },
-        {
-          "id": "i28",
-          "group": "Meat filling",
-          "quantity": 1,
-          "unit": "lb",
-          "name": "sausage",
-          "variant": "italian, ground",
-          "prep": "ground",
-          "original": "1 lb. Italian ground sausage"
-        },
-        {
-          "id": "i29",
-          "group": "Meat filling",
-          "quantity": 2,
-          "unit": "tbsp",
-          "name": "parmesan",
-          "prep": "grated",
-          "original": "2 tbs. grated parmesan"
-        },
-        {
-          "id": "i30",
-          "group": "Meat filling",
-          "quantity": 1.5,
-          "quantityMax": 10,
-          "unit": "oz",
-          "name": "spinach",
-          "prep": "chopped, drained",
-          "original": "1 1/2 -10oz frozen chopped spinach, drained"
-        },
-        {
-          "id": "i31",
-          "group": "Meat filling",
-          "quantity": 1,
-          "unit": "cup",
-          "name": "heavy cream",
-          "tags": [
-            "dairy"
-          ],
-          "original": "1 cup heavy cream"
-        },
-        {
-          "id": "i32",
-          "group": "Meat filling",
-          "quantity": 4,
-          "unit": "tbsp",
-          "name": "flour",
-          "original": "4 tbs. flour"
-        },
-        {
-          "id": "i33",
-          "group": "Meat filling",
-          "quantity": 1,
-          "unit": "tsp",
-          "name": "salt",
-          "original": "1 tsp. salt"
-        },
-        {
-          "id": "i34",
-          "group": "Meat filling",
-          "quantity": 1,
-          "unit": "cup",
-          "name": "milk",
-          "original": "1 cup milk"
-        },
-        {
-          "id": "i35",
-          "group": "Tomato sauce",
-          "quantity": 1,
-          "name": "onion",
-          "prep": "small",
-          "original": "1 sm. onion"
-        },
-        {
-          "id": "i36",
-          "group": "Tomato sauce",
-          "quantity": 1,
-          "unit": "tsp",
-          "name": "basil",
-          "original": "1 tsp. basil"
-        },
-        {
-          "id": "i37",
-          "group": "Tomato sauce",
-          "quantity": 2,
-          "unit": "tbsp",
-          "name": "olive oil",
-          "original": "2 tbs. olive oil"
-        },
-        {
-          "id": "i38",
-          "group": "Tomato sauce",
-          "quantity": 0.5,
-          "unit": "tbsp",
-          "name": "salt",
-          "original": "1/2 t. salt"
-        },
-        {
-          "id": "i39",
-          "group": "Tomato sauce",
-          "quantity": 3,
-          "unit": "can",
-          "size": "1 lb",
-          "name": "tomato",
-          "variant": "canned",
-          "prep": "italian style",
-          "original": "3-1lb cans Italian style tomatoes 1 tsp. sugar"
-        },
-        {
-          "id": "i40",
-          "group": "Tomato sauce",
-          "quantity": 3,
-          "unit": "tbsp",
-          "name": "tomato paste",
-          "tags": [
-            "tomato"
-          ],
-          "original": "3 tbs. tomato paste"
-        },
-        {
-          "id": "i41",
-          "group": "Tomato sauce",
-          "amountMode": "to taste",
-          "name": "white pepper",
-          "original": "white pepper to taste"
-        },
-        {
-          "id": "i42",
-          "quantity": 1,
-          "unit": "tsp",
-          "name": "sugar",
-          "original": "(added by hand)"
-        },
-        {
-          "id": "i43",
-          "quantity": 1,
-          "name": "zucchini",
-          "variant": "small",
-          "altKind": "substitute",
-          "alternativeTo": [
-            "i14",
-            "i15"
-          ],
-          "original": "(added by hand)"
-        },
-        {
-          "id": "i44",
-          "quantity": 2,
-          "unit": "package",
-          "name": "manicotti noodles",
-          "note": "recipe 2? (user marked \"??\")",
-          "original": "(added by hand)"
-        }
-      ],
-      "steps": [
-        "Arrange {Chicken (breast} in shallow dish. [u:shallow dish] {{chicken}}",
-        "Combine {Olive Oil}, {Basil}, {Lemon Juice}, {Red Pepper Flakes} and {Garlic}. {{marinade}}",
-        "Pour over {Chicken} and marinate overnight. [d:overnight] {{marinade + chicken}}",
-        "Melt {Butter, 3 tbsp} in heavy skillet. [u: skillet] {{peppers}}",
-        "Sauté {“Peppers”; Red Pepper, Yellow Pepper} for 2 minutes. [d:2 min] {{peppers}}",
-        "Remove and set aside. {{peppers}}",
-        "Stir in {White Wine} and {Broth (chicken)}. {{peppers —> sauce}}",
-        "Increase heat to high and boil until {{sauce}} is reduced to 2 tbs, --about 5 minutes.",
-        "Add {Heavy Cream}, reduce heat and cook until sauce is reduced by half (about 4-5 min). [d:4-5 min] {{sauce}}",
-        "Melt remaining {Butter, 2 tbsp}  in 2nd large skillet. [until: skillet, large]",
-        "Sauté {Mushrooms} over med. high heat until slightly brown.",
-        "Add {“{{peppers}}”}, {Heavy Cream}, {“{{Sauce}}\"} and {Salt}.",
-        "Can refrigerate up to 24hours. {d:<24 hr}",
-        "Broil or grill {Chicken (breast)}. {{chicken}}",
-        "Cut into 1/2in. strips. {{chicken}}",
-        "Heat {{{sauce}}} stir in {Parmesan} and {Basil}. {{sauce}}",
-        "Pour over {{chicken}}. {{chicken + sauce}}",
-        "Mix with {fettuccine}. {{fettuccine + chicken/sauce}}",
-        "——",
-        "Cannelloni - serves 8",
-        "Blend garlic and onion to a paste in blender.",
-        "Heat butter and olive oil and cook onion and garlic for 5 min. add meats and brown.",
-        "Add spinach and cook until moisture is gone.",
-        "Add cheese and seasoning.",
-        "Beat eggs with cream.",
-        "Add to mixture.",
-        "Stuff noodles.",
-        "Cream sauce: 4 tbs butter",
-        "White pepper to taste",
-        "Melt butter ad stir in flour.",
-        "Cook two minutes, stirring.",
-        "Add milk and cream.",
-        "Stir until thick.",
-        "Add seasonings.",
-        "Blend onion to paste in blender.",
-        "Heat olive oil and saute onion paste briefly.",
-        "Blend tomatoes and iuice in blend.",
-        "Add to onion mixture.",
-        "Add tomato paste and seasonings.",
-        "Simmer for 30-40 minutes.",
-        "To assemble: pour small amount of tomato sauce into a large rectangular dish and spread.",
-        "Put in one layer of manicotti.",
-        "Cover with cream then tomato sauce.",
-        "Sprinkle with parmesan and dot with butter.",
-        "Bake at 350° for 30 or so minutes.",
-        "Top with parmesan."
-      ]
+ "splitBefore": [
+  "Dill Dip",
+  "Beer Bread",
+  "Nappa Cabbage Salad",
+  "Chicken Dried Beef",
+  "Delicate, Hard Glaze",
+  "Sue Hughes Rich Chocolate Dessert",
+  "Chocolate Scotcheroos",
+  "Delicious Ginger Snaps"
+ ],
+ "nameMerges": {
+  "all purpose flour": "all-purpose flour",
+  "powder sugar": "powdered sugar",
+  "areen pepper": "green pepper"
+ },
+ "recipes": {
+  "marinated-chicken-in-pepper-cream-sauce-over-fettuccine": {
+   "ingredients": [
+    {
+     "id": "i1",
+     "quantity": 2,
+     "name": "chicken",
+     "variant": "breast",
+     "prep": "boneless, skinless",
+     "original": "2 bs. boneless, skinless chicken breast",
+     "unit": "lb",
+     "note": "original \"2 bs.\" read as 2 lbs (lost L)"
+    },
+    {
+     "id": "i2",
+     "quantity": 0.5,
+     "unit": "cup",
+     "name": "broth",
+     "variant": "chicken",
+     "original": "1/2 cup chicken broth"
+    },
+    {
+     "id": "i3",
+     "quantity": 3,
+     "unit": "tbsp",
+     "name": "lemon",
+     "variant": "juice",
+     "original": "3 bs. lemon juice",
+     "note": "original \"3 bs.\" read as 3 tbs. (lost T)"
+    },
+    {
+     "id": "i4",
+     "quantity": 2,
+     "unit": "cup",
+     "name": "heavy cream",
+     "original": "2 cups heavy cream"
+    },
+    {
+     "id": "i5",
+     "quantity": 1.5,
+     "unit": "cup",
+     "name": "olive oil",
+     "original": "112. cup olive oil"
+    },
+    {
+     "id": "i6",
+     "quantity": 1,
+     "unit": "cup",
+     "name": "mushroom",
+     "prep": "sliced",
+     "original": "1 cup sliced mushrooms"
+    },
+    {
+     "id": "i7",
+     "quantity": 0.25,
+     "unit": "cup",
+     "name": "basil",
+     "prep": "minced",
+     "original": "1/4 cup fresh minced basil"
+    },
+    {
+     "id": "i8",
+     "quantity": 0.5,
+     "unit": "tsp",
+     "name": "salt",
+     "original": "1/2 tsp. salt"
+    },
+    {
+     "id": "i9",
+     "quantity": 3,
+     "unit": "tbsp",
+     "name": "red pepper flakes",
+     "prep": "crushed",
+     "tags": [
+      "pepper"
+     ],
+     "original": "3 tbs. red pepper flakes, crushed"
+    },
+    {
+     "id": "i10",
+     "quantity": 0.75,
+     "unit": "cup",
+     "name": "parmesan",
+     "prep": "grated",
+     "original": "3/4 cup freshly grated parmesan"
+    },
+    {
+     "id": "i11",
+     "quantity": 2,
+     "unit": "tsp",
+     "name": "garlic",
+     "prep": "minced",
+     "original": "2 tsp. garlic, minced"
+    },
+    {
+     "id": "i12",
+     "quantity": 0.25,
+     "unit": "cup",
+     "name": "basil",
+     "prep": "chopped",
+     "original": "1/4 cup fresh chopped basil"
+    },
+    {
+     "id": "i13",
+     "quantity": 5,
+     "unit": "tbsp",
+     "name": "butter",
+     "prep": "divided",
+     "original": "5 tbs. butter, divided"
+    },
+    {
+     "id": "i14",
+     "quantity": 1,
+     "name": "red pepper",
+     "variant": "medium",
+     "prep": "julienne",
+     "tags": [
+      "pepper"
+     ],
+     "original": "1 med. red pepper, julienne"
+    },
+    {
+     "id": "i15",
+     "quantity": 1,
+     "name": "yellow pepper",
+     "variant": "medium",
+     "prep": "julienne",
+     "tags": [
+      "pepper"
+     ],
+     "original": "1 med. vellow pepper, julienne"
+    },
+    {
+     "id": "i16",
+     "quantity": 1,
+     "name": "squash",
+     "variant": "small",
+     "altKind": "substitute",
+     "alternativeTo": [
+      "i14",
+      "i15"
+     ],
+     "original": "(can substitute 1 small zucchini, 1 sm. squash)"
+    },
+    {
+     "id": "i17",
+     "quantity": 0.5,
+     "unit": "cup",
+     "name": "white wine",
+     "variant": "dry",
+     "original": "1/2 dry white wine"
+    },
+    {
+     "id": "i27",
+     "quantity": 2,
+     "unit": "package",
+     "name": "fettuccine noodles",
+     "prep": "cooked, drained",
+     "note": "?",
+     "original": "2 pkgs. manicotti noodles, cooked and drained"
+    },
+    {
+     "id": "i43",
+     "quantity": 1,
+     "name": "zucchini",
+     "variant": "small",
+     "altKind": "substitute",
+     "alternativeTo": [
+      "i14",
+      "i15"
+     ],
+     "original": "(added by hand)"
     }
+   ],
+   "steps": [
+    "## Marinate the chicken",
+    "Arrange {i1} in a shallow dish. [u: shallow dish]",
+    "Whisk together {i5}, {i7}, {i3}, {i9} and {i11}. {{-> marinade}}",
+    "Pour the {{marinade}} over the chicken, cover, and refrigerate overnight. [d: overnight]",
+    "## Peppers and cream sauce",
+    "Melt {i13: 3 tbsp} in a heavy skillet. Sauté {i14} and {i15} for 2 minutes, then remove and set aside. [u: heavy skillet] [d: 2 min] {{-> peppers}}",
+    "Stir {i17} and {i2} into the same skillet. Increase the heat to high and boil until reduced to about 2 tbsp, about 5 minutes. [d: 5 min] {{-> sauce}}",
+    "Add {i4}, reduce the heat, and cook until the sauce is reduced by half, about 4-5 minutes. [d: 4-5 min]",
+    "Melt the remaining {i13: 2 tbsp} in a second large skillet. Sauté {i6} over medium-high heat until slightly brown. [u: large skillet]",
+    "Add the {{peppers}}, {i4}, the {{sauce}} and {i8}.",
+    "Can be refrigerated up to 24 hours at this point. [d: up to 24 hr]",
+    "## Finish and serve",
+    "Broil or grill {i1} until cooked through, then cut into 1/2 in. strips. {{-> chicken}}",
+    "Reheat the {{sauce}}, then stir in {i10} and {i12}.",
+    "Pour the {{sauce}} over the {{chicken}}, then toss with the {i27}."
+   ],
+   "reviewed": true
+  },
+  "cannelloni": {
+   "new": true,
+   "after": "marinated-chicken-in-pepper-cream-sauce-over-fettuccine",
+   "title": "Cannelloni",
+   "yield": "serves 8",
+   "tags": [],
+   "ingredients": [
+    {
+     "id": "i18",
+     "quantity": 4,
+     "unit": "clove",
+     "name": "garlic",
+     "original": "4 cloves garlic",
+     "group": "Filling"
+    },
+    {
+     "id": "i19",
+     "quantity": 0.5,
+     "unit": "tsp",
+     "name": "oregano",
+     "original": "1/2 tsp. oregano",
+     "group": "Filling"
+    },
+    {
+     "id": "i20",
+     "quantity": 1,
+     "name": "onion",
+     "variant": "medium",
+     "original": "1 med. onion",
+     "group": "Filling"
+    },
+    {
+     "id": "i21",
+     "amountMode": "to taste",
+     "name": "salt",
+     "original": "salt and pepper",
+     "group": "Filling"
+    },
+    {
+     "id": "i45",
+     "amountMode": "to taste",
+     "name": "pepper",
+     "original": "salt and pepper",
+     "group": "Filling"
+    },
+    {
+     "id": "i22",
+     "quantity": 2,
+     "unit": "tbsp",
+     "name": "butter",
+     "original": "2 tbs. butter",
+     "group": "Filling"
+    },
+    {
+     "id": "i23",
+     "quantity": 2,
+     "name": "egg",
+     "prep": "beaten",
+     "original": "2 eggs, beaten",
+     "group": "Filling"
+    },
+    {
+     "id": "i24",
+     "quantity": 2,
+     "unit": "tbsp",
+     "name": "olive oil",
+     "original": "2 tbs. olive oil",
+     "group": "Filling"
+    },
+    {
+     "id": "i25",
+     "quantity": 2,
+     "unit": "tbsp",
+     "name": "heavy cream",
+     "original": "2 tbs. heavy cream",
+     "group": "Filling"
+    },
+    {
+     "id": "i26",
+     "quantity": 1,
+     "unit": "lb",
+     "name": "ground chuck",
+     "original": "1 lb. ground chuck",
+     "group": "Filling"
+    },
+    {
+     "id": "i28",
+     "quantity": 1,
+     "unit": "lb",
+     "name": "sausage",
+     "variant": "italian, ground",
+     "prep": "ground",
+     "original": "1 lb. Italian ground sausage",
+     "group": "Filling"
+    },
+    {
+     "id": "i29",
+     "quantity": 2,
+     "unit": "tbsp",
+     "name": "parmesan",
+     "prep": "grated",
+     "original": "2 tbs. grated parmesan",
+     "group": "Filling"
+    },
+    {
+     "id": "i30",
+     "quantity": 1.5,
+     "unit": "package",
+     "name": "spinach",
+     "prep": "chopped, drained",
+     "original": "1 1/2 -10oz frozen chopped spinach, drained",
+     "group": "Filling",
+     "size": "10 oz",
+     "note": "\"1 1/2 -10oz\": read as 1 1/2 packages of 10 oz (not certain)"
+    },
+    {
+     "id": "i31",
+     "quantity": 1,
+     "unit": "cup",
+     "name": "heavy cream",
+     "tags": [
+      "dairy"
+     ],
+     "original": "1 cup heavy cream",
+     "group": "Cream sauce"
+    },
+    {
+     "id": "i32",
+     "quantity": 4,
+     "unit": "tbsp",
+     "name": "flour",
+     "original": "4 tbs. flour",
+     "group": "Cream sauce"
+    },
+    {
+     "id": "i33",
+     "quantity": 1,
+     "unit": "tsp",
+     "name": "salt",
+     "original": "1 tsp. salt",
+     "group": "Cream sauce"
+    },
+    {
+     "id": "i34",
+     "quantity": 1,
+     "unit": "cup",
+     "name": "milk",
+     "original": "1 cup milk",
+     "group": "Cream sauce"
+    },
+    {
+     "id": "i41",
+     "amountMode": "to taste",
+     "name": "white pepper",
+     "original": "white pepper to taste",
+     "group": "Cream sauce"
+    },
+    {
+     "id": "i46",
+     "group": "Cream sauce",
+     "quantity": 4,
+     "unit": "tbsp",
+     "name": "butter",
+     "original": "4 tbs. butter",
+     "note": "this line was in the steps (\"Cream sauce: 4 tbs butter\")"
+    },
+    {
+     "id": "i35",
+     "quantity": 1,
+     "name": "onion",
+     "prep": "small",
+     "original": "1 sm. onion",
+     "group": "Tomato sauce"
+    },
+    {
+     "id": "i36",
+     "quantity": 1,
+     "unit": "tsp",
+     "name": "basil",
+     "original": "1 tsp. basil",
+     "group": "Tomato sauce"
+    },
+    {
+     "id": "i37",
+     "quantity": 2,
+     "unit": "tbsp",
+     "name": "olive oil",
+     "original": "2 tbs. olive oil",
+     "group": "Tomato sauce"
+    },
+    {
+     "id": "i38",
+     "quantity": 0.5,
+     "unit": "tbsp",
+     "name": "salt",
+     "original": "1/2 t. salt",
+     "group": "Tomato sauce"
+    },
+    {
+     "id": "i39",
+     "quantity": 3,
+     "unit": "can",
+     "size": "1 lb",
+     "name": "tomato",
+     "variant": "canned",
+     "prep": "italian style",
+     "original": "3-1lb cans Italian style tomatoes 1 tsp. sugar",
+     "group": "Tomato sauce"
+    },
+    {
+     "id": "i40",
+     "quantity": 3,
+     "unit": "tbsp",
+     "name": "tomato paste",
+     "tags": [
+      "tomato"
+     ],
+     "original": "3 tbs. tomato paste",
+     "group": "Tomato sauce"
+    },
+    {
+     "id": "i42",
+     "quantity": 1,
+     "unit": "tsp",
+     "name": "sugar",
+     "original": "(added by hand)",
+     "group": "Tomato sauce"
+    },
+    {
+     "id": "i44",
+     "quantity": 2,
+     "unit": "package",
+     "name": "manicotti noodles",
+     "note": "recipe 2? (user marked \"??\")",
+     "original": "(added by hand)"
+    }
+   ],
+   "steps": [
+    "## Filling",
+    "Blend {i18} and {i20} to a paste in a blender. [u: blender]",
+    "Heat {i22} and {i24}, cook the onion and garlic paste for 5 minutes, then add {i26} and {i28} and brown the meat. [d: 5 min]",
+    "Add {i30} and cook until the moisture is gone.",
+    "Add {i29}, {i19}, {i21} and {i45}.",
+    "Beat {i23} with {i25}, then stir into the mixture. {{-> filling}}",
+    "Stuff the {i44} with the {{filling}}.",
+    "## Cream sauce",
+    "Melt {i46} and stir in {i32}. Cook 2 minutes, stirring. [d: 2 min]",
+    "Add {i34} and {i31} and stir until thick. Season with {i33} and {i41}. {{-> cream sauce}}",
+    "## Tomato sauce",
+    "Blend {i35} to a paste in a blender. [u: blender]",
+    "Heat {i37} and sauté the onion paste briefly.",
+    "Blend {i39} with their juice in a blender, then add to the onion mixture.",
+    "Add {i40}, {i36}, {i38} and {i42}. Simmer for 30-40 minutes. [d: 30-40 min] {{-> tomato sauce}}",
+    "## Assemble and bake",
+    "Pour a small amount of {{tomato sauce}} into a large rectangular dish and spread. [u: large rectangular dish]",
+    "Put in one layer of stuffed noodles.",
+    "Cover with the {{cream sauce}}, then the rest of the {{tomato sauce}}.",
+    "Sprinkle with {i29} and dot with {i22}.",
+    "Bake at 350° for about 30 minutes. [d: 30 min]",
+    "Top with {i29}."
+   ]
   }
+ }
 }

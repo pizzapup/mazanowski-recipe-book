@@ -98,3 +98,11 @@ details.raw pre { white-space: pre-wrap; font: 0.85rem/1.4 ui-monospace, Menlo, 
 .tag.made { background: #dcefe3; }
 .combined { margin: .5rem 0; }
 .combined summary { cursor: pointer; color: #8a2f1b; }
+
+.viewswitch { display: flex; flex-wrap: wrap; gap: .4rem; margin: .3rem 0 .6rem; }
+.recipe-sec { margin: .4rem 0 1rem; }
+.recipe-sec h3 { margin: .8rem 0 .1rem; padding-bottom: .15rem; border-bottom: 1px solid var(--line); }
+.sec-meta { margin: .1rem 0 .4rem; font-size: .85rem; }
+.ingredients .seasonings { font-style: italic; }
+.linkbtn { font: inherit; background: none; border: 0; color: #8a2f1b; text-decoration: underline; cursor: pointer; padding: 0; }
+@media print { .recipe-sec { break-inside: avoid-page; } }

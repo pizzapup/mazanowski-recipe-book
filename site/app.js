@@ -1,3 +1,4 @@
+import { toJsonLd } from './jsonld.js';
 const app = document.getElementById('app');
 let data = null;
 
@@ -84,6 +85,97 @@ function combinedHtml(r) {
     .join('')}</ul></details>`;
 }
 
+const STORAGE_ORDER = ['produce', 'fridge', 'freezer', 'pantry', 'spice cabinet', 'counter'];
+const CATEGORY_ORDER = ['produce', 'meat & seafood', 'dairy & eggs', 'grains & baking', 'canned & jarred', 'oils & condiments', 'spices & seasonings', 'nuts & seeds', 'sweeteners', 'beverages & alcohol', 'frozen', 'other'];
+const capFirst = (s) => s.charAt(0).toUpperCase() + s.slice(1);
+const isLoose = (i) => !i.altKind && i.quantity == null && !i.unit && i.amountMode; // "salt, to taste"
+
+// Ingredients with no amount (salt, pepper, spices "to taste") collapse into one compact line per mode.
+function listHtml(r, items, extra = {}) {
+  const loose = items.filter(isLoose);
+  const measured = items.filter((i) => !isLoose(i));
+  const modes = [...new Set(loose.map((i) => i.amountMode))];
+  const seasonings = modes
+    .map((m) => `<li class="seasonings"><span class="meta">${m === 'to taste' ? 'Seasonings' : capFirst(m)}:</span> ${loose.filter((i) => i.amountMode === m).map((i) => esc(extra.amounts?.get(i.id) || (i.variant ? `${i.name} (${i.variant})` : i.name))).join(', ')}${m === 'to taste' ? ' <span class="meta">(to taste)</span>' : ''}</li>`)
+    .join('');
+  return `<ul class="ingredients">${ingredientItems(r, measured, extra)}${seasonings}</ul>`;
+}
+
+function groupRows(r, view) {
+  const rows = r.ingredients;
+  if (view === 'storage' || view === 'category') {
+    const key = view === 'storage' ? 'storage' : 'category';
+    const order = view === 'storage' ? STORAGE_ORDER : CATEGORY_ORDER;
+    const out = [];
+    for (const k of [...order, ...new Set(rows.map((i) => i[key]).filter((x) => x && !order.includes(x)))]) {
+      const items = rows.filter((i) => i[key] === k && !(i.altKind && i.alternativeTo?.length));
+      if (items.length) out.push({ name: capFirst(k), items });
+    }
+    const rest = rows.filter((i) => !i[key] && !(i.altKind && i.alternativeTo?.length));
+    if (rest.length) out.push({ name: 'Other', items: rest });
+    return out;
+  }
+  const groups = [];
+  for (const ing of rows) {
+    let g = groups[groups.length - 1];
+    if (!g || g.name !== ing.group) groups.push((g = { name: ing.group, items: [] }));
+    g.items.push(ing);
+  }
+  return groups;
+}
+
+function prepAheadHtml(r) {
+  const items = r.ingredients.filter((i) => !i.altKind && i.prep && !/^(divided|room temp\w*|optional)$/i.test(i.prep) && /\b(chopped|diced|minced|sliced|crushed|grated|shredded|melted|softened|beaten|drained|peeled|cubed|crumbled|julienne|mashed|cooked|thawed|sifted|toasted|rinsed|trimmed|halved|quartered)\b/i.test(i.prep));
+  if (!items.length) return '';
+  return `<details class="combined"><summary>Prep ahead (${items.length})</summary><ul>${items.map((i) => `<li>${esc(i.name)}${i.variant ? ' (' + esc(i.variant) + ')' : ''}: ${esc(i.prep)}</li>`).join('')}</ul></details>`;
+}
+
+// steps of one section as a numbered list that carries on from the previous section
+function stepsOl(r, indices) {
+  return `<ol class="steps" start="${indices[0] + 1}">${indices.map((n) => `<li>${stepHtml(r, n)}</li>`).join('')}</ol>`;
+}
+function sectionMeta(sec) {
+  const bits = [
+    sec.needs?.length ? `uses ${sec.needs.map(esc).join(', ')} from earlier` : '',
+    sec.produces?.length ? `makes ${sec.produces.map(esc).join(', ')}` : '',
+    sec.equipment?.length ? `you'll need ${sec.equipment.map(esc).join(', ')}` : '',
+    sec.minutes ? `about ${sec.minutes} min` : '',
+  ].filter(Boolean);
+  return bits.length ? `<p class="meta sec-meta">${bits.join(' &middot; ')}</p>` : '';
+}
+
+// Ingredients and steps together, one section at a time (nothing to jump back and forth for)
+function bySectionHtml(r) {
+  const rows = byRowId(r);
+  const seen = new Set();
+  const out = r.sections
+    .map((sec) => {
+      const items = [];
+      const amounts = new Map();
+      for (const e of sec.ingredients) {
+        const row = rows.get(e.id);
+        if (!row || row.altKind) continue;
+        const first = !seen.has(e.id);
+        seen.add(e.id);
+        // a named portion ("3 tbsp butter") wins; otherwise the full line the first time it appears
+        if (e.amount) amounts.set(e.id, `${e.amount} ${row.name}`);
+        else if (!first) amounts.set(e.id, `${row.name} (see above)`);
+        items.push(row.altKind || !first || e.amount ? { ...row, text: amounts.get(e.id) || row.text, ...(first && !e.amount ? {} : { quantity: first ? row.quantity : 1, unit: first ? row.unit : 'x', amountMode: null }) } : row);
+      }
+      return `<section class="recipe-sec">${sec.title ? `<h3>${esc(sec.title)}</h3>` : ''}${sectionMeta(sec)}
+        ${items.length ? `<ul class="ingredients">${ingredientItems(r, items.filter((i) => !isLoose(i)))}${looseHtml(items.filter(isLoose))}</ul>` : ''}
+        ${sec.steps.length ? stepsOl(r, sec.steps) : ''}</section>`;
+    })
+    .join('');
+  const unused = r.ingredients.filter((i) => !i.altKind && !seen.has(i.id));
+  return out + (unused.length ? `<section class="recipe-sec"><h3>Also on the list</h3>${listHtml(r, unused)}</section>` : '');
+}
+function looseHtml(items) {
+  if (!items.length) return '';
+  const modes = [...new Set(items.map((i) => i.amountMode))];
+  return modes.map((m) => `<li class="seasonings"><span class="meta">${m === 'to taste' ? 'Seasonings' : capFirst(m)}:</span> ${items.filter((i) => i.amountMode === m).map((i) => esc(i.name)).join(', ')}${m === 'to taste' ? ' <span class="meta">(to taste)</span>' : ''}</li>`).join('');
+}
+
 function renderRecipe(id) {
   const r = data.byId.get(id);
   if (!r) {
@@ -94,19 +186,16 @@ function renderRecipe(id) {
   const idx = data.recipes.indexOf(r);
   const prev = data.recipes[idx - 1];
   const next = data.recipes[idx + 1];
+  const hasSections = r.sections?.length > 0;
+  let view = localStorage.getItem('ingredientView') || (hasSections ? 'section' : 'written');
+  if (view === 'section' && !hasSections) view = 'written';
+  const VIEWS = [['written', 'As written'], ...(hasSections ? [['section', 'By section']] : []), ['storage', 'By storage'], ['category', 'By category']];
 
-  const groups = [];
-  for (const ing of r.ingredients) {
-    let g = groups[groups.length - 1];
-    if (!g || g.name !== ing.group) groups.push((g = { name: ing.group, items: [] }));
-    g.items.push(ing);
-  }
-  const ingHtml = groups
-    .map(
-      (g) =>
-        (g.name ? `<h3>${esc(g.name)}</h3>` : '') +
-        `<ul class="ingredients">${ingredientItems(r, g.items)}</ul>`
-    )
+  const stepsBlock = hasSections
+    ? r.sections.map((s) => `<section class="recipe-sec">${s.title ? `<h3>${esc(s.title)}</h3>` : ''}${sectionMeta(s)}${s.steps.length ? stepsOl(r, s.steps) : ''}</section>`).join('')
+    : r.steps.length ? `<ol class="steps">${r.steps.map((s, n) => `<li>${stepHtml(r, n)}</li>`).join('')}</ol>` : '<p class="meta">No separate steps were written for this one.</p>';
+  const ingBlock = groupRows(r, view)
+    .map((g) => (g.name ? `<h3>${esc(g.name)}</h3>` : '') + listHtml(r, g.items))
     .join('');
 
   app.innerHTML = `
@@ -120,20 +209,37 @@ function renderRecipe(id) {
         ${r.notes.map(esc).join(' &middot; ')}
       </div>
       <div class="chips tag-list" style="margin-top:.5rem">${r.tags.map((t) => `<span class="chip">${esc(t)}</span>`).join('')}</div>
-      <div class="actions no-print"><button class="btn" onclick="window.print()">Print</button></div>
+      ${r.allergens?.length ? `<p class="meta">Looks like it contains: ${r.allergens.map(esc).join(', ')} <span title="Guessed from the ingredient names; always check labels">(guessed)</span></p>` : ''}
+      <div class="actions no-print"><button class="btn" onclick="window.print()">Print</button>
+        <button class="linkbtn" id="jsonld">Download as schema.org JSON-LD</button></div>
       ${r.needsReview ? `<p class="notice no-print">This recipe was typed up automatically and may contain small mistakes. Check the original text at the bottom if something looks off.</p>` : ''}
-      <h2>Ingredients</h2>
-      ${ingHtml || '<p class="meta">No ingredients were detected.</p>'}
-      ${combinedHtml(r)}
-      ${r.equipment?.length ? `<p class="meta equipment"><strong>You'll need:</strong> ${r.equipment.map(esc).join(', ')}${r.preheat ? ` &middot; preheat ${esc(r.preheat)}` : ''}</p>` : ''}
-      <h2>Steps</h2>
-      ${r.steps.length ? `<ol class="steps">${r.steps.map((s, n) => `<li>${stepHtml(r, n)}</li>`).join('')}</ol>` : '<p class="meta">No separate steps were written for this one.</p>'}
+      ${r.equipment?.length ? `<p class="meta equipment"><strong>You'll need:</strong> ${r.equipment.map(esc).join(', ')}${r.preheat ? ` &middot; preheat ${esc(r.preheat)}` : ''}</p>` : r.preheat ? `<p class="meta equipment"><strong>Preheat:</strong> ${esc(r.preheat)}</p>` : ''}
+      <h2>${view === 'section' ? 'Ingredients and steps' : 'Ingredients'}</h2>
+      <div class="viewswitch no-print" role="group" aria-label="How to list the ingredients">
+        ${VIEWS.map(([v, label]) => `<button class="chip" data-view="${v}" aria-pressed="${v === view}">${label}</button>`).join('')}
+      </div>
+      ${view === 'section' ? bySectionHtml(r) : (ingBlock || '<p class="meta">No ingredients were detected.</p>') + prepAheadHtml(r) + combinedHtml(r)}
+      ${view === 'section' ? prepAheadHtml(r) + combinedHtml(r) : `<h2>Steps</h2>${stepsBlock}`}
       <details class="raw"><summary>Original text from the book</summary><pre>${esc(r.rawText)}</pre></details>
     </article>
     <nav class="pager no-print">
       ${prev ? `<a href="#/recipe/${esc(prev.id)}">&larr; ${esc(prev.title)}</a>` : '<span></span>'}
       ${next ? `<a href="#/recipe/${esc(next.id)}">${esc(next.title)} &rarr;</a>` : ''}
     </nav>`;
+  app.querySelectorAll('[data-view]').forEach((b) =>
+    b.addEventListener('click', () => {
+      localStorage.setItem('ingredientView', b.dataset.view);
+      renderRecipe(id);
+    })
+  );
+  document.getElementById('jsonld').addEventListener('click', () => {
+    const blob = new Blob([JSON.stringify(toJsonLd(r), null, 2)], { type: 'application/ld+json' });
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = r.id + '.jsonld';
+    a.click();
+    URL.revokeObjectURL(a.href);
+  });
   window.scrollTo(0, 0);
 }
 

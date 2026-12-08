@@ -49,6 +49,7 @@
   .prev b { color: #8a2f1b; } .prev b.auto { border-bottom: 1px dotted #8a2f1b; font-weight: 500; }
   .prev i { color: #2d6a4f; } .badge { font-size: .75rem; background: #e6e0d0; border-radius: 4px; padding: 0 .3rem; margin-left: .2rem; }
   .warn { color: #c00; font-size: .8rem; }
+  .st.hd input[type=text] { width: 100%; font-weight: 700; background: #e8f0e4; } .fixpill { font-size: .72rem; background: #e0ecff; border-radius: 99px; padding: 0 .4rem; margin-left: .2rem; } details.dict td, details.dict th { padding: 1px 4px; font-size: .8rem; }
   .sum { font-size: .85rem; margin: .3rem 0; } .sum .unusedlist { color: #9a6200; }
   .tools { margin: .3rem 0; padding: .3rem; background: #faf7f0; border-radius: 6px; font-size: .85rem; }
 </style>
@@ -84,6 +85,7 @@
 <script>/*LIB*/</script>
 <script>
 const RECIPES = /*DATA*/null;
+const DICT = /*DICT*/null;
 const SAVED = /*CORRECTIONS*/null;
 const KEY = 'recipe-review-corrections-v2';
 const $ = (s, el = document) => el.querySelector(s);
@@ -183,7 +185,7 @@ function ingTable(r, c, an) {
       return `<tr class="${cls}" data-rowid="${esc(i.id)}">
       <td><input type="checkbox" data-selrow="${n}" title="select for Move"></td><td class="muted">${esc(i.id)}</td>
       <td>${inp(n, 'quantity', fmtQty(i.quantity), 'q')}</td><td>${inp(n, 'quantityMax', fmtQty(i.quantityMax), 'q')}</td>
-      <td><select data-row="${n}" data-f="unit">${options(UNITS, i.unit, '(count)')}</select>${hints.map((h, k) => `<button class="hint" data-hint="${n}:${k}" title="${esc(h.why)}">→ ${esc(h.label)}</button>`).join('')}</td>
+      <td><select data-row="${n}" data-f="unit">${options(UNITS, i.unit, '(count)')}</select>${(i.fixes || []).map((f) => `<span class="fixpill" title="${esc(f.why)}">auto: ${esc(f.from)} → ${esc(f.to)}</span>`).join('')}${hints.map((h, k) => `<button class="hint" data-hint="${n}:${k}" title="${esc(h.why)}">→ ${esc(h.label)}</button>`).join('')}</td>
       <td><select data-row="${n}" data-f="amountMode">${options(AMOUNT_MODES, i.amountMode, '(amount)')}</select></td>
       <td>${inp(n, 'size', i.size, 's')}</td><td class="nm">${inp(n, 'name', i.name, 'n')}</td><td>${inp(n, 'variant', i.variant, 's')}</td><td>${inp(n, 'prep', i.prep, 's')}</td><td>${inp(n, 'group', i.group, 's')}</td>
       <td>${alt.map((id) => { const t = rows.find((x) => x.id === id); return `<span class="chip">${esc(id)} ${esc(t ? t.name : '?')}<button data-unlink="${n}:${esc(id)}" title="unlink">✕</button></span>`; }).join('')}
@@ -196,16 +198,36 @@ function ingTable(r, c, an) {
 }
 function stepsBlock(r, c, an) {
   const steps = stepsFor(r, c);
-  return `<div class="steps">` + steps.map((s, n) => `<div class="st"><input type="checkbox" data-selstep="${n}" title="select for Move"><div>
-      <textarea data-step="${n}" rows="2">${esc(s)}</textarea><div class="prev" data-prev="${n}">${stepPreview(an.steps[n])}</div></div>
+  let k = 0;
+  return `<div class="steps">` + steps.map((s, n) => isHeader(s)
+    ? `<div class="st hd"><input type="checkbox" data-selstep="${n}" title="select for Move"><div><input type="text" data-step="${n}" value="${esc(s)}" title="Section heading: ## Title"></div><button class="mini" data-delstep="${n}" title="Remove heading">✕</button></div>`
+    : `<div class="st"><input type="checkbox" data-selstep="${n}" title="select for Move"><div>
+      <textarea data-step="${n}" rows="2">${esc(s)}</textarea><div class="prev" data-prev="${k}">${stepPreview(an.steps[k++])}</div></div>
       <button class="mini" data-delstep="${n}" title="Remove step">✕</button></div>`).join('') +
-    `</div><button class="act" data-addstep="1">+ add step</button><button class="act" data-autotag="1" title="Write the detected ingredients, times and utensils into the steps as markup">Tag steps automatically</button>`;
+    `</div><button class="act" data-addstep="1">+ add step</button><button class="act" data-addhead="1" title="Add a section heading (## Title) at the end">+ section heading</button><button class="act" data-suggest="1" title="Propose sections and merge fragment steps (preview first)">Suggest structure</button><button class="act" data-autotag="1" title="Write the detected ingredients, times and utensils into the steps as markup">Tag steps automatically</button>`;
 }
 function summary(r, c, an) {
   const rows = rowsFor(r, c);
   const un = an.unused.map((x) => x.name);
   return `<div class="sum">${rows.filter((x) => x.name).length} ingredient rows · ${an.steps.length} steps · equipment: ${esc(an.equipment.join(', ') || 'none found')}${an.preheat ? ' · preheat ' + esc(an.preheat.text) : ''}
     ${un.length ? `<br><span class="unusedlist">Not used in any step (${un.length}): ${esc(un.join(', '))}</span>` : ''}</div>`;
+}
+const DKEY = 'recipe-review-dictionary-v1';
+const userDict = JSON.parse(localStorage.getItem(DKEY) || '{}');
+const effDict = () => ({ ...DICT, ...userDict });
+function dictPanel(r, c) {
+  const seen = new Map();
+  for (const i of rowsFor(r, c)) if (i.name && !i.alternativeTo?.length) seen.set(dictKey(i.name, i.variant), i);
+  const d = effDict();
+  const rowsHtml = [...seen].map(([key, i]) => {
+    const e = lookupEntry(d, i.name, i.variant) || guessEntry(i.name, i.variant);
+    const inp = (f, v, w) => `<input type="text" data-dk="${esc(key)}" data-df="${f}" value="${esc(v ?? '')}" size="${w}">`;
+    const sel = (f, list, v) => `<select data-dk="${esc(key)}" data-df="${f}">${options(list, v, '')}</select>`;
+    return `<tr><td>${esc(key)}${e.auto ? ' <span class="muted">(guess)</span>' : ''}</td><td>${inp('family', e.family, 12)}</td><td>${inp('form', e.form, 10)}</td><td>${sel('storage', STORAGE, e.storage)}</td><td>${sel('category', CATEGORIES, e.category)}</td><td>${inp('tags', (e.tags || []).join(', '), 14)}</td></tr>`;
+  }).join('');
+  return `<details class="dict"><summary>Ingredient dictionary for this recipe (family, form, storage, category, allergen tags)</summary>
+    <table><thead><tr><th>Ingredient</th><th>Family</th><th>Form/cut</th><th>Storage</th><th>Category</th><th>Tags (dairy, gluten, nuts…)</th></tr></thead><tbody>${rowsHtml}</tbody></table>
+    <button class="act" data-dictdl="1">Download ingredient-dictionary.json</button> <small>Replace data/ingredient-dictionary.json with it, then re-run the parser.</small></details>`;
 }
 function sectionHtml(r) {
   const c = state.recipes[r.id] || {};
@@ -225,6 +247,7 @@ function sectionHtml(r) {
     <label class="f">Ingredients: qty, unit, ingredient, variant (parentheses go here: "broth" + "chicken"), prep; tick rows to move</label>
     <div data-ing>${ingTable(r, c, an)}</div>
     <div data-sum>${summary(r, c, an)}</div>
+    ${dictPanel(r, c)}
     <div class="tools">Move selected rows/steps to:
       <input type="text" list="dl-${esc(r.id)}" data-moveto placeholder="recipe title (existing, or a new name)" size="36">
       <datalist id="dl-${esc(r.id)}">${others.slice(0, 400).map((o) => `<option value="${esc(o.title)}">`).join('')}</datalist>
@@ -288,6 +311,15 @@ document.addEventListener('input', (e) => {
   c.title = t.value.trim(); save();
 });
 document.addEventListener('change', (e) => {
+  const dt = e.target;
+  if (dt.dataset?.dk) {
+    const key = dt.dataset.dk, base = userDict[key] || effDict()[key] || { family: '', form: '', storage: '', category: '', tags: [] };
+    const v = dt.dataset.df === 'tags' ? dt.value.split(/\s*,\s*/).filter(Boolean) : dt.value.trim();
+    userDict[key] = { ...base, [dt.dataset.df]: v, auto: undefined };
+    delete userDict[key].auto;
+    localStorage.setItem(DKEY, JSON.stringify(userDict));
+    return;
+  }
   const t = e.target, sec = t.closest('.rec'); if (!sec || t.dataset.f !== '_link' || !t.value) return;
   snap(true);
   const row = editRows(sec.dataset.id)[+t.dataset.row];
@@ -341,10 +373,21 @@ document.addEventListener('click', (e) => {
   }
   if (d.delstep != null) { snap(true); editSteps(id).splice(+d.delstep, 1); save(); return renderOne(id); }
   if (d.addstep) { snap(true); editSteps(id).push(''); save(); return renderOne(id); }
+  if (d.dictdl) {
+    const out = Object.fromEntries(Object.entries(effDict()).sort(([a], [b]) => a.localeCompare(b)));
+    const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([JSON.stringify(out, null, 1)], { type: 'application/json' })); a.download = 'ingredient-dictionary.json'; a.click(); return;
+  }
+  if (d.addhead) { snap(true); editSteps(id).push('## New section'); save(); return renderOne(id); }
+  if (d.suggest) {
+    const rows = editRows(id), steps = editSteps(id), p = proposeStructure(steps, rows);
+    if (!p.changes.length && p.steps.join('\n') === steps.join('\n')) return alert('Nothing to suggest for this recipe.');
+    if (!confirm('Proposed changes:\n\n' + p.changes.map((x) => '• ' + x).join('\n') + '\n\nApply? (Undo with Ctrl/Cmd+Z or Undo)')) return;
+    snap(true); state.recipes[id].steps = p.steps; save(); return renderOne(id);
+  }
   if (d.autotag) {
     snap(true);
     const rows = editRows(id), steps = editSteps(id);
-    state.recipes[id].steps = steps.map((s) => tagStep(s, rows));
+    state.recipes[id].steps = steps.map((s) => (isHeader(s) ? s : tagStep(s, rows)));
     save(); return renderOne(id);
   }
   if (d.move) return moveSelected(sec, id);

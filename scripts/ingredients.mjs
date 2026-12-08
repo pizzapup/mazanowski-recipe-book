@@ -50,7 +50,7 @@ const toNum = (s) =>
 const PREP_WORDS = new Set(
   ('chopped diced minced sliced crushed grated shredded melted softened beaten drained peeled cubed crumbled mashed cooked ' +
     'thawed divided sifted packed toasted rinsed trimmed halved quartered uncooked room-temperature cut finely coarsely ' +
-    'roughly thinly lightly well').split(' ')
+    'roughly thinly lightly well boneless skinless').split(' ')
 );
 const KEEP_PLURAL = new Set([
   'oats', 'grits', 'molasses', 'hummus', 'asparagus', 'couscous', 'chips', 'crumbs', 'sprinkles', 'greens', 'noodles',
@@ -101,6 +101,11 @@ function splitPrep(rest) {
     name = m[1];
     prep.unshift(m[2]);
   }
+  // "boneless, skinless chicken breast": leading descriptors before a comma belong to the prep, not the name
+  for (let m; (m = name.match(/^(boneless|skinless|bone-in|skin-on|lean|trimmed)\s*,\s*(\S.*)$/i)); ) {
+    prep.unshift(m[1]);
+    name = m[2];
+  }
   const ci = name.indexOf(',');
   if (ci > 0) {
     prep.unshift(name.slice(ci + 1));
@@ -120,17 +125,55 @@ function splitPrep(rest) {
   return { name: words.join(' '), prep: stripEdges([...lead, ...trail, ...prep].join(', ')).toLowerCase() };
 }
 
+// Obvious OCR damage that is safe to repair automatically. Every repair is recorded in row.fixes (audit trail).
+const FRAC_DEN = new Set([2, 3, 4, 8]);
+const VOL_UNIT = String.raw`(?:cups?|c|tsp|tbsp|tbs|t|T)`;
+function fixOcr(text, row) {
+  let t = text;
+  const fix = (to, why, low) => {
+    row.fixes.push({ from: text, to, why });
+    if (low) {
+      row.confidence = 'low';
+      row.notes.push('auto-fixed: ' + why);
+    }
+  };
+  let m;
+  if ((m = t.match(new RegExp(String.raw`^(\d)(\d)(\d)(?=\.?\s*${VOL_UNIT}\b)`))) && +m[2] < +m[3] && FRAC_DEN.has(+m[3])) {
+    t = `${m[1]} ${m[2]}/${m[3]}` + t.slice(m[0].length).replace(/^\./, '');
+    fix(t, `"${m[0]}" is a mixed number whose fraction bar was lost (${m[1]} ${m[2]}/${m[3]})`);
+  } else if ((m = t.match(new RegExp(String.raw`^(\d+)\s+([1-3])([2348])(?=\.?\s*${VOL_UNIT}\b)`))) && +m[2] < +m[3]) {
+    t = `${m[1]} ${m[2]}/${m[3]}` + t.slice(m[0].length);
+    fix(t, `"${m[1]} ${m[2]}${m[3]}" lost its fraction bar (${m[1]} ${m[2]}/${m[3]})`);
+  } else if ((m = t.match(/^([1-3])([2348])(?=\.?\s*(?:cups?|c|tsp)\b)/)) && +m[1] < +m[2]) {
+    t = `${m[1]}/${m[2]}` + t.slice(m[0].length).replace(/^\./, '');
+    fix(t, `"${m[0]}" is ${m[1]}/${m[2]} with the fraction bar lost`, /^\d+\s*cups\b/i.test(text));
+  } else if ((m = t.match(/^(\d+)\s*[«¼]\s*(oz\b)\.?\s*(?=(?:can|jar|pkg|package|box|bottle|bag)s?\b)/i))) {
+    t = `1 (${m[1]}.5 ${m[2]}) ` + t.slice(m[0].length);
+    fix(t, `"${m[1]} «" is ${m[1]} 1/2 oz: read as one ${m[1]}.5 oz package`, true);
+  } else if ((m = t.match(/^(\d+)\s*[«¼]\s*(oz\b)/i))) {
+    t = `${m[1]}.5 ${m[2]}` + t.slice(m[0].length);
+    fix(t, `"${m[1]} «" is ${m[1]} 1/2 (e.g. the common 14 1/2 oz can)`, true);
+  }
+  if ((m = t.match(/^(\d[\d\s/.]*?)\s*bs\.?(?=\s)/i))) {
+    const solid = SOLID_RE.test(t);
+    const u = solid ? 'lb' : 'tbs';
+    t = m[1].trim() + ' ' + u + '.' + t.slice(m[0].length);
+    fix(t, `"bs." is a lost letter: ${solid ? '"lbs." (a food usually sold by weight)' : '"tbs." (tablespoons)'}`, true);
+  }
+  return t;
+}
+
 export function parseIngredient(text, group, original) {
   const row = {
     id: null, group: group || null, quantity: null, quantityMax: null, unit: null, amountMode: null, size: null,
     name: '', variant: '', prep: '', tags: [], note: '', alternativeTo: [], altKind: null,
-    text, original: original ?? text, confidence: 'ok', notes: [],
+    text, original: original ?? text, confidence: 'ok', notes: [], fixes: [],
   };
   const low = (why) => {
     row.confidence = 'low';
     row.notes.push(why);
   };
-  let rest = text;
+  let rest = fixOcr(text, row);
   // "2-14oz cans", "1-10oz pkg": the book's way of writing count-size, not a range
   const ns = rest.match(/^(\d+\s+\d+\/\d+|\d+\/\d+|\d+)\s*-\s*(\d+(?:\.\d+)?)(?:(oz|ounces?|lbs?|pounds?|g)\b|\s+(oz|ounces?|lbs?|pounds?|g)\.?\s+(?=(?:can|jar|pkg|package|box|bottle|bag)s?\b))\.?\s*(.*)$/i);
   const m = ns ? null : rest.match(QTY_RE);
@@ -389,7 +432,7 @@ export function parseIngredientLine(text, group, original) {
     });
   }
   m = text.match(/^(.*?\S)\s+(\d+(?:\s\d\/\d|\/\d)?\s*(?:tsp|tbsp|tbs|cups?|c\.|oz|lbs?|pkg)\b\.?\s.*)$/i);
-  if (m && !/(\bor|\band|\bplus|\bto|\+|-|\()$/i.test(m[1])) {
+  if (m && !/(\bor|\band|\bplus|\bto|\+|-|\()$/i.test(m[1]) && !/^[\d\s/]+$/.test(m[1])) {
     const rows = [parseIngredient(m[1], group, original), parseIngredient(m[2], group, original)];
     rows.forEach((r) => {
       r.confidence = 'low';

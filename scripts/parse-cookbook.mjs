@@ -7,7 +7,9 @@ import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { parseIngredientLine, rowFromFields, migrateRow, compactRow, rowHints, rowText, suggestMerges, UNITS, AMOUNT_MODES } from './ingredients.mjs';
-import { analyzeSteps, aggregateIngredients, assignRowIds } from './steps.mjs';
+import { analyzeSteps, aggregateIngredients, assignRowIds, isHeader } from './steps.mjs';
+import { guessEntry, lookupEntry, dictKey, ALLERGEN_TAGS, STORAGE, CATEGORIES } from './dictionary.mjs';
+import { toJsonLd } from '../site/jsonld.js';
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const DOCX = process.argv[2] || resolve(root, 'src/assets/cookbook.docx');
@@ -18,6 +20,8 @@ const OUT_REVIEW = resolve(root, 'data/review.html');
 const OUT_ING_CSV = resolve(root, 'data/ingredients.csv');
 const OUT_AUDIT = resolve(root, 'data/ingredient-audit.md');
 const CORRECTIONS = resolve(root, 'data/corrections.json');
+const DICT_FILE = resolve(root, 'data/ingredient-dictionary.json');
+const OUT_JSONLD = resolve(root, 'data/recipes.jsonld');
 
 // Manual fixes that survive re-runs; see README ("Reviewing and correcting").
 const corrections = existsSync(CORRECTIONS)
@@ -431,11 +435,32 @@ for (const r of [...recipes]) {
   r.corrected = true;
   applied.push(r.id);
 }
+// Ingredient dictionary (name -> family/form/storage/category/allergen tags); new names get a guessed entry marked auto
+const dict = existsSync(DICT_FILE) ? JSON.parse(readFileSync(DICT_FILE, 'utf8')) : {};
+const usedKeys = new Set();
+function entryFor(name, variant) {
+  let key = dictKey(name, variant);
+  if (!dict[name]) dict[name] = guessEntry(name);
+  usedKeys.add(name);
+  if (variant) {
+    const g = guessEntry(name, variant);
+    const base = dict[name];
+    const differs = ['family', 'storage', 'category'].some((k) => g[k] !== base[k]) || g.tags.join() !== (base.tags || []).join();
+    if (dict[key]) usedKeys.add(key);
+    else if (differs && g.form) {
+      dict[key] = g;
+      usedKeys.add(key);
+    }
+  }
+  return lookupEntry(dict, name, variant);
+}
 // Link steps to ingredients, derive equipment / combined amounts, and flag suspicious structure
 for (const r of recipes) {
   assignRowIds(r.ingredients);
   const an = analyzeSteps(r.steps, r.ingredients);
-  r.stepMarkup = r.steps.some((m, i) => m !== an.steps[i].text) ? [...r.steps] : undefined;
+  const plainMarkup = r.steps.filter((m) => !isHeader(m));
+  r.stepMarkup = plainMarkup.length !== r.steps.length || plainMarkup.some((m, i) => m !== an.steps[i].text) ? [...r.steps] : undefined;
+  r.sections = an.sections;
   r.steps = an.steps.map((x) => x.text);
   r.stepDetails = an.steps.map(({ markup, ...d }) => d);
   r.equipment = an.equipment;
@@ -443,6 +468,18 @@ for (const r of recipes) {
   r.components = an.components;
   for (const row of r.ingredients) row.usedInSteps = (an.usage.get(row.id) || []).map((u) => u.step);
   r.ingredientTotals = aggregateIngredients(r.ingredients, an.usage);
+  const allergens = new Set();
+  for (const row of r.ingredients) {
+    if (!row.name) continue;
+    const e = entryFor(row.name, row.variant);
+    row.family = e.family || row.name;
+    row.form = e.form || '';
+    row.storage = e.storage;
+    row.category = e.category;
+    row.allergens = [...new Set([...(e.tags || []), ...(row.tags || []).filter((t) => ALLERGEN_TAGS.includes(t))])].sort();
+    if (!row.altKind) row.allergens.forEach((a) => allergens.add(a));
+  }
+  r.allergens = [...allergens].sort();
   const real = r.ingredients.filter((i) => !i.altKind && i.name);
   const warn = an.steps.flatMap((x, i) => x.warnings.map((w) => `step ${i + 1}: ${w}`));
   if (!r.reviewed && r.steps.length && real.length >= 8 && an.unused.length >= real.length * 0.6 &&
@@ -467,6 +504,8 @@ const publicRecipes = recipes.map(({ base, ...rest }) => ({
   ...rest,
   ingredients: rest.ingredients.map(({ _altPrev, _altTargetName, ...i }) => i),
 }));
+for (const k of Object.keys(dict)) if (dict[k].auto && !usedKeys.has(k)) delete dict[k];
+writeFileSync(DICT_FILE, JSON.stringify(Object.fromEntries(Object.entries(dict).sort(([a], [b]) => a.localeCompare(b))), null, 1) + '\n');
 writeFileSync(
   OUT_JSON,
   JSON.stringify(
@@ -475,6 +514,8 @@ writeFileSync(
     1
   ) + '\n'
 );
+
+writeFileSync(OUT_JSONLD, JSON.stringify(publicRecipes.map(toJsonLd), null, 1) + '\n');
 
 // Flat CSV for Excel/pandas (UTF-8 with BOM)
 const csvCell = (v) => '"' + String(v ?? '').replace(/"/g, '""') + '"';
@@ -494,10 +535,10 @@ for (const r of recipes)
 writeFileSync(OUT_CSV, '\ufeff' + csvRows.map((row) => row.map(csvCell).join(',')).join('\r\n') + '\r\n');
 
 // One row per ingredient (qty / unit / ingredient / prep), for pandas or a spreadsheet
-const ingRows = [['recipe_id', 'recipe_title', 'row', 'id', 'group', 'quantity', 'quantity_max', 'unit', 'size', 'amount_mode', 'ingredient', 'variant', 'prep', 'tags', 'alt_kind', 'alternative_to', 'note', 'used_in_steps', 'original_line', 'confidence', 'notes']];
+const ingRows = [['recipe_id', 'recipe_title', 'row', 'id', 'group', 'quantity', 'quantity_max', 'unit', 'size', 'amount_mode', 'ingredient', 'variant', 'prep', 'tags', 'alt_kind', 'alternative_to', 'note', 'used_in_steps', 'family', 'form', 'storage', 'category', 'allergens', 'original_line', 'confidence', 'notes']];
 for (const r of recipes)
   r.ingredients.forEach((i, n) =>
-    ingRows.push([r.id, r.title, n + 1, i.id, i.group, i.quantity, i.quantityMax, i.unit, i.size, i.amountMode, i.name, i.variant, i.prep, (i.tags || []).join('; '), i.altKind, (i.alternativeTo || []).join('; '), i.note, (i.usedInSteps || []).join('; '), i.original, i.confidence, i.notes.join('; ')])
+    ingRows.push([r.id, r.title, n + 1, i.id, i.group, i.quantity, i.quantityMax, i.unit, i.size, i.amountMode, i.name, i.variant, i.prep, (i.tags || []).join('; '), i.altKind, (i.alternativeTo || []).join('; '), i.note, (i.usedInSteps || []).join('; '), i.family, i.form, i.storage, i.category, (i.allergens || []).join('; '), i.original, i.confidence, i.notes.join('; ')])
   );
 writeFileSync(OUT_ING_CSV, '\ufeff' + ingRows.map((row) => row.map(csvCell).join(',')).join('\r\n') + '\r\n');
 
@@ -521,6 +562,8 @@ audit += merges.slice(0, 150).map((m) => `- \`${m.names[1]}\` (${nameCounts.get(
 audit += `## Most common ingredient names\n\n` + topNames.slice(0, 60).map(([n, c]) => `- ${n}: ${c}`).join('\n') + '\n\n';
 const hintRows = allIng.map(({ r, i }) => ({ r, i, h: rowHints(i) })).filter((x) => x.h.length);
 audit += `## Likely OCR unit/quantity fixes (${hintRows.length})\n\nThe review page offers these as one-click suggestions.\n\n` + hintRows.map(({ r, i, h }) => `- ${r.title}: "${i.original}" → ${h.map((x) => x.label).join(' or ')}`).join('\n') + '\n\n';
+const fixRows = allIng.filter(({ i }) => i.fixes && i.fixes.length);
+audit += `## Automatic OCR fixes (${fixRows.length})\n\nApplied by the parser and re-applied on every run. Edit the row in the review page (or add a corrections entry) to override one.\n\n| Recipe | Original line | Now reads | Why |\n|---|---|---|---|\n` + fixRows.map(({ r, i }) => `| ${pipe(r.title)} | ${pipe(i.original)} | ${pipe(rowText(i))} | ${pipe(i.fixes.map((f) => f.why).join('; '))} |`).join('\n') + '\n\n';
 audit += `## Lines the parser was not confident about (${lowRows.length})\n\n| Recipe | Original line | Read as | Why |\n|---|---|---|---|\n`;
 audit += lowRows
   .map(({ r, i }) => `| ${pipe(r.title)} | ${pipe(i.original)} | ${pipe([i.quantity, i.unit, i.name, i.prep && '(' + i.prep + ')'].filter((x) => x != null && x !== '').join(' '))} | ${pipe(i.notes.join('; '))} |`)
@@ -529,7 +572,7 @@ writeFileSync(OUT_AUDIT, audit);
 
 // Self-contained review page, worst first. The shared libraries are inlined so the page parses exactly like this script.
 const inlineLib = () =>
-  ['ingredients.mjs', 'steps.mjs']
+  ['ingredients.mjs', 'dictionary.mjs', 'steps.mjs']
     .map((f) => readFileSync(resolve(root, 'scripts', f), 'utf8').replace(/^import .*$/gm, '').replace(/^export /gm, ''))
     .join('\n');
 const reviewData = [...recipes].sort((a, b) => b.reviewScore - a.reviewScore || a.bookOrder - b.bookOrder);
@@ -539,6 +582,7 @@ writeFileSync(
   readFileSync(resolve(root, 'scripts/review-page.html'), 'utf8')
     .replace('/*LIB*/', () => inlineLib())
     .replace('/*DATA*/null', () => safeJson(reviewData))
+    .replace('/*DICT*/null', () => safeJson(dict))
     .replace('/*CORRECTIONS*/null', () => safeJson({ splitBefore: corrections.splitBefore || [], nameMerges: corrections.nameMerges || {}, recipes: corrections.recipes || {} }))
 );
 

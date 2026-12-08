@@ -101,6 +101,24 @@ Plain steps work as-is and ingredients, times, temperatures and utensils are **d
 
 Typos (unbalanced braces, unknown tags) never break the build; they show as warnings and add a "Step markup problems" flag. Each recipe in `recipes.json` gets `stepDetails` (per-step segments, `durations`, `equipment`, `temps`, `makes`), `stepMarkup`, `equipment`, `preheat`, `components`, and `ingredientTotals` (the same ingredient used several times added up when units are compatible, e.g. "1 cup + 1 tsp", otherwise listed separately, with "used in" sections and steps). The site shows these under "Shopping list" and "You'll need".
 
+### Step sections (how steps are organised)
+
+Following the usual cookbook practice (prep/mise en place first, then cook; sub-recipes or "components" such as a sauce or filling that are made separately and combined later; schema.org's `HowToSection` / `HowToStep`), steps can be grouped into sections.
+
+- A step whose text starts with `## ` is a section heading, e.g. `## Cream sauce`. Headings are not numbered; steps keep counting across sections.
+- `{i7}` refers to ingredient row `i7` exactly (handy when two rows share a name). Components: `{{-> sauce}}` makes it, `{{sauce}}` uses it.
+- Each section in `recipes.json` (`sections`) lists its steps, the ingredients it uses (with the portion named in the step, e.g. "3 tbsp" of the butter), what it `produces`/`needs`, equipment and minutes. The recipe page's **By section** view shows each section's ingredients right above its steps.
+- **Suggest structure** in review.html proposes headings and merges fragment steps ("Sauté…" + "Remove and set aside" become one). It shows a preview first and can be undone. It never changes recipes that already have headings.
+- `data/recipes.jsonld` (and the "Download as schema.org JSON-LD" button on each recipe) is the same data as schema.org `Recipe` with `HowToSection`, `HowToStep`, `HowToTool`, `recipeIngredient`.
+
+### Ingredient dictionary
+
+`data/ingredient-dictionary.json` maps each ingredient name (or `"name (variant)"`) to `family` (core ingredient, e.g. lemon for lemon juice, chicken for breast), `form` (juice, flakes, breast…), `storage` (produce, fridge, freezer, pantry, spice cabinet, counter), `category` (food category) and `tags` (allergens: dairy, eggs, gluten, peanuts, tree nuts, soy, fish, shellfish, sesame). The parser guesses missing entries (marked `"auto": true`) and keeps any entry you edit (no `auto`). Edit them in the "Ingredient dictionary" panel of review.html, download `ingredient-dictionary.json`, replace the file in `data/`, and re-run the parser. These feed the recipe page's **By storage** / **By category** views, the guessed allergen line, and later allergen filters. Ingredients with no amount ("salt, to taste") show as one compact "Seasonings" line.
+
+### Automatic OCR fixes
+
+The parser repairs clear OCR damage in ingredient quantities (`112 cup` → 1 1/2, `314 tsp` → 3 1/4, `14 cup` → 1/4, `14 « oz can` → 1 can (14.5 oz), `bs.` → lb for meat/solid foods, otherwise tbsp). Each fix is stored on the row (`fixes`), shown as a blue pill in review.html, and listed in `data/ingredient-audit.md`. Rows you have edited by hand are never auto-fixed.
+
 ### Editing in review.html
 
 - **Unit hints**: yellow pills offer likely OCR fixes ("bs." → lb or tbsp, "112." → 1/2, "3-1lb cans" → 3 cans of 1 lb). One click applies it.
