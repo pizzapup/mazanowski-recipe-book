@@ -1,0 +1,92 @@
+:root {
+  --bg: #fbf7f0;
+  --card: #fff;
+  --ink: #2b2118;
+  --muted: #6f6254;
+  --accent: #b2452c;
+  --accent-soft: #f4e1d9;
+  --line: #e6dccd;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font: 17px/1.55 Georgia, "Times New Roman", serif;
+}
+a { color: var(--accent); }
+.site-header {
+  background: var(--accent);
+  color: #fff;
+  padding: 0.9rem 1.25rem;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.25rem 1rem;
+}
+.brand { color: #fff; font-size: 1.4rem; font-weight: bold; text-decoration: none; }
+.tagline { opacity: 0.85; font-style: italic; }
+main { max-width: 960px; margin: 0 auto; padding: 1rem; }
+.site-footer { text-align: center; color: var(--muted); font-size: 0.85rem; padding: 2rem 1rem; }
+
+.controls { display: grid; gap: 0.75rem; margin-bottom: 1rem; }
+.controls input[type="search"], .controls select {
+  width: 100%;
+  padding: 0.7rem 0.8rem;
+  font: inherit;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: #fff;
+}
+.row { display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem; }
+.chips { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+.chip {
+  font: inherit; font-size: 0.85rem;
+  border: 1px solid var(--line); background: #fff; color: var(--ink);
+  border-radius: 999px; padding: 0.2rem 0.7rem; cursor: pointer;
+}
+.chip[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: #fff; }
+.tag-list .chip { cursor: default; background: var(--accent-soft); border-color: var(--accent-soft); }
+.count { color: var(--muted); font-size: 0.9rem; }
+.clear { background: none; border: 0; color: var(--accent); cursor: pointer; font: inherit; text-decoration: underline; }
+
+.results { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.6rem; }
+.results li a.card {
+  display: block; text-decoration: none; color: inherit;
+  background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 0.7rem 0.9rem;
+}
+.results li a.card:hover, .results li a.card:focus { border-color: var(--accent); }
+.card .t { font-weight: bold; font-size: 1.1rem; }
+.card .m { color: var(--muted); font-size: 0.85rem; }
+.group-heading { margin: 1.4rem 0 0.4rem; border-bottom: 2px solid var(--accent); color: var(--accent); }
+.num { color: var(--muted); font-variant-numeric: tabular-nums; margin-right: 0.4rem; }
+.empty { padding: 2rem 0; color: var(--muted); text-align: center; }
+
+.recipe { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 1.2rem 1.4rem; }
+.recipe h1 { margin: 0.3rem 0; line-height: 1.2; }
+.meta { color: var(--muted); font-size: 0.95rem; }
+.recipe h2 { margin: 1.4rem 0 0.4rem; font-size: 1.15rem; color: var(--accent); }
+.recipe h3 { margin: 0.9rem 0 0.2rem; font-size: 1rem; }
+.ingredients { list-style: none; padding: 0; margin: 0; }
+.ingredients li { padding: 0.25rem 0; border-bottom: 1px dotted var(--line); }
+.steps { padding-left: 1.4rem; }
+.steps li { margin-bottom: 0.6rem; padding-left: 0.2rem; }
+.notice { background: #fff6dc; border: 1px solid #ecd990; border-radius: 8px; padding: 0.5rem 0.8rem; font-size: 0.9rem; }
+details.raw { margin-top: 1.4rem; color: var(--muted); }
+details.raw pre { white-space: pre-wrap; font: 0.85rem/1.4 ui-monospace, Menlo, monospace; background: #f6f1e7; padding: 0.7rem; border-radius: 8px; }
+.actions { display: flex; flex-wrap: wrap; gap: 0.5rem 1rem; margin: 0.6rem 0; align-items: center; }
+.btn { font: inherit; background: var(--accent); color: #fff; border: 0; border-radius: 8px; padding: 0.45rem 0.9rem; cursor: pointer; }
+.pager { display: flex; justify-content: space-between; gap: 1rem; margin-top: 1rem; flex-wrap: wrap; }
+
+@media (max-width: 520px) {
+  body { font-size: 16px; }
+  .row { grid-template-columns: 1fr; }
+  .recipe { padding: 0.9rem; }
+}
+@media print {
+  body { background: #fff; font-size: 12pt; }
+  .site-header, .site-footer, .actions, .pager, details.raw, .no-print { display: none !important; }
+  main { max-width: none; padding: 0; }
+  .recipe { border: 0; padding: 0; }
+  .ingredients li, .steps li { break-inside: avoid; }
+}
