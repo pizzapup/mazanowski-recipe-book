@@ -6,6 +6,7 @@ import { execFileSync } from 'node:child_process';
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { parseIngredient, rowFromFields, suggestMerges, UNITS } from './ingredients.mjs';
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const DOCX = process.argv[2] || resolve(root, 'src/assets/cookbook.docx');
@@ -13,6 +14,8 @@ const OUT_JSON = resolve(root, 'site/data/recipes.json');
 const OUT_REPORT = resolve(root, 'data/review-report.md');
 const OUT_CSV = resolve(root, 'data/recipes.csv');
 const OUT_REVIEW = resolve(root, 'data/review.html');
+const OUT_ING_CSV = resolve(root, 'data/ingredients.csv');
+const OUT_AUDIT = resolve(root, 'data/ingredient-audit.md');
 const CORRECTIONS = resolve(root, 'data/corrections.json');
 
 // Manual fixes that survive re-runs; see README ("Reviewing and correcting").
@@ -138,18 +141,6 @@ for (let i = 0; i < lines.length; i++) {
 pushCur();
 
 // ---------- 3. cleaning ----------
-const UNIT_MAP = {
-  tsp: 'tsp', tsps: 'tsp', tso: 'tsp', teaspoon: 'tsp', teaspoons: 'tsp',
-  tbs: 'tbsp', tbsp: 'tbsp', tbsps: 'tbsp', tablespoon: 'tbsp', tablespoons: 'tbsp',
-  c: 'cup', cup: 'cup', cups: 'cup',
-  oz: 'oz', ounce: 'oz', ounces: 'oz',
-  lb: 'lb', lbs: 'lb', pound: 'lb', pounds: 'lb',
-  pkg: 'pkg', pkgs: 'pkg', package: 'pkg', packages: 'pkg',
-  can: 'can', cans: 'can', box: 'box', bottle: 'bottle', jar: 'jar',
-  stick: 'stick', sticks: 'stick', clove: 'clove', cloves: 'clove', pinch: 'pinch',
-  qt: 'qt', qts: 'qt', quart: 'qt', quarts: 'qt', pt: 'pt', pint: 'pt', gal: 'gal',
-  slice: 'slice', slices: 'slice', dash: 'dash', head: 'head',
-};
 const FRACTIONS = { '¼': '1/4', '½': '1/2', '¾': '3/4', '⅓': '1/3', '⅔': '2/3', '⅛': '1/8' };
 
 // Conservative OCR fixes; returns [cleaned, labels of fixes applied].
@@ -177,44 +168,6 @@ function cleanText(text) {
 }
 
 // ---------- 4. structured recipe building ----------
-const num = (s) =>
-  s
-    ? s
-        .trim()
-        .split(/\s+/)
-        .reduce((a, p) => a + (p.includes('/') ? +p.split('/')[0] / +p.split('/')[1] : +p), 0)
-    : null;
-
-function parseIngredient(text, group) {
-  const m = text.match(
-    /^(\d+\s+\d+\/\d+|\d+\/\d+|\d+(?:\.\d+)?)(?:\s*-\s*(\d+\s+\d+\/\d+|\d+\/\d+|\d+(?:\.\d+)?))?\s*(.*)$/
-  );
-  const base = { group: group || null, text, quantity: null, quantityMax: null, unit: null, name: text };
-  if (!m) return base;
-  let rest = m[3].trim();
-  let size = null;
-  const sm = rest.match(/^\(([^)]*)\)\s*(.*)$/);
-  if (sm) {
-    size = sm[1];
-    rest = sm[2];
-  }
-  const um = rest.match(/^([A-Za-z]+)\.?\s*(.*)$/);
-  let unit = null;
-  if (um && UNIT_MAP[um[1].toLowerCase()]) {
-    unit = UNIT_MAP[um[1].toLowerCase()];
-    rest = um[2];
-  }
-  return {
-    group: group || null,
-    text,
-    quantity: num(m[1]),
-    quantityMax: num(m[2]),
-    unit,
-    name: rest.replace(/^of\s+/i, '').trim() || text,
-    ...(size ? { packageSize: size } : {}),
-  };
-}
-
 const ABBREV = /(\b(?:tbs|tsp|oz|lb|lbs|c|pkg|sm|lg|lrg|med|reg|temp|min|approx|[a-z])|\d)\.$/i;
 function splitSteps(paragraph) {
   const out = [];
@@ -318,12 +271,12 @@ for (const sec of sections) {
       const looksIngredient =
         QTY_START.test(clean) && clean.length < 70 && !/^\d+\s*(-\s*\d+\s*)?(minutes?|hrs?|hours?|degrees)\b/i.test(clean);
       if (inSteps && looksIngredient) {
-        ingredients.push(parseIngredient(clean, group));
+        ingredients.push(parseIngredient(clean, group, line));
         ingAfterSteps = true;
       } else if (inSteps) {
         splitSteps(clean).forEach((s) => steps.push(s));
       } else {
-        ingredients.push(parseIngredient(clean, group));
+        ingredients.push(parseIngredient(clean, group, line));
       }
     }
     let yieldText = null;
@@ -345,6 +298,8 @@ for (const sec of sections) {
         flags.push(`Suspicious OCR text: "${ing.text}"`);
       if (ing.quantity == null && /^\d/.test(ing.text)) flags.push(`Quantity not understood: "${ing.text}"`);
     }
+    const lowRows = ingredients.filter((i) => i.confidence === 'low' && !(i.quantity == null && /^\d/.test(i.text)));
+    if (lowRows.length) flags.push(`Unsure how to read ${lowRows.length} ingredient line(s): "${lowRows[0].text}"${lowRows.length > 1 ? ' …' : ''}`);
     for (const s of steps)
       if (/[«»{}|_~^\\]|\b\d{4,}\b/.test(s)) flags.push(`Suspicious OCR text in step: "${s.slice(0, 80)}"`);
     if (/[«»{}|_~^\\]/.test(r.titleRaw)) flags.push('Odd characters in title');
@@ -415,14 +370,27 @@ const FLAG_WEIGHTS = [
 ];
 const score = (flags) => flags.reduce((n, f) => n + FLAG_WEIGHTS.find(([re]) => re.test(f))[1], 0);
 const ingLine = (i) => (i.group ? i.group + ': ' : '') + i.text;
+// Corrections may list ingredients as text lines (re-parsed) or as row objects (used as-is).
 const parseIngLines = (arr) =>
   arr.map((l) => {
+    if (l && typeof l === 'object') return rowFromFields(l);
     const gm = l.match(/^([A-Za-z][A-Za-z ]{1,25}?):\s*(.+)$/);
-    return parseIngredient(cleanText(gm ? gm[2] : l)[0], gm ? gm[1] : null);
+    return parseIngredient(cleanText(gm ? gm[2] : l)[0], gm ? gm[1] : null, l);
   });
+const EDIT_FIELDS = ['group', 'quantity', 'quantityMax', 'unit', 'size', 'name', 'prep', 'original'];
+const editable = (i) => Object.fromEntries(EDIT_FIELDS.map((k) => [k, i[k] ?? null]));
+
+// nameMerges in corrections.json rename an ingredient everywhere, e.g. {"powdered sugar": "confectioners' sugar"}
+const nameMerges = corrections.nameMerges || {};
+for (const r of recipes)
+  for (const i of r.ingredients)
+    if (nameMerges[i.name]) {
+      i.notes.push(`name merged from "${i.name}"`);
+      i.name = nameMerges[i.name];
+    }
 
 const applied = [];
-for (const r of recipes) r.base = { title: r.title, ingredients: r.ingredients.map(ingLine), steps: [...r.steps] };
+for (const r of recipes) r.base = { title: r.title, ingredients: r.ingredients.map(editable), steps: [...r.steps] };
 for (const r of [...recipes]) {
   const c = (corrections.recipes || {})[r.id];
   if (!c) continue;
@@ -461,7 +429,7 @@ const publicRecipes = recipes.map(({ base, ...rest }) => rest);
 writeFileSync(
   OUT_JSON,
   JSON.stringify(
-    { schemaVersion: 1, generatedFrom: 'src/assets/cookbook.docx', recipeCount: recipes.length, categories, recipes: publicRecipes },
+    { schemaVersion: 2, units: UNITS, generatedFrom: 'src/assets/cookbook.docx', recipeCount: recipes.length, categories, recipes: publicRecipes },
     null,
     1
   ) + '\n'
@@ -483,14 +451,47 @@ for (const r of recipes)
   ]);
 writeFileSync(OUT_CSV, '\ufeff' + csvRows.map((row) => row.map(csvCell).join(',')).join('\r\n') + '\r\n');
 
+// One row per ingredient (qty / unit / ingredient / prep), for pandas or a spreadsheet
+const ingRows = [['recipe_id', 'recipe_title', 'row', 'group', 'quantity', 'quantity_max', 'unit', 'size', 'ingredient', 'prep', 'original_line', 'confidence', 'notes']];
+for (const r of recipes)
+  r.ingredients.forEach((i, n) =>
+    ingRows.push([r.id, r.title, n + 1, i.group, i.quantity, i.quantityMax, i.unit, i.size, i.name, i.prep, i.original, i.confidence, i.notes.join('; ')])
+  );
+writeFileSync(OUT_ING_CSV, '\ufeff' + ingRows.map((row) => row.map(csvCell).join(',')).join('\r\n') + '\r\n');
+
+// Unit / name audit
+const allIng = recipes.flatMap((r) => r.ingredients.map((i) => ({ r, i })));
+const BLANK = '(blank: plain count)';
+const unitCounts = new Map();
+for (const { i } of allIng) unitCounts.set(i.unit || BLANK, (unitCounts.get(i.unit || BLANK) || 0) + 1);
+const nameCounts = new Map();
+for (const { i } of allIng) if (i.name) nameCounts.set(i.name, (nameCounts.get(i.name) || 0) + 1);
+const topNames = [...nameCounts].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]));
+const merges = suggestMerges(nameCounts);
+const lowRows = allIng.filter(({ i }) => i.confidence === 'low');
+const pipe = (s) => String(s ?? '').replace(/\|/g, '/');
+let audit = `# Ingredient unit and name audit\n\nGenerated by scripts/parse-cookbook.mjs. ${allIng.length} ingredient rows, ${nameCounts.size} distinct ingredient names.\n\n`;
+audit += `## Units in use\n\nOnly units from the controlled list appear. Plain counts ("2 eggs") have a blank unit.\n\n| Unit | Rows |\n|---|---|\n`;
+audit += [...unitCounts].sort((a, b) => b[1] - a[1]).map(([u, n]) => `| ${u} | ${n} |`).join('\n') + '\n\n';
+audit += `Controlled list: ${UNITS.join(', ')}\n\n`;
+audit += `## Suggested name merges\n\nTo apply one everywhere, add \`"from": "to"\` under \`nameMerges\` in data/corrections.json and re-run the parser.\n\n`;
+audit += merges.slice(0, 150).map((m) => `- \`${m.names[1]}\` (${nameCounts.get(m.names[1])}) → \`${m.names[0]}\` (${nameCounts.get(m.names[0])}): ${m.why}`).join('\n') + '\n\n';
+audit += `## Most common ingredient names\n\n` + topNames.slice(0, 60).map(([n, c]) => `- ${n}: ${c}`).join('\n') + '\n\n';
+audit += `## Lines the parser was not confident about (${lowRows.length})\n\n| Recipe | Original line | Read as | Why |\n|---|---|---|---|\n`;
+audit += lowRows
+  .map(({ r, i }) => `| ${pipe(r.title)} | ${pipe(i.original)} | ${pipe([i.quantity, i.unit, i.name, i.prep && '(' + i.prep + ')'].filter((x) => x != null && x !== '').join(' '))} | ${pipe(i.notes.join('; '))} |`)
+  .join('\n') + '\n';
+writeFileSync(OUT_AUDIT, audit);
+
 // Self-contained review page, worst first
 const reviewData = [...recipes].sort((a, b) => b.reviewScore - a.reviewScore || a.bookOrder - b.bookOrder);
 const safeJson = (o) => JSON.stringify(o).replace(/</g, '\\u003c').replace(/\u2028|\u2029/g, ' ');
 writeFileSync(
   OUT_REVIEW,
   readFileSync(resolve(root, 'scripts/review-template.html'), 'utf8')
+    .replace('/*UNITS*/null', () => JSON.stringify(UNITS))
     .replace('/*DATA*/null', () => safeJson(reviewData))
-    .replace('/*CORRECTIONS*/null', () => safeJson({ splitBefore: corrections.splitBefore || [], recipes: corrections.recipes || {} }))
+    .replace('/*CORRECTIONS*/null', () => safeJson({ splitBefore: corrections.splitBefore || [], nameMerges: corrections.nameMerges || {}, recipes: corrections.recipes || {} }))
 );
 
 const flagged = recipes.filter((r) => r.needsReview).sort((a, b) => b.reviewScore - a.reviewScore || a.bookOrder - b.bookOrder);

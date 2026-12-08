@@ -9,5 +9,10 @@
     "Chocolate Scotcheroos",
     "Delicious Ginger Snaps"
   ],
+  "nameMerges": {
+    "all purpose flour": "all-purpose flour",
+    "powder sugar": "powdered sugar",
+    "areen pepper": "green pepper"
+  },
   "recipes": {}
 }

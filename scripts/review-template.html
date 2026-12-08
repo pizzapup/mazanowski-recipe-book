@@ -17,6 +17,7 @@
   .score { font-size: .8rem; background: #f4d3c8; color: #8a2f1b; border-radius: 99px; padding: .1rem .55rem; margin-left: .4rem; }
   .flags { margin: .2rem 0 .6rem; padding-left: 1.1rem; color: #8a2f1b; font-size: .9rem; }
   .cols { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+  .cols > div { min-width: 0; }
   @media (max-width: 800px) { .cols { grid-template-columns: 1fr; } }
   .raw { background: #faf7f0; border: 1px solid #e5dfd0; border-radius: 6px; padding: .4rem; font: 13px/1.5 ui-monospace, Menlo, monospace; }
   .raw div { padding: 0 .3rem; cursor: pointer; white-space: pre-wrap; border-radius: 3px; }
@@ -26,6 +27,14 @@
   input[type=text], textarea { width: 100%; font: inherit; padding: .35rem; border: 1px solid #ccc; border-radius: 6px; box-sizing: border-box; }
   textarea { min-height: 7rem; font-size: 14px; }
   small { color: #666; }
+  table.ing { width: 100%; border-collapse: collapse; font-size: .85rem; margin-bottom: .4rem; }
+  table.ing th { text-align: left; font-weight: 600; color: #555; padding: 0 .2rem; }
+  table.ing td { padding: .1rem .15rem; vertical-align: top; }
+  table.ing input, table.ing select { width: 100%; font: inherit; padding: .2rem; border: 1px solid #ccc; border-radius: 4px; box-sizing: border-box; background: #fff; }
+  table.ing input.q { width: 3.6rem; } table.ing input.s { width: 5rem; }
+  table.ing td.orig { font: 12px/1.3 ui-monospace, Menlo, monospace; color: #666; max-width: 14rem; word-break: break-word; }
+  table.ing tr.low td { background: #fff3ee; }
+  table.ing button, button.add { background: #eee; border: 1px solid #ccc; border-radius: 4px; cursor: pointer; }
 </style>
 </head>
 <body>
@@ -39,7 +48,7 @@
 <main>
   <div class="help">
     Worst-looking recipes come first. Left: the original OCR text. Right: what the parser produced (editable).
-    Fix the title / ingredients / steps (one per line), tick <b>Looks right</b> when done.
+    Fix the title, the ingredient table (pick the unit from the dropdown; leave it on "(count)" for things like 2 eggs) and the steps (one per line), tick <b>Looks right</b> when done.
     <b>Click a line on the left</b> to say "a new recipe starts here" (green) if two recipes got merged.
     When finished, click <b>Download corrections.json</b>, save it as <code>data/corrections.json</code> in the repo, and run <code>npm run parse</code>.
     Your edits are also kept in this browser automatically.
@@ -48,14 +57,47 @@
 </main>
 <script>
 const RECIPES = /*DATA*/null;
+const UNITS = /*UNITS*/null;
 const SAVED = /*CORRECTIONS*/null;
 const KEY = 'recipe-review-corrections-v1';
 const local = JSON.parse(localStorage.getItem(KEY) || 'null');
-const state = local || { splitBefore: [...(SAVED.splitBefore || [])], recipes: JSON.parse(JSON.stringify(SAVED.recipes || {})) };
+const state = local || { splitBefore: [...(SAVED.splitBefore || [])], nameMerges: { ...(SAVED.nameMerges || {}) }, recipes: JSON.parse(JSON.stringify(SAVED.recipes || {})) };
 const save = () => { localStorage.setItem(KEY, JSON.stringify(state)); status(); };
 const $ = (s, el = document) => el.querySelector(s);
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
-const ingLine = (i) => (i.group ? i.group + ': ' : '') + i.text;
+const FIELDS = ['group', 'quantity', 'quantityMax', 'unit', 'size', 'name', 'prep', 'original'];
+const rowOf = (i) => Object.fromEntries(FIELDS.map((k) => [k, i[k] ?? null]));
+const FR = { 0.125: '1/8', 0.25: '1/4', 0.333: '1/3', 0.375: '3/8', 0.5: '1/2', 0.625: '5/8', 0.667: '2/3', 0.75: '3/4', 0.875: '7/8' };
+function fmtQty(n) {
+  if (n == null) return '';
+  const w = Math.floor(n), f = Math.round((n - w) * 1000) / 1000;
+  return f === 0 ? String(w) : FR[f] ? (w ? w + ' ' : '') + FR[f] : String(n);
+}
+function parseQty(t) {
+  t = t.trim(); if (!t) return null;
+  let tot = 0;
+  for (const p of t.split(/\s+/)) {
+    const m = p.match(/^(\d+)\/(\d+)$/);
+    const v = m ? +m[1] / +m[2] : +p;
+    if (Number.isNaN(v)) return NaN;
+    tot += v;
+  }
+  return Math.round(tot * 1000) / 1000;
+}
+// current ingredient rows for a recipe: edited rows if any, otherwise the parsed ones
+const rowsFor = (r, c) => (c.ingredients && typeof c.ingredients[0] !== 'string' ? c.ingredients : r.ingredients.map(rowOf));
+function ingTable(r, c) {
+  const rows = rowsFor(r, c);
+  const low = new Set(r.ingredients.map((i, n) => (i.confidence === 'low' ? n : -1)));
+  const inp = (n, f, v, cls = '') => `<input type="text" class="${cls}" data-row="${n}" data-f="${f}" value="${esc(v ?? '')}">`;
+  return `<div style="overflow-x:auto"><table class="ing"><thead><tr><th>Qty</th><th>to</th><th>Unit</th><th>Package size</th><th>Ingredient</th><th>Prep / note</th><th>Group</th><th>Original line</th><th></th></tr></thead><tbody>` +
+    rows.map((i, n) => `<tr class="${!c.ingredients && low.has(n) ? 'low' : ''}">
+      <td>${inp(n, 'quantity', fmtQty(i.quantity), 'q')}</td><td>${inp(n, 'quantityMax', fmtQty(i.quantityMax), 'q')}</td>
+      <td><select data-row="${n}" data-f="unit"><option value="">(count)</option>${UNITS.map((u) => `<option ${u === i.unit ? 'selected' : ''}>${esc(u)}</option>`).join('')}</select></td>
+      <td>${inp(n, 'size', i.size, 's')}</td><td>${inp(n, 'name', i.name)}</td><td>${inp(n, 'prep', i.prep)}</td><td>${inp(n, 'group', i.group, 's')}</td>
+      <td class="orig">${esc(i.original ?? '')}</td><td><button data-del="${n}" title="Remove this row">✕</button></td></tr>`).join('') +
+    `</tbody></table></div><button class="add" data-add="1">+ add ingredient</button>`;
+}
 function status() {
   $('#status').textContent = `${Object.keys(state.recipes).length} recipe edits, ${state.splitBefore.length} splits pending`;
 }
@@ -73,8 +115,8 @@ function render() {
           <div class="raw">${raw.map((l) => `<div data-line="${esc(l)}" class="${state.splitBefore.includes(l.trim()) ? 'split' : ''}">${esc(l) || '&nbsp;'}</div>`).join('')}</div></div>
         <div>
           <label class="f">Title</label><input type="text" data-k="title" value="${esc(c.title ?? r.title)}">
-          <label class="f">Ingredients (one per line; "Group: item" for sections like Filling)</label>
-          <textarea data-k="ingredients">${esc((c.ingredients ?? r.ingredients.map(ingLine)).join('\n'))}</textarea>
+          <label class="f">Ingredients (qty, unit, ingredient, prep; the grey original line is for reference)</label>
+          ${ingTable(r, c)}
           <label class="f">Steps (one per line)</label>
           <textarea data-k="steps">${esc((c.steps ?? r.steps).join('\n'))}</textarea>
           <label class="f"><input type="checkbox" data-k="reviewed" ${c.reviewed ? 'checked' : ''}> Looks right</label>
@@ -84,7 +126,24 @@ function render() {
   }).join('') || '<p>Nothing left to review.</p>';
   status();
 }
+function editRows(id) {
+  const r = RECIPES.find((x) => x.id === id), c = (state.recipes[id] ||= {});
+  if (!c.ingredients || typeof c.ingredients[0] === 'string') c.ingredients = r.ingredients.map(rowOf);
+  return c.ingredients;
+}
 document.addEventListener('input', (e) => {
+  if (e.target.dataset.f) {
+    const f = e.target.dataset.f, id = e.target.closest('.rec').dataset.id;
+    const row = editRows(id)[+e.target.dataset.row];
+    let v = e.target.value;
+    if (f === 'quantity' || f === 'quantityMax') {
+      v = parseQty(v);
+      e.target.style.borderColor = Number.isNaN(v) ? '#c00' : '';
+      if (Number.isNaN(v)) return;
+    } else v = v.trim() || null;
+    if (f === 'name') v = v || '';
+    row[f] = v; save(); return;
+  }
   const k = e.target.dataset.k; if (!k) return;
   const id = e.target.closest('.rec').dataset.id;
   const c = (state.recipes[id] ||= {});
@@ -94,6 +153,13 @@ document.addEventListener('input', (e) => {
   save();
 });
 document.addEventListener('click', (e) => {
+  const sec = e.target.closest('.rec');
+  if (sec && (e.target.dataset.del != null || e.target.dataset.add)) {
+    const rows = editRows(sec.dataset.id);
+    if (e.target.dataset.add) rows.push({ group: null, quantity: null, quantityMax: null, unit: null, size: null, name: '', prep: '', original: '(added by hand)' });
+    else rows.splice(+e.target.dataset.del, 1);
+    save(); render(); return;
+  }
   const d = e.target.closest('.raw div'); if (!d) return;
   const t = d.dataset.line.trim(); if (!t) return;
   const i = state.splitBefore.indexOf(t);
@@ -102,11 +168,11 @@ document.addEventListener('click', (e) => {
 });
 $('#showAll').onchange = $('#hideDone').onchange = render;
 $('#export').onclick = () => {
-  const out = { splitBefore: state.splitBefore, recipes: {} };
+  const out = { splitBefore: state.splitBefore, nameMerges: state.nameMerges || {}, recipes: {} };
   for (const [id, c] of Object.entries(state.recipes)) {
     const r = RECIPES.find((x) => x.id === id), o = {};
     if (c.title && r && c.title !== r.base.title) o.title = c.title;
-    if (c.ingredients && r && c.ingredients.join('\n') !== r.base.ingredients.join('\n')) o.ingredients = c.ingredients;
+    if (c.ingredients && typeof c.ingredients[0] !== 'string' && r && JSON.stringify(c.ingredients.map(rowOf)) !== JSON.stringify(r.base.ingredients)) o.ingredients = c.ingredients.map(rowOf);
     if (c.steps && r && c.steps.join('\n') !== r.base.steps.join('\n')) o.steps = c.steps;
     for (const k of Object.keys(c)) if (!['title', 'ingredients', 'steps'].includes(k) && c[k] !== false) o[k] = c[k];
     if (Object.keys(o).length) out.recipes[id] = o;

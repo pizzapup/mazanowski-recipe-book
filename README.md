@@ -44,8 +44,10 @@ Note: re-running overwrites `recipes.json`, so any hand edits should be made to 
 
 You don't have to go through every recipe by hand. `npm run parse` also writes:
 
-- `data/review.html` – open it in a browser. Flagged recipes are listed **worst first**, with the original OCR text on the left and the parsed result (editable title/ingredients/steps) on the right. Tick **Looks right**, or **click a line in the original text** to say "a new recipe starts here" (fixes merged recipes). Click **Download corrections.json** when done.
+- `data/review.html` – open it in a browser. Flagged recipes are listed **worst first**, with the original OCR text on the left and the parsed result on the right: editable title, an **ingredient table** (qty, to, unit dropdown, package size, ingredient, prep, group, plus the original line for reference) and steps. Tick **Looks right**, or **click a line in the original text** to say "a new recipe starts here" (fixes merged recipes). Click **Download corrections.json** when done.
 - `data/recipes.csv` – one row per recipe (`id, title, category, book_order, ingredients, steps, notes, tags, flags, review_score, raw_text`) for Excel/pandas.
+- `data/ingredients.csv` – one row per ingredient: `recipe_id, recipe_title, row, group, quantity, quantity_max, unit, size, ingredient, prep, original_line, confidence, notes`.
+- `data/ingredient-audit.md` – every unit in use, suggested ingredient-name merges, the most common names, and ingredient lines the parser wasn't confident about.
 - `data/review-report.md` – the same flagged list as plain text.
 
 Save the downloaded file as `data/corrections.json` and run `npm run parse` again: corrections are re-applied on every run, so they survive re-parsing. Format:
@@ -53,12 +55,15 @@ Save the downloaded file as `data/corrections.json` and run `npm run parse` agai
 ```json
 {
   "splitBefore": ["Dill Dip"],
+  "nameMerges": { "powder sugar": "powdered sugar" },
   "recipes": {
-    "some-recipe-id": { "title": "...", "ingredients": ["1 cup flour", "Filling: 2 eggs"], "steps": ["..."], "tags": ["..."], "reviewed": true },
+    "some-recipe-id": { "title": "...", "ingredients": [{ "quantity": 1, "unit": "cup", "name": "flour", "prep": "sifted", "original": "1 c. flour sifted" }], "steps": ["..."], "tags": ["..."], "reviewed": true },
     "other-id": { "delete": true }
   }
 }
 ```
+
+Ingredients are structured rows: `quantity`, `quantityMax` (for ranges), `unit`, `size` (package size such as "8 oz", only when the book states it), `name`, `prep`, `group`. Units come from a fixed list (tsp, tbsp, cup, fl oz, pt, qt, gal, ml, l, oz, lb, g, kg, and count/package units package, can, jar, box, bottle, bag, carton, container, stick, clove, pinch, dash, bunch, slice, head, stalk, sprig, piece, drop); a blank unit means a plain count ("2 eggs"). `name` is lower-case and singular; descriptors like "large" and preparation like "chopped" go in `prep`. An edited recipe's ingredient rows replace the parsed ones (a list of plain text lines like `"1 cup flour"` is also accepted and re-parsed). `nameMerges` renames an ingredient everywhere. Ingredient and prep are separate columns so substitutions, allergen filters and "what can I make with…" search can match on `name` alone.
 
 `splitBefore` lists exact original lines that start a new recipe. Recipe ids come from the parsed title and stay stable even after you edit a title. The parser also auto-splits recipes that were run together (e.g. "5 Bean Soup" inside "French Vegetable Soup") and flags the ones it is unsure about.
 
