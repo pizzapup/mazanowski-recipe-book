@@ -37,6 +37,53 @@ function formatQty(ing) {
   return ing.text;
 }
 
+const byRowId = (r) => new Map(r.ingredients.map((i) => [i.id, i]));
+function ingredientItems(r, items) {
+  const rows = byRowId(r);
+  const altsOf = new Map();
+  for (const i of r.ingredients) if (i.altKind && i.alternativeTo?.length) altsOf.set(i.alternativeTo[0], [...(altsOf.get(i.alternativeTo[0]) || []), i]);
+  return items
+    .filter((i) => !(i.altKind && i.alternativeTo?.length && rows.has(i.alternativeTo[0])))
+    .map((i) => {
+      const alts = (altsOf.get(i.id) || [])
+        .map((a) => {
+          const targets = a.alternativeTo.map((t) => rows.get(t)).filter(Boolean);
+          const forWhat = targets.length > 1 ? ` (for ${targets.map((t) => t.name).join(' or ')})` : '';
+          return `<span class="alt">${a.altKind === 'or' ? 'or' : 'can substitute'}: ${esc(a.text)}${esc(forWhat)}</span>`;
+        })
+        .join('');
+      return `<li>${esc(formatQty(i))}${alts ? '<br>' + alts : ''}</li>`;
+    })
+    .join('');
+}
+function stepHtml(r, n) {
+  const d = r.stepDetails?.[n];
+  if (!d) return esc(r.steps[n]);
+  const body = d.segments
+    .map((g) =>
+      g.t === 'text' ? esc(g.v)
+      : g.t === 'ing' ? `<strong class="ref">${esc(g.amount ? g.amount.text + ' ' + g.label : g.label)}</strong>`
+      : g.annotation ? '' : esc(g.uses[0] || g.makes || '')
+    )
+    .join('')
+    .replace(/\s+/g, ' ')
+    .replace(/\s+([.,;:!?])/g, '$1')
+    .trim();
+  const tags = [
+    ...d.durations.map((x) => `<span class="tag time">${esc(x.text)}</span>`),
+    ...d.temps.filter((t) => t.value).map((t) => `<span class="tag temp">${t.preheat ? 'preheat ' : ''}${esc(t.text)}</span>`),
+    ...(d.makes ? [`<span class="tag made">makes ${esc(d.makes)}</span>`] : []),
+  ].join('');
+  return body + (tags ? ' ' + tags : '');
+}
+function combinedHtml(r) {
+  const rows = (r.ingredientTotals || []).filter((t) => t.combined);
+  if (!rows.length) return '';
+  return `<details class="combined no-print"><summary>Shopping list: same ingredient added up</summary><ul>${rows
+    .map((t) => `<li>${esc(t.amounts.join(' + ') || '')} ${esc(t.label)}${t.modes.length ? ', ' + esc(t.modes.join(', ')) : ''} <span class="meta">(used in ${esc(t.sections.join(', ') || 'several places')}${t.usedInSteps.length ? '; steps ' + t.usedInSteps.join(', ') : ''})</span></li>`)
+    .join('')}</ul></details>`;
+}
+
 function renderRecipe(id) {
   const r = data.byId.get(id);
   if (!r) {
@@ -58,7 +105,7 @@ function renderRecipe(id) {
     .map(
       (g) =>
         (g.name ? `<h3>${esc(g.name)}</h3>` : '') +
-        `<ul class="ingredients">${g.items.map((i) => `<li>${esc(formatQty(i))}</li>`).join('')}</ul>`
+        `<ul class="ingredients">${ingredientItems(r, g.items)}</ul>`
     )
     .join('');
 
@@ -77,8 +124,10 @@ function renderRecipe(id) {
       ${r.needsReview ? `<p class="notice no-print">This recipe was typed up automatically and may contain small mistakes. Check the original text at the bottom if something looks off.</p>` : ''}
       <h2>Ingredients</h2>
       ${ingHtml || '<p class="meta">No ingredients were detected.</p>'}
+      ${combinedHtml(r)}
+      ${r.equipment?.length ? `<p class="meta equipment"><strong>You'll need:</strong> ${r.equipment.map(esc).join(', ')}${r.preheat ? ` &middot; preheat ${esc(r.preheat)}` : ''}</p>` : ''}
       <h2>Steps</h2>
-      ${r.steps.length ? `<ol class="steps">${r.steps.map((s) => `<li>${esc(s)}</li>`).join('')}</ol>` : '<p class="meta">No separate steps were written for this one.</p>'}
+      ${r.steps.length ? `<ol class="steps">${r.steps.map((s, n) => `<li>${stepHtml(r, n)}</li>`).join('')}</ol>` : '<p class="meta">No separate steps were written for this one.</p>'}
       <details class="raw"><summary>Original text from the book</summary><pre>${esc(r.rawText)}</pre></details>
     </article>
     <nav class="pager no-print">

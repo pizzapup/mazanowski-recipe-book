@@ -90,3 +90,11 @@ details.raw pre { white-space: pre-wrap; font: 0.85rem/1.4 ui-monospace, Menlo, 
   .recipe { border: 0; padding: 0; }
   .ingredients li, .steps li { break-inside: avoid; }
 }
+
+.ingredients .alt { font-size: .9em; color: #555; font-style: italic; }
+.steps .ref { font-weight: 600; }
+.tag { display: inline-block; font-size: .75rem; border-radius: 4px; padding: 0 .35rem; background: #efe8d8; color: #5a4a2a; white-space: nowrap; }
+.tag.temp { background: #fbe3d8; }
+.tag.made { background: #dcefe3; }
+.combined { margin: .5rem 0; }
+.combined summary { cursor: pointer; color: #8a2f1b; }

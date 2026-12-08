@@ -1,0 +1,417 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Recipe review</title>
+<style>
+  body { font: 15px/1.45 system-ui, sans-serif; margin: 0; background: #f4f1ea; color: #222; }
+  header { position: sticky; top: 0; background: #b2452c; color: #fff; padding: .6rem 1rem; z-index: 5; display: flex; flex-wrap: wrap; gap: .6rem 1.2rem; align-items: center; }
+  header button, header label { font: inherit; }
+  header button { background: #fff; color: #b2452c; border: 0; border-radius: 6px; padding: .35rem .8rem; cursor: pointer; font-weight: 600; }
+  main { max-width: 1500px; margin: 0 auto; padding: 1rem; }
+  details.help { background: #fff; border: 1px solid #ddd; border-radius: 8px; padding: .5rem 1rem; margin-bottom: 1rem; }
+  details.help code { background: #f1eee6; padding: 0 .25rem; border-radius: 3px; }
+  .rec { background: #fff; border: 1px solid #ddd; border-radius: 10px; margin-bottom: 1rem; padding: .8rem 1rem; }
+  .rec.done { opacity: .55; }
+  .rec h2 { margin: 0 0 .3rem; font-size: 1.1rem; }
+  .score { font-size: .8rem; background: #f4d3c8; color: #8a2f1b; border-radius: 99px; padding: .1rem .55rem; margin-left: .4rem; }
+  .flags { margin: .2rem 0 .6rem; padding-left: 1.1rem; color: #8a2f1b; font-size: .9rem; }
+  .cols { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); gap: 1rem; }
+  @media (max-width: 900px) { .cols { grid-template-columns: 1fr; } }
+  .raw { background: #faf7f0; border: 1px solid #e5dfd0; border-radius: 6px; padding: .4rem; font: 13px/1.5 ui-monospace, Menlo, monospace; max-height: 28rem; overflow: auto; }
+  .raw div { padding: 0 .3rem; cursor: pointer; white-space: pre-wrap; border-radius: 3px; }
+  .raw div:hover { background: #ffe9a8; }
+  .raw div.split { background: #c6f0c6; border-top: 2px solid #2e8b2e; }
+  label.f { display: block; font-size: .8rem; color: #666; margin-top: .5rem; }
+  input[type=text], textarea, select { font: inherit; padding: .25rem; border: 1px solid #ccc; border-radius: 5px; box-sizing: border-box; background: #fff; }
+  input.title { width: 100%; }
+  small, .muted { color: #666; }
+  button { font: inherit; }
+  button.mini { background: #eee; border: 1px solid #ccc; border-radius: 4px; cursor: pointer; padding: 0 .35rem; }
+  button.act { background: #f6efe3; border: 1px solid #d7c9ab; border-radius: 6px; cursor: pointer; padding: .25rem .6rem; margin: .2rem .2rem 0 0; }
+  table.ing { width: 100%; border-collapse: collapse; font-size: .84rem; margin-bottom: .4rem; }
+  table.ing th { text-align: left; font-weight: 600; color: #555; padding: 0 .2rem; white-space: nowrap; }
+  table.ing td { padding: .15rem; vertical-align: top; border-top: 1px solid #f0ece2; }
+  table.ing input[type=text], table.ing select { width: 100%; }
+  table.ing input.q { width: 3.4rem; } table.ing input.s { width: 5.2rem; } table.ing input.n { min-width: 8rem; }
+  table.ing td.orig { font: 12px/1.3 ui-monospace, Menlo, monospace; color: #666; max-width: 13rem; word-break: break-word; }
+  table.ing tr.low td { background: #fff3ee; }
+  table.ing tr.unused td.nm { box-shadow: inset 4px 0 #e8a33d; }
+  table.ing tr.alt td { background: #eef5ff; }
+  table.ing td.used { white-space: nowrap; font-size: .8rem; color: #555; }
+  .chip { display: inline-block; background: #e2eefc; border-radius: 99px; padding: 0 .45rem; margin: 1px; font-size: .78rem; }
+  .chip button { border: 0; background: none; cursor: pointer; padding: 0 0 0 .2rem; color: #555; }
+  .hint { display: inline-block; background: #fff0c2; border: 1px solid #e0c36a; border-radius: 99px; cursor: pointer; margin: 2px 2px 0 0; padding: 0 .5rem; font-size: .78rem; }
+  .steps .st { display: grid; grid-template-columns: 1.4rem 1fr 1.6rem; gap: .3rem; align-items: start; margin-bottom: .3rem; }
+  .steps textarea { width: 100%; min-height: 2.6rem; resize: vertical; font-size: 13.5px; }
+  .prev { font-size: .85rem; color: #333; background: #faf7f0; border-radius: 5px; padding: .15rem .4rem; margin-top: 2px; }
+  .prev b { color: #8a2f1b; } .prev b.auto { border-bottom: 1px dotted #8a2f1b; font-weight: 500; }
+  .prev i { color: #2d6a4f; } .badge { font-size: .75rem; background: #e6e0d0; border-radius: 4px; padding: 0 .3rem; margin-left: .2rem; }
+  .warn { color: #c00; font-size: .8rem; }
+  .sum { font-size: .85rem; margin: .3rem 0; } .sum .unusedlist { color: #9a6200; }
+  .tools { margin: .3rem 0; padding: .3rem; background: #faf7f0; border-radius: 6px; font-size: .85rem; }
+</style>
+</head>
+<body>
+<header>
+  <strong>Recipe review</strong>
+  <span id="status"></span>
+  <label><input type="checkbox" id="showAll"> show all recipes</label>
+  <label><input type="checkbox" id="hideDone" checked> hide ones marked OK</label>
+  <button id="undo" title="Undo the last change">Undo</button>
+  <button id="load">Load corrections.json…</button><input type="file" id="file" accept=".json" hidden>
+  <button id="discard" title="Forget edits kept in this browser and start from data/corrections.json">Discard browser edits</button>
+  <button id="export">Download corrections.json</button>
+</header>
+<main>
+<details class="help">
+  <summary><b>How this works</b> (click to open)</summary>
+  <p>Worst-looking recipes come first. Left: the original OCR text. Right: the steps. Below: the ingredient table. Your edits are saved in this browser automatically; click <b>Download corrections.json</b>, save it as <code>data/corrections.json</code> and run <code>npm run parse</code>.</p>
+  <ul>
+    <li><b>Unit hints</b> (yellow pills under a unit): likely OCR fixes such as "bs." → lb or tbsp. Click one to apply it.</li>
+    <li><b>Substitutes / "or"</b>: pick the ingredient(s) a row replaces in its "Alternative to" cell. Pick several for "can replace either pepper". Choose <i>substitute</i> or <i>or</i>.</li>
+    <li><b>Split</b> (✂): turns "salt and pepper" into two rows, or copies a lumped row so you can fix each part.</li>
+    <li><b>Orange bar</b> on an ingredient: no step mentions it. Lots of those often means two recipes were merged. Tick rows/steps and use <b>Move selected</b> to send them to a new or existing recipe.</li>
+    <li><b>Step syntax</b> (all optional; plain steps are auto-detected):
+      <code>{butter}</code> ingredient, <code>{butter: 3 tbsp}</code> part used here, <code>{{sauce}}</code> a made component,
+      <code>{{peppers + wine -&gt; sauce}}</code> this step makes it, <code>[d: 5 min]</code> time, <code>[u: skillet]</code> utensil, <code>[p: 350F]</code> preheat, <code>[t: 400F]</code> temperature.
+      <b>Tag steps</b> adds the markup for what it detects.</li>
+  </ul>
+</details>
+<div id="list"></div>
+</main>
+<script>/*LIB*/</script>
+<script>
+const RECIPES = /*DATA*/null;
+const SAVED = /*CORRECTIONS*/null;
+const KEY = 'recipe-review-corrections-v2';
+const $ = (s, el = document) => el.querySelector(s);
+const esc = (s) => String(s ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const clone = (o) => JSON.parse(JSON.stringify(o));
+const slug = (t) => t.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+function parseQty(t) {
+  t = t.trim(); if (!t) return null;
+  let tot = 0;
+  for (const p of t.split(/\s+/)) {
+    const m = p.match(/^(\d+)\/(\d+)$/);
+    const v = m ? +m[1] / +m[2] : +p;
+    if (Number.isNaN(v)) return NaN;
+    tot += v;
+  }
+  return Math.round(tot * 1000) / 1000;
+}
+
+// ---------- state: corrections.json contents, autosaved in this browser ----------
+function normState(st) {
+  st.splitBefore ||= []; st.nameMerges ||= {}; st.recipes ||= {};
+  for (const c of Object.values(st.recipes)) if (c.ingredients) c.ingredients = normRows(c.ingredients);
+  return st;
+}
+// Accepts old text lines, old rows (parentheses in names, "!! x"...) and current rows.
+function normRows(arr) {
+  const rows = arr.flatMap((l) => {
+    if (typeof l === 'string') return parseIngredientLine(l, null, l);
+    const m = migrateRow(l);
+    const row = { ...m };
+    return [row];
+  });
+  assignRowIds(rows);
+  return rows.map((r) => compactRow(r));
+}
+let state = normState(JSON.parse(localStorage.getItem(KEY) || 'null') || clone(SAVED));
+const undoStack = [];
+let lastPush = 0;
+function snap(force) {
+  const now = Date.now();
+  if (!force && now - lastPush < 1500) return;
+  lastPush = now;
+  undoStack.push(JSON.stringify(state)); if (undoStack.length > 60) undoStack.shift();
+}
+const save = () => { localStorage.setItem(KEY, JSON.stringify(state)); status(); };
+
+const virtual = () => Object.entries(state.recipes).filter(([id, c]) => c.new && !RECIPES.some((r) => r.id === id)).map(([id, c]) => ({
+  id, title: c.title || id, category: (RECIPES.find((r) => r.id === c.after) || {}).category || '', bookOrder: '+', rawText: '(new recipe made in this page)', ingredients: [], steps: [], stepMarkup: [],
+  reviewFlags: [], reviewScore: 0, base: { title: '', ingredients: [], steps: [] }, after: c.after, isNew: true,
+}));
+function allRecipes() {
+  const out = [];
+  const v = virtual();
+  for (const r of RECIPES) { out.push(r); out.push(...v.filter((x) => x.after === r.id)); }
+  return out;
+}
+const findRec = (id) => allRecipes().find((r) => r.id === id);
+const rowsFor = (r, c) => c.ingredients || normRows(r.ingredients);
+const stepsFor = (r, c) => c.steps || r.stepMarkup || r.steps;
+function editRows(id) {
+  const r = findRec(id), c = (state.recipes[id] ||= {});
+  if (!c.ingredients) c.ingredients = normRows(r.ingredients);
+  return c.ingredients;
+}
+function editSteps(id) {
+  const r = findRec(id), c = (state.recipes[id] ||= {});
+  if (!c.steps) c.steps = [...(r.stepMarkup || r.steps)];
+  return c.steps;
+}
+const nextId = (rows) => 'i' + (rows.reduce((n, r) => Math.max(n, +(/^i(\d+)$/.exec(r.id || '') || [0, 0])[1]), 0) + 1);
+const blankRow = (rows) => ({ id: nextId(rows), name: '', original: '(added by hand)' });
+
+// ---------- rendering ----------
+const options = (list, cur, blank) => (blank != null ? `<option value="">${blank}</option>` : '') + list.map((u) => `<option ${u === cur ? 'selected' : ''}>${esc(u)}</option>`).join('');
+function stepPreview(s) {
+  const body = s.segments.map((g) =>
+    g.t === 'text' ? esc(g.v)
+    : g.t === 'ing' ? `<b class="${g.auto ? 'auto' : ''}" title="${g.auto ? 'detected automatically' : 'tagged'}${g.ids.length ? '' : ' (no match)'}">${esc(g.amount ? g.amount.text + ' ' + g.label : g.label)}${g.ids.length ? '' : '?'}</b>`
+    : g.annotation ? `<span class="badge">${esc(g.makes ? '→ ' + g.makes : g.uses.join(', '))}</span>` : `<i>${esc(g.uses[0] || g.makes || '')}</i>`).join('');
+  const badges = [
+    ...s.durations.map((d) => `⏱ ${esc(d.text)}`), ...s.equipment.map((u) => `🍳 ${esc(u)}`),
+    ...s.temps.map((t) => `${t.preheat ? 'preheat ' : ''}🌡 ${esc(t.text)}`), ...(s.makes ? [`makes “${esc(s.makes)}”`] : []),
+  ].map((b) => `<span class="badge">${b}</span>`).join('');
+  return body + badges + s.warnings.map((w) => `<div class="warn">${esc(w)}</div>`).join('');
+}
+function ingTable(r, c, an) {
+  const rows = rowsFor(r, c);
+  const lowIds = new Set(c.ingredients ? [] : r.ingredients.filter((i) => i.confidence === 'low').map((i) => i.id));
+  const inp = (n, f, v, cls = '') => `<input type="text" class="${cls}" data-row="${n}" data-f="${f}" value="${esc(v ?? '')}">`;
+  const real = rows.filter((x) => !x.alternativeTo?.length);
+  return `<div style="overflow-x:auto"><table class="ing"><thead><tr><th></th><th>ID</th><th>Qty</th><th>to</th><th>Unit</th><th>Amount mode</th><th>Pkg size</th><th>Ingredient</th><th>Variant / spec</th><th>Prep</th><th>Section</th><th>Alternative to</th><th>Used in steps</th><th>Tags / note</th><th>Original line</th><th></th></tr></thead><tbody>` +
+    rows.map((i, n) => {
+      const alt = (i.alternativeTo || []);
+      const hints = rowHints(i);
+      const used = an.usage.get(i.id);
+      const cls = [lowIds.has(i.id) ? 'low' : '', alt.length ? 'alt' : '', !alt.length && i.name && !used ? 'unused' : ''].join(' ');
+      return `<tr class="${cls}" data-rowid="${esc(i.id)}">
+      <td><input type="checkbox" data-selrow="${n}" title="select for Move"></td><td class="muted">${esc(i.id)}</td>
+      <td>${inp(n, 'quantity', fmtQty(i.quantity), 'q')}</td><td>${inp(n, 'quantityMax', fmtQty(i.quantityMax), 'q')}</td>
+      <td><select data-row="${n}" data-f="unit">${options(UNITS, i.unit, '(count)')}</select>${hints.map((h, k) => `<button class="hint" data-hint="${n}:${k}" title="${esc(h.why)}">→ ${esc(h.label)}</button>`).join('')}</td>
+      <td><select data-row="${n}" data-f="amountMode">${options(AMOUNT_MODES, i.amountMode, '(amount)')}</select></td>
+      <td>${inp(n, 'size', i.size, 's')}</td><td class="nm">${inp(n, 'name', i.name, 'n')}</td><td>${inp(n, 'variant', i.variant, 's')}</td><td>${inp(n, 'prep', i.prep, 's')}</td><td>${inp(n, 'group', i.group, 's')}</td>
+      <td>${alt.map((id) => { const t = rows.find((x) => x.id === id); return `<span class="chip">${esc(id)} ${esc(t ? t.name : '?')}<button data-unlink="${n}:${esc(id)}" title="unlink">✕</button></span>`; }).join('')}
+        <select data-row="${n}" data-f="_link"><option value="">${alt.length ? '+ another…' : 'none'}</option>${real.filter((x) => x.id !== i.id).map((x) => `<option value="${esc(x.id)}">${esc(x.id)} ${esc(x.name)}</option>`).join('')}</select>
+        ${alt.length ? `<select data-row="${n}" data-f="altKind">${options(['substitute', 'or'], i.altKind || 'substitute')}</select>` : ''}</td>
+      <td class="used" data-usedcell="${esc(i.id)}">${used ? esc([...new Set(used.map((u) => u.step))].join(', ')) : alt.length ? '' : '<i>none</i>'}</td>
+      <td>${inp(n, 'tags', (i.tags || []).join(', '), 's')}${inp(n, 'note', i.note, 's')}</td>
+      <td class="orig">${esc(i.original ?? '')}</td><td style="white-space:nowrap"><button class="mini" data-split="${n}" title="Split into several rows">✂</button><button class="mini" data-del="${n}" title="Remove this row">✕</button></td></tr>`;
+    }).join('') + `</tbody></table></div><button class="act" data-add="1">+ add ingredient</button>`;
+}
+function stepsBlock(r, c, an) {
+  const steps = stepsFor(r, c);
+  return `<div class="steps">` + steps.map((s, n) => `<div class="st"><input type="checkbox" data-selstep="${n}" title="select for Move"><div>
+      <textarea data-step="${n}" rows="2">${esc(s)}</textarea><div class="prev" data-prev="${n}">${stepPreview(an.steps[n])}</div></div>
+      <button class="mini" data-delstep="${n}" title="Remove step">✕</button></div>`).join('') +
+    `</div><button class="act" data-addstep="1">+ add step</button><button class="act" data-autotag="1" title="Write the detected ingredients, times and utensils into the steps as markup">Tag steps automatically</button>`;
+}
+function summary(r, c, an) {
+  const rows = rowsFor(r, c);
+  const un = an.unused.map((x) => x.name);
+  return `<div class="sum">${rows.filter((x) => x.name).length} ingredient rows · ${an.steps.length} steps · equipment: ${esc(an.equipment.join(', ') || 'none found')}${an.preheat ? ' · preheat ' + esc(an.preheat.text) : ''}
+    ${un.length ? `<br><span class="unusedlist">Not used in any step (${un.length}): ${esc(un.join(', '))}</span>` : ''}</div>`;
+}
+function sectionHtml(r) {
+  const c = state.recipes[r.id] || {};
+  const raw = r.rawText.split('\n');
+  const an = analyzeSteps(stepsFor(r, c), rowsFor(r, c));
+  const others = allRecipes().filter((x) => x.id !== r.id);
+  return `<section class="rec ${c.reviewed ? 'done' : ''}" data-id="${esc(r.id)}">
+    <h2>#${r.bookOrder} ${esc(c.title ?? r.title)} <small>(${esc(r.category)})</small>${r.reviewScore ? `<span class="score">priority ${r.reviewScore}</span>` : ''}${r.isNew || c.new ? '<span class="score">new</span>' : ''}</h2>
+    ${r.reviewFlags.length ? `<ul class="flags">${r.reviewFlags.map((f) => `<li>${esc(f)}</li>`).join('')}</ul>` : ''}
+    <div class="cols">
+      <div><small>Original text (click a line to start a new recipe there)</small>
+        <div class="raw">${raw.map((l) => `<div data-line="${esc(l)}" class="${state.splitBefore.includes(l.trim()) ? 'split' : ''}">${esc(l) || '&nbsp;'}</div>`).join('')}</div></div>
+      <div><label class="f">Title</label><input type="text" class="title" data-k="title" value="${esc(c.title ?? r.title)}">
+        <label class="f">Steps (markup optional; the line under each shows how it will look)</label>
+        ${stepsBlock(r, c, an)}</div>
+    </div>
+    <label class="f">Ingredients: qty, unit, ingredient, variant (parentheses go here: "broth" + "chicken"), prep; tick rows to move</label>
+    <div data-ing>${ingTable(r, c, an)}</div>
+    <div data-sum>${summary(r, c, an)}</div>
+    <div class="tools">Move selected rows/steps to:
+      <input type="text" list="dl-${esc(r.id)}" data-moveto placeholder="recipe title (existing, or a new name)" size="36">
+      <datalist id="dl-${esc(r.id)}">${others.slice(0, 400).map((o) => `<option value="${esc(o.title)}">`).join('')}</datalist>
+      <button class="act" data-move="1">Move</button></div>
+    <label class="f"><input type="checkbox" data-k="reviewed" ${c.reviewed ? 'checked' : ''}> Looks right</label>
+    <label class="f"><input type="checkbox" data-k="delete" ${c.delete ? 'checked' : ''}> Delete this recipe (not a recipe / duplicate)</label>
+  </section>`;
+}
+function status() { $('#status').textContent = `${Object.keys(state.recipes).length} recipe edits, ${state.splitBefore.length} splits pending · autosaved`; }
+function render() {
+  const showAll = $('#showAll').checked, hideDone = $('#hideDone').checked;
+  const list = allRecipes().filter((r) => (showAll || r.reviewScore > 0 || r.isNew || state.recipes[r.id]?.new) && !(hideDone && state.recipes[r.id]?.reviewed));
+  $('#list').innerHTML = list.map(sectionHtml).join('') || '<p>Nothing left to review.</p>';
+  status();
+}
+function renderOne(id) {
+  const old = $(`.rec[data-id="${CSS.escape(id)}"]`);
+  if (!old) return render();
+  old.outerHTML = sectionHtml(findRec(id));
+}
+// refresh only the derived bits so typing keeps its focus
+function refresh(sec) {
+  const id = sec.dataset.id, r = findRec(id), c = state.recipes[id] || {};
+  const an = analyzeSteps(stepsFor(r, c), rowsFor(r, c));
+  sec.querySelectorAll('[data-prev]').forEach((p) => { const s = an.steps[+p.dataset.prev]; if (s) p.innerHTML = stepPreview(s); });
+  rowsFor(r, c).forEach((i) => {
+    const tr = sec.querySelector(`tr[data-rowid="${CSS.escape(i.id)}"]`); if (!tr) return;
+    const used = an.usage.get(i.id), alt = i.alternativeTo?.length;
+    tr.classList.toggle('unused', !alt && !!i.name && !used);
+    tr.querySelector('[data-usedcell]').innerHTML = used ? esc([...new Set(used.map((u) => u.step))].join(', ')) : alt ? '' : '<i>none</i>';
+  });
+  $('[data-sum]', sec).innerHTML = summary(r, c, an);
+}
+
+// ---------- editing ----------
+document.addEventListener('input', (e) => {
+  const t = e.target, sec = t.closest('.rec'); if (!sec) return;
+  const id = sec.dataset.id;
+  if (t.dataset.step != null) { snap(); editSteps(id)[+t.dataset.step] = t.value; save(); refresh(sec); return; }
+  if (t.dataset.f) {
+    const f = t.dataset.f;
+    if (f === '_link') return;
+    snap();
+    const row = editRows(id)[+t.dataset.row];
+    let v = t.value;
+    if (f === 'quantity' || f === 'quantityMax') {
+      v = parseQty(v);
+      t.style.borderColor = Number.isNaN(v) ? '#c00' : '';
+      if (Number.isNaN(v)) return;
+    } else if (f === 'tags') v = v.split(/\s*,\s*/).filter(Boolean);
+    else v = typeof v === 'string' ? v.trim() : v;
+    row[f] = v === '' ? null : v;
+    if (f === 'name' || f === 'variant') row[f] = (v || '').toLowerCase();
+    save(); refresh(sec);
+    return;
+  }
+  const k = t.dataset.k; if (!k) return;
+  snap(true);
+  const c = (state.recipes[id] ||= {});
+  if (k === 'reviewed' || k === 'delete') { c[k] = t.checked; save(); if (k === 'reviewed') renderOne(id); return; }
+  c.title = t.value.trim(); save();
+});
+document.addEventListener('change', (e) => {
+  const t = e.target, sec = t.closest('.rec'); if (!sec || t.dataset.f !== '_link' || !t.value) return;
+  snap(true);
+  const row = editRows(sec.dataset.id)[+t.dataset.row];
+  row.alternativeTo = [...new Set([...(row.alternativeTo || []), t.value])];
+  row.altKind ||= 'substitute';
+  save(); renderOne(sec.dataset.id);
+});
+const selected = (sec, attr) => [...sec.querySelectorAll(`[data-${attr}]:checked`)].map((x) => +x.dataset[attr]);
+function tagStep(markup, rows) {
+  if (/[{[]/.test(markup)) return markup;
+  const hits = detectMentions(markup, rows).filter((h) => h.ids.length);
+  let out = markup;
+  for (const h of hits.reverse()) out = out.slice(0, h.start) + '{' + out.slice(h.start, h.end) + '}' + out.slice(h.end);
+  const s = compileStep(markup, rows);
+  const extra = [...s.durations.filter((d) => d.auto).map((d) => `[d: ${d.text}]`), ...s.equipment.length ? [`[u: ${s.equipment.join(', ')}]`] : [],
+    ...s.temps.filter((x) => x.auto && x.value).map((x) => `[${x.preheat ? 'p' : 't'}: ${x.text}]`)];
+  return [out, ...extra].join(' ');
+}
+document.addEventListener('click', (e) => {
+  const t = e.target, sec = t.closest('.rec');
+  if (!sec) return;
+  const id = sec.dataset.id;
+  const d = t.dataset;
+  if (d.hint != null) {
+    snap(true);
+    const [n, k] = d.hint.split(':').map(Number), row = editRows(id)[n];
+    Object.assign(row, rowHints(row)[k].patch);
+    row.text = undefined; save(); return renderOne(id);
+  }
+  if (d.unlink) {
+    snap(true);
+    const [n, rid] = d.unlink.split(':'), row = editRows(id)[+n];
+    row.alternativeTo = row.alternativeTo.filter((x) => x !== rid);
+    if (!row.alternativeTo.length) row.altKind = null;
+    save(); return renderOne(id);
+  }
+  if (d.add) { snap(true); const rows = editRows(id); rows.push(blankRow(rows)); save(); return renderOne(id); }
+  if (d.del != null) {
+    snap(true);
+    const rows = editRows(id), gone = rows.splice(+d.del, 1)[0];
+    rows.forEach((x) => { x.alternativeTo = (x.alternativeTo || []).filter((a) => a !== gone.id); });
+    save(); return renderOne(id);
+  }
+  if (d.split != null) {
+    snap(true);
+    const rows = editRows(id), row = rows[+d.split], parts = splitNames(row.name);
+    const copies = (parts.length > 1 ? parts : [row.name, '']).map((nm, k) => ({ ...row, name: nm, id: k ? null : row.id, note: parts.length > 1 || !k ? row.note : [row.note, 'split out of: ' + row.original].filter(Boolean).join('; ') }));
+    rows.splice(+d.split, 1, ...copies);
+    copies.forEach((x) => { if (!x.id) x.id = nextId(rows); });
+    save(); return renderOne(id);
+  }
+  if (d.delstep != null) { snap(true); editSteps(id).splice(+d.delstep, 1); save(); return renderOne(id); }
+  if (d.addstep) { snap(true); editSteps(id).push(''); save(); return renderOne(id); }
+  if (d.autotag) {
+    snap(true);
+    const rows = editRows(id), steps = editSteps(id);
+    state.recipes[id].steps = steps.map((s) => tagStep(s, rows));
+    save(); return renderOne(id);
+  }
+  if (d.move) return moveSelected(sec, id);
+  const line = t.closest('.raw div');
+  if (line) {
+    const txt = line.dataset.line.trim(); if (!txt) return;
+    snap(true);
+    const i = state.splitBefore.indexOf(txt);
+    if (i >= 0) state.splitBefore.splice(i, 1); else state.splitBefore.push(txt);
+    line.classList.toggle('split'); save();
+  }
+});
+function moveSelected(sec, id) {
+  const name = $('[data-moveto]', sec).value.trim();
+  const rowIdx = selected(sec, 'selrow'), stepIdx = selected(sec, 'selstep');
+  if (!name || (!rowIdx.length && !stepIdx.length)) return alert('Tick some ingredient rows or steps, and type the recipe title to move them to.');
+  snap(true);
+  let target = allRecipes().find((x) => (state.recipes[x.id]?.title ?? x.title).toLowerCase() === name.toLowerCase());
+  const src = state.recipes[id];
+  if (!target) {
+    let nid = slug(name) || 'new-recipe';
+    while (findRec(nid) || state.recipes[nid]) nid += '-2';
+    const parent = src?.new ? src.after : id;
+    state.recipes[nid] = { new: true, after: parent, title: name, ingredients: [], steps: [] };
+    target = findRec(nid);
+  }
+  const srcRows = editRows(id), srcSteps = editSteps(id);
+  const dstRows = editRows(target.id), dstSteps = editSteps(target.id);
+  const moved = rowIdx.map((n) => srcRows[n]);
+  const map = new Map();
+  const tmp = [...dstRows];
+  for (const m of moved) { const nid = nextId(tmp); tmp.push({ id: nid }); map.set(m.id, nid); }
+  const movedSet = new Set(rowIdx);
+  for (const m of moved) {
+    const copy = { ...m, id: map.get(m.id) };
+    copy.alternativeTo = (m.alternativeTo || []).map((a) => map.get(a)).filter(Boolean);
+    if (!copy.alternativeTo.length) copy.altKind = null;
+    dstRows.push(copy);
+  }
+  const kept = srcRows.filter((_, n) => !movedSet.has(n));
+  kept.forEach((x) => { x.alternativeTo = (x.alternativeTo || []).filter((a) => !map.has(a)); if (!x.alternativeTo.length) x.altKind = null; });
+  state.recipes[id].ingredients = kept;
+  stepIdx.forEach((n) => dstSteps.push(srcSteps[n]));
+  state.recipes[id].steps = srcSteps.filter((_, n) => !stepIdx.includes(n));
+  save(); render();
+}
+$('#showAll').onchange = $('#hideDone').onchange = render;
+$('#undo').onclick = () => { const p = undoStack.pop(); if (!p) return; state = JSON.parse(p); save(); render(); };
+$('#discard').onclick = () => { if (confirm('Forget the edits kept in this browser?')) { localStorage.removeItem(KEY); state = normState(clone(SAVED)); render(); } };
+$('#load').onclick = () => $('#file').click();
+$('#file').onchange = async (e) => { const f = e.target.files[0]; if (!f) return; snap(true); state = normState(JSON.parse(await f.text())); save(); render(); };
+$('#export').onclick = () => {
+  const out = { splitBefore: state.splitBefore, nameMerges: state.nameMerges || {}, recipes: {} };
+  for (const [id, c] of Object.entries(state.recipes)) {
+    const r = findRec(id), o = {};
+    if (c.new) o.new = true, o.after = c.after;
+    if (c.title && r && (c.new || c.title !== r.base.title)) o.title = c.title;
+    if (c.ingredients && r && (c.new || JSON.stringify(c.ingredients) !== JSON.stringify(normRows(r.base.ingredients)))) o.ingredients = c.ingredients.map(compactRow);
+    if (c.steps && r && (c.new || c.steps.join('\n') !== r.base.steps.join('\n'))) o.steps = c.steps.filter((s) => s.trim());
+    for (const k of Object.keys(c)) if (!['title', 'ingredients', 'steps', 'new', 'after'].includes(k) && c[k] !== false) o[k] = c[k];
+    if (Object.keys(o).length) out.recipes[id] = o;
+  }
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(new Blob([JSON.stringify(out, null, 2) + '\n'], { type: 'application/json' }));
+  a.download = 'corrections.json'; a.click();
+};
+render();
+</script>
+</body>
+</html>

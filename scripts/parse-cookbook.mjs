@@ -6,7 +6,8 @@ import { execFileSync } from 'node:child_process';
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { parseIngredient, rowFromFields, suggestMerges, UNITS } from './ingredients.mjs';
+import { parseIngredientLine, rowFromFields, migrateRow, compactRow, rowHints, rowText, suggestMerges, UNITS, AMOUNT_MODES } from './ingredients.mjs';
+import { analyzeSteps, aggregateIngredients, assignRowIds } from './steps.mjs';
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const DOCX = process.argv[2] || resolve(root, 'src/assets/cookbook.docx');
@@ -271,12 +272,12 @@ for (const sec of sections) {
       const looksIngredient =
         QTY_START.test(clean) && clean.length < 70 && !/^\d+\s*(-\s*\d+\s*)?(minutes?|hrs?|hours?|degrees)\b/i.test(clean);
       if (inSteps && looksIngredient) {
-        ingredients.push(parseIngredient(clean, group, line));
+        ingredients.push(...parseIngredientLine(clean, group, line));
         ingAfterSteps = true;
       } else if (inSteps) {
         splitSteps(clean).forEach((s) => steps.push(s));
       } else {
-        ingredients.push(parseIngredient(clean, group, line));
+        ingredients.push(...parseIngredientLine(clean, group, line));
       }
     }
     let yieldText = null;
@@ -370,15 +371,19 @@ const FLAG_WEIGHTS = [
 ];
 const score = (flags) => flags.reduce((n, f) => n + FLAG_WEIGHTS.find(([re]) => re.test(f))[1], 0);
 const ingLine = (i) => (i.group ? i.group + ': ' : '') + i.text;
-// Corrections may list ingredients as text lines (re-parsed) or as row objects (used as-is).
+// Corrections may list ingredients as text lines (re-parsed) or as row objects (older rows are migrated).
 const parseIngLines = (arr) =>
-  arr.map((l) => {
-    if (l && typeof l === 'object') return rowFromFields(l);
+  arr.flatMap((l) => {
+    if (l && typeof l === 'object') {
+      const m = migrateRow(l);
+      const row = rowFromFields(m);
+      if (m._altTargetName) row._altTargetName = m._altTargetName;
+      return [row];
+    }
     const gm = l.match(/^([A-Za-z][A-Za-z ]{1,25}?):\s*(.+)$/);
-    return parseIngredient(cleanText(gm ? gm[2] : l)[0], gm ? gm[1] : null, l);
+    return parseIngredientLine(cleanText(gm ? gm[2] : l)[0], gm ? gm[1] : null, l);
   });
-const EDIT_FIELDS = ['group', 'quantity', 'quantityMax', 'unit', 'size', 'name', 'prep', 'original'];
-const editable = (i) => Object.fromEntries(EDIT_FIELDS.map((k) => [k, i[k] ?? null]));
+const editable = (i) => compactRow(i);
 
 // nameMerges in corrections.json rename an ingredient everywhere, e.g. {"powdered sugar": "confectioners' sugar"}
 const nameMerges = corrections.nameMerges || {};
@@ -390,7 +395,19 @@ for (const r of recipes)
     }
 
 const applied = [];
+for (const r of recipes) assignRowIds(r.ingredients);
 for (const r of recipes) r.base = { title: r.title, ingredients: r.ingredients.map(editable), steps: [...r.steps] };
+// Recipes created in the review page by moving rows/steps out of another recipe
+for (const [nid, c] of Object.entries(corrections.recipes || {})) {
+  if (!c.new || recipes.some((x) => x.id === nid)) continue;
+  const at = recipes.findIndex((x) => x.id === c.after);
+  const parent = recipes[at] || recipes[recipes.length - 1];
+  recipes.splice(recipes.indexOf(parent) + 1, 0, {
+    ...parent, id: nid, title: c.title || nid, ingredients: [], steps: [], notes: [], tags: [...parent.tags], reviewFlags: [], needsReview: false,
+    autoFixes: [], rawText: `(split out of "${parent.title}" in the review page; original text below)\n${parent.rawText}`, base: { title: '', ingredients: [], steps: [] },
+    splitFrom: parent.id,
+  });
+}
 for (const r of [...recipes]) {
   const c = (corrections.recipes || {})[r.id];
   if (!c) continue;
@@ -409,9 +426,30 @@ for (const r of [...recipes]) {
   if (c.reviewed) {
     r.reviewFlags = [];
     r.needsReview = false;
+    r.reviewed = true;
   }
   r.corrected = true;
   applied.push(r.id);
+}
+// Link steps to ingredients, derive equipment / combined amounts, and flag suspicious structure
+for (const r of recipes) {
+  assignRowIds(r.ingredients);
+  const an = analyzeSteps(r.steps, r.ingredients);
+  r.stepMarkup = r.steps.some((m, i) => m !== an.steps[i].text) ? [...r.steps] : undefined;
+  r.steps = an.steps.map((x) => x.text);
+  r.stepDetails = an.steps.map(({ markup, ...d }) => d);
+  r.equipment = an.equipment;
+  r.preheat = an.preheat ? an.preheat.text : null;
+  r.components = an.components;
+  for (const row of r.ingredients) row.usedInSteps = (an.usage.get(row.id) || []).map((u) => u.step);
+  r.ingredientTotals = aggregateIngredients(r.ingredients, an.usage);
+  const real = r.ingredients.filter((i) => !i.altKind && i.name);
+  const warn = an.steps.flatMap((x, i) => x.warnings.map((w) => `step ${i + 1}: ${w}`));
+  if (!r.reviewed && r.steps.length && real.length >= 8 && an.unused.length >= real.length * 0.6 &&
+    !r.steps.some((t) => /\b(remaining|other|rest of the|all|these|the|dry|wet) ingredients|seasonings?\b/i.test(t)))
+    r.reviewFlags.push(`${an.unused.length} of ${real.length} ingredients are never mentioned in the steps (possibly a merged recipe)`);
+  if (!r.reviewed && warn.length) r.reviewFlags.push(`Step markup problems: ${warn[0]}${warn.length > 1 ? ' …' : ''}`);
+  r.needsReview = r.reviewFlags.length > 0;
 }
 recipes.forEach((r, i) => {
   r.bookOrder = i + 1;
@@ -425,11 +463,14 @@ for (const r of recipes) catOrder.find((c) => c.slug === r.categorySlug).count++
 const categories = catOrder;
 mkdirSync(dirname(OUT_JSON), { recursive: true });
 mkdirSync(dirname(OUT_REPORT), { recursive: true });
-const publicRecipes = recipes.map(({ base, ...rest }) => rest);
+const publicRecipes = recipes.map(({ base, ...rest }) => ({
+  ...rest,
+  ingredients: rest.ingredients.map(({ _altPrev, _altTargetName, ...i }) => i),
+}));
 writeFileSync(
   OUT_JSON,
   JSON.stringify(
-    { schemaVersion: 2, units: UNITS, generatedFrom: 'src/assets/cookbook.docx', recipeCount: recipes.length, categories, recipes: publicRecipes },
+    { schemaVersion: 3, amountModes: AMOUNT_MODES, units: UNITS, generatedFrom: 'src/assets/cookbook.docx', recipeCount: recipes.length, categories, recipes: publicRecipes },
     null,
     1
   ) + '\n'
@@ -437,7 +478,7 @@ writeFileSync(
 
 // Flat CSV for Excel/pandas (UTF-8 with BOM)
 const csvCell = (v) => '"' + String(v ?? '').replace(/"/g, '""') + '"';
-const csvRows = [['id', 'title', 'category', 'book_order', 'ingredients', 'steps', 'notes', 'tags', 'flags', 'review_score', 'raw_text']];
+const csvRows = [['id', 'title', 'category', 'book_order', 'ingredients', 'steps', 'notes', 'tags', 'equipment', 'flags', 'review_score', 'raw_text']];
 for (const r of recipes)
   csvRows.push([
     r.id, r.title, r.category, r.bookOrder,
@@ -445,6 +486,7 @@ for (const r of recipes)
     r.steps.map((s, i) => `${i + 1}. ${s}`).join('\n'),
     [r.source && 'From: ' + r.source, r.yield, ...r.notes].filter(Boolean).join('; '),
     r.tags.join('; '),
+    r.equipment.join('; '),
     r.reviewFlags.join(' | '),
     r.reviewScore,
     r.rawText,
@@ -452,10 +494,10 @@ for (const r of recipes)
 writeFileSync(OUT_CSV, '\ufeff' + csvRows.map((row) => row.map(csvCell).join(',')).join('\r\n') + '\r\n');
 
 // One row per ingredient (qty / unit / ingredient / prep), for pandas or a spreadsheet
-const ingRows = [['recipe_id', 'recipe_title', 'row', 'group', 'quantity', 'quantity_max', 'unit', 'size', 'ingredient', 'prep', 'original_line', 'confidence', 'notes']];
+const ingRows = [['recipe_id', 'recipe_title', 'row', 'id', 'group', 'quantity', 'quantity_max', 'unit', 'size', 'amount_mode', 'ingredient', 'variant', 'prep', 'tags', 'alt_kind', 'alternative_to', 'note', 'used_in_steps', 'original_line', 'confidence', 'notes']];
 for (const r of recipes)
   r.ingredients.forEach((i, n) =>
-    ingRows.push([r.id, r.title, n + 1, i.group, i.quantity, i.quantityMax, i.unit, i.size, i.name, i.prep, i.original, i.confidence, i.notes.join('; ')])
+    ingRows.push([r.id, r.title, n + 1, i.id, i.group, i.quantity, i.quantityMax, i.unit, i.size, i.amountMode, i.name, i.variant, i.prep, (i.tags || []).join('; '), i.altKind, (i.alternativeTo || []).join('; '), i.note, (i.usedInSteps || []).join('; '), i.original, i.confidence, i.notes.join('; ')])
   );
 writeFileSync(OUT_ING_CSV, '\ufeff' + ingRows.map((row) => row.map(csvCell).join(',')).join('\r\n') + '\r\n');
 
@@ -477,19 +519,25 @@ audit += `Controlled list: ${UNITS.join(', ')}\n\n`;
 audit += `## Suggested name merges\n\nTo apply one everywhere, add \`"from": "to"\` under \`nameMerges\` in data/corrections.json and re-run the parser.\n\n`;
 audit += merges.slice(0, 150).map((m) => `- \`${m.names[1]}\` (${nameCounts.get(m.names[1])}) → \`${m.names[0]}\` (${nameCounts.get(m.names[0])}): ${m.why}`).join('\n') + '\n\n';
 audit += `## Most common ingredient names\n\n` + topNames.slice(0, 60).map(([n, c]) => `- ${n}: ${c}`).join('\n') + '\n\n';
+const hintRows = allIng.map(({ r, i }) => ({ r, i, h: rowHints(i) })).filter((x) => x.h.length);
+audit += `## Likely OCR unit/quantity fixes (${hintRows.length})\n\nThe review page offers these as one-click suggestions.\n\n` + hintRows.map(({ r, i, h }) => `- ${r.title}: "${i.original}" → ${h.map((x) => x.label).join(' or ')}`).join('\n') + '\n\n';
 audit += `## Lines the parser was not confident about (${lowRows.length})\n\n| Recipe | Original line | Read as | Why |\n|---|---|---|---|\n`;
 audit += lowRows
   .map(({ r, i }) => `| ${pipe(r.title)} | ${pipe(i.original)} | ${pipe([i.quantity, i.unit, i.name, i.prep && '(' + i.prep + ')'].filter((x) => x != null && x !== '').join(' '))} | ${pipe(i.notes.join('; '))} |`)
   .join('\n') + '\n';
 writeFileSync(OUT_AUDIT, audit);
 
-// Self-contained review page, worst first
+// Self-contained review page, worst first. The shared libraries are inlined so the page parses exactly like this script.
+const inlineLib = () =>
+  ['ingredients.mjs', 'steps.mjs']
+    .map((f) => readFileSync(resolve(root, 'scripts', f), 'utf8').replace(/^import .*$/gm, '').replace(/^export /gm, ''))
+    .join('\n');
 const reviewData = [...recipes].sort((a, b) => b.reviewScore - a.reviewScore || a.bookOrder - b.bookOrder);
 const safeJson = (o) => JSON.stringify(o).replace(/</g, '\\u003c').replace(/\u2028|\u2029/g, ' ');
 writeFileSync(
   OUT_REVIEW,
-  readFileSync(resolve(root, 'scripts/review-template.html'), 'utf8')
-    .replace('/*UNITS*/null', () => JSON.stringify(UNITS))
+  readFileSync(resolve(root, 'scripts/review-page.html'), 'utf8')
+    .replace('/*LIB*/', () => inlineLib())
     .replace('/*DATA*/null', () => safeJson(reviewData))
     .replace('/*CORRECTIONS*/null', () => safeJson({ splitBefore: corrections.splitBefore || [], nameMerges: corrections.nameMerges || {}, recipes: corrections.recipes || {} }))
 );
