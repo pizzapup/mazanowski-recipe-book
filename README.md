@@ -129,6 +129,19 @@ The parser repairs clear OCR damage in ingredient quantities (`112 cup` → 1 1/
 - **Move selected**: tick rows/steps, type an existing recipe title or a new name, and click Move. New recipes are saved as `"new-id": {"new": true, "after": "parent-id", "title": "...", "ingredients": [...], "steps": [...]}`.
 - Edits autosave in the browser; **Undo** reverts the last change; **Load corrections.json…** reloads a downloaded file; **Discard browser edits** starts again from `data/corrections.json`.
 
+## Spreadsheet cleanup (export and re-import)
+
+For bulk cleanup in Excel/Sheets: `npm install` once, then
+
+```
+npm run parse && npm run export-sheet     # writes data/recipes-cleanup.xlsx (+ .csv)
+npm run import-sheet -- data/recipes-cleanup.xlsx [--dry-run] [--accept-suggested]
+```
+
+The sheet has one row per ingredient line and per step, with recipe id/title on every row, and ORIGINAL columns (raw OCR text) beside SUGGESTED ones (OCR fixes, unit/name standardisation, fragment-step merges; hand edits such as recipe #109 are included). Yellow = suggested differs from original; "flag" explains low-confidence guesses. Edit only the SUGGESTED columns and `recipe_title` (change the title on rows to split a recipe or move rows into another one; the Instructions sheet explains the formats, e.g. `cream cheese [8 oz], softened`).
+
+The importer compares each cell with a hidden snapshot, so only cells you changed override anything; older corrections and later review-page edits are kept. It writes `data/corrections.json` (backup in `data/corrections.backup.json`), re-parses, and you continue in `data/review.html`. Unedited sheet = "No changes". Step merges in untouched recipes are adopted only with `--accept-suggested`. `.csv` files can be imported too.
+
 ## Security note
 
 The previous version of this repo tracked a `.env` containing an API key (`REACT_APP_XRAPID_API_KEY`) and Firebase config. The old app was removed and `.env` is now untracked and git-ignored, but **the key remains in git history — revoke/rotate it** at the provider. The new site uses no keys or backend.

@@ -502,6 +502,7 @@ mkdirSync(dirname(OUT_JSON), { recursive: true });
 mkdirSync(dirname(OUT_REPORT), { recursive: true });
 const publicRecipes = recipes.map(({ base, ...rest }) => ({
   ...rest,
+  origSteps: base.steps,
   ingredients: rest.ingredients.map(({ _altPrev, _altTargetName, ...i }) => i),
 }));
 for (const k of Object.keys(dict)) if (dict[k].auto && !usedKeys.has(k)) delete dict[k];

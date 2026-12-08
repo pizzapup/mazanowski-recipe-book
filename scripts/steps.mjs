@@ -316,13 +316,11 @@ const wordCount = (t) => t.split(/\s+/).filter(Boolean).length;
 const capWords = (t) => t.replace(/\b\w/g, (c) => c.toUpperCase());
 const endSentence = (t) => (/[.!?]$/.test(t.trim()) ? t.trim() : t.trim() + '.');
 
-export function proposeStructure(markups, rows, opts = {}) {
-  const changes = [];
-  let items = markups.filter((m) => !isHeader(m)).map((m) => ({ m: String(m), c: compileStep(m, rows) }));
-  const hadHeaders = markups.some(isHeader);
-  // 1. merge fragments into the step they belong to ("Sauté..." + "Remove and set aside.")
+// Joins fragment steps ("Sauté..." + "Remove and set aside.") into the step they belong to.
+// items: [{m: markup, c: compiled}]; each result keeps the indexes it came from in `from`.
+export function mergeFragments(items, rows, changes = []) {
   const merged = [];
-  for (const it of items) {
+  items.forEach((it, idx) => {
     const prev = merged[merged.length - 1];
     const t = it.c.text;
     const frag = prev && wordCount(t) <= 9 && FRAGMENT_START.test(t) && !/^serve/i.test(t);
@@ -330,9 +328,16 @@ export function proposeStructure(markups, rows, opts = {}) {
     if (frag || follow) {
       changes.push(`merged "${t}" into "${prev.c.text.slice(0, 50)}${prev.c.text.length > 50 ? '…' : ''}"`);
       const joined = endSentence(prev.m) + ' ' + it.m.trim();
-      merged[merged.length - 1] = { m: joined, c: compileStep(joined, rows), parts: (prev.parts || 1) + 1 };
-    } else merged.push({ ...it, parts: 1 });
-  }
+      merged[merged.length - 1] = { m: joined, c: compileStep(joined, rows), parts: (prev.parts || 1) + 1, from: [...prev.from, idx] };
+    } else merged.push({ ...it, parts: 1, from: [idx] });
+  });
+  return merged;
+}
+export function proposeStructure(markups, rows, opts = {}) {
+  const changes = [];
+  let items = markups.filter((m) => !isHeader(m)).map((m) => ({ m: String(m), c: compileStep(m, rows) }));
+  const hadHeaders = markups.some(isHeader);
+  const merged = mergeFragments(items, rows, changes);
   if (hadHeaders) return { steps: markups.filter((m) => !isHeader(m)).length === merged.length ? markups : mergeKeepHeaders(markups, merged), changes, sections: [], note: 'kept your existing section headings' };
 
   // 2. decide where sections start
