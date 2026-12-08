@@ -40,6 +40,28 @@ Needs Node 18+ and the `unzip` command. It writes:
 The parser only applies conservative OCR fixes (e.g. `Ib.`→`lb.`, `com`→`corn`, run-together fractions/units) and never invents content. Tags are auto-suggested from the category and ingredient keywords.
 Note: re-running overwrites `recipes.json`, so any hand edits should be made to the parser rules or applied afterwards.
 
+## Reviewing and correcting the data
+
+You don't have to go through every recipe by hand. `npm run parse` also writes:
+
+- `data/review.html` – open it in a browser. Flagged recipes are listed **worst first**, with the original OCR text on the left and the parsed result (editable title/ingredients/steps) on the right. Tick **Looks right**, or **click a line in the original text** to say "a new recipe starts here" (fixes merged recipes). Click **Download corrections.json** when done.
+- `data/recipes.csv` – one row per recipe (`id, title, category, book_order, ingredients, steps, notes, tags, flags, review_score, raw_text`) for Excel/pandas.
+- `data/review-report.md` – the same flagged list as plain text.
+
+Save the downloaded file as `data/corrections.json` and run `npm run parse` again: corrections are re-applied on every run, so they survive re-parsing. Format:
+
+```json
+{
+  "splitBefore": ["Dill Dip"],
+  "recipes": {
+    "some-recipe-id": { "title": "...", "ingredients": ["1 cup flour", "Filling: 2 eggs"], "steps": ["..."], "tags": ["..."], "reviewed": true },
+    "other-id": { "delete": true }
+  }
+}
+```
+
+`splitBefore` lists exact original lines that start a new recipe. Recipe ids come from the parsed title and stay stable even after you edit a title. The parser also auto-splits recipes that were run together (e.g. "5 Bean Soup" inside "French Vegetable Soup") and flags the ones it is unsure about.
+
 ## Security note
 
 The previous version of this repo tracked a `.env` containing an API key (`REACT_APP_XRAPID_API_KEY`) and Firebase config. The old app was removed and `.env` is now untracked and git-ignored, but **the key remains in git history — revoke/rotate it** at the provider. The new site uses no keys or backend.

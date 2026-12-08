@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Recipe review</title>
+<style>
+  body { font: 15px/1.45 system-ui, sans-serif; margin: 0; background: #f4f1ea; color: #222; }
+  header { position: sticky; top: 0; background: #b2452c; color: #fff; padding: .6rem 1rem; z-index: 5; display: flex; flex-wrap: wrap; gap: .6rem 1.2rem; align-items: center; }
+  header button, header label { font: inherit; }
+  header button { background: #fff; color: #b2452c; border: 0; border-radius: 6px; padding: .35rem .8rem; cursor: pointer; font-weight: 600; }
+  main { max-width: 1200px; margin: 0 auto; padding: 1rem; }
+  .help { background: #fff; border: 1px solid #ddd; border-radius: 8px; padding: .6rem 1rem; margin-bottom: 1rem; }
+  .rec { background: #fff; border: 1px solid #ddd; border-radius: 10px; margin-bottom: 1rem; padding: .8rem 1rem; }
+  .rec.done { opacity: .55; }
+  .rec h2 { margin: 0 0 .3rem; font-size: 1.1rem; }
+  .score { font-size: .8rem; background: #f4d3c8; color: #8a2f1b; border-radius: 99px; padding: .1rem .55rem; margin-left: .4rem; }
+  .flags { margin: .2rem 0 .6rem; padding-left: 1.1rem; color: #8a2f1b; font-size: .9rem; }
+  .cols { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+  @media (max-width: 800px) { .cols { grid-template-columns: 1fr; } }
+  .raw { background: #faf7f0; border: 1px solid #e5dfd0; border-radius: 6px; padding: .4rem; font: 13px/1.5 ui-monospace, Menlo, monospace; }
+  .raw div { padding: 0 .3rem; cursor: pointer; white-space: pre-wrap; border-radius: 3px; }
+  .raw div:hover { background: #ffe9a8; }
+  .raw div.split { background: #c6f0c6; border-top: 2px solid #2e8b2e; }
+  label.f { display: block; font-size: .8rem; color: #666; margin-top: .4rem; }
+  input[type=text], textarea { width: 100%; font: inherit; padding: .35rem; border: 1px solid #ccc; border-radius: 6px; box-sizing: border-box; }
+  textarea { min-height: 7rem; font-size: 14px; }
+  small { color: #666; }
+</style>
+</head>
+<body>
+<header>
+  <strong>Recipe review</strong>
+  <span id="status"></span>
+  <label><input type="checkbox" id="showAll"> show all recipes</label>
+  <label><input type="checkbox" id="hideDone" checked> hide ones marked OK</label>
+  <button id="export">Download corrections.json</button>
+</header>
+<main>
+  <div class="help">
+    Worst-looking recipes come first. Left: the original OCR text. Right: what the parser produced (editable).
+    Fix the title / ingredients / steps (one per line), tick <b>Looks right</b> when done.
+    <b>Click a line on the left</b> to say "a new recipe starts here" (green) if two recipes got merged.
+    When finished, click <b>Download corrections.json</b>, save it as <code>data/corrections.json</code> in the repo, and run <code>npm run parse</code>.
+    Your edits are also kept in this browser automatically.
+  </div>
+  <div id="list"></div>
+</main>
+<script>
+const RECIPES = /*DATA*/null;
+const SAVED = /*CORRECTIONS*/null;
+const KEY = 'recipe-review-corrections-v1';
+const local = JSON.parse(localStorage.getItem(KEY) || 'null');
+const state = local || { splitBefore: [...(SAVED.splitBefore || [])], recipes: JSON.parse(JSON.stringify(SAVED.recipes || {})) };
+const save = () => { localStorage.setItem(KEY, JSON.stringify(state)); status(); };
+const $ = (s, el = document) => el.querySelector(s);
+const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const ingLine = (i) => (i.group ? i.group + ': ' : '') + i.text;
+function status() {
+  $('#status').textContent = `${Object.keys(state.recipes).length} recipe edits, ${state.splitBefore.length} splits pending`;
+}
+function render() {
+  const showAll = $('#showAll').checked, hideDone = $('#hideDone').checked;
+  const list = RECIPES.filter((r) => (showAll || r.reviewScore > 0) && !(hideDone && state.recipes[r.id]?.reviewed));
+  $('#list').innerHTML = list.map((r) => {
+    const c = state.recipes[r.id] || {};
+    const raw = r.rawText.split('\n');
+    return `<section class="rec ${c.reviewed ? 'done' : ''}" data-id="${esc(r.id)}">
+      <h2>#${r.bookOrder} ${esc(r.title)} <small>(${esc(r.category)})</small>${r.reviewScore ? `<span class="score">priority ${r.reviewScore}</span>` : ''}</h2>
+      ${r.reviewFlags.length ? `<ul class="flags">${r.reviewFlags.map((f) => `<li>${esc(f)}</li>`).join('')}</ul>` : ''}
+      <div class="cols">
+        <div><small>Original text (click a line to start a new recipe there)</small>
+          <div class="raw">${raw.map((l) => `<div data-line="${esc(l)}" class="${state.splitBefore.includes(l.trim()) ? 'split' : ''}">${esc(l) || '&nbsp;'}</div>`).join('')}</div></div>
+        <div>
+          <label class="f">Title</label><input type="text" data-k="title" value="${esc(c.title ?? r.title)}">
+          <label class="f">Ingredients (one per line; "Group: item" for sections like Filling)</label>
+          <textarea data-k="ingredients">${esc((c.ingredients ?? r.ingredients.map(ingLine)).join('\n'))}</textarea>
+          <label class="f">Steps (one per line)</label>
+          <textarea data-k="steps">${esc((c.steps ?? r.steps).join('\n'))}</textarea>
+          <label class="f"><input type="checkbox" data-k="reviewed" ${c.reviewed ? 'checked' : ''}> Looks right</label>
+          <label class="f"><input type="checkbox" data-k="delete" ${c.delete ? 'checked' : ''}> Delete this recipe (not a recipe / duplicate)</label>
+        </div>
+      </div></section>`;
+  }).join('') || '<p>Nothing left to review.</p>';
+  status();
+}
+document.addEventListener('input', (e) => {
+  const k = e.target.dataset.k; if (!k) return;
+  const id = e.target.closest('.rec').dataset.id;
+  const c = (state.recipes[id] ||= {});
+  if (k === 'reviewed' || k === 'delete') c[k] = e.target.checked;
+  else if (k === 'title') c.title = e.target.value.trim();
+  else c[k] = e.target.value.split('\n').map((x) => x.trim()).filter(Boolean);
+  save();
+});
+document.addEventListener('click', (e) => {
+  const d = e.target.closest('.raw div'); if (!d) return;
+  const t = d.dataset.line.trim(); if (!t) return;
+  const i = state.splitBefore.indexOf(t);
+  if (i >= 0) state.splitBefore.splice(i, 1); else state.splitBefore.push(t);
+  d.classList.toggle('split'); save();
+});
+$('#showAll').onchange = $('#hideDone').onchange = render;
+$('#export').onclick = () => {
+  const out = { splitBefore: state.splitBefore, recipes: {} };
+  for (const [id, c] of Object.entries(state.recipes)) {
+    const r = RECIPES.find((x) => x.id === id), o = {};
+    if (c.title && r && c.title !== r.base.title) o.title = c.title;
+    if (c.ingredients && r && c.ingredients.join('\n') !== r.base.ingredients.join('\n')) o.ingredients = c.ingredients;
+    if (c.steps && r && c.steps.join('\n') !== r.base.steps.join('\n')) o.steps = c.steps;
+    for (const k of Object.keys(c)) if (!['title', 'ingredients', 'steps'].includes(k) && c[k] !== false) o[k] = c[k];
+    if (Object.keys(o).length) out.recipes[id] = o;
+  }
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(new Blob([JSON.stringify(out, null, 2) + '\n'], { type: 'application/json' }));
+  a.download = 'corrections.json'; a.click();
+};
+render();
+</script>
+</body>
+</html>

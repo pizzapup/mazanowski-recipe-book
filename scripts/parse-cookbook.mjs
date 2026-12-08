@@ -3,7 +3,7 @@
 // and a human review report at data/review-report.md. No npm dependencies;
 // requires Node 18+ and the `unzip` command.
 import { execFileSync } from 'node:child_process';
-import { mkdirSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -11,6 +11,15 @@ const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const DOCX = process.argv[2] || resolve(root, 'src/assets/cookbook.docx');
 const OUT_JSON = resolve(root, 'site/data/recipes.json');
 const OUT_REPORT = resolve(root, 'data/review-report.md');
+const OUT_CSV = resolve(root, 'data/recipes.csv');
+const OUT_REVIEW = resolve(root, 'data/review.html');
+const CORRECTIONS = resolve(root, 'data/corrections.json');
+
+// Manual fixes that survive re-runs; see README ("Reviewing and correcting").
+const corrections = existsSync(CORRECTIONS)
+  ? JSON.parse(readFileSync(CORRECTIONS, 'utf8'))
+  : { splitBefore: [], recipes: {} };
+const splitBefore = new Set((corrections.splitBefore || []).map((x) => x.trim()));
 
 // ---------- 1. docx -> lines ----------
 const xml = execFileSync('unzip', ['-p', DOCX, 'word/document.xml'], {
@@ -53,10 +62,20 @@ const isSectionHeading = (l) => /^[A-Z0-9 &,.:/()-]{4,}$/.test(l) && /[A-Z]{3}/.
 
 const QTY_START = /^(\d|[¼½¾⅓⅔⅛]|(a|one|two|three)\s)/i;
 const STEP_VERBS =
-  /^(mix|add|bake|combine|beat|cook|stir|heat|pour|place|put|melt|brown|bring|boil|simmer|saute|sauté|spread|form|fold|blend|cream|cut|chop|drain|preheat|remove|serve|sprinkle|top|whisk|cover|let|dissolve|in a|in|using|spray|grease|roll|knead|crush|wrap|fry|broil|microwave|set|take|toss|marinate|refrigerate|chill|freeze|dip|drop|fill|line|layer|sift|slice|mash|season|garnish|use|makes?|can be|if|when|after|until|for|to|cool|reduce|continue|do not)\b/i;
+  /^(mix|add|bake|combine|beat|cook|stir|heat|pour|place|put|melt|brown|bring|boil|simmer|saute|sauté|spread|form|fold|blend|cream|cut|chop|drain|preheat|remove|serve|sprinkle|top|whisk|cover|let|dissolve|in a|in|using|spray|grease|roll|knead|crush|wrap|fry|broil|microwave|set|take|toss|marinate|refrigerate|chill|freeze|dip|drop|fill|line|layer|sift|slice|mash|season|garnish|use|makes?|can be|if|when|after|until|for|to|cool|reduce|continue|do not|rinse|sort|wash|stem|peel|prepare|drizzle|arrange|divide|press|stuff|soak|steam|scrape|squeeze|shape|turn|transfer|carefully|gently|meanwhile|then|also|keep|stirring|pre-heat|prick|brush|dust|flatten|insert|open|lightly|thaw|dilute|strain|process|pulse|scoop|stack|stretch|trim|unwrap|warm|work|allow|sear|saut)\b/i;
 
 const isStepLike = (l) =>
-  !QTY_START.test(l) && (STEP_VERBS.test(l) || (l.length > 70 && /[.!)]$/.test(l)));
+  !QTY_START.test(l) && (STEP_VERBS.test(l) || (l.length > 70 && /[.!)]$/.test(l)) || l.length > 110);
+// Title-like line sitting right after a step paragraph (used to split and to flag merged recipes)
+const looksLikeTitleAfterStep = (ln, prev, next) => {
+  const w = ln.split(' ');
+  return (
+    prev && next !== undefined && isStepLike(prev) && w.length >= 2 && w.length <= 7 && ln.length < 50 &&
+    /^[A-Z0-9]/.test(ln) && !/[.:,;]$/.test(ln) && !isStepLike(ln) &&
+    w.filter((x) => /^[A-Z0-9]/.test(x)).length >= Math.ceil(w.length * 0.75) &&
+    !/\b(tsp|tbs|oz|lbs?|cups?)\b/i.test(ln) && !isStepLike(next)
+  );
+};
 const isTitleCandidate = (l, next) =>
   l.length >= 3 &&
   l.length <= 70 &&
@@ -99,7 +118,14 @@ for (let i = 0; i < lines.length; i++) {
   const prevIsStep = !cur || !lastLine || isStepLike(lastLine);
   const titleCased = /^[A-Z][^\s]*(\s+(?:[A-Z][^\s]*|and|of|the|with|w\/|in|a|for|n'))+$/.test(l) && !/[()]/.test(l);
   const prevIsIngredient = lastLine && !isStepLike(lastLine);
-  if (isTitleCandidate(l, next) && (afterBlank || prevIsStep || (prevIsIngredient && titleCased))) {
+  // e.g. "5 Bean Soup": a title that starts with a digit, right after a recipe's steps
+  const digitTitle =
+    /^\d+\s+[A-Z][A-Za-z'’-]*(\s+[A-Z][A-Za-z'’-]*)*$/.test(l) &&
+    !/^\d+\s+(Tsp|Tbs|Tbsp|Oz|Lbs?|Cups?|Cans?|Pkg|Large|Small|Medium)\b/i.test(l) &&
+    next !== undefined && QTY_START.test(next) && lastLine && isStepLike(lastLine);
+  const forcedSplit = splitBefore.has(l) && cur;
+  const mergedTitle = cur && looksLikeTitleAfterStep(l, lastLine, next);
+  if (forcedSplit || digitTitle || mergedTitle || (isTitleCandidate(l, next) && (afterBlank || prevIsStep || (prevIsIngredient && titleCased)))) {
     pushCur();
     cur = { titleRaw: l, lines: [] };
     afterBlank = false;
@@ -323,6 +349,22 @@ for (const sec of sections) {
       if (/[«»{}|_~^\\]|\b\d{4,}\b/.test(s)) flags.push(`Suspicious OCR text in step: "${s.slice(0, 80)}"`);
     if (/[«»{}|_~^\\]/.test(r.titleRaw)) flags.push('Odd characters in title');
 
+    // Merge/split detection: title-like lines hiding in the body of a recipe
+    r.lines.forEach((ln, k) => {
+      const prev = r.lines[k - 1];
+      const wordsOk = ln.split(' ').length >= 2 && ln.split(' ').length <= 7;
+      if (
+        k > 0 && wordsOk && ln.length < 50 && /^[A-Z0-9]/.test(ln) && !/[.:,;]$/.test(ln) &&
+        !isStepLike(ln) && ln.split(' ').filter((w) => /^[A-Z0-9]/.test(w)).length >= Math.ceil(ln.split(' ').length * 0.75) &&
+        !/\b(tsp|tbs|oz|lbs?|cups?)\b/i.test(ln) && prev && isStepLike(prev) && r.lines[k + 1]
+      )
+        flags.push('Possible second recipe starting at "' + ln + '" (not split automatically)');
+    });
+    if (/^[a-z]/.test(title) || title.split(' ').length > 9 || title.length > 60)
+      flags.push('Title looks garbled or too long: ' + title);
+    if (ingredients.length > 30) flags.push('Very long ingredient list; may contain two recipes');
+    if (steps.length > 40) flags.push('Very long step list; may contain two recipes');
+
     const rawText = [r.titleRaw === '(untitled)' ? title : r.titleRaw, ...r.lines].join('\n');
     const tags = new Set(SECTION_TAG[sec.name] || []);
     for (const [tag, re] of TAG_RULES) if (re.test(rawText)) tags.add(tag);
@@ -333,6 +375,7 @@ for (const sec of sections) {
     for (let n = 2; usedIds.has(id); n++) id = `${slugify(title)}-${n}`;
     usedIds.add(id);
 
+    const flagList = [...new Set(flags)];
     recipes.push({
       id,
       title,
@@ -352,34 +395,112 @@ for (const sec of sections) {
       allergens: [],
       substitutions: [],
       remixOf: null,
-      needsReview: flags.length > 0,
-      reviewFlags: [...new Set(flags)],
+      needsReview: flagList.length > 0,
+      reviewFlags: flagList,
+      reviewScore: 0,
       autoFixes: [...fixes],
       rawText,
     });
   }
 }
 
-// ---------- 5. outputs ----------
-const categories = sections
-  .filter((s) => s.recipes.length)
-  .map((s) => ({ name: s.name, slug: slugify(s.name), count: s.recipes.length }));
+// ---------- 5. corrections, scoring, outputs ----------
+const FLAG_WEIGHTS = [
+  [/^No title|^Possible second|^Title looks|^Title was guessed|^Very long/, 5],
+  [/^No ingredients/, 5],
+  [/^Title contains/, 3],
+  [/^Ingredient lines appear after/, 3],
+  [/^Possibly several|^Quantity not understood|^No steps/, 2],
+  [/./, 1],
+];
+const score = (flags) => flags.reduce((n, f) => n + FLAG_WEIGHTS.find(([re]) => re.test(f))[1], 0);
+const ingLine = (i) => (i.group ? i.group + ': ' : '') + i.text;
+const parseIngLines = (arr) =>
+  arr.map((l) => {
+    const gm = l.match(/^([A-Za-z][A-Za-z ]{1,25}?):\s*(.+)$/);
+    return parseIngredient(cleanText(gm ? gm[2] : l)[0], gm ? gm[1] : null);
+  });
+
+const applied = [];
+for (const r of recipes) r.base = { title: r.title, ingredients: r.ingredients.map(ingLine), steps: [...r.steps] };
+for (const r of [...recipes]) {
+  const c = (corrections.recipes || {})[r.id];
+  if (!c) continue;
+  if (c.delete) {
+    recipes.splice(recipes.indexOf(r), 1);
+    applied.push(r.id);
+    continue;
+  }
+  if (c.title) r.title = c.title;
+  if (c.category) {
+    r.category = c.category;
+    r.categorySlug = slugify(c.category);
+  }
+  for (const k of ['source', 'yield', 'notes', 'tags', 'steps']) if (c[k] !== undefined) r[k] = c[k];
+  if (c.ingredients) r.ingredients = parseIngLines(c.ingredients);
+  if (c.reviewed) {
+    r.reviewFlags = [];
+    r.needsReview = false;
+  }
+  r.corrected = true;
+  applied.push(r.id);
+}
+recipes.forEach((r, i) => {
+  r.bookOrder = i + 1;
+  r.reviewScore = score(r.reviewFlags);
+});
+const unknownCorrections = Object.keys(corrections.recipes || {}).filter((id) => !recipes.some((r) => r.id === id) && !applied.includes(id));
+
+const catOrder = [];
+for (const r of recipes) if (!catOrder.some((c) => c.slug === r.categorySlug)) catOrder.push({ name: r.category, slug: r.categorySlug, count: 0 });
+for (const r of recipes) catOrder.find((c) => c.slug === r.categorySlug).count++;
+const categories = catOrder;
 mkdirSync(dirname(OUT_JSON), { recursive: true });
 mkdirSync(dirname(OUT_REPORT), { recursive: true });
+const publicRecipes = recipes.map(({ base, ...rest }) => rest);
 writeFileSync(
   OUT_JSON,
   JSON.stringify(
-    { schemaVersion: 1, generatedFrom: 'src/assets/cookbook.docx', recipeCount: recipes.length, categories, recipes },
+    { schemaVersion: 1, generatedFrom: 'src/assets/cookbook.docx', recipeCount: recipes.length, categories, recipes: publicRecipes },
     null,
     1
   ) + '\n'
 );
 
-const flagged = recipes.filter((r) => r.needsReview);
+// Flat CSV for Excel/pandas (UTF-8 with BOM)
+const csvCell = (v) => '"' + String(v ?? '').replace(/"/g, '""') + '"';
+const csvRows = [['id', 'title', 'category', 'book_order', 'ingredients', 'steps', 'notes', 'tags', 'flags', 'review_score', 'raw_text']];
+for (const r of recipes)
+  csvRows.push([
+    r.id, r.title, r.category, r.bookOrder,
+    r.ingredients.map(ingLine).join('\n'),
+    r.steps.map((s, i) => `${i + 1}. ${s}`).join('\n'),
+    [r.source && 'From: ' + r.source, r.yield, ...r.notes].filter(Boolean).join('; '),
+    r.tags.join('; '),
+    r.reviewFlags.join(' | '),
+    r.reviewScore,
+    r.rawText,
+  ]);
+writeFileSync(OUT_CSV, '\ufeff' + csvRows.map((row) => row.map(csvCell).join(',')).join('\r\n') + '\r\n');
+
+// Self-contained review page, worst first
+const reviewData = [...recipes].sort((a, b) => b.reviewScore - a.reviewScore || a.bookOrder - b.bookOrder);
+const safeJson = (o) => JSON.stringify(o).replace(/</g, '\\u003c').replace(/\u2028|\u2029/g, ' ');
+writeFileSync(
+  OUT_REVIEW,
+  readFileSync(resolve(root, 'scripts/review-template.html'), 'utf8')
+    .replace('/*DATA*/null', () => safeJson(reviewData))
+    .replace('/*CORRECTIONS*/null', () => safeJson({ splitBefore: corrections.splitBefore || [], recipes: corrections.recipes || {} }))
+);
+
+const flagged = recipes.filter((r) => r.needsReview).sort((a, b) => b.reviewScore - a.reviewScore || a.bookOrder - b.bookOrder);
 let rep = `# Recipe review report\n\nGenerated by \`scripts/parse-cookbook.mjs\`. ${recipes.length} recipes parsed; ${flagged.length} flagged for review.\n\n`;
 rep += `Every recipe keeps its untouched OCR text in \`rawText\` (in \`site/data/recipes.json\`) and shows it on its page under "Original text", so nothing is lost.\n\n`;
+rep += `Flagged recipes are listed worst first. For side-by-side review, open data/review.html in a browser.\n\n`;
 rep += `## Categories\n\n${categories.map((c) => `- ${c.name}: ${c.count}`).join('\n')}\n\n## Flagged recipes\n\n`;
 for (const r of flagged)
-  rep += `### ${r.bookOrder}. ${r.title} (${r.category})\n${r.reviewFlags.map((f) => `- ${f}`).join('\n')}\n\n`;
+  rep += `### ${r.bookOrder}. ${r.title} (${r.category}) – priority ${r.reviewScore}\n${r.reviewFlags.map((f) => `- ${f}`).join('\n')}\n\n`;
 writeFileSync(OUT_REPORT, rep);
+if (unknownCorrections.length) console.warn('corrections.json ids not found (ids come from the parsed title): ' + unknownCorrections.join(', '));
+console.log(`Wrote ${OUT_CSV} and ${OUT_REVIEW}`);
 console.log(`Parsed ${recipes.length} recipes in ${categories.length} categories; ${flagged.length} flagged.`);
