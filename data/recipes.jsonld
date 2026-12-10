@@ -7,13 +7,13 @@
   "recipeCategory": "Appetizers and Dips",
   "keywords": "appetizer, baked, beef, cheese, pork",
   "recipeIngredient": [
-   "1 lb. ground beef",
-   "1 lb. roll of hot sausage",
-   "1 lb. Velveeta",
-   "1/2 tsp. garlic powder",
-   "1 tsp. oregano",
-   "1/2 tsp. worchestire",
-   "1 pkg. Pepperidge farm rye bread"
+   "1 lb beef (ground)",
+   "1 lb sausage (spicy)",
+   "1 lb velveeta",
+   "1/2 tsp garlic powder",
+   "1 tsp oregano",
+   "1/2 tsp worcestershire",
+   "1 package rye bread (pepperidge farm brand)"
   ],
   "recipeInstructions": [
    {
@@ -55,12 +55,12 @@
   "recipeCategory": "Appetizers and Dips",
   "keywords": "appetizer, beef, contains-alcohol",
   "recipeIngredient": [
-   "3 lb. ground beef",
-   "1 lrg. onion, grated salt and pepper to taste",
-   "1 tsp. garlic powder",
+   "3 lb beef (ground)",
+   "1 onion (large), grated",
+   "1 tsp garlic powder",
    "1/4 cup water",
-   "14 oz bottle ketchup",
-   "12 oz can beer"
+   "14 oz ketchup",
+   "12 oz beer"
   ],
   "recipeInstructions": [
    {
@@ -98,9 +98,9 @@
   "recipeCategory": "Appetizers and Dips",
   "keywords": "appetizer, baked, cheese, freezable, pork",
   "recipeIngredient": [
-   "1 lb. hot Italian sausage (roll)-cooked, drained, cooled",
-   "3 cups Bisquick",
-   "10 oz shredded cheddar"
+   "1 lb sausage (hot italian), cooked, drained, cooled",
+   "3 cup bisquick",
+   "10 oz cheddar, shredded"
   ],
   "recipeInstructions": [
    {
@@ -113,14 +113,13 @@
    },
    {
     "@type": "HowToStep",
-    "text": "Can be frozen and reheated."
+    "text": "(storage: Can be frozen and reheated.)"
    }
   ],
   "tool": [],
   "x-bookOrder": 3,
   "x-allergens": [
-   "dairy",
-   "gluten"
+   "dairy"
   ]
  },
  {
@@ -131,11 +130,11 @@
   "recipeCategory": "Appetizers and Dips",
   "keywords": "appetizer, cheese, pork",
   "recipeIngredient": [
-   "8 oz grated cheddar",
-   "4 strips bacon-chopped and fried",
-   "1/4 c. chopped onion",
-   "1/2 c. ketchup",
-   "24 slices caraway rye"
+   "8 oz cheddar, grated",
+   "4 bacon, chopped, fried",
+   "1/4 cup onion, chopped",
+   "1/2 cup ketchup",
+   "24 slices rye bread (caraway brand)"
   ],
   "recipeInstructions": [
    {
@@ -162,12 +161,12 @@
   "recipeCategory": "Appetizers and Dips",
   "keywords": "appetizer, pork",
   "recipeIngredient": [
-   "1 lb. bacon",
-   "1 can whole water chestnuts",
-   "3 tbs. Worcestershire sauce",
+   "1 lb bacon",
+   "1 can water chestnut",
+   "3 tbsp worcestershire",
    "1/4 cup brown sugar",
    "1 cup ketchup",
-   "2 tbs. vinegar"
+   "2 tbsp vinegar"
   ],
   "recipeInstructions": [
    {
@@ -197,11 +196,11 @@
   "recipeCategory": "Appetizers and Dips",
   "keywords": "appetizer, baked, cheese",
   "recipeIngredient": [
-   "loaf rye bread, sliced (or store bought pizza dough)",
-   "2/3 c grated parmesan",
-   "1 c. helmans mayo",
-   "1 sm. grated onion worchestire sauce",
-   "1/2 tsp. parsley"
+   "1 package rye bread, sliced, or store bought pizza dough",
+   "2/3 cup parmesan, grated",
+   "1 cup mayonnaise (helmans brand)",
+   "1 onion (small), grated",
+   "1/2 tsp parsley"
   ],
   "recipeInstructions": [
    {
@@ -229,14 +228,14 @@
   "recipeCategory": "Appetizers and Dips",
   "keywords": "appetizer, baked, cheese, mushroom, nuts",
   "recipeIngredient": [
-   "1-2 lbs large mushrooms, stems removed",
-   "1 tbs. olive oil",
-   "1-2 cloves garlic, crushed.",
-   "1/2 cup fresh basil leaves",
-   "3 tbs. ricotta cheese",
-   "2 tbs. bread crumbs",
-   "2 tbs. grated Parmesan pinch ground red pepper",
-   "1 tbs. chopped pinenuts"
+   "1-2 lb mushroom (large), remove stems",
+   "1 tbsp olive oil",
+   "1-2 cloves garlic, crushed",
+   "1/2 cup basil",
+   "3 tbsp ricotta",
+   "2 tbsp bread crumbs",
+   "parmesan, grated, to taste",
+   "1 tbsp pine nuts, chopped"
   ],
   "recipeInstructions": [
    {
@@ -276,7 +275,8 @@
   "x-bookOrder": 7,
   "x-allergens": [
    "dairy",
-   "gluten"
+   "gluten",
+   "tree nuts"
   ]
  },
  {
@@ -287,14 +287,14 @@
   "recipeCategory": "Appetizers and Dips",
   "keywords": "appetizer, baked, cheese, mushroom",
   "recipeIngredient": [
-   "24 mushrooms, stems removed.",
+   "24 mushrooms, remove stems",
    "2 cloves garlic, finely chopped",
-   "1 cup soft bread crumbs",
-   "8 tbs. butter",
+   "1 cup bread crumbs",
+   "8 tbsp butter",
    "1/2 cup parmesan",
-   "1/2 tsp. salt",
-   "1/4 tsp. pepper",
-   "2 tbs. parsley"
+   "1/2 tsp salt",
+   "1/4 tsp pepper",
+   "2 tbsp parsley"
   ],
   "recipeInstructions": [
    {
@@ -337,11 +337,11 @@
   "recipeCategory": "Appetizers and Dips",
   "keywords": "appetizer, lemon, seafood",
   "recipeIngredient": [
-   "1 (12-16 oz) pkg. oyster crackers",
-   "1 pkg. hidden valley ranch I",
-   "1/4-1/2 tsp. lemon pepper",
-   "1/2-3/4 tsp. dill weed",
-   "1/4-1/2 tsp. garlic powder",
+   "12-16 oz (12-16 oz) oyster crackers",
+   "1 package ranch dressing (Hidden Valley brand)",
+   "1/4-1/2 tsp lemon pepper",
+   "1/2-3/4 tsp dill",
+   "1/4-1/2 tsp garlic powder",
    "3/4 cup salad oil"
   ],
   "recipeInstructions": [
@@ -417,12 +417,12 @@
   "recipeCategory": "Appetizers and Dips",
   "keywords": "appetizer, cheese, lemon, seafood",
   "recipeIngredient": [
-   "8 oz pkg. soft cream cheese",
-   "1 bottle seafood cocktail sauce",
-   "2 tbs. lemon juice",
-   "1 pkg. crabmeat, shredded",
-   "2 tbs. minced onion",
-   "parsley flakes"
+   "8 oz cream cheese",
+   "1 bottle cocktail sauce",
+   "2 tbsp lemon juice",
+   "1 package crab (shredded), shredded",
+   "2 tbsp onion, minced",
+   "parsley, to taste"
   ],
   "recipeInstructions": [
    {
@@ -449,7 +449,8 @@
   "tool": [],
   "x-bookOrder": 11,
   "x-allergens": [
-   "dairy"
+   "dairy",
+   "shellfish"
   ]
  },
  {
@@ -460,13 +461,13 @@
   "recipeCategory": "Appetizers and Dips",
   "keywords": "appetizer, cheese",
   "recipeIngredient": [
-   "1 cuo mavo",
+   "1 cup mayonnaise",
    "1 cup sour cream",
-   "1 tsp. seasoned salt",
-   "1/4 tsp. onion powder",
-   "2 tbs. salsa",
-   "1/8 tsp. around red pepper",
-   "1/2 cup shredded cheddar"
+   "1 tsp seasoned salt",
+   "1/4 tsp onion powder",
+   "2 tbsp salsa",
+   "1/8 tsp red pepper",
+   "1/2 cup cheddar, shredded"
   ],
   "recipeInstructions": [
    {
@@ -477,7 +478,8 @@
   "tool": [],
   "x-bookOrder": 12,
   "x-allergens": [
-   "dairy"
+   "dairy",
+   "eggs"
   ]
  },
  {
@@ -488,12 +490,12 @@
   "recipeCategory": "Appetizers and Dips",
   "keywords": "appetizer",
   "recipeIngredient": [
-   "1/2 pint mayo",
-   "1/2 pint sour cream",
-   "1 1/2 tsp. dill weed",
-   "1 1/2 tsp. green onion",
-   "1 1/2 tsp. parsley flakes",
-   "1/2 tsp. each:"
+   "1/2 pt mayonnaise",
+   "1/2 pt sour cream",
+   "1 1/2 tsp dill weed",
+   "1 1/2 tsp green onion",
+   "1 1/2 tsp parsley flakes",
+   "1/2 tsp each"
   ],
   "recipeInstructions": [
    {
@@ -520,16 +522,16 @@
   "recipeCategory": "Appetizers and Dips",
   "keywords": "appetizer, beans, beef, cheese, slow-cooker",
   "recipeIngredient": [
-   "1 lb. ground beef - browned and drained",
-   "1 lb. Velveeta cheese, cut up",
+   "1 lb beef, ground, browned, drained",
+   "1 lb velveeta, cut up",
    "1 can-no bean chili",
-   "1 can chopped green chilis",
-   "1 pkg. Knox Vegetable Soup Mix",
-   "1 pkg. chopped frozen spinach, thawed and drained",
+   "1 can green chiles, chopped",
+   "1.4 oz vegetable soup mix (Knorr brand)",
+   "1 package frozen spinach (chopped, thawed and drained, frozen), thaw, drain, chop",
    "1 cup sour cream",
-   "1 tbs. finely chopped onion",
-   "1 cup real mayo",
-   "1 can chopped waterchestnuts"
+   "1 tbsp onion, finely chopped",
+   "1 cup mayonnaise",
+   "1 can water chestnut, chopped"
   ],
   "recipeInstructions": [
    {
@@ -565,9 +567,9 @@
   "recipeCategory": "Appetizers and Dips",
   "keywords": "appetizer, baked, cheese",
   "recipeIngredient": [
-   "2 c. mayo",
+   "2 cup mayonnaise",
    "1 cup parmesan",
-   "8 oz cream cheese 1-16 oz can artichoke hearts (in water) drain and chop."
+   "8 oz cream cheese 1-16 oz can artichoke hearts (in water) drain and chop"
   ],
   "recipeInstructions": [
    {
@@ -598,11 +600,11 @@
   "recipeCategory": "Appetizers and Dips",
   "keywords": "appetizer, baked, cheese",
   "recipeIngredient": [
-   "1-13 oz can artichoke hearts, chopped fine",
-   "1-10 oz pkg. frozen spinach, thawed and squeezed dry",
-   "1 cup mayo",
-   "1 cup grated parmesan",
-   "2 1/2 cups shredded Monterey jack (leave « out to sprinkle on top)"
+   "1 can (13 oz) artichoke heart, chopped fine",
+   "1 package (10 oz) frozen spinach (thawed and squeezed dry, frozen), thaw, squeeze dry",
+   "1 cup mayonnaise",
+   "1 cup parmesan, grated",
+   "2 1/2 cup monterey jack, shredded, leave « out to sprinkle on top"
   ],
   "recipeInstructions": [
    {
@@ -625,12 +627,12 @@
   "recipeCategory": "Appetizers and Dips",
   "keywords": "appetizer, baked, cheese, seafood",
   "recipeIngredient": [
-   "1 pkg. Louis Kemp Crab Delights",
-   "1 pkg. (8 oz) softened cream cheese",
-   "1 cup mavo",
-   "1/3 cup chopped onion",
-   "1 large (13.7 oz) can artichoke hearts, drained and chopped",
-   "3/4 cup shredded parmesan"
+   "1 package imitation crab (Louis Kemp Crab Delight brand)",
+   "1 package (8 oz) cream cheese, softened",
+   "1 cup mayonnaise",
+   "1/3 cup onion, chopped",
+   "1 (13.7 oz) can artichoke heart (large), drained and chopped",
+   "3/4 cup parmesan, grated"
   ],
   "recipeInstructions": [
    {
@@ -651,6 +653,7 @@
   "x-bookOrder": 17,
   "x-allergens": [
    "dairy",
+   "eggs",
    "shellfish"
   ]
  },
@@ -663,22 +666,22 @@
   "keywords": "appetizer, beef, cheese, chicken, pork",
   "recipeIngredient": [
    "8 oz cream cheese",
-   "2 tbs. milk",
-   "1 pkg. dried beef--finely chopped mix together",
-   "1/4 c. chopped green pepper",
-   "2 Tbs. drv onion",
-   "1/2 tsp. aarlic salt",
-   "Liver Pate 1 cup",
-   "1 pkg. (8 oz) frozen chicken livers, thawed",
+   "2 tbsp milk",
+   "1 package dried beef--finely chopped mix together",
+   "1/4 cup green pepper, chopped",
+   "2 tbsp drv onion",
+   "1/2 tsp aarlic salt",
+   "1 cup liver pate",
+   "8 oz (8 oz) chicken liver (frozen), thawed",
    "1/4 cup (1/2 stick) margarine or butter, soft",
    "1/2 cup chicken broth",
-   "1 small onion, chopped fine",
+   "1 onion (small), finely chopped",
    "1 clove garlic, finely chopped",
-   "1 tsp. fresh chopped thyme (1/4 tsp. dry)",
-   "3 strips bacon, crisply cooked & crumbled",
-   "1/4 tsp. dry mustard",
-   "1/8 tsp. salt",
-   "Dash of pepper"
+   "1 tsp fresh chopped thyme, 1/4 tsp. dry",
+   "3 bacon, crisply cooked, crumbled",
+   "1/4 tsp dry mustard",
+   "1/8 tsp salt",
+   "dash black pepper"
   ],
   "recipeInstructions": [
    {
@@ -780,14 +783,14 @@
   "recipeCategory": "Appetizers and Dips",
   "keywords": "appetizer, cheese, lemon",
   "recipeIngredient": [
-   "3 lrg. avocados",
-   "1 tbs. lemon juice",
-   "1 sm. onion, chopped",
+   "3 avocadoes (large)",
+   "1 tbsp lemon juice",
+   "1 onion (small), chopped",
    "1/4 taco sauce",
-   "1 tsp. season salt",
-   "1/2 pkg. taco seasoning black olives, sliced",
-   "1 pint sour cream",
-   "4 oz Monterey jack",
+   "1 tsp seasoned salt",
+   "1/2 package taco seasoning, sliced",
+   "1 pt sour cream",
+   "4 oz monterey jack",
    "4 oz cheddar green onion, chopped"
   ],
   "recipeInstructions": [
@@ -818,13 +821,13 @@
   "recipeCategory": "Appetizers and Dips",
   "keywords": "appetizer, beans, lemon",
   "recipeIngredient": [
-   "2-14 oz cans cannelli beans, drained",
+   "2 cans (14 oz) cannelli beans, drained",
    "1-2 cloves garlic, crushed",
-   "3 tbs. olive oil",
-   "6 tbs freshly squeezed lemon juice",
-   "1-14 oz can chick peas, drained",
-   "2 oz crumbled feta",
-   "2 tbs. finely chopped parsley freshly ground pepper"
+   "3 tbsp olive oil",
+   "6 tbsp lemon juice",
+   "1 can (14 oz) chick peas, drained",
+   "2 oz feta, crumbled",
+   "2 tbsp parsley, finely chopped"
   ],
   "recipeInstructions": [
    {
@@ -876,9 +879,9 @@
   "recipeCategory": "Appetizers and Dips",
   "keywords": "appetizer, beans, lemon",
   "recipeIngredient": [
-   "2_3 ths water",
-   "3-4 tbs. lemon juice",
-   "1 med. garlic clove",
+   "2 3 ths waters",
+   "3-4 tbsp lemon juice",
+   "1 clove garlic (medium)",
    "1/4 cup tahini",
    "17 oz can garbanzo beans, drained"
   ],
@@ -907,12 +910,12 @@
   "recipeCategory": "Appetizers and Dips",
   "keywords": "appetizer",
   "recipeIngredient": [
-   "1 (14 oz) can black eyed peas, drained",
-   "1 (15 1/2 oz) white hominy, drained",
-   "2 med. tomatoes, seeded and chopped",
-   "4 green onions, thinly sliced",
-   "2 cloves minced garlic",
-   "1/2 cup chopped onion",
+   "1 can (14 oz) black eyed peas, drained",
+   "15 1/2 oz (15 1/2 oz) white hominy, drained",
+   "2 tomatoes (medium), seeded, chopped",
+   "4 green onions, thinly slice",
+   "2 cloves garlic, minced",
+   "1/2 cup onion, chopped",
    "1/4 cup parsley",
    "1 cup salsa"
   ],
@@ -937,14 +940,14 @@
   "recipeCategory": "Appetizers and Dips",
   "keywords": "appetizer",
   "recipeIngredient": [
-   "3 large tomatoes, seeded and chopped",
-   "1 Tbs. finely chopped jalapeno",
-   "1 sm. green pepper, chopped",
-   "2 tbs. lime juice mixed w/ 1-2 tbs. sugar",
+   "3 tomatoes (large), seeded, chopped",
+   "1 tbsp jalapeno, finely chopped",
+   "1 green pepper (small), chopped",
+   "2 tbsp lime juice, mixed with 1-2 tbs sugar",
    "3 cloves garlic, finely chopped",
-   "1/2 tsp. salt",
-   "1/2 cup sliced green onions",
-   "2 tbs. chopped fresh cilantro"
+   "1/2 tsp salt",
+   "1/2 cup green onion, sliced",
+   "2 tbsp fresh cilantro, chopped"
   ],
   "recipeInstructions": [],
   "tool": [],
@@ -958,16 +961,16 @@
   "recipeCategory": "Appetizers and Dips",
   "keywords": "appetizer, lemon",
   "recipeIngredient": [
-   "3 med. pears, chopped small",
-   "2 tbs. finely chopped peeled, fresh ginger",
-   "3 med. golden delicious, chopped small",
-   "2 tbs. lemon juice",
-   "1 cup white vinegar",
-   "1 tsp. salt",
-   "1 c. sugar",
-   "1/4 tsp. ground red pepper",
-   "_1/2 brown sugar",
-   "1 cup fresh cranberries."
+   "3 pears (medium), chopped",
+   "2 tbsp ginger, finely chopped, peeled, fresh",
+   "3 apples (golden delicious), chopped",
+   "2 tbsp lemon juice",
+   "1 cup vinegar (white)",
+   "1 tsp salt",
+   "1 cup sugar",
+   "1/4 tsp red pepper, ground",
+   "1/2 brown sugar",
+   "1 cup fresh cranberries"
   ],
   "recipeInstructions": [
    {
@@ -990,7 +993,7 @@
   "recipeCategory": "Appetizers and Dips",
   "keywords": "appetizer, seafood",
   "recipeIngredient": [
-   "horseradish (not creamy)"
+   "horseradish (not creamy), not creamy"
   ],
   "recipeInstructions": [],
   "tool": [],
@@ -1004,14 +1007,17 @@
   "recipeCategory": "Appetizers and Dips",
   "keywords": "appetizer",
   "recipeIngredient": [
-   "2 tbs. vinegar",
-   "3 tbs. worchestire sauce",
-   "1/4 c. brown sugar",
+   "2 tbsp vinegar",
+   "3 tbsp worcestershire",
+   "1/4 cup brown sugar",
    "1 cup ketchup"
   ],
   "recipeInstructions": [],
   "tool": [],
-  "x-bookOrder": 27
+  "x-bookOrder": 27,
+  "x-allergens": [
+   "gluten"
+  ]
  },
  {
   "@context": "https://schema.org",
@@ -1021,14 +1027,14 @@
   "recipeCategory": "Bread",
   "keywords": "baked, bread, eggs, freezable, potato",
   "recipeIngredient": [
-   "1 pkg. reg. or quick-acting active dry yeast",
-   "1 1/2 cups warm water (105° -115°)",
-   "1 cup unseasoned lukewarm mashed potatoes",
-   "2/3 cups sugar",
-   "2/3 cups shortening",
-   "1 1/2 tsp. salt",
+   "1 package yeast (regular or quick active dry)",
+   "1 1/2 cup water, warm (105° -115°)",
+   "1 cup mashed potatoes, unseasoned, lukewarm",
+   "2/3 cup sugar",
+   "2/3 cup shortening",
+   "1 1/2 tsp salt",
    "2 eggs",
-   "6-7 cups all purpose flour"
+   "6-7 cup all-purpose flour"
   ],
   "recipeInstructions": [
    {
@@ -1224,14 +1230,14 @@
   "recipeCategory": "Bread",
   "keywords": "baked, bread, eggs",
   "recipeIngredient": [
-   "4 1/2 cups unsifted flour",
-   "1/2 c sugar",
-   "1 1/2 tsp. salt",
-   "2 pkg. yeast",
+   "4 1/2 cup flour (unsifted)",
+   "1/2 cup sugar",
+   "1 1/2 tsp salt",
+   "2 packages yeast",
    "1/4 cup water",
    "1/4 cup margarine",
-   "1 egg white and 1 tsp. milk, stiffly beaten.",
-   "1 1/4 c. milk"
+   "1 egg white and 1 tsp. milk, stiffly beaten",
+   "1 1/4 cup milk"
   ],
   "recipeInstructions": [
    {
@@ -1313,10 +1319,10 @@
   "keywords": "baked, bread, contains-alcohol",
   "recipeYield": "Makes one 9x5 inch loaf",
   "recipeIngredient": [
-   "3 cups self-rising flour",
-   "3 heaping tbs. sugar",
-   "1(12o2) can beer",
-   "2 tbs. milk"
+   "3 cup flour (self-rising)",
+   "2 tbsp sugar",
+   "1 can (12o2) beer",
+   "2 tbsp milk"
   ],
   "recipeInstructions": [
    {
@@ -1360,27 +1366,27 @@
   "recipeCategory": "Bread",
   "keywords": "bread, cheese, eggs, lemon, mushroom",
   "recipeIngredient": [
-   "2 lbs. sliced mushrooms",
-   "1 small chopped onion",
-   "3 tbs. oil",
+   "2 lb mushroom, sliced",
+   "1 chopped onion (small)",
+   "3 tbsp oil",
    "8 oz cream cheese",
    "1 cup fine dry bread crumbs",
-   "1/2 cup plain yogurt",
+   "1/2 cup yogurt (plain)",
    "1/3 cup parsley, chopped",
    "2 cloves garlic, finely chopped",
-   "2 tbs. lemon juice",
-   "1/2 tsp. caraway seeds",
-   "1/2 tsp. pepper",
+   "2 tbsp lemon juice",
+   "1/2 tsp caraway seed",
+   "1/2 tsp black pepper",
    "1/2 cup sour cream",
-   "10 cups unsifted all-purpose flour--set aside one cup",
-   "1/3 cup non-fat dry milk",
-   "2 1/2 cups water",
-   "1 tbs. sugar",
+   "10 cup flour (unsifted, all-purpose)",
+   "1/3 cup dry milk (non-fat, non-fat, dry)",
+   "2 1/2 cup water",
+   "1 tbsp sugar",
    "1/4 cup oil",
-   "1 tbs. salt",
+   "1 tbsp salt",
    "2 eggs, slightly beaten",
-   "2 envelopes fast rising dry yeast",
-   "1 tbs. butter, melted"
+   "2 packages fast rising dry yeast",
+   "1 tbsp butter, melted"
   ],
   "recipeInstructions": [
    {
@@ -1497,13 +1503,13 @@
   "recipeCategory": "Salads, Dressings & Condiments",
   "keywords": "mushroom",
   "recipeIngredient": [
-   "3 cups fresh corn",
-   "4 portobello mushrooms-stemmed",
-   "7 tbs. olive oil pinch of sugar",
-   "salt and pepper",
-   "salt and pepper",
-   "4 cups baby spinach leaves",
-   "3 tbs. sherry vinegar"
+   "3 cup fresh corn",
+   "4 portobello mushrooms, stemmed",
+   "7 tbsp olive oil",
+   "salt, to taste",
+   "black pepper, to taste",
+   "4 cup baby spinach leave",
+   "3 tbsp vinegar (sherry)"
   ],
   "recipeInstructions": [
    {
@@ -1562,15 +1568,15 @@
   "recipeCategory": "Salads, Dressings & Condiments",
   "keywords": "cheese, contains-alcohol",
   "recipeIngredient": [
-   "2 med. tomatoes, cut into 1/4 slices",
-   "1/8 tsp. salt",
+   "2 tomatoes (medium), cut into 1/4 slices",
+   "1/8 tsp salt",
    "1 cucumber, sliced",
    "1/4 cup+1 tbs olive oil",
    "3 drops red pepper sauce",
-   "2 large garlic cloves, finely chopped",
-   "2 tbs. chopped fresh basil",
+   "2 cloves garlic (large), finely chopped",
+   "2 tbsp fresh basil, chopped",
    "8 oz fresh mozzarella, slices",
-   "3 tbs. red-wine vinegar"
+   "3 tbsp vinegar (red wine vinegar)"
   ],
   "recipeInstructions": [
    {
@@ -1592,20 +1598,20 @@
   "recipeCategory": "Salads, Dressings & Condiments",
   "keywords": "cheese, lemon, pork",
   "recipeIngredient": [
-   "Dressing-make ahead and chill:",
-   "1 cup real mayo",
-   "1 clove minced garlic",
-   "1 tbs. lemon juice",
-   "1 tbs. Parmesan cheese salt, pepper",
-   "1 lrg. head broccoli-chopped",
-   "2 slices American cheese- diced",
-   "1 sm. head cauliflower-chopped",
+   "dressing-make ahead and chill",
+   "1 cup mayonnaise",
+   "1 clove garlic, minced",
+   "1 tbsp lemon juice",
+   "1 tbsp parmesan, pepper",
+   "1 head broccoli (large), chopped",
+   "2 slices american cheese, diced",
+   "1 head cauliflower (small), chopped",
    "1/2 cup raisins",
-   "1 med. size red onion-diced",
-   "10-12 slices bacon-fried and crumbled",
+   "1 onion (red onion), diced",
+   "10-12 slices bacon-fried and, crumbled",
    "2-2",
-   "1/2 tbs. white vinegar",
-   "1/2 c. sugar"
+   "1/2 tbsp vinegar (white)",
+   "1/2 cup sugar"
   ],
   "recipeInstructions": [
    {
@@ -1653,16 +1659,16 @@
   "recipeCategory": "Salads, Dressings & Condiments",
   "recipeIngredient": [
    "1/4 cup vinegar",
-   "1 tsp. dry basil",
-   "2 Tbs. Water",
-   "1/2 tsp. pepper",
-   "213 c. oil",
-   "1 tsp. garlic salt",
-   "1 tbs. sugar",
-   "1 tsp. onion flakes",
-   "1 tsp. salt",
-   "1 tsp. celery seed",
-   "1 tbs. parsley"
+   "1 tsp dry basil",
+   "2 tbsp water",
+   "1/2 tsp black pepper",
+   "2 1/3 cup oil",
+   "1 tsp garlic salt",
+   "1 tbsp sugar",
+   "1 tsp onion flakes",
+   "1 tsp salt",
+   "1 tsp celery seed",
+   "1 tbsp parsley"
   ],
   "recipeInstructions": [],
   "tool": [],
@@ -1676,17 +1682,17 @@
   "recipeCategory": "Salads, Dressings & Condiments",
   "keywords": "cheese, lemon",
   "recipeIngredient": [
-   "1 clove garlic, cut in 1/2",
+   "1 clove garlic, cut in half",
    "8 anchovy fillets, cut up",
    "1/3 cup olive oil",
-   "3 tbs. lemon juice",
-   "1 tsp. Worcestershire",
-   "1/4 tsp. salt",
-   "1/4 tsp. ground mustard (dry)",
-   "freshly ground pepper",
-   "1 large or 2 small bunches romaine",
-   "1 cup garlic flavored croutons",
-   "1/3 grated Parmesan"
+   "3 tbsp lemon juice",
+   "1 tsp worcestershire",
+   "1/4 tsp salt",
+   "1/4 tsp mustard (dry), ground",
+   "black pepper, to taste",
+   "1 romaine (large)",
+   "1 cup crouton (garlic flavor, garlic)",
+   "1/3 parmesan, grated"
   ],
   "recipeInstructions": [
    {
@@ -1734,9 +1740,9 @@
   "name": "Spinach Salad Dressing",
   "recipeCategory": "Salads, Dressings & Condiments",
   "recipeIngredient": [
-   "1 c. mayo",
-   "1/2 c. sugar",
-   "1/3 c. cider"
+   "1 cup mayonnaise",
+   "1/2 cup sugar",
+   "1/3 cup cider"
   ],
   "recipeInstructions": [],
   "tool": [],
@@ -1753,10 +1759,10 @@
   "recipeCategory": "Salads, Dressings & Condiments",
   "keywords": "apple, nuts",
   "recipeIngredient": [
-   "1 pkg. cranberries, ground",
-   "2 ground apples",
-   "1 bag marshmallows, ground up",
-   "1 cup whipped cream",
+   "1 package cranberries, ground",
+   "2 apples, ground",
+   "1 bag marshmallow, ground",
+   "1 cup whipping cream",
    "1 cup sugar"
   ],
   "recipeInstructions": [
@@ -1854,15 +1860,15 @@
   "recipeCategory": "Salads, Dressings & Condiments",
   "keywords": "baked, nuts, pasta",
   "recipeIngredient": [
-   "1 small head Nappa cabbage",
-   "1 small head leaf lettuce",
-   "6 small green onions and tops",
-   "1 pkg. \"Raman noodles\"",
+   "1 head nappa cabbage (small)",
+   "1 head leaf lettuce (small)",
+   "6 green onions (small)",
+   "1 package \"raman noodles\"",
    "1/2 stick margarine",
    "1 cup oil",
-   "2 tbs. soy sauce",
+   "2 tbsp soy sauce",
    "1 cup sugar",
-   "1/4 tsp. pepper",
+   "1/4 tsp black pepper",
    "1/2 cup vinegar"
   ],
   "recipeInstructions": [
@@ -1959,16 +1965,16 @@
   "recipeCategory": "Salads, Dressings & Condiments",
   "keywords": "nuts",
   "recipeIngredient": [
-   "2 tbs. brown sugar",
-   "2 tbs. vinegar",
+   "2 tbsp brown sugar",
+   "2 tbsp vinegar",
    "1/4 oil",
-   "1 tbs. parsley",
-   "2 tbs. sugar",
-   "1 tsp. salt",
-   "2 tbs. onion",
+   "1 tbsp parsley",
+   "2 tbsp sugar",
+   "1 tsp salt",
+   "2 tbsp onion",
    "1/2 head lettuce",
    "1/2 head romaine",
-   "1 cup mandarin oranges",
+   "1 cup mandarin orange",
    "1/4 cup almonds"
   ],
   "recipeInstructions": [
@@ -2013,12 +2019,12 @@
   "keywords": "lemon",
   "recipeIngredient": [
    "1/4 cup soy sauce",
-   "1 tbs. honey",
+   "1 tbsp honey",
    "1/4 cup ketchup",
-   "1 tbs. roasted sesame",
-   "2 tbs lemon juice",
-   "1/2 tsp. garlic salt",
-   "1/4 cup safflower or sesame oil"
+   "1 tbsp sesame seeds, roasted",
+   "2 tbsp lemon juice",
+   "1/2 tsp garlic salt",
+   "1/4 cup safflower oil || sesame oil"
   ],
   "recipeInstructions": [],
   "tool": [],
@@ -2037,13 +2043,13 @@
   "recipeCategory": "Salads, Dressings & Condiments",
   "keywords": "apple, contains-alcohol, rice",
   "recipeIngredient": [
-   "1/3 cup rice wine vinegar",
-   "2 tbs. dry sherry or apple juice",
-   "1/4 c. vegetable oil",
-   "1 tsp. ground ginger",
-   "3 tbs. soy sauce",
+   "1/3 cup rice wine vinegar (rice wine vinegar)",
+   "2 tbsp dry sherry or apple juice",
+   "1/4 cup vegetable oil",
+   "1 tsp ginger, ground",
+   "3 tbsp soy sauce",
    "2 drops dark sesame oil",
-   "1 tbs. sesame seeds"
+   "1 tbsp sesame seeds"
   ],
   "recipeInstructions": [],
   "tool": [],
@@ -2062,12 +2068,12 @@
   "recipeCategory": "Salads, Dressings & Condiments",
   "keywords": "contains-alcohol",
   "recipeIngredient": [
-   "1/4 c. red wine vinegar",
-   "3/4 c. oil",
-   "1 tsp. Dijon mustard",
-   "salt/pepper",
-   "1 clove garlic. minced",
-   "pinch of sugar"
+   "1/4 cup vinegar (red wine vinegar)",
+   "3/4 cup oil",
+   "1 tsp dijon mustard",
+   "salt, to taste",
+   "1 clove garlic, minced",
+   "pinch sugar"
   ],
   "recipeInstructions": [
    {
@@ -2131,17 +2137,17 @@
   "recipeCategory": "Soups",
   "keywords": "cheese, lamb, soup, turkey",
   "recipeIngredient": [
-   "1 lb. ground turkey or lamb",
-   "1 tsp. olive oil",
-   "1 large onion (1 cup), chopped",
-   "1 tsp. garlic powder",
-   "1 tsp. dried oregano",
-   "1/2 tsp. dried thyme",
+   "1 lb turkey (ground) || ground lamb (ground)",
+   "1 tsp olive oil",
+   "1 onion (large), chopped",
+   "1 tsp garlic powder",
+   "1 tsp dried oregano",
+   "1/2 tsp dried thyme",
    "2 bay leaves",
-   "1/4 tsp. ground fresh black pepper",
-   "1 can (14 oz) Italian style stewed tomatoes",
-   "1 can (14 1/2 oz) diced tomatoes",
-   "1 can (14 oz) artichoke hearts",
+   "1/4 tsp black pepper, ground",
+   "1 can (14 oz) canned tomato (stewed, italian-style, stewed italian-style)",
+   "14 1/2 oz (14 1/2 oz) tomato (canned diced tomato, diced), diced",
+   "1 can (14 oz) artichoke heart",
    "1 can (19 oz) chick peas, rinsed and drained",
    "1 can (2 1/4 oz) can sliced black olives, drained crumbled feta cheese"
   ],
@@ -2194,14 +2200,14 @@
   "recipeCategory": "Soups",
   "keywords": "chicken, eggs, pasta, potato, soup",
   "recipeIngredient": [
-   "2 lrg carrots, sliced",
-   "1 can (29.5 oz) diced tomatoes w/luice",
+   "2 carrots (large), sliced",
+   "29 1/2 oz (29.5 oz) tomatoes (canned, diced, with juice), diced",
    "2 celery ribs, diced",
    "49 oz can chicken broth",
-   "5-6 potatoes, peeled and diced (6 cups) salt and pepper",
+   "6 cup potato, peeled, diced",
    "4 leeks, white bulb only, thinly sliced",
-   "4-6 oz dry egg noodles thin to med. width",
-   "1 can (150z) tomato sauce"
+   "4-6 oz dry egg noodles thin to medium width",
+   "15 oz (150z) tomato sauce"
   ],
   "recipeInstructions": [
    {
@@ -2245,21 +2251,21 @@
   "recipeCategory": "Soups",
   "keywords": "beans, beef, rice, soup",
   "recipeIngredient": [
-   "1/2 cup each navy, white lima, dried chick peas, kidney and black beans.",
-   "3 1/2 cups water or beef stock salt",
+   "1/2 cup each navy, white lima, dried chick peas, kidney and black beans",
+   "3 1/2 cup water || stock (beef)",
    "1 celery stalk, diced",
-   "1 large onion, chopped",
-   "1 1/2 tsp. ground cumin",
-   "2 tbs. dry sherry",
-   "1 tsp. ground coriander seeds",
-   "3 garlic cloves, minced",
-   "1 tsp. grated orange peel",
-   "1 large green bell pepper, seeded and diced",
-   "1/4 tsp. fresh ground pepper",
-   "1 large carrot, diced",
-   "1/4 tsp. red pepper flakes",
+   "1 onion (large), chopped",
+   "1 1/2 tsp cumin, ground",
+   "2 tbsp dry sherry",
+   "1 tsp coriander seeds, ground",
+   "3 cloves prep: minced, minced",
+   "1 tsp orange peel, grated",
+   "1 bell pepper (green), seeded, diced",
+   "1/4 tsp fresh ground pepper",
+   "1 carrot (large), diced",
+   "1/4 tsp red pepper flakes",
    "sour cream",
-   "freshly cooked rice chopped fresh cilantro"
+   "rice, cooked"
   ],
   "recipeInstructions": [
    {
@@ -2358,17 +2364,17 @@
   "recipeCategory": "Soups",
   "keywords": "cheese, chicken, potato, soup",
   "recipeIngredient": [
-   "7 cups water",
-   "2 cups milk",
-   "1-16 oz pkg. frozen mixed vegetables",
-   "1 lb. Velveeta, cubed",
-   "1-10 oz pkg. broccoli pieces",
+   "7 cup water",
+   "2 cup milk",
+   "16 oz (16 oz) mixed vegetables (frozen)",
+   "1 lb velveeta, cubed",
+   "1 package (10 oz) broccoli piece",
    "2 cans cream of chicken soup",
-   "1-21 lb. bag frozen hash brown potatoes (cubed)",
-   "1/2 tsp. pepper",
+   "21 oz (21 lb) hashbrown potatoes (frozen), cubed",
+   "1/2 tsp black pepper",
    "6 chicken bouillon cubes",
-   "4 chicken breast, cooked and cubed",
-   "1 cup chopped onion"
+   "4 chicken breasts, cooked and cubed",
+   "1 cup onion, chopped"
   ],
   "recipeInstructions": [
    {
@@ -2418,16 +2424,16 @@
   "recipeCategory": "Soups",
   "keywords": "chicken, contains-alcohol, seafood, soup",
   "recipeIngredient": [
-   "1/2 cup unsalted butter (1 stick)",
+   "1/2 cup butter (unsalted), 1 stick",
    "1 cup dry white wine",
-   "1 cup chopped onion",
+   "1 cup onion, chopped",
    "3 bay leaves",
    "1/2 cup all-purpose flour",
    "1 cup whipping cream",
-   "5 1/2 cups chicken stock",
-   "1 lb. small uncooked shrimp, peeled and",
+   "5 1/2 cup chicken stock",
+   "1 lb shrimp (small), uncooked, peeled",
    "deveined",
-   "5 cups peeled and diced butternut squash"
+   "5 cup and diced butternut squash, peeled"
   ],
   "recipeInstructions": [
    {
@@ -2501,20 +2507,20 @@
   "keywords": "chicken, freezable, pork, potato, seafood, soup",
   "recipeIngredient": [
    "6 slices bacon",
-   "1 large onion, chopped",
-   "1 small areen pepper, chopped",
+   "1 onion (large), chopped",
+   "1 green pepper (small), chopped",
    "1 carrot, peeled and thinly sliced",
-   "1 tbs. fresh chopped parsley",
-   "1/2 tsp. salt",
+   "1 tbsp fresh chopped parsley",
+   "1/2 tsp salt",
    "1 bay leaf",
    "2 drops hot pepper sauce",
-   "1 tbs. fresh thyme (1 tsp. dry)",
-   "1 1/2 cups chicken broth",
-   "1-28o2 can tomatoes, undrained, chopped",
-   "2 medium potatoes, peeled & diced (2 « cups)",
+   "1 tbsp fresh thyme, 1 tsp. dry",
+   "1 1/2 cup chicken broth",
+   "28 oz (28 oz) canned tomato (undrained, chopped), undrained, chopped",
+   "2 cup potato (medium), peeled, diced",
    "1-7",
    "1/2 oz bottle clam juice",
-   "1 lb. bay scallops, rinsed, drained and patted dry salt, pepper"
+   "1 lb bay scallop, rinsed, drained and patted dry salt, pepper"
   ],
   "recipeInstructions": [
    {
@@ -2585,13 +2591,13 @@
   "recipeCategory": "Soups",
   "keywords": "mushroom, soup",
   "recipeIngredient": [
-   "1 lrg onion, chopped - sautéed in 1 stick margarine add:4 large cans clam chowder",
-   "2 sm. cans cream of mushroom soup",
-   "4 cans chopped clams, drained.",
-   "salt and pepper",
-   "salt and pepper",
-   "1 can whole baby clams with juice",
-   "Tabasco"
+   "1 onion (large), chopped",
+   "2 cans cream of mushroom soups (small)",
+   "4 cans clam, chopped, drained",
+   "salt, to taste",
+   "black pepper, to taste",
+   "1 can baby clams (with juice)",
+   "tabasco"
   ],
   "recipeInstructions": [],
   "tool": [],
@@ -2609,20 +2615,20 @@
   "recipeCategory": "Soups",
   "keywords": "beans, cheese, chicken, soup",
   "recipeIngredient": [
-   "1 lb. dried great northern white beans",
-   "2 lbs chicken pieces",
-   "1 tbs. olive oil",
-   "2 medium onions, chopped",
+   "1 lb dried great northern white beans",
+   "2 lb chicken piece",
+   "1 tbsp olive oil",
+   "2 onions (medium), chopped",
    "4 cloves garlic, minced",
-   "2-4 oz cans chopped mild green chiles",
-   "2 tsp. ground cumin",
-   "1 1/2 tsp. oregano",
-   "1/4 tsp. ground cloves",
-   "1/4 tsp. red pepper",
-   "6 cups chicken broth",
-   "3 cups shredded Monterey jack, divided salt and pepper",
-   "Fresh chopped cilantro",
-   "Salsa, sour cream (optional)"
+   "8 oz (4 oz) green chile, chopped",
+   "2 tsp cumin, ground",
+   "1 1/2 tsp oregano",
+   "1/4 tsp cloves, ground",
+   "1/4 tsp red pepper",
+   "6 cup chicken broth",
+   "3 cup monterey jack, shredded, divided salt and pepper",
+   "fresh chopped cilantro",
+   "salsa, sour cream, optional"
   ],
   "recipeInstructions": [
    {
@@ -2714,24 +2720,24 @@
   "recipeCategory": "Soups",
   "keywords": "cheese, chicken, rice, soup",
   "recipeIngredient": [
-   "3 lbs chicken pieces",
-   "1/4 tsp. ground red pepper",
-   "4 quarts water",
-   "1/4 tsp. black pepper",
-   "1 tsp. celery seeds",
-   "1 tsp. whole black peppercorn",
-   "1 garlic clove, minced",
-   "1-10 oz pkg. frozen com",
-   "2 garlic cloves, peeled",
-   "4 green onions, coarsely chopped",
-   "1-160z can whole peeled tomatoes, undrained",
-   "1 cup cooked rice",
-   "1 onion, cut into 1 inch pieces",
-   "2 tbs. minced fresh parsley",
-   "1 green bell pepper, cut into 1 inch squares tortilla chips, slightly crushed",
+   "3 lb chicken piece",
+   "1/4 tsp red pepper, ground",
+   "4 qt water",
+   "1/4 tsp black pepper",
+   "1 tsp celery seed",
+   "1 tsp black pepper (whole)",
+   "1 clove garlic, minced",
+   "10 oz (10 oz) corn (frozen)",
+   "2 cloves garlic, peeled",
+   "4 green onions (coarsely chopped), coarsley chopped",
+   "16 oz tomato (canned, whole, peeled, undrained, canned, whole, peeled, undrained), undrained",
+   "1 cup rice, cooked",
+   "1 onion, cut into 1\" pieces",
+   "2 tbsp fresh parsley, minced",
+   "1 bell pepper (green), cut into 1\" squares",
    "3 sprigs fresh cilantro",
-   "Grated cheddar (optional)",
-   "1/2 tsp. ground cumin"
+   "cheddar, grated, optional",
+   "1/2 tsp cumin, ground"
   ],
   "recipeInstructions": [
    {
@@ -2814,11 +2820,11 @@
   "recipeCategory": "Soups",
   "keywords": "beans, beef, slow-cooker, soup",
   "recipeIngredient": [
-   "1 lb. ground beef-brown with onion and taco seasoning mix",
+   "1 lb beef, ground",
    "1 can corn, undrained",
-   "1 can rotelle (tomatoes w/chiles)",
-   "1 pkg. Hidden Valley Ranch Dressing.",
-   "1 can diced tomatoes",
+   "1 can rotelle, tomatoes w/chiles",
+   "1 package ranch dressing (Hidden Valley brand)",
+   "1 can tomato, diced",
    "1 can chili w/kidney beans",
    "1 can tomato sauce"
   ],
@@ -2848,11 +2854,11 @@
   "recipeCategory": "Soups",
   "keywords": "beans, beef, soup",
   "recipeIngredient": [
-   "3 lbs ground beef sautéed with 3 onions and a little salt, drain fat.",
-   "1/2 tsp. pepper",
-   "1 1/2 tsp. cumin",
-   "2 1/2 tsp. salt",
-   "1 small green pepper, chopped"
+   "3 lb beef, ground, drain fat",
+   "1/2 tsp black pepper",
+   "1 1/2 tsp cumin",
+   "2 1/2 tsp salt",
+   "1 green pepper (small), chopped"
   ],
   "recipeInstructions": [
    {
@@ -2887,17 +2893,17 @@
    "name": "Beckah's"
   },
   "recipeIngredient": [
-   "1 tbs. marg/butter",
-   "3/4 lb. new potatoes, cut into chunks (2 1/2 cups)",
-   "1 med. green pepper, coarsely chopped",
-   "1 tbs. chopped fresh thyme (1 tsp. dry)",
-   "3/4 cup sliced green onions (7 medium)",
-   "1/2 tsp. salt",
-   "3 cups water or vegetable stock",
-   "1 cup half&half",
-   "2 can cream corn",
-   "1/8 tsp. pepper",
-   "hot sauce to taste"
+   "1 tbsp margarine || butter",
+   "3/4 lb potato, cut into chunks",
+   "1 green pepper (medium), coarsley chopped",
+   "1 tbsp fresh thyme, chopped, 1 tsp. dry",
+   "3/4 cup green onion, sliced",
+   "1/2 tsp salt",
+   "3 cup water || stock (vegetable)",
+   "1 cup half-and-half",
+   "2 cans cream corn",
+   "1/8 tsp black pepper",
+   "hot sauce, to taste"
   ],
   "recipeInstructions": [
    {
@@ -2944,23 +2950,23 @@
   "keywords": "beans, potato, soup",
   "recipeIngredient": [
    "32 oz can tomato juice",
-   "14 « oz can stewed tomatoes",
-   "2 cups water",
-   "1 cup lentils, rinsed and drained",
-   "1 cup green bell pepper, diced",
-   "1 cup red bell pepper, diced",
-   "2 medium potatoes, peeled and chopped",
-   "1-10 oz pkg. frozen chopped spinach, thawed",
-   "1-15 oz can garbanzo beans, drained",
+   "1 can (14.5 oz) tomato (canned, stewed, canned, stewed)",
+   "2 cup water",
+   "1 cup lentils, rinsed, drained",
+   "1 cup bell pepper (green), diced",
+   "1 cup bell pepper (red), diced",
+   "2 potatoes (medium, peeled and chopped), peeled, chopped",
+   "10 oz (10 oz) spinach (frozen, chopped), thawed",
+   "1 can (15 oz) garbanzo beans, drain",
    "2 carrots, peeled and julienned",
-   "1-15 oz can kidney beans, drained",
-   "2 tbs. dried parsley",
-   "1 large onion, chopped",
-   "2 tos. dried basil",
+   "15 oz (15 oz) kidney beans, drained",
+   "2 tbsp dried parsley",
+   "1 onion (large), chopped",
+   "2 tbsp basil (dried)",
    "2 cloves garlic, crushed",
-   "2 tbs. ground cumin",
-   "sour cream for garnish",
-   "Tortilla chips for garnish"
+   "2 tbsp cumin, ground",
+   "sour cream, for garnish",
+   "tortilla chips, for garnish"
   ],
   "recipeInstructions": [
    {
@@ -2992,15 +2998,15 @@
   "keywords": "baked, cheese, chicken, eggs, main-dish",
   "recipeIngredient": [
    "1/4 cup water",
-   "2 tbs. butter",
+   "2 tbsp butter",
    "1 egg",
-   "2 c. chopped chicken",
-   "1/4 chopped celery",
-   "1/4 cup flour dash salt:",
-   "1/4 cup grated Swiss",
-   "1/4 c. mayo",
-   "1/2 tsp. salt dash pepper",
-   "2 tbs. pimento"
+   "2 cup chicken, chopped",
+   "1/4 celery, chopped",
+   "1/4 cup flour dash salt",
+   "1/4 cup swiss cheese, grated",
+   "1/4 cup mayonnaise",
+   "1/2 tsp salt",
+   "2 tbsp pimento"
   ],
   "recipeInstructions": [
    {
@@ -3040,16 +3046,16 @@
   "recipeCategory": "Poultry",
   "keywords": "chicken, main-dish, seafood",
   "recipeIngredient": [
-   "1 glove garlic",
-   "3 1.2 lb. fryer cut up",
-   "3 tbs. parsley",
-   "1 tbs. salt",
+   "1 clove garlic",
+   "3 1.2 lb. fryer cut ups",
+   "3 tbsp parsley",
+   "1 tbsp salt",
    "8 oz can tomato sauce",
-   "1/2 tsp. pepper",
-   "1 tbs. dry basil",
-   "1/4 c. margarine",
-   "3 small onions (finely chopped)",
-   "1 lb. shelled, de-veined shrimp"
+   "1/2 tsp black pepper",
+   "1 tbsp dry basil",
+   "1/4 cup margarine",
+   "3 onions (small), finely chopped",
+   "1 lb shrimp, shelled, de-veined"
   ],
   "recipeInstructions": [
    {
@@ -3084,7 +3090,8 @@
   "tool": [],
   "x-bookOrder": 62,
   "x-allergens": [
-   "dairy"
+   "dairy",
+   "shellfish"
   ]
  },
  {
@@ -3096,20 +3103,20 @@
   "keywords": "baked, cheese, chicken, main-dish, mushroom, nuts, pasta, pork, rice",
   "recipeYield": "Serves 20.",
   "recipeIngredient": [
-   "5 lbs. stewed chicken-cut up",
-   "1 lb. sausage",
-   "2 can mushroom soup",
-   "8 1/2 c. boiling chicken broth",
+   "5 lb chicken (stewed), stewed, cut up",
+   "1 lb sausage",
+   "2 cans mushroom soup",
+   "8 1/2 cup boiling chicken broth",
    "1 green pepper",
    "almond slivers-roasted",
-   "3 pkg. Lipton chicken noodle soup",
+   "3 packages chicken noodle soup (Lipton brand)",
    "1 onion",
-   "2 cups rice-uncooked",
+   "2 cup rice, uncooked",
    "1 cup celery",
-   "2 pkg. frozen broccoli",
-   "1/2 c. mayo",
-   "2 can cream of chicken soup",
-   "1 cup shredded cheddar"
+   "2 packages broccoli (frozen)",
+   "1/2 cup mayonnaise",
+   "2 cans cream of chicken soup",
+   "1 cup cheddar, shredded"
   ],
   "recipeInstructions": [
    {
@@ -3225,8 +3232,8 @@
   "recipeCategory": "Poultry",
   "keywords": "cheese, chicken, main-dish",
   "recipeIngredient": [
-   "6-8 minutes: 2 cloves minced garlic",
-   "1 1/2 lbs. pounded chicken salt and pepper"
+   "2 cloves garlic, minced",
+   "1 1/2 lb chicken, pounded"
   ],
   "recipeInstructions": [
    {
@@ -3257,13 +3264,13 @@
   "recipeCategory": "Poultry",
   "keywords": "baked, chicken, contains-alcohol, main-dish, mushroom",
   "recipeIngredient": [
-   "8 chicken breasts, dredged in:",
+   "8 chicken breasts, dredged in",
    "flour, salt and pepper 2 chopped onions",
-   "1-10 oz can tomato sauce",
+   "10 oz (10 oz) tomato sauce",
    "6 oz red wine",
    "6 oz chicken broth",
-   "2 cans waterchestnuts",
-   "1/2 lb. fresh mushrooms, sliced"
+   "2 cans water chestnut",
+   "1/2 lb fresh mushroom, sliced"
   ],
   "recipeInstructions": [
    {
@@ -3318,13 +3325,13 @@
   "recipeCategory": "Poultry",
   "keywords": "beef, chicken, contains-alcohol, main-dish, mushroom",
   "recipeIngredient": [
-   "1 lb. Chicken breasts",
-   "4 tbs. butter/olive oil",
-   "2-3 tbs. cornstarch",
-   "1/2-3/4 lb. sliced mushrooms",
-   "2 tbs. beef bouillon w/",
+   "1 lb chicken breast",
+   "4 tbsp butter/olive oil",
+   "2-3 tbsp cornstarch",
+   "1/2-3/4 lb mushroom, sliced",
+   "2 tbsp beef bouillon w/",
    "1/2 cup water",
-   "1/2 cup Marsala wine sugar to taste parsley for garnish"
+   "1/2 cup marsala wine, for garnish"
   ],
   "recipeInstructions": [
    {
@@ -3384,9 +3391,9 @@
   "keywords": "chicken, main-dish, pasta",
   "recipeIngredient": [
    "1 chicken",
-   "2 med. onions, chopped",
-   "2 1/2 tbs. paprika sour cream",
-   "2 Ira. tomatoes, chopped"
+   "2 onions (medium), chopped",
+   "2 1/2 tbsp paprika",
+   "2 cherry tomatoes (ira tomato), chopped"
   ],
   "recipeInstructions": [
    {
@@ -3424,10 +3431,7 @@
     "name": "pan"
    }
   ],
-  "x-bookOrder": 68,
-  "x-allergens": [
-   "dairy"
-  ]
+  "x-bookOrder": 68
  },
  {
   "@context": "https://schema.org",
@@ -3483,13 +3487,13 @@
   "recipeCategory": "Poultry",
   "keywords": "chicken, main-dish",
   "recipeIngredient": [
-   "1/2 bottle Italian dressing",
-   "1 tsp. chili powder",
-   "1 tsp. sugar",
-   "1 tsp. oregano",
-   "1/2 tsp. garlic powder",
-   "1/2 tsp. salt",
-   "1/4 tsp. pepper"
+   "1/2 bottle italian dressing",
+   "1 tsp chili powder",
+   "1 tsp sugar",
+   "1 tsp oregano",
+   "1/2 tsp garlic powder",
+   "1/2 tsp salt",
+   "1/4 tsp black pepper"
   ],
   "recipeInstructions": [],
   "tool": [],
@@ -3572,13 +3576,13 @@
   "recipeCategory": "Poultry",
   "keywords": "baked, cheese, chicken, main-dish",
   "recipeIngredient": [
-   "2 cups cooked, chopped chicken",
-   "1-40z can chopped mild green chills",
-   "1/2 - 7 oz can green chili salsa",
-   "1/2 tsp. salt",
-   "2 cups heavy whipping cream",
-   "12 large flour tortillas",
-   "1/2 cup Monterey jack cheese"
+   "2 cup cooked, chopped chicken",
+   "4 oz green chilis (can)",
+   "1/2 can (7 oz) green chile salsa",
+   "1/2 tsp salt",
+   "2 cup heavy whipping cream",
+   "12 flour tortillas (large)",
+   "1/2 cup monterey jack"
   ],
   "recipeInstructions": [
    {
@@ -3628,14 +3632,14 @@
   "recipeIngredient": [
    "4 chicken breasts, cut up",
    "1 can cream soup",
-   "1 cup mayo",
+   "1 cup mayonnaise",
    "1 cuo rice",
    "1 cup milk",
-   "1 pkg. frozen broccoli",
-   "1/2 to 1 cup shredded cheese",
-   "Salt and pepper",
-   "Salt and pepper",
-   "Crushed crackers or potato chips"
+   "1 package broccoli (frozen)",
+   "1/2-1 cup cheese, shredded",
+   "salt, to taste",
+   "black pepper, to taste",
+   "crackers or potato chips, crushed"
   ],
   "recipeInstructions": [
    {
@@ -3671,14 +3675,14 @@
   "recipeCategory": "Poultry",
   "keywords": "baked, cheese, chicken, main-dish",
   "recipeIngredient": [
-   "4 cups diced, cooked chicken",
+   "4 cup diced, cooked chicken",
    "9 corn tortillas",
    "1 can (4 oz) chlis, finely chopped",
-   "4 tbs. soft butter",
-   "1 med. onion, finely chopped",
+   "4 tbsp butter, soft",
+   "1 onion (medium), finely chopped",
    "1 lb sharp cheddar, shredded",
    "1 can (10 1/2 oz) condensed cream of chicken soup",
-   "1 cup chicken broth combine chicken, chilis, onion and chicken soup. spread tortillas with butter; cut each in half; and arrange 6 halves over bottom of a 9X12 baking pan. spread a third of the chicken mixture over tortillas; top with a third of the cheese. repeat layers of tortillas, chicken and cheese two more times. carefully pour over chicken broth. cover and bake @400 for 25-30 minutes. cut into squares."
+   "1 cup chicken broth combine chicken, chilis, onion and chicken soup. spread tortillas with butter; cut each in half; and arrange 6 halves over bottom of a 9x12 baking pan. spread a third of the chicken mixture over tortillas; top with a third of the cheese. repeat layers of tortillas, chicken and cheese two more times. carefully pour over chicken broth. cover and bake @400 for 25-30 minutes. cut into squares"
   ],
   "recipeInstructions": [],
   "tool": [],
@@ -3696,17 +3700,17 @@
   "recipeCategory": "Poultry",
   "keywords": "chicken, contains-alcohol, main-dish, nuts, pasta, peanut-butter",
   "recipeIngredient": [
-   "1 lb., skinless boneless chicken breast halves 1 garlic clove, crushed",
+   "1 lb chicken breast (skinless, boneless), skinless, boneless, breast halves",
    "4 oz vermicelli noodles",
-   "1/4 tsp. hot crushed red pepper",
-   "1 tbs. plus 1 tsp. sesame oil, divided",
-   "3 tbs. water",
-   "1/4 cup smooth peanut butter",
-   "1/4 cup red bell pepper, julienned",
-   "3 tbs. soy sauce",
+   "1/4 tsp hot crushed red pepper",
+   "1 tbsp sesame oil, divided",
+   "3 tbsp water",
+   "1/4 cup peanut butter (smooth)",
+   "1/4 cup bell pepper (red), julienned",
+   "3 tbsp soy sauce",
    "1/4 cup cucumber, julienned",
-   "2 tbs. red wine vinegar",
-   "2 cups iceberg lettuce, shredded"
+   "2 tbsp vinegar (red wine vinegar)",
+   "2 cup iceberg lettuce, shredded"
   ],
   "recipeInstructions": [
    {
@@ -3776,14 +3780,14 @@
   "recipeCategory": "Poultry",
   "keywords": "baked, cheese, chicken, main-dish",
   "recipeIngredient": [
-   "1 garlic clove",
-   "2 tbs. minced parsley",
-   "1/4 lb. butter, melted",
-   "1 tsp. salt",
-   "1 cup soft white bread crumbs",
-   "1/8 tsp. pepper",
-   "1/3 cup finely grated parmesan",
-   "2 1/2 lbs chicken, cut up into pieces"
+   "1 clove garlic",
+   "2 tbsp parsley, minced",
+   "1/4 lb butter, melted",
+   "1 tsp salt",
+   "1 cup bread crumbs",
+   "1/8 tsp black pepper",
+   "1/3 cup parmesan, finely grated",
+   "2 1/2 lb chicken, cut up into pieces"
   ],
   "recipeInstructions": [
    {
@@ -3835,18 +3839,18 @@
   "recipeCategory": "Poultry",
   "keywords": "beans, chicken, eggs, main-dish",
   "recipeIngredient": [
-   "1 pkg. egg roll skins-chilled",
-   "2 cups Chinese cabbage",
-   "1/2 med. onion, chopped",
-   "1 can Chinese vegetable-drained",
+   "1 package egg roll skins-chilled",
+   "2 cup chinese cabbage",
+   "1/2 onion (medium), chopped",
+   "1 can chinese vegetable-drained",
    "2 eggs",
-   "1 lb. cooked chicken, strips",
-   "1/4 lb. bean sprouts",
-   "1/2 can water chestnuts, sliced thin soy sauce",
-   "1/4 c. sugar",
-   "1 tbs. oil",
-   "1/2 tbs. soy sauce dash of garlic salt",
-   "2 tbs. vinegar"
+   "1 lb chicken, cooked, strips",
+   "1/4 lb bean sprouts",
+   "1/2 can water chestnut, slice, thin",
+   "1/4 cup sugar",
+   "1 tbsp oil",
+   "1/2 tbsp soy sauce",
+   "2 tbsp vinegar"
   ],
   "recipeInstructions": [
    {
@@ -3894,24 +3898,24 @@
   "recipeCategory": "Poultry",
   "keywords": "apple, baked, main-dish",
   "recipeIngredient": [
-   "2 apples (green tart) auartered",
+   "2 apples (green tart) auartereds",
    "6 green onions",
    "6 celery stalks, cut into thirds",
-   "3 small cinnamon sticks halved",
-   "6 tbs. raisins",
-   "6 hens stuff w/ 1 apple piece,",
-   "1 tbs. raisins, 3 green onion pieces and cinnamon stick, tie the legs with a string. Place in large baking dish.",
-   "marinade",
-   "2 cups frozen apple juice",
-   "1 tbs. soy sauce",
+   "3 cinnamon sticks (small), halved",
+   "6 tbsp raisins",
+   "6 hens stuff w/ 1 apple pieces",
+   "1 tbsp stuff with {1 piece of apple} ({1 tbsp of raisins}, {3 pieces of green onion} and a {cinnamon stick}. tie the legs with a [utensil: string]. place in [utensil: large baking dish]), 3 green onion pieces and cinnamon stick, tie the legs with a string. place in large baking dish",
+   "{{marinade}}",
+   "2 cup apple juice (frozen)",
+   "1 tbsp soy sauce",
    "1/4 cup honey",
-   "1/4 c. cider vinegar",
-   "paprika",
-   "1/4 c. Dijon mustard",
-   "1 tbs. fresh tarragon (1 tsp. dry)",
-   "1/2 tsp. pepper",
-   "3 tbs. vegetable oil",
-   "1 tsp. paprika"
+   "1/4 cup cider vinegar",
+   "paprika, to taste",
+   "1/4 cup dijon mustard",
+   "1 tbsp fresh tarragon, 1 tsp. dry",
+   "1/2 tsp black pepper",
+   "3 tbsp vegetable oil",
+   "1 tsp paprika"
   ],
   "recipeInstructions": [
    {
@@ -4043,20 +4047,20 @@
   "recipeCategory": "Poultry",
   "keywords": "baked, beef, contains-alcohol, lemon, main-dish, mushroom, pork",
   "recipeIngredient": [
-   "2 tsp. course ground black pepper",
-   "1/2 tsp. thyme",
-   "1 tsp. garlic powder",
-   "1/2 tsp. oregano",
-   "1/2 tsp. rosemary",
-   "1/2 tsp. poultry seasoning",
-   "rub meat with olive oil, then spices. place in 500° over for 15 minutes. then 350° for 1 hour",
-   "Dressing--mix and chill:",
-   "1/2 cup mayo",
-   "1/2 c. sour cream",
-   "1 tsp. lemon juice",
-   "1/2 tsp. garlic powder",
-   "1/2 tsp. oregano",
-   "Tenderloin with Bacon"
+   "2 tsp course ground black pepper",
+   "1/2 tsp thyme",
+   "1 tsp garlic powder",
+   "1/2 tsp oregano",
+   "1/2 tsp rosemary",
+   "1/2 tsp poultry seasoning",
+   "rub {meat} with {olive oil} (then {++spices}. place in [temp: 500°] [appliance: over] for [duration: 15 minutes]. then [temp: 350°] for [duration: 1 hour]), then spices. place in 500° over for 15 minutes. then 350° for 1 hour",
+   "dressing--mix and chill",
+   "1/2 cup mayonnaise",
+   "1/2 cup sour cream",
+   "1 tsp lemon juice",
+   "1/2 tsp garlic powder",
+   "1/2 tsp oregano",
+   "tenderloin"
   ],
   "recipeInstructions": [
    {
@@ -4091,33 +4095,33 @@
   "recipeCategory": "Poultry",
   "keywords": "beef, cheese, contains-alcohol, eggs, main-dish, pasta, pork",
   "recipeIngredient": [
-   "2 flank steaks pounded flat (across the grain), rubbed with olive oil and very finely chopped garlic 4 hard boiled eggs",
-   "1/4 lb. thinly sliced prosciuto ham (Italian salami can be substituted)",
-   "1/4 lb. thinly sliced imported provolone cheese (domestic can be substituted, but imported is MUCH better)",
-   "3-4 large cans of good tomato sauce",
-   "2 cans of good tomato paste",
-   "1 large mild onion finely chopped",
-   "1/2 cup finely chopped celery",
-   "1/4 cup fresh parsley finely chopped",
-   "1 small carrot finely chopped",
-   "2 cloves garlic. finely choooed",
-   "1/2 tsp. black pepper",
-   "1/2 tsp. salt",
-   "1 tsp. oregano",
-   "1 tbs. sugar",
-   "2-4 oz. good red wine extra virgin olive oil",
-   "1 lb. sweet Italian sausage",
-   "2 lb. beef chuck, cut into 1\" pieces",
-   "1 cup sliced onion",
-   "2 small garlic cloves",
+   "2 flank steaks pounded flats (across the grain), rubbed with olive oil and very finely chopped garlic 4 hard boiled eggs",
+   "1/4 lb prosciutto ham || italian salami, thinly sliced",
+   "1/4 lb provolone (imported brand), thinly sliced",
+   "3-4 cans of good tomato sauces (large)",
+   "2 cans tomato past",
+   "1 onion (large), finely chopped",
+   "1/2 cup celery, finely, chopped",
+   "1/4 cup fresh parsley, finely, chopped",
+   "1 carrot (small), finely, chopped",
+   "2 cloves garlic, finely chopped",
+   "1/2 tsp black pepper",
+   "1/2 tsp salt",
+   "1 tsp oregano",
+   "1 tbsp sugar",
+   "2-4 oz red wine",
+   "1 lb sausage (sweet italian)",
+   "2 lb beef chuck, cut into 1\" pieces",
+   "1 cup onion, sliced",
+   "2 cloves garlic (small)",
    "3/4 cup catsup",
-   "1 tsp. vinegar",
-   "2 1/2 tsp. paprika",
-   "1 tsp. dry mustard",
-   "1/4 cup worchestire sauce",
-   "1 tsp. brown sugar",
-   "2 tsp. salt dash pepper",
-   "2 cups water"
+   "1 tsp vinegar",
+   "2 1/2 tsp paprika",
+   "1 tsp dry mustard",
+   "1/4 cup worcestershire",
+   "1 tsp brown sugar",
+   "2 tsp salt",
+   "2 cup water"
   ],
   "recipeInstructions": [
    {
@@ -4180,7 +4184,7 @@
   "tool": [],
   "x-bookOrder": 81,
   "x-allergens": [
-   "dairy"
+   "gluten"
   ]
  },
  {
@@ -4191,16 +4195,16 @@
   "recipeCategory": "Poultry",
   "keywords": "baked, beef, cheese, main-dish",
   "recipeIngredient": [
-   "2 1/2 -3 cups Bisquick",
+   "2 1/2-3 cup bisquick",
    "chili powder",
    "1 cup water",
-   "grated cheddar",
-   "1 lb. ground beef",
-   "1 cup mayo",
-   "1 chopped onion",
+   "cheddar, grated",
+   "1 lb beef, ground",
+   "1 cup mayonnaise",
+   "1 onion, chopped",
    "1 cup sour cream",
-   "lrg. can tomatoes, chopped and drained oregano, salt, pepper, green pepper",
-   "(all optional to taste)"
+   "can tomato (large), chopped and drained oregano, salt, pepper, green pepper",
+   ", all optional, to taste"
   ],
   "recipeInstructions": [
    {
@@ -4256,11 +4260,11 @@
   "recipeCategory": "Poultry",
   "keywords": "baked, beans, beef, cheese, main-dish",
   "recipeIngredient": [
-   "1 (10 oz) bag fritos corn chios-crumbled",
-   "1 lb. ground beef-browned and drained with 1 chopped onion add:",
+   "10 oz (10 oz) fritos corn chips, crumbled",
+   "1 lb beef, ground, drained",
    "15 oz can tomato sauce",
    "15 oz can chili beans",
-   "3/4 bag (10 oz) shredded ched.",
+   "3/4 bag (10 oz) ched, shredded",
    "3 tomatoes, chopped"
   ],
   "recipeInstructions": [
@@ -4280,14 +4284,14 @@
   "recipeCategory": "Poultry",
   "keywords": "baked, beef, cheese, main-dish",
   "recipeIngredient": [
-   "1 small onion, chopped",
+   "1 onion (small), chopped",
    "2 cloves garlic, chopped",
    "1 can tomato soup",
-   "1 c. salsa",
-   "1 c shredded cheddar cheese",
+   "1 cup salsa",
+   "1 cup cheddar cheese, shredded",
    "1 cup milk",
-   "6-8 flour tortillas (cut into squares)",
-   "1 lb. ground beef"
+   "6-8 flour tortillas, cut into squares",
+   "1 lb beef, ground"
   ],
   "recipeInstructions": [
    {
@@ -4365,16 +4369,16 @@
   "recipeIngredient": [
    "1 lb hamburger",
    "1/4 bacon, chopped",
-   "1/2 cup chopped onion",
-   "1-20 oz can kidney beans",
-   "1-20 oz can lima beans",
-   "1-20 oz can pork and beans",
+   "1/2 cup onion, chopped",
+   "20 oz (20 oz) kidney beans",
+   "20 oz (20 oz) lima beans",
+   "20 oz (20 oz) canned pork and beans",
    "1/4 cup sugar",
-   "1/4 cup packed brown sugar",
-   "1 tsp. salt",
+   "1/4 cup brown sugar, packed",
+   "1 tsp salt",
    "1/2 cup ketchup",
-   "1 tsp. dry mustard",
-   "1 tbs. vinegar"
+   "1 tsp dry mustard",
+   "1 tbsp vinegar"
   ],
   "recipeInstructions": [
    {
@@ -4417,14 +4421,14 @@
   "recipeCategory": "Poultry",
   "keywords": "beef, eggs, main-dish",
   "recipeIngredient": [
-   "1 tbs. fat",
-   "4 tbs. flour",
+   "1 tbsp fat",
+   "4 tbsp flour",
    "1 cup milk",
-   "2 cups chopped roast or steak",
-   "1 tbs. chopped onion",
-   "1/2 tsp. salt",
-   "1/8 tsp. pepper",
-   "1 tsp. parsley bread crumbs egg"
+   "2 cup roast || steak, chopped",
+   "1 tbsp onion, chopped",
+   "1/2 tsp salt",
+   "1/8 tsp black pepper",
+   "1 tsp parsley"
   ],
   "recipeInstructions": [
    {
@@ -4452,7 +4456,6 @@
   "x-bookOrder": 86,
   "x-allergens": [
    "dairy",
-   "eggs",
    "gluten"
   ]
  },
@@ -4466,11 +4469,11 @@
   "recipeIngredient": [
    "1 cup vinegar",
    "1 cup catsup",
-   "2 tbs. sugar",
-   "1 tsp. salt",
-   "1 tbs. dry mustard",
-   "1 tbs. smoke",
-   "1 tbs. paprika pepper",
+   "2 tbsp sugar",
+   "1 tsp salt",
+   "1 tbsp dry mustard",
+   "1 tbsp smoke",
+   "1 tbsp paprika",
    "1 clove garlic"
   ],
   "recipeInstructions": [
@@ -4527,18 +4530,19 @@
   "recipeCategory": "Poultry",
   "keywords": "main-dish",
   "recipeIngredient": [
-   "1 lb. hamburger",
+   "1 lb hamburger",
    "1/2 onion",
    "1/2 green pepper",
-   "1 tsp. salt",
-   "1/4 tsp. pepper",
+   "1 tsp salt",
+   "1/4 tsp black pepper",
    "14 oz bottle ketchup",
-   "1 tbs. vinegar",
-   "2 tbs. sugar",
-   "salt & pepper to taste",
-   "salt & pepper to taste",
-   "1/4 tsp. dry mustard",
-   "1 1/2 tbs. real mustard"
+   "1 tbsp vinegar",
+   "2 tbsp sugar",
+   "salt, to taste",
+   "black pepper, to taste",
+   "salt, to taste",
+   "1/4 tsp dry mustard",
+   "1 1/2 tbsp mustard"
   ],
   "recipeInstructions": [
    {
@@ -4577,19 +4581,19 @@
   "recipeCategory": "Poultry",
   "keywords": "baked, beef, eggs, main-dish",
   "recipeIngredient": [
-   "1 1/2 lbs lean ground beef",
-   "1glove garlic, finely chopped or 1/8 tsp. garlic powder",
+   "1 1/2 lb ground beef (lean)",
+   "1 clove garlic, finely chopped or 1/8 tsp. garlic powder",
    "1 cup milk",
-   "1 tbs. Worcestershire sauce",
+   "1 tbsp worcestershire",
    "3 slices bread, torn into small pieces or 3/4 c. bread crumbs",
-   "1 tsp. parsley",
-   "1 small onion, chopped (1/4 cup)",
-   "1/2 tsp: salt",
+   "1 tsp parsley",
+   "1 onion (small), chopped",
+   "1/2 tsp salt",
    "1 cup ketchup",
-   "1/2 tsp. ground mustard (dry)",
+   "1/2 tsp mustard (dry), ground",
    "1/2 cup brown sugar",
-   "1/4 tsp. pepper",
-   "1 large egg"
+   "1/4 tsp black pepper",
+   "1 egg (large)"
   ],
   "recipeInstructions": [
    {
@@ -4630,14 +4634,14 @@
   "recipeCategory": "Poultry",
   "keywords": "baked, eggs, main-dish, mushroom",
   "recipeIngredient": [
-   "2 lbs. ground chuck",
-   "1/2 pound mushrooms, minced except for 6",
+   "2 lb chuck, ground",
+   "1/2 lb mushroom, minced (except for 6)",
    "1/2 cup ketchup",
    "2 eggs, beaten",
-   "1 1/2 tsp. ground black pepper",
-   "1/2 cup minced onion",
-   "3/4 soft bread crumbs",
-   "1 1/2 tsp. salt"
+   "1 1/2 tsp black pepper, ground",
+   "1/2 cup onion, minced",
+   "3/4 bread crumbs (soft)",
+   "1 1/2 tsp salt"
   ],
   "recipeInstructions": [
    {
@@ -4689,19 +4693,19 @@
   "recipeCategory": "Poultry",
   "keywords": "baked, beef, eggs, main-dish, mushroom, pasta",
   "recipeIngredient": [
-   "8 oz pkg. egg noodles",
-   "1/2 tsp. salt",
-   "1 tbs. fresh parsley",
-   "1 lb. ground beef",
-   "1/4 cup quick oats",
+   "8 oz egg noodles",
+   "1/2 tsp salt",
+   "1 tbsp fresh parsley",
+   "1 lb beef, ground",
+   "1/4 cup oats (quick oats)",
    "1 egg",
-   "2 tbs. chopped onion",
-   "1 tbs. marg/butter",
+   "2 tbsp onion, chopped",
+   "1 tbsp margarine || butter",
    "1 can cream of mushroom soup",
    "1/2 cup sour cream",
    "1/2 cup milk",
-   "1 1/2 tsp. paprika",
-   "1 tbs. ketchup"
+   "1 1/2 tsp paprika",
+   "1 tbsp ketchup"
   ],
   "recipeInstructions": [
    {
@@ -4780,9 +4784,9 @@
   "recipeIngredient": [
    "1 can cream of mushroom",
    "1 can coke",
-   "1 sliced onion",
-   "1 can mushrooms",
-   "1 envelope Lipton pkg. soup"
+   "1 onion, sliced",
+   "1 can mushroom",
+   "1 package lipton soup (Lipton brand)"
   ],
   "recipeInstructions": [
    {
@@ -4813,12 +4817,12 @@
   "keywords": "beef, main-dish, mushroom, pasta",
   "recipeIngredient": [
    "a whole boneless round steak, cut off fat 2 sweet onions, cut into strips",
-   "1/2 lb. mushrooms, sliced",
-   "2 small cans cream of mushroom",
-   "1/4 tsp. red pepper",
-   "1/4 tsp. paprika",
-   "1/2 tsp. pepper",
-   "1 tsp. salt"
+   "1/2 lb mushroom, sliced",
+   "2 cans cream of mushrooms (small)",
+   "1/4 tsp red pepper",
+   "1/4 tsp paprika",
+   "1/2 tsp black pepper",
+   "1 tsp salt"
   ],
   "recipeInstructions": [
    {
@@ -4877,22 +4881,23 @@
   "recipeCategory": "Poultry",
   "keywords": "beef, lemon, main-dish, mushroom",
   "recipeIngredient": [
-   "1 lb. ground beef",
-   "8 oz mushrooms, chopped",
-   "garlic crushed",
-   "2 tbs. lemon pepper seasoning",
-   "14 cup onion",
-   "Salt and pepper",
-   "Salt and pepper",
-   "2 small tomatoes chopped pita bread",
+   "1 lb beef, ground",
+   "8 oz mushroom, chopped",
+   "garlic, crushed",
+   "2 tbsp lemon pepper",
+   "1/4 cup onion",
+   "salt, to taste",
+   "black pepper, to taste",
+   "salt, to taste",
+   "2 tomatoes (small)",
    "1/2 container sour cream",
-   "1/4 cup mayo",
+   "1/4 cup mayonnaise",
    "1 cucumber, seeded and chopped",
-   "1 tsp. dill",
-   "1/4 tsp. lemon pepper",
-   "1 tsp. lemon juice",
-   "1 tsp. sugar",
-   "Salt"
+   "1 tsp dill",
+   "1/4 tsp lemon pepper",
+   "1 tsp lemon juice",
+   "1 tsp sugar",
+   "salt, to taste"
   ],
   "recipeInstructions": [
    {
@@ -4916,8 +4921,7 @@
   "x-bookOrder": 94,
   "x-allergens": [
    "dairy",
-   "eggs",
-   "gluten"
+   "eggs"
   ]
  },
  {
@@ -4928,17 +4932,18 @@
   "recipeCategory": "Lamb",
   "keywords": "lamb, main-dish, pasta",
   "recipeIngredient": [
-   "12 loin or rib lamb chops",
-   "2 tbs. fresh chopped oregano (2 tsp dry)",
-   "salt and pepper to taste",
-   "salt and pepper to taste",
-   "4 tbs. olive oil",
+   "12 loin || rib lamb chops",
+   "2 tbsp fresh chopped oregano, 2 tsp dry",
+   "salt, to taste",
+   "black pepper, to taste",
+   "salt, to taste",
+   "4 tbsp olive oil",
    "1 clove garlic, minced",
-   "3 med. tomatoes, cut in wedges",
-   "314 tsp. dried basil",
-   "Linguine pasta, cooked and drained",
-   "3 small zucchini, sliced",
-   "2 med. red onions, sliced"
+   "3 tomatoes (medium), cut into wedges",
+   "3 1/4 tsp dried basil",
+   "linguine, cooked and drained",
+   "3 zucchinis (small), sliced",
+   "2 onions (red), sliced"
   ],
   "recipeInstructions": [
    {
@@ -4996,13 +5001,13 @@
    "name": "Winter's Warmest"
   },
   "recipeIngredient": [
-   "2 (sp. oil",
-   "1 tbs. hot pepper sauce",
-   "1 lb. pork tenderloin",
-   "1 tbs. brown sugar",
+   "2 (sp. oils",
+   "1 tbsp hot pepper sauce",
+   "1 lb pork tenderloin",
+   "1 tbsp brown sugar",
    "green onion",
-   "salt to taste",
-   "14 cup white or cider vinegar"
+   "salt, to taste",
+   "1/4 cup vinegar (white or apple cider)"
   ],
   "recipeInstructions": [
    {
@@ -5049,15 +5054,15 @@
   "recipeCategory": "Pork & Ham",
   "keywords": "baked, cheese, main-dish, pork, potato",
   "recipeIngredient": [
-   "1 tsp. vegetable oil",
+   "1 tsp vegetable oil",
    "1/2 cup sour cream",
-   "spork chops, 1/2 to 3/4 inch thick",
-   "1/4 tsp. black pepper",
-   "1-24 oz frozen hash brown potatoes, thawed",
+   "3 pork chops, 1/2\" to 3/4\" thick",
+   "1/4 tsp black pepper",
+   "24 oz hashbrown potatoes (frozen), thawed",
    "1 can condensed cream of celery soup",
-   "1 cup shredded cheddar",
+   "1 cup cheddar, shredded",
    "1/2 cup milk",
-   "1 1/2 cups French fried onions"
+   "1 1/2 cup french fried onion"
   ],
   "recipeInstructions": [
    {
@@ -5120,14 +5125,14 @@
   "recipeCategory": "Pork & Ham",
   "keywords": "main-dish, pork, rice",
   "recipeIngredient": [
-   "6 pork chops, brown with onions. Add:",
-   "2/3 cups rice",
-   "1 lb. can chopped tomatoes",
+   "6 pork chops, brown with onions. add",
+   "2/3 cup rice",
+   "1 lb can chopped tomato",
    "1 cup water",
-   "1 cup whole kernel corn",
-   "2 tsp. salt",
-   "1/4 tsp. pepper",
-   "1/2 chopped onion"
+   "1 cup corn (whole kernel)",
+   "2 tsp salt",
+   "1/4 tsp black pepper",
+   "1/2 onion, chopped"
   ],
   "recipeInstructions": [
    {
@@ -5146,14 +5151,14 @@
   "recipeCategory": "Pork & Ham",
   "keywords": "baked, cheese, contains-alcohol, main-dish, mushroom, pork",
   "recipeIngredient": [
-   "1 lb. thinnest sliced ham",
-   "1 can mushrooms",
-   "1/2 lb. thinnest sliced Swiss cheese",
-   "4 tbs. butter",
-   "4 tbs. four",
-   "2 cups milk",
-   "2 tsp. finely chopped onion salt and pepper",
-   "4-6 tbs. white wine"
+   "1 lb ham (thin slice)",
+   "1 can mushroom",
+   "1/2 lb swiss cheese (thin slice)",
+   "4 tbsp butter",
+   "4 tbsp four",
+   "2 cup milk",
+   "2 tsp onion, finely chopped",
+   "4-6 tbsp white wine"
   ],
   "recipeInstructions": [
    {
@@ -5215,11 +5220,11 @@
   "recipeCategory": "Fish",
   "keywords": "baked, contains-alcohol, lemon, main-dish, seafood",
   "recipeIngredient": [
-   "4 orange Roughy fish fillets, rinsed and wiped dry",
-   "2 tbs. butter",
-   "1/4 cup green onions, finely chopped",
-   "1 clove garlic. crushed",
-   "1 (10 oz) pkg. frozen, chopped spinach, thawed and drained",
+   "4 oranges, rinsed and wiped dry",
+   "2 tbsp butter",
+   "1/4 cup green onion (finely chopped), finely chopped",
+   "1 clove garlic, crushed",
+   "10 oz (10 oz) spinach (frozen), chopped, thawed, drained",
    "1/2 cup fine dry bread crumbs",
    "1/4 cup feta, crumbled",
    "1/2 cup dry white wine freshly ground pepper lemon slices butter"
@@ -5315,7 +5320,6 @@
   "x-bookOrder": 100,
   "x-allergens": [
    "dairy",
-   "fish",
    "gluten"
   ]
  },
@@ -5351,14 +5355,14 @@
   "recipeCategory": "Pasta and Sauces",
   "keywords": "cheese, chicken, pasta, pork",
   "recipeIngredient": [
-   "1/2 lb. sliced ham (prosciuto)",
-   "5 tbs. butter",
-   "1 tos. olive oil",
+   "1/2 lb prosciutto, sliced",
+   "5 tbsp butter",
+   "1 tbsp olive oil",
    "cup chicken broth",
-   "freshly ground pepper",
-   "2 tbs. parsley, chopped",
-   "2 cups heavy cream",
-   "2 tbs. freshly grated Romano cheese"
+   "black pepper, to taste",
+   "2 tbsp parsley, chopped",
+   "2 cup heavy cream",
+   "2 tbsp black pepper"
   ],
   "recipeInstructions": [
    {
@@ -5400,21 +5404,21 @@
   "recipeCategory": "Pasta and Sauces",
   "keywords": "beef, pasta",
   "recipeIngredient": [
-   "2-Soz cans tomato paste",
-   "2-42 cans tomatoes, chopped",
-   "1 large garlic clove, minced",
-   "2 large onions, chopped",
-   "1 tsp. chopped parsley",
-   "1 1/2 tsp. basil",
-   "1 1/2 tsp. oregano",
-   "1/2 tsp. hot sauce",
-   "1/2 tsp. salt",
-   "1/4 tsp. pepper",
-   "5 cups water",
+   "10 oz tomato paste",
+   "2-42 cans tomato, chopped",
+   "1 clove garlic (large), minced",
+   "2 onions (large), chopped",
+   "1 tsp parsley, chopped",
+   "1 1/2 tsp basil",
+   "1 1/2 tsp oregano",
+   "1/2 tsp hot sauce",
+   "1/2 tsp salt",
+   "1/4 tsp black pepper",
+   "5 cup water",
    "2 bav leaves",
    "1/3 cup sugar",
-   "1/4 tsp. rosemary",
-   "1-2 lbs around beef, fried and drained"
+   "1/4 tsp rosemary",
+   "1-2 lb around beef, fried and drained"
   ],
   "recipeInstructions": [
    {
@@ -5450,28 +5454,28 @@
   "recipeCategory": "Pasta and Sauces",
   "keywords": "beef, cheese, contains-alcohol, nuts, pasta, pork",
   "recipeIngredient": [
-   "1/2 lb. bacon, chopped",
-   "5 tsp. oregano",
-   "2 1/2 lb. ground beef",
-   "5 tsp. basil",
-   "3 cups finely chopped onion",
-   "1 cup finely chopped green pepper",
+   "1/2 lb bacon, chopped",
+   "5 tsp oregano",
+   "2 1/2 lb beef, ground",
+   "5 tsp basil",
+   "3 cup onion, finely chopped",
+   "1 cup green pepper, finely chopped",
    "6 cloves garlic, chopped",
    "3-216",
-   "3 oz cans Italian plum tomatoes",
-   "3-6 oz cans tomato paste",
-   "2 1/4 -cups water",
-   "1/2 cup chopped parsley",
-   "2 tsp. thyme",
+   "3 oz cans italian plum tomato",
+   "18 oz (6 oz) tomato paste",
+   "2 1/4 cups waters",
+   "1/2 cup parsley, chopped",
+   "2 tsp thyme",
    "2 bay leaves",
-   "2 tsp. salt fresh ground pepper",
-   "2/3 to 1 can of beer",
-   "2 cups fresh basil leaves ^ clove garlic",
-   "2 tbs. grated Romano",
+   "2 tsp salt",
+   "2/3-1 cans beer",
+   "2 cup fresh basil leaves ^ clove garlic",
+   "2 tbsp romano, grated",
    "1/2 cup olive oil",
-   "1 tsp. salt",
-   "2 tbs. pine nuts",
-   "1/2 cup grated parmesan"
+   "1 tsp salt",
+   "2 tbsp pine nuts",
+   "1/2 cup parmesan, grated"
   ],
   "recipeInstructions": [
    {
@@ -5576,17 +5580,17 @@
   "recipeCategory": "Pasta and Sauces",
   "keywords": "pasta",
   "recipeIngredient": [
-   "1 tbs. olive oil",
-   "1/4 tsp. dried oregano",
-   "3/4 cup chopped onion",
-   "1/2 tsp. dried basil",
-   "1/3 cup chopped celery",
-   "ground rock salt",
-   "1/3 cup chopped carrots",
-   "freshly ground pepper",
-   "1/2 tsp. minced garlic",
-   "1 tbs. tomato paste",
-   "6 lrg tomatoes, peeled and chopped or 1-28 oz can peeled Italian tomatoes, drained and chopped."
+   "1 tbsp olive oil",
+   "1/4 tsp dried oregano",
+   "3/4 cup onion, chopped",
+   "1/2 tsp dried basil",
+   "1/3 cup celery, chopped",
+   "rock salt, ground",
+   "1/3 cup carrot, chopped",
+   "black pepper, to taste",
+   "1/2 tsp garlic, minced",
+   "1 tbsp tomato paste",
+   "6 tomatoes (large), peeled, chopped"
   ],
   "recipeInstructions": [
    {
@@ -5690,9 +5694,9 @@
   "recipeCategory": "Pasta and Sauces",
   "keywords": "cheese, mushroom, pasta",
   "recipeIngredient": [
-   "3 tbs butter",
+   "3 tbsp butter",
    "1/3 cup flour",
-   "2 1/2 cups milk salt and peoper"
+   "2 1/2 cup milk"
   ],
   "recipeInstructions": [
    {
@@ -5760,13 +5764,13 @@
   "keywords": "cheese, pasta",
   "recipeIngredient": [
    "12 oz linguine, cooked",
-   "2 tbs. olive oil",
-   "2 cloves garlic, thinly sliced",
-   "1 1/2 pounds zucchini",
-   "1/4 cup plain yogurt",
-   "3/4 cup coarsely shredded cheddar",
-   "1/4 tsp. salt",
-   "1/4 tsp. pepper"
+   "2 tbsp olive oil",
+   "2 cloves garlic, thinly slice",
+   "1 1/2 lb zucchini",
+   "1/4 cup yogurt (plain)",
+   "3/4 cup cheddar, coarsely, shredded",
+   "1/4 tsp salt",
+   "1/4 tsp black pepper"
   ],
   "recipeInstructions": [
    {
@@ -5828,7 +5832,7 @@
   "recipeIngredient": [
    "2 lb chicken (breast), boneless, skinless",
    "1/2 cup broth (chicken)",
-   "3 tbsp lemon (juice)",
+   "3 tbsp lemon juice (juice)",
    "2 cup heavy cream",
    "1 1/2 cup olive oil",
    "1 cup mushroom, sliced",
@@ -5855,7 +5859,7 @@
      },
      {
       "@type": "HowToStep",
-      "text": "Whisk together olive oil, basil, lemon juice, red pepper flakes and garlic."
+      "text": "Whisk together olive oil, basil, lemon juice juice, red pepper flakes and garlic."
      },
      {
       "@type": "HowToStep",
@@ -5945,13 +5949,14 @@
    "1/2 tsp oregano",
    "1 onion (medium)",
    "salt, to taste",
-   "pepper, to taste",
+   "black pepper, to taste",
+   "salt, to taste",
    "2 tbsp butter",
    "2 eggs, beaten",
    "2 tbsp olive oil",
    "2 tbsp heavy cream",
-   "1 lb ground chuck",
-   "1 lb sausage (italian, ground), ground",
+   "1 lb chuck, ground",
+   "1 lb sausage (italian, ground, italian, ground), ground",
    "2 tbsp parmesan, grated",
    "1 1/2 packages (10 oz) spinach, chopped, drained",
    "1 cup heavy cream",
@@ -5964,7 +5969,7 @@
    "1 tsp basil",
    "2 tbsp olive oil",
    "1/2 tbsp salt",
-   "3 cans (1 lb) tomato (canned), italian style",
+   "48 oz (1 lb) tomato (canned, italian style), italian style",
    "3 tbsp tomato paste",
    "1 tsp sugar",
    "2 packages manicotti noodles"
@@ -5980,7 +5985,7 @@
      },
      {
       "@type": "HowToStep",
-      "text": "Heat butter and olive oil, cook the onion and garlic paste for 5 minutes, then add ground chuck and sausage and brown the meat."
+      "text": "Heat butter and olive oil, cook the onion and garlic paste for 5 minutes, then add chuck and sausage and brown the meat."
      },
      {
       "@type": "HowToStep",
@@ -5988,7 +5993,7 @@
      },
      {
       "@type": "HowToStep",
-      "text": "Add parmesan, oregano, salt and pepper."
+      "text": "Add parmesan, oregano, salt and black pepper."
      },
      {
       "@type": "HowToStep",
@@ -6006,7 +6011,7 @@
     "itemListElement": [
      {
       "@type": "HowToStep",
-      "text": "Melt butter and stir in flour. Cook 2 minutes, stirring."
+      "text": "Melt salt and stir in flour. Cook 2 minutes, stirring."
      },
      {
       "@type": "HowToStep",
@@ -6028,7 +6033,7 @@
      },
      {
       "@type": "HowToStep",
-      "text": "Blend canned tomato with their juice in a blender, then add to the onion mixture."
+      "text": "Blend tomato with their juice in a blender, then add to the onion mixture."
      },
      {
       "@type": "HowToStep",
@@ -6093,19 +6098,19 @@
   "recipeCategory": "Pasta and Sauces",
   "keywords": "baked, beef, cheese, eggs, pasta, pork",
   "recipeIngredient": [
-   "6 oz spaghetti-cooked (3 cups)",
-   "1-8 oz can tomatoes, cut up",
-   "2 tbs. margarine",
-   "1-6 oz can tomato paste",
-   "1/3 grated parmesan2 well beaten eggs",
-   "1 tsp. sugar",
-   "1 cup cottage cheese (8 oz)",
-   "1 tsp. dried oregano",
-   "1 lb. ground beef or bulk sausage",
-   "1 tsp. garlic salt",
-   "1/2 chopped onion",
-   "1/2 cup shredded mozzarella",
-   "1/4 cup chopped green pepper"
+   "3 cup spaghetti, cooked",
+   "8 oz (8 oz) tomato, cut up",
+   "2 tbsp margarine",
+   "6 oz (6 oz) tomato paste",
+   "2 eggs, well beaten",
+   "1 tsp sugar",
+   "1 cup cottage cheese, 8 oz",
+   "1 tsp dried oregano",
+   "1 lb beef || bulk sausage, ground",
+   "1 tsp garlic salt",
+   "1/2 onion, chopped",
+   "1/2 cup mozzarella, shredded",
+   "1/4 cup green pepper, chopped"
   ],
   "recipeInstructions": [
    {
@@ -6175,18 +6180,18 @@
   "keywords": "cheese, chicken, mushroom, nuts, pasta",
   "recipeIngredient": [
    "6 chicken breasts halves, cut into pieces",
-   "2 cups half&half",
+   "2 cup half-and-half",
    "4 cup butter",
-   "2 tbs. instant chicken bouillon granules",
-   "2 cups sliced mushrooms",
-   "1/4 cup grated parmesan",
-   "1/2 cup chopped onions",
-   "1/3 cup chopped pecans, toasted",
-   "2 minced garlic cloves",
+   "2 tbsp chicken bouillon granule (instant granule)",
+   "2 cup mushroom, sliced",
+   "1/4 cup parmesan, grated",
+   "1/2 cup onion, chopped",
+   "1/3 cup pecans, chopped, toasted",
+   "2 cloves garlic, minced",
    "8 oz fettuccine, cooked",
    "a cup water",
-   "toasted pecans for gamish",
-   "2 lbs. all-purpose flour"
+   "pecans, toasted, for garnish",
+   "2 lb all-purpose flour"
   ],
   "recipeInstructions": [
    {
@@ -6281,18 +6286,18 @@
   "recipeIngredient": [
    "8 oz spaghetti",
    "1.1",
-   "1/2 lbs. ground beef med. onion, chopped",
-   "1 lrg. garlic clove, chopped",
-   "1 can (15-160z) tomato sauce",
+   "1/2 lb beef, ground",
+   "1 clove garlic (large), chopped",
+   "15 oz (15-160z) tomato sauce",
    "1 cup red wine",
-   "1 tbs. fresh oregano (1 tsp dry)",
-   "1 tsp. sugar",
-   "1/2 tsp. salt",
-   "1/2 tsp. pepper",
-   "1/2 grated parmesan",
-   "1 cup Cheddar (or 1/2 cheddar-",
-   "1/2 mozzarella)",
-   "1/2 tsp. Worcestershire sauce"
+   "1 tbsp fresh oregano, 1 tsp dry",
+   "1 tsp sugar",
+   "1/2 tsp salt",
+   "1/2 tsp black pepper",
+   "1/2 parmesan, grated",
+   "1 cup cheddar (or 1/2 cheddar)",
+   "1/2 mozzarella",
+   "1/2 tsp worcestershire"
   ],
   "recipeInstructions": [
    {
@@ -6364,13 +6369,13 @@
   "recipeCategory": "Pasta and Sauces",
   "keywords": "cheese, contains-alcohol, pasta, pork",
   "recipeIngredient": [
-   "1/2 lb. fusilli pasta",
-   "3 tbs. olive oil",
+   "1/2 lb fusilli pasta",
+   "3 tbsp olive oil",
    "10 bacon slices, finely chopped",
-   "1 large onion, chopped",
+   "1 onion (large), chopped",
    "1/3 cup dry white wine",
-   "1-28 oz. can plum tomatoes, chopped, juices reserved",
-   "2 tsp. dried basil cayenne pepper freshly grated parmesan"
+   "28 oz (28 oz) plum tomato, chopped, juices reserved",
+   "2 tsp dried basil cayenne pepper freshly grated parmesan"
   ],
   "recipeInstructions": [
    {
@@ -6432,16 +6437,16 @@
   "recipeIngredient": [
    "1 carrot",
    "1 onion",
-   "1 rib celery",
-   "4 strips bacon (or ground beef)",
+   "1 piece celery",
+   "4 bacon || beef (ground), or ground beef",
    "1 clove garlic, minced",
-   "1 tbs. oil",
-   "14 oz tomatoes (1 3/4 cup)",
+   "1 tbsp oil",
+   "14 oz tomato, 1 3/4 cup",
    "1 3/4 cup chicken stock or broth",
    "1 bay leaf salt/pepper",
    "19 oz can white beans, drained and rinsed",
-   "1/2 c. tubular pasta parmesan cheese",
-   "2 tbs. chopped fresh parsley"
+   "1/2 cup tubular pasta",
+   "2 tbsp fresh parsley, chopped"
   ],
   "recipeInstructions": [
    {
@@ -6468,7 +6473,6 @@
   "tool": [],
   "x-bookOrder": 115,
   "x-allergens": [
-   "dairy",
    "gluten"
   ]
  },
@@ -6480,11 +6484,12 @@
   "recipeCategory": "Pasta and Sauces",
   "keywords": "cheese, pasta",
   "recipeIngredient": [
-   "8 oz fettuccine noodles (any color, flavor)",
-   "1/3 lb. Gorgonzola cheese",
-   "1/4 cup freshly grated Romano cheese",
-   "1/3 cup whipping cream or half&half",
-   "White pepper grated Romano cheese"
+   "8 oz fettuccine noodles, any color, flavor",
+   "1/3 lb gorgonzola",
+   "1/4 cup romano, grated",
+   "1/3 cup whipping cream || half-and-half",
+   "white pepper, to taste",
+   "romano cheese, grated"
   ],
   "recipeInstructions": [
    {
@@ -6532,15 +6537,15 @@
   "recipeCategory": "Pasta and Sauces",
   "keywords": "cheese, pasta",
   "recipeIngredient": [
-   "1/4 lb. butter",
-   "4 tbs. finely chopped onion",
-   "3 tbs. finely chopped carrot",
-   "3 tbs. finely chopped celery",
-   "2 1/2 cups canned Italian tomato w/uice",
-   "2 tbs. salt",
-   "1/4 tsp. sugar",
-   "1 pkg. spinach or cheese tortellini",
-   "1/2 cup whipping cream fresh ground pepper parmesan cheese"
+   "1/4 lb butter",
+   "4 tbsp onion, finely chopped",
+   "3 tbsp carrot, finely, chopped",
+   "3 tbsp celery, finely, chopped",
+   "2 1/2 cup canned italian tomato w/uice",
+   "2 tbsp salt",
+   "1/4 tsp sugar",
+   "1 package tortellini (spinach or cheese)",
+   "1/2 cup whipping cream"
   ],
   "recipeInstructions": [
    {
@@ -6628,17 +6633,17 @@
   "keywords": "baked, cheese, pasta",
   "recipeIngredient": [
    "(1 tbs. olive oil",
-   "2 lbs. fresh spinach or 2-10 oz pkg. frozen, thawed and drained and squeezed dry",
-   "1 irg onion, finely chopped (28 oz) can tomatoes in juice",
+   "2 lb fresh spinach or 2-10 oz pkg. frozen, thawed and drained and squeezed dry",
+   "1 onion (large), finely chopped",
    "12 lasagna noodles",
-   "2 cloves finely chopped garlic",
-   "2 cups whole milk ricotta cheese",
-   "2 inedium size carrots, pared and shredded",
-   "1/2 cup grated parmesan",
-   "14 cup fresh basil",
-   "1/4 tsp. pepper",
-   "1/2 tsp. salt",
-   "2 cups shredded fontina cheese"
+   "2 cloves garlic, finely chopped",
+   "2 cup ricotta (whole milk)",
+   "2 carrots, pared, shredded",
+   "1/2 cup parmesan, grated",
+   "1/4 cup fresh basil",
+   "1/4 tsp black pepper",
+   "1/2 tsp salt",
+   "2 cup fontina cheese, shredded"
   ],
   "recipeInstructions": [
    {
@@ -6792,10 +6797,10 @@
   "recipeIngredient": [
    "3 big cloves garlic, crushed",
    "1/2 head broccoli, chopped",
-   "1/2 lb. mushrooms, sliced",
+   "1/2 lb mushroom, sliced",
    "1 red pepper, julienned",
-   "1/4-1/2 cup teriyaki sauce salt and pepper to taste",
-   "1 lb. chicken (optional)"
+   "1/4-1/2 cup teriyaki sauce",
+   "1 lb chicken, optional"
   ],
   "recipeInstructions": [
    {
@@ -6875,13 +6880,13 @@
   "recipeCategory": "Pasta and Sauces",
   "keywords": "baked, cheese, pasta",
   "recipeIngredient": [
-   "1 lb. pkg. elbow macaroni",
-   "4 cups (1 lb) shredded sharp cheddar",
-   "1/2 cup marg/butter",
-   "1/3 cup unsifted flour",
-   "2 tsp. dry mustard",
-   "1 1/2 tsp. salt",
-   "5 cups milk"
+   "1 lb elbow macaroni",
+   "4 cup (1 lb) shredded sharp cheddar",
+   "1/2 cup margarine || butter",
+   "1/3 cup flour",
+   "2 tsp dry mustard",
+   "1 1/2 tsp salt",
+   "5 cup milk"
   ],
   "recipeInstructions": [
    {
@@ -6958,14 +6963,14 @@
   "keywords": "chicken, pasta",
   "recipeIngredient": [
    "1 cup miracle whip",
-   "2 tbs. soy sauce",
-   "1 tsp. ground ginger",
+   "2 tbsp soy sauce",
+   "1 tsp ginger, ground",
    "1 cup pea pods",
-   "1 cup chopped red bell pepper",
-   "1/4 cup sliced green onions",
-   "1/4 tsp. hot pepper sauce",
+   "1 cup bell pepper (red), chopped",
+   "1/4 cup green onion, sliced",
+   "1/4 tsp hot pepper sauce",
    "3 cup rotini, cooked and drained",
-   "2 cups cooked, chopped chicken"
+   "2 cup cooked, chopped chicken"
   ],
   "recipeInstructions": [
    {
@@ -7001,16 +7006,17 @@
   "recipeCategory": "Pasta and Sauces",
   "keywords": "pasta",
   "recipeIngredient": [
-   "2-inch length cucumber, peeled and finely diced",
-   "4 firm, ripe tomatoes, peeled, de-seeded and diced",
-   "Salt and pepper",
-   "Salt and pepper",
-   "1 red or white (mild) onion, finely chopped",
-   "2 tbs. chopped capers",
-   "4 tbs. chopped parsley",
+   "1 cucumber, peeled, finely diced, 2\" long",
+   "4 firms, ripe tomatoes, peeled, de-seeded and diced",
+   "salt, to taste",
+   "black pepper, to taste",
+   "salt, to taste",
+   "1 onion (red or white), finely chopped",
+   "2 tbsp caper, chopped",
+   "4 tbsp parsley, chopped",
    "2 bottled mild green chiles, chopped",
-   "2 tbs. chopped fresh tarragon or cilantro",
-   "2 cups plain/Greek yogurt"
+   "2 tbsp fresh tarragon or cilantro, chopped",
+   "2 cup yogurt (plain or greek)"
   ],
   "recipeInstructions": [
    {
@@ -7065,21 +7071,21 @@
   "recipeCategory": "Pasta and Sauces",
   "keywords": "cheese, chicken, contains-alcohol, nuts, pasta",
   "recipeIngredient": [
-   "1 tbs. brandy",
-   "3/4 сир тауо",
+   "1 tbsp brandy",
+   "3/4 cup mayo",
    "1 clove garlic, minced",
-   "1 tsp. capers",
-   "1/2 tsp. salt",
-   "1/2 tsp. tarragon",
-   "1/4 tsp. white pepper",
-   "1 small can mandarin oranges, drained",
-   "2 cups cooked, chopped chicken, about 4 breasts",
+   "1 tsp caper",
+   "1/2 tsp salt",
+   "1/2 tsp tarragon",
+   "1/4 tsp white pepper",
+   "1 can mandarin oranges (small), drained",
+   "2 cup cooked, chopped chicken, about 4 breasts",
    "1 green pepper, chopped",
    "3 green onions, chopped",
    "1 cup feta cheese, crumbled",
-   "1/4 cup ripe olives, chopped",
-   "1/4 cup walnut pieces",
-   "8 oz small shell pasta"
+   "1/4 cup olives, chopped",
+   "1/4 cup walnuts, pieces",
+   "8 oz pasta (small shell)"
   ],
   "recipeInstructions": [
    {
@@ -7116,6 +7122,7 @@
   "x-bookOrder": 123,
   "x-allergens": [
    "dairy",
+   "eggs",
    "gluten",
    "tree nuts"
   ]
@@ -7128,12 +7135,12 @@
   "recipeCategory": "Pizza, Etc.",
   "keywords": "main-dish, pork",
   "recipeIngredient": [
-   "1 lb Italian sausage",
-   "1/4 cup chopped onion",
-   "1 clove minced garlic",
-   "1 lb. chopped tomatoes",
-   "1-6 oz. can tomato paste",
-   "1 tsp. oregano salt & pepper"
+   "1 lb italian sausage (italian)",
+   "1/4 cup onion, chopped",
+   "1 clove garlic, minced",
+   "1 lb tomato, chopped",
+   "6 oz (6 oz) tomato paste",
+   "1 tsp oregano"
   ],
   "recipeInstructions": [
    {
@@ -7172,11 +7179,11 @@
   "recipeCategory": "Pizza, Etc.",
   "keywords": "baked, main-dish",
   "recipeIngredient": [
-   "1 tbs. veast",
-   "2 cups warm water",
-   "1 tsp. salt",
-   "5 + 1 cups flour",
-   "3 tsp. sugar"
+   "1 tbsp yeast",
+   "2 cup water, warm",
+   "1 tsp salt",
+   "5 1 cups flours",
+   "3 tsp sugar"
   ],
   "recipeInstructions": [
    {
@@ -7218,14 +7225,14 @@
   "recipeCategory": "Pizza, Etc.",
   "keywords": "baked, cheese, main-dish, pork",
   "recipeIngredient": [
-   "1-10 oz can refrigerated rolls",
-   "1-80z. can tomato sauce w/onion",
-   "1 tsp. basil",
-   "1 tsp. whole oregano parmesan",
-   "2 mild Italian pork sausages",
-   "3 tbs. olive oil",
-   "2 1/2 cups shredded mozzarella",
-   "1 1/2 cups shredded romano or"
+   "10 oz (10 oz) refrigerated roll",
+   "8 oz tomato sauce (with onion)",
+   "1 tsp basil",
+   "1 tsp oregano (parmesan)",
+   "2 pork sausage (mild, italian)",
+   "3 tbsp olive oil",
+   "2 1/2 cup mozzarella, shredded",
+   "1 1/2 cup romano, shredded"
   ],
   "recipeInstructions": [
    {
@@ -7297,20 +7304,20 @@
   "recipeCategory": "Vegetarian",
   "keywords": "baked, beans, cheese, eggs, main-dish",
   "recipeIngredient": [
-   "10x11 pie plate",
-   "1/2 cup shredded cheddar",
-   "1 1/2 tsp. baking powder",
-   "1/2 tsp. salt",
+   "10\" x 11\" pie plate",
+   "1/2 cup cheddar, shredded",
+   "1 1/2 tsp baking powder",
+   "1/2 tsp salt",
    "1/3 cup milk",
    "1 egg",
-   "1/2 cup chopped green pepper",
-   "1/4 cup chopped onion",
-   "2 tsp. chili powder",
-   "1 tsp. oregano",
+   "1/2 cup green pepper, chopped",
+   "1/4 cup onion, chopped",
+   "2 tsp chili powder",
+   "1 tsp oregano",
    "1 can garbanzo beans",
    "1 can kidney beans",
-   "1-8 oz can tomato sauce",
-   "1/4 tsp. garlic powder"
+   "8 oz (8 oz) tomato sauce",
+   "1/4 tsp garlic powder"
   ],
   "recipeInstructions": [
    {
@@ -7341,16 +7348,16 @@
   "recipeCategory": "Vegetarian",
   "keywords": "main-dish, mushroom",
   "recipeIngredient": [
-   "3 large eggplants, cut into 1in. cubes",
-   "2 large on ions, chopped",
-   "1 lb. mushrooms, chopped",
-   "5 tbs. butter",
+   "3 eggplants (large), cut into 1in. cubes",
+   "2 onions (large), chopped",
+   "1 lb mushroom, chopped",
+   "5 tbsp butter",
    "2 tomatoes, cubed",
-   "2 tsp. oregano",
-   "1 tsp. salt",
-   "1 tsp. pepper",
-   "12 oz heavy cream (12 oz sour cream)",
-   "parsley"
+   "2 tsp oregano",
+   "1 tsp salt",
+   "1 tsp black pepper",
+   "12 oz heavy cream, 12 oz sour cream",
+   "parsley, to taste"
   ],
   "recipeInstructions": [
    {
@@ -7390,17 +7397,17 @@
   "recipeIngredient": [
    "1/2 cup corn oil",
    "1 clove garlic, minced",
-   "1/4 cup finely chopped onion",
-   "1 tbs. finely chopped parsley",
-   "3-8 oz cans tomato sauce",
-   "1 medium eggplant, pared and cut into 1/4\" slices",
-   "1/4 tsp. pepper",
+   "1/4 cup onion, finely chopped",
+   "1 tbsp parsley, finely chopped",
+   "24 oz (8 oz) tomato sauce",
+   "1 eggplant (medium), pared and cut into 1/4\" slices",
+   "1/4 tsp black pepper",
    "1/4 cup milk",
    "lemon juice",
    "flour",
    "1 egg, slightly beaten",
-   "1/2 cup grated parmesan",
-   "2 cups (8 oz) shredded mozzarella"
+   "1/2 cup parmesan, grated",
+   "2 cup (8 oz) shredded mozzarella"
   ],
   "recipeInstructions": [
    {
@@ -7473,12 +7480,12 @@
   "recipeCategory": "Vegetables and Side Dishes",
   "keywords": "beans, side-dish, vegetable",
   "recipeIngredient": [
-   "2 tbs. olive oil",
+   "2 tbsp olive oil",
    "3 green onions, chopped",
    "1 b. green beans, washed and trimmed toasted",
-   "2 tbs. balsamic vinegar",
-   "1 tbs. dijon mustard",
-   "3 tbs. sesame seeds, lightly"
+   "2 tbsp balsamic vinegar",
+   "1 tbsp dijon mustard",
+   "3 tbsp sesame seeds, lightly"
   ],
   "recipeInstructions": [
    {
@@ -7533,14 +7540,14 @@
   "recipeCategory": "Vegetables and Side Dishes",
   "keywords": "cheese, side-dish, vegetable",
   "recipeIngredient": [
-   "4 large ripe tomatoes",
-   "2 tbs. unsalted butter",
-   "1/4 cup finely chopped onion",
-   "3/4 cup soft bread crumbs",
-   "3/4 cup pitted black olives, chopped",
-   "3 tbs. chopped parsley",
-   "1 tbs. grated parmesan",
-   "3 anchovy fillets, finely chopped (optional)"
+   "4 tomatoes (large)",
+   "2 tbsp butter (unsalted)",
+   "1/4 cup onion, finely chopped",
+   "3/4 cup bread crumbs (soft)",
+   "3/4 cup black olives, pitted, chopped",
+   "3 tbsp parsley, chopped",
+   "1 tbsp parmesan, grated",
+   "3 anchovy fillets, finely chopped, optional"
   ],
   "recipeInstructions": [
    {
@@ -7613,12 +7620,12 @@
   "recipeCategory": "Vegetables and Side Dishes",
   "keywords": "baked, potato, side-dish, vegetable",
   "recipeIngredient": [
-   "1 garlic head with skin",
-   "2 tsp. olive oil",
-   "6 Yukon gold potatoes, med. sized",
-   "6 oz heavy cream or milk",
-   "3 oz unsalted butter salt to taste",
-   "freshly ground pepper to taste"
+   "1 head garlic head, with skin",
+   "2 tsp olive oil",
+   "6 potatoes (yukon gold), med. sized",
+   "6 oz heavy cream || milk",
+   "3 oz butter (unsalted), to taste",
+   "black pepper, to taste"
   ],
   "recipeInstructions": [
    {
@@ -7709,17 +7716,17 @@
   "recipeCategory": "Vegetables and Side Dishes",
   "keywords": "baked, cheese, chicken, potato, seafood, side-dish, vegetable",
   "recipeIngredient": [
-   "5 large potatoes, peeled and chopped",
-   "1-100z can cream of chicken",
+   "5 potatoes (large), peeled, chopped",
+   "10 oz cream of chicken",
    "1/2 cup sour cream",
-   "1/2 (8 oz) pkg. cream cheese",
-   "1/4 cup sliced green onion",
+   "1/2 package (8 oz) cream cheese",
+   "1/4 cup green onion, sliced",
    "1/4 cup milk",
-   "1 tbs. dried parsley",
-   "1/4 tsp. garlic salt",
-   "1/4 tsp. pepper",
-   "1 tbs. butter",
-   "314 cup shredded sharp cheddar"
+   "1 tbsp dried parsley",
+   "1/4 tsp garlic salt",
+   "1/4 tsp black pepper",
+   "1 tbsp butter",
+   "3 1/4 cup sharp cheddar, shredded"
   ],
   "recipeInstructions": [
    {
@@ -7803,10 +7810,10 @@
   "keywords": "baked, beans, pork, side-dish, vegetable",
   "recipeIngredient": [
    "2 jars beans",
-   "1 lb. bacon, cut up leave some strips to top beans",
-   "3 onions, chopped pepper",
-   "Salt",
-   "1 1/3 cups ketchup",
+   "1 lb bacon, cut up leave some strips to top beans",
+   "3 onions, chopped",
+   "salt, to taste",
+   "1 1/3 cup ketchup",
    "1 cup brown sugar",
    "1/3 cup molasses"
   ],
@@ -7836,19 +7843,19 @@
   "keywords": "beef, pork, rice, side-dish, vegetable",
   "recipeIngredient": [
    "4 slices bacon",
-   "3/4 cup chopped onion",
-   "1/2 cup finely chopped green pepper",
-   "1/3 cup chopped celery",
+   "3/4 cup onion, chopped",
+   "1/2 cup green pepper, finely chopped",
+   "1/3 cup celery, chopped",
    "2 cloves garlic, minced",
-   "1-15 oz can black-eyed peas, drain",
-   "112 cup beef broth",
-   "1/2 tsp. dried thyme",
-   "1/2 tsp. dried marjoram",
-   "1/8 tsp. red pepper",
-   "2 cups cooked rice",
-   "1 medium tomato",
-   "2 tbs. thinly sliced green onion",
-   "1 bay leaf (optional)"
+   "1 can (15 oz) black-eyed peas, drain",
+   "1 1/2 cup beef broth",
+   "1/2 tsp dried thyme",
+   "1/2 tsp dried marjoram",
+   "1/8 tsp red pepper",
+   "2 cup rice, cooked",
+   "1 tomato (medium)",
+   "2 tbsp green onion, thinly slice",
+   "1 bay leaf, optional"
   ],
   "recipeInstructions": [
    {
@@ -7900,12 +7907,12 @@
   "recipeCategory": "Vegetables and Side Dishes",
   "keywords": "baked, beans, mushroom, side-dish, vegetable",
   "recipeIngredient": [
-   "1 can Cream of Mushroom Soup",
+   "1 can cream of mushroom soup",
    "1/2 cup milk",
-   "1 tsp. soy sauce",
-   "dash of pepper",
-   "4 cup cooked cut green beans",
-   "1 1/3 cups French fried onions"
+   "1 tsp soy sauce",
+   "dash black pepper",
+   "4 cup green beans, cooked, cut",
+   "1 1/3 cup french fried onion"
   ],
   "recipeInstructions": [
    {
@@ -7950,17 +7957,17 @@
   "recipeCategory": "Vegetables and Side Dishes",
   "keywords": "baked, beef, cheese, mushroom, rice, side-dish, vegetable",
   "recipeIngredient": [
-   "1 1/4 lb Zucchini (slice 1/4\" thick--6 cups)",
-   "1 lb. ground beef",
+   "6 cup zucchini, slice 1/4\" thick",
+   "1 lb beef, ground",
    "1-10",
    "1/2 oz can cream of mushroom soup",
-   "1 tsp. salt",
-   "2 cups small curd cottage cheese cheese soup (add to center layer)",
-   "1 med. onion, chopped",
-   "1 cup instant rice",
-   "1 tsp. oregano",
-   "1 cup grated cheddar",
-   "Optional: 1 can cheddar"
+   "1 tsp salt",
+   "2 cup curd cottage cheese cheese soup (small), add to center layer",
+   "1 onion (medium), chopped",
+   "1 cup rice (instant)",
+   "1 tsp oregano",
+   "1 cup cheddar, grated",
+   "1 can cheddar"
   ],
   "recipeInstructions": [
    {
@@ -8010,11 +8017,11 @@
    "1 b. bacon, cooked and drained, cut into small pieces",
    "10 eggs, beaten",
    "4 green onions",
-   "1/2 lb. ham, cut into small pieces",
-   "1/2 tsp. salt",
-   "2 cups milk",
-   "2 1/2 c shredded Swiss",
-   "1/8 tsp. nutmeg"
+   "1/2 lb ham, small pieces",
+   "1/2 tsp salt",
+   "2 cup milk",
+   "2 1/2 cup swiss cheese, shredded",
+   "1/8 tsp nutmeg"
   ],
   "recipeInstructions": [
    {
@@ -8047,12 +8054,12 @@
   "keywords": "baked, breakfast, cheese, eggs, pork",
   "recipeIngredient": [
    "6 eggs",
-   "2 c. milk",
-   "1 tsp. mustard",
-   "1 pkg. (4 oz) shredded cheddar",
-   "1 lb. mild sausage, browned and drained",
-   "1 tsp. salt",
-   "2 sliced white bread, cubed"
+   "2 cup milk",
+   "1 tsp mustard",
+   "1 package (4 oz) cheddar, shredded",
+   "1 lb sausage (mild), browned, drained",
+   "1 tsp salt",
+   "2 breads (white), sliced"
   ],
   "recipeInstructions": [
    {
@@ -8093,10 +8100,10 @@
   "keywords": "baked, breakfast, cheese, eggs, pork",
   "recipeIngredient": [
    "12-16 slices ham",
-   "2 raw eggs",
-   "1/2 cup chopped onion",
-   "1/2 lb. grated sharp cheddar cheese",
-   "10 grated hard-boiled eggs"
+   "2 eggs, raw",
+   "1/2 cup onion, chopped",
+   "1/2 lb sharp cheddar, grated",
+   "10 hard-boiled eggs, grated"
   ],
   "recipeInstructions": [
    {
@@ -8131,20 +8138,20 @@
   "recipeCategory": "Breakfast Foods",
   "keywords": "baked, breakfast, cheese, eggs, lemon, pork, potato",
   "recipeIngredient": [
-   "3 cups loose-packed frozen has-brown potatoes, thawed",
+   "3 cup frozen hashbrown potatoes, thawed, loose-packed",
    "1/3 cup butter, melted",
-   "6 oz diced cooked ham (1 cup)",
-   "4 oz. Hot pepper cheese, shredded",
+   "6 oz ham, diced, cooked",
+   "4 oz hot pepper cheese, shredded",
    "2 eggs",
-   "4 oz. Gouda or Swiss cheese, shredded (1 cup)",
-   "1/2 cup light cream (1/2 &1/2)",
-   "1/4 tsp. seasoned salt",
+   "4 oz gouda || swiss, shredded",
+   "1/2 cup ?half-and-half, 1/2 &1/2",
+   "1/4 tsp seasoned salt",
    "2 eggs",
    "1/2 cup milk",
-   "1 tbs. grated lemon rind",
-   "1/2 cup sifted flour",
-   "2 tbs. sugar",
-   "1/4 tsp. salt"
+   "1 tbsp lemon peel, grated",
+   "1/2 cup flour, sifted",
+   "2 tbsp sugar",
+   "1/4 tsp salt"
   ],
   "recipeInstructions": [
    {
@@ -8253,11 +8260,11 @@
   "recipeCategory": "Breakfast Foods",
   "keywords": "breakfast, cheese, eggs",
   "recipeIngredient": [
-   "1 1/4 cups all purpose flour",
-   "1 1/2 cups skim milk",
-   "1 tbs. margarine, melted",
+   "1 1/4 cup all-purpose flour",
+   "1 1/2 cup milk (skim)",
+   "1 tbsp margarine, melted",
    "1 egg",
-   "replace",
+   "1/4 cup flour || cornmeal",
    "1/4 cup flour w/1/4 cup cornmeal"
   ],
   "recipeInstructions": [
@@ -8359,17 +8366,17 @@
   "recipeCategory": "Breakfast Foods",
   "keywords": "baked, breakfast, cheese, contains-alcohol, mushroom, pork",
   "recipeIngredient": [
-   "1 tsp. margarine",
-   "1 cup chopped onion",
-   "4 cups sliced fresh mushrooms",
-   "3/4 cup plus 2 tbs. evaporated skimmed milk, divided",
-   "1 1/4 cups lean, low-salt ham (6 oz)",
-   "1 cup (4 oz) shredded, low fat Swiss,",
-   "1/2 tsp. salt",
-   "1/8 tsp. pepper",
+   "1 tsp margarine",
+   "1 cup onion, chopped",
+   "4 cup fresh mushroom, sliced",
+   "2 tbsp evaporated skimmed milk, divided",
+   "1 1/4 cup ham (lean, low-salt), lean, 6 oz",
+   "1 cup (4 oz), shredded, low fat swiss",
+   "1/2 tsp salt",
+   "1/8 tsp black pepper",
    "12 basic crepes",
    "1/2 cup beer",
-   "1 tbs. cornstarch"
+   "1 tbsp cornstarch"
   ],
   "recipeInstructions": [
    {
@@ -8441,21 +8448,21 @@
   "recipeCategory": "Breakfast Foods",
   "keywords": "baked, breakfast, cheese, eggs",
   "recipeIngredient": [
-   "1/4 cup plus 1 tbs. grated parmesan, divided",
-   "1/8 tsp. ground nutmeg",
-   "3 tbs. fine dry bread crumbs",
-   "1/2 (10 oz) pkg. frozen spinach, thawed, drained",
-   "1 tbs. melted margarine",
+   "1 tbsp parmesan, grated",
+   "1/8 tsp nutmeg, ground",
+   "3 tbsp fine dry bread crumbs",
+   "1/2 package (10 oz) frozen spinach (thawed, drained), thaw, drain",
+   "1 tbsp margarine, melted",
    "1 egg yolk",
-   "2 tsp. margarine",
+   "2 tsp margarine",
    "3 egg whites",
-   "1/2 cup minced onion",
-   "1/8 tsp. cream of tartar",
-   "1 1/2 tbs. all-purpose flour",
-   "12 parmesan crepes",
-   "2/3 cup skim milk",
-   "1/4 tsp. salt",
-   "1/8 tsp. white pepper"
+   "1/2 cup onion, minced",
+   "1/8 tsp cream of tartar",
+   "1 1/2 tbsp all-purpose flour",
+   "12 parmesans",
+   "2/3 cup milk (skim)",
+   "1/4 tsp salt",
+   "1/8 tsp white pepper"
   ],
   "recipeInstructions": [
    {
@@ -8560,15 +8567,15 @@
   "recipeCategory": "Sweet Breads",
   "keywords": "baked, bread, eggs, sweet",
   "recipeIngredient": [
-   "2 1/2 cups all-purpose flour",
+   "2 1/2 cup all-purpose flour",
    "1 cup sugar",
    "1/4 cup poppy seed",
-   "1 1/4 cups eggnog",
-   "1 tbs. plus 1 tsp. grated orange peel",
-   "2 tbs. vegetable oil",
-   "3 1/2 tsp. baking powder",
-   "1 tsp. salt",
-   "1 tsp. ground nutmeg",
+   "1 1/4 cup eggnog",
+   "1 tbsp orange peel, grated",
+   "2 tbsp vegetable oil",
+   "3 1/2 tsp baking powder",
+   "1 tsp salt",
+   "1 tsp nutmeg, ground",
    "1 egg"
   ],
   "recipeInstructions": [
@@ -8625,15 +8632,15 @@
   "recipeCategory": "Sweet Breads",
   "keywords": "baked, bread, eggs, sweet",
   "recipeIngredient": [
-   "2 cups sifted all purpose flour",
-   "2 cups white or yellow cornmeal",
-   "8 tsp. baking powder",
-   "2 tsp. salt",
+   "2 cup all-purpose flour, sifted",
+   "2 cup cornmeal (white or yellow)",
+   "8 tsp baking powder",
+   "2 tsp salt",
    "1/2 cup sugar",
    "4 eggs, slightly beaten",
-   "2 cups milk",
-   "6 tbs. oleo, melted",
-   "1-16 oz can creamed corn"
+   "2 cup milk",
+   "6 tbsp margarine, melted",
+   "1 can (16 oz) creamed corn"
   ],
   "recipeInstructions": [
    {
@@ -8674,9 +8681,9 @@
   "keywords": "baked, bread, eggs, sweet",
   "recipeIngredient": [
    "1 stick butter, melted",
-   "1 jiffy cornbread",
+   "1 cornbread (Jiffy brand)",
    "2 eggs, beaten",
-   "8 oz regular corn",
+   "8 oz corn",
    "1/4 cup sugar",
    "8 oz sour cream",
    "8 oz cream corn"
@@ -8705,14 +8712,14 @@
    "1 1/4 cup sugar",
    "1/2 stick butter, softened",
    "2 eggs",
-   "1 1/2 cups mashed banana",
-   "1/2 cups flour",
-   "1 tsp. baking soda",
-   "1 tsp. salt",
-   "1 tbs. cinnamon",
+   "1 1/2 cup banana, mashed",
+   "1/2 cup flour",
+   "1 tsp baking soda",
+   "1 tsp salt",
+   "1 tbsp cinnamon",
    "1 cup nuts, chopped",
-   "1 tsp. lemon juice",
-   "1 tsp. vanilla"
+   "1 tsp lemon juice",
+   "1 tsp vanilla"
   ],
   "recipeInstructions": [
    {
@@ -8766,16 +8773,16 @@
   "recipeCategory": "Sweet Breads",
   "keywords": "baked, bread, cheese, eggs, nuts, pumpkin, sweet",
   "recipeIngredient": [
-   "3 1/2 cups flour",
-   "2 tsp. baking soda",
-   "1 1/2 tsp. salt",
-   "1 tsp. cinnamon",
-   "3 cups sugar",
-   "1 tsp. nutmeg",
+   "3 1/2 cup flour",
+   "2 tsp baking soda",
+   "1 1/2 tsp salt",
+   "1 tsp cinnamon",
+   "3 cup sugar",
+   "1 tsp nutmeg",
    "1 cup oil",
    "4 eggs",
    "2/3 cup water",
-   "2 cups pumpkin",
+   "2 cup pumpkin",
    "1 cup nuts",
    "8 oz cream cheese",
    "2 sticks margarine",
@@ -8876,15 +8883,15 @@
   "recipeIngredient": [
    "1 cup margarine",
    "1 1/4 cup sugar",
-   "2 tbs. brown sugar",
+   "2 tbsp brown sugar",
    "2 eggs",
-   "1 tsp. vanilla",
-   "1 tsp. ground cinnamon",
+   "1 tsp vanilla",
+   "1 tsp cinnamon, ground",
    "1 cup sour cream",
-   "2 cups flour",
-   "1/4 tsp. salt",
-   "1/2 tsp. baking soda",
-   "1 cup chopped pecans"
+   "2 cup flour",
+   "1/4 tsp salt",
+   "1/2 tsp baking soda",
+   "1 cup pecans, chopped"
   ],
   "recipeInstructions": [
    {
@@ -8945,16 +8952,16 @@
    "3/4 cup sugar",
    "1/4 cup butter",
    "1 egg",
-   "1 1/2 cups flour",
-   "2 1/2 tsp. baking powder",
-   "1/2 tsp. salt",
-   "1/4 c. butter",
+   "1 1/2 cup flour",
+   "2 1/2 tsp baking powder",
+   "1/2 tsp salt",
+   "1/4 cup butter",
    "3/4 cup milk",
    "1/4 cup brown sugar",
    "1/4 cup nuts",
-   "1 tsp. cinnamon",
-   "1/4 c. flour",
-   "1/2 c. sugar"
+   "1 tsp cinnamon",
+   "1/4 cup flour",
+   "1/2 cup sugar"
   ],
   "recipeInstructions": [
    {
@@ -9016,15 +9023,15 @@
   "recipeCategory": "Coffee Cakes, Morning Rolls and Buns",
   "keywords": "baked, breakfast, chocolate, nuts, sweet",
   "recipeIngredient": [
-   "2 c. Bisquick",
-   "4 tbs. white sugar",
-   "2 tbs. soft butter",
-   "1/3 c. coconut",
-   "1/4 c. nuts",
-   "1/4 c. white sugar",
-   "1 tbs. butter, melted",
-   "213 c. milk",
-   "1/3 c. choc. chips-melt"
+   "2 cup bisquick",
+   "4 tbsp sugar (white)",
+   "2 tbsp butter, soft",
+   "1/3 cup coconut",
+   "1/4 cup nuts",
+   "1/4 cup sugar (white)",
+   "1 tbsp butter, melted",
+   "2 1/3 cup milk",
+   "1/3 cup choc. chips-melt"
   ],
   "recipeInstructions": [
    {
@@ -9072,29 +9079,29 @@
   "recipeCategory": "Coffee Cakes, Morning Rolls and Buns",
   "keywords": "apple, baked, breakfast, eggs, lemon, nuts, sweet",
   "recipeIngredient": [
-   "grated zest of one lemon",
+   "1 lemon (zest), grated",
    "1/2 cup butter, softened",
-   "1 1/2 cups self-rising flour",
+   "1 1/2 cup flour (self-rising)",
    "3/4 cup sugar",
    "1/4 cup milk",
    "2 eggs",
    "1/4 cup fresh lemon juice",
    "1/2 cup sugar",
-   "1/2 c shortening",
-   "1 1/2 c sugar",
+   "1/2 cup shortening",
+   "1 1/2 cup sugar",
    "2 eggs",
-   "1 1/2 c flour",
-   "1 tsp. baking soda",
-   "1/2 tsp. nutmeg",
-   "1 tsp. cinnamon",
-   "1/2 tsp. cloves",
-   "1/2 tsp. all-spice",
-   "3 cup chopped apples",
-   "1/2 c. walnuts",
-   "5 tbs. flour ^ cup milk",
-   "1 stick butter/marg.",
-   "1 cup sugar cinnamon",
-   "1 tsp. vanilla"
+   "1 1/2 cup flour",
+   "1 tsp baking soda",
+   "1/2 tsp nutmeg",
+   "1 tsp cinnamon",
+   "1/2 tsp cloves",
+   "1/2 tsp all-spice",
+   "3 cup apples, chopped",
+   "1/2 cup walnuts",
+   "5 tbsp flour ^ cup milk",
+   "1 stick butter/marg",
+   "1 cup sugar",
+   "1 tsp vanilla"
   ],
   "recipeInstructions": [
    {
@@ -9180,17 +9187,17 @@
   "recipeCategory": "Coffee Cakes, Morning Rolls and Buns",
   "keywords": "baked, breakfast, eggs, nuts, sweet",
   "recipeIngredient": [
-   "1 1/2 c sifted flour",
-   "1/2 c. Soya flour",
+   "1 1/2 cup flour, sifted",
+   "1/2 cup flour (soya flour)",
    "3/4 cup brown sugar",
-   "1/2 tsp. salt",
+   "1/2 tsp salt",
    "1/3 cup shortening",
-   "1 tsp. cinnamon",
-   "3 tsp. baking powder",
-   "1/8 tsp. baking soda",
+   "1 tsp cinnamon",
+   "3 tsp baking powder",
+   "1/8 tsp baking soda",
    "1 egg",
-   "1/2 c. cold coffee",
-   "1/3 cup chopped nuts"
+   "1/2 cup cold coffee",
+   "1/3 cup nuts, chopped"
   ],
   "recipeInstructions": [
    {
@@ -9265,18 +9272,18 @@
   "keywords": "baked, breakfast, freezable, nuts, sweet",
   "recipeYield": "Makes 20 biscuits",
   "recipeIngredient": [
-   "1 pkg. frozen rolls",
-   "1/2 cup chopped nuts",
-   "1/2 cup whip cream",
+   "1 package cinnamon rolls (frozen)",
+   "1/2 cup nuts, chopped",
+   "1/2 cup whipping cream",
    "2/3 cup brown sugar",
    "1/4 cup butter",
-   "2 tbs. corn syrup",
+   "2 tbsp corn syrup",
    "1 tsp cinnamon",
-   "2 cups all-purpose flour",
-   "3 tsp. baking powder",
+   "2 cup all-purpose flour",
+   "3 tsp baking powder",
    "1/4 cup shortening",
    "1 cup milk",
-   "1 tsp. salt"
+   "1 tsp salt"
   ],
   "recipeInstructions": [
    {
@@ -9365,29 +9372,29 @@
   "recipeCategory": "Coffee Cakes, Morning Rolls and Buns",
   "keywords": "baked, breakfast, eggs, nuts, sweet",
   "recipeIngredient": [
-   "3 1/2 to 4 cups all purpose or bread four",
+   "3 1/2-4 cup all purpose or bread four",
    "1/3 cup sugar",
    "1/2 cup butter/marg",
-   "1 tsp. salt",
+   "1 tsp salt",
    "1/4 cup dark corn syrup",
-   "1 cup pecan halves (40z)",
-   "2 pkgs. regular or quick active dry yeast",
-   "2 tbs. butter/marg., softened",
-   "1 cup very warm milk (120° to 130°)",
-   "1/4 cup granulated or packed brown sugar",
+   "1 cup pecans, halve",
+   "2 packages yeast (regular or quick active dry)",
+   "2 tbsp butter/marg, softened",
+   "1 cup milk, warm (120° - 130°)",
+   "1/4 cup granulated sugar || packed brown sugar",
    "1/3 cup butter/marg. --softened",
-   "1 tsp. ground cinnamon",
-   "1 large egg",
-   "1/2 cup chopped pecans or",
+   "1 tsp cinnamon, ground",
+   "1 egg (large)",
+   "1/2 cup pecans, chopped",
    "raisins",
-   "1 cup packed brown sugar",
-   "(optional)",
-   "1) Mix",
-   "2 cups of the floor, 1/3 cup granulated sugar, the salt and yeast in a large bowl. add warm milk, 1/3 cup margarine and the egg. beat with electric mixer on low speed 1 minute, scraping bowl frequently. beat on med. speed 1 minute, scraping bowl frequently. stir in enough remaining flour to make the dough easy to handle. 2) Turn the dough onto a lightly floured surface. knead about 5 minutes or until smooth and elastic. place in greased bowl and turn greased side up. cover and let rise in warm place about 1 hour and 30 minutes or until double dough is ready if indent remains when touched. 3) Heat one cup brown sugar and 1/2 cup margarine to boiling in a 2-quart saucepan, stirring constantly. remove from heat. stir in corn syrup. pour into ungreased rectangular pan, 13x9×2 inches. sprinkle with pecan halves. 4) Punch down dough. flatten with hands or rolling pin into a 15x10 rectangle--on lightly floured surface. spread with 2 tbs. margarine. mix chopped pecans, 1/4 cup granulated sugar and cinnamon; sprinkle evenly over margarine. roll rectangle up tightly. pinch edges to seal. stretch and shape until even. cut roll into 15 - 1 in. slices. places slightly apart in pan. cover and let rise in warm place about 30 minutes or until double. 5) Bake 30-35 @350° immediately tum upside down onto tray or serving plate. let stand 1 minute, remove pan. serve warm.",
-   "Cinnamon Rolls",
+   "1 cup brown sugar, packed",
+   ", optional",
+   "1 ) mix",
+   "2 cup 1) mix 2 cups of the floor (1/3 cup granulated sugar, the salt and yeast in a large bowl. add warm milk, 1/3 cup margarine and the egg. beat with electric mixer on low speed 1 minute, scraping bowl frequently. beat on med. speed 1 minute, scraping bowl frequently. stir in enough remaining flour to make the dough easy to handle. 2) turn the dough onto a lightly floured surface. knead about 5 minutes or until smooth and elastic. place in greased bowl and turn greased side up. cover and let rise in warm place about 1 hour and 30 minutes or until double dough is ready if indent remains when touched. 3) heat one cup brown sugar and 1/2 cup margarine to boiling in a 2-quart saucepan, stirring constantly. remove from heat. stir in corn syrup. pour into ungreased rectangular pan, 13x9×2 inches. sprinkle with pecan halves. 4) punch down dough. flatten with hands or rolling pin into a 15x10 rectangle--on lightly floured surface. spread with 2 tbs. margarine. mix chopped pecans, 1/4 cup granulated sugar and cinnamon), 1/3 cup granulated sugar, the salt and yeast in a large bowl. add warm milk, 1/3 cup margarine and the egg. beat with electric mixer on low speed 1 minute, scraping bowl frequently. beat on med. speed 1 minute, scraping bowl frequently. stir in enough remaining flour to make the dough easy to handle. 2) turn the dough onto a lightly floured surface. knead about 5 minutes or until smooth and elastic. place in greased bowl and turn greased side up. cover and let rise in warm place about 1 hour and 30 minutes or until double dough is ready if indent remains when touched. 3) heat one cup brown sugar and 1/2 cup margarine to boiling in a 2-quart saucepan, stirring constantly. remove from heat. stir in corn syrup. pour into ungreased rectangular pan, 13x9×2 inches. sprinkle with pecan halves. 4) punch down dough. flatten with hands or rolling pin into a 15x10 rectangle--on lightly floured surface. spread with 2 tbs. margarine. mix chopped pecans, 1/4 cup granulated sugar and cinnamon; sprinkle evenly over margarine. roll rectangle up tightly. pinch edges to seal. stretch and shape until even. cut roll into 15 - 1 in. slices. places slightly apart in pan. cover and let rise in warm place about 30 minutes or until double. 5) bake 30-35 @350° immediately tum upside down onto tray or serving plate. let stand 1 minute, remove pan. serve warm",
+   "cinnamon roll",
    "1/2 cup powdered sugar",
-   "1/4 tsp. vanilla",
-   "2-3 tsp. Milk"
+   "1/4 tsp vanilla",
+   "2-3 tsp milk"
   ],
   "recipeInstructions": [
    {
@@ -9469,16 +9476,16 @@
   "recipeCategory": "Desserts (Cakes, Pies, Etc.)",
   "keywords": "baked, dessert, eggs, nuts",
   "recipeIngredient": [
-   "1 white cake mix",
+   "1 cake mix (white)",
    "1 box vanilla instant pudding",
-   "2 tbs. poppy seeds",
+   "2 tbsp poppy seed",
    "3/4 cup sherry",
    "4 egg whites",
    "1/2 cup oil",
-   "1/2 tsp. almond extract",
+   "1/2 tsp almond extract",
    "1/4 cup orange juice",
-   "1 cup powder sugar",
-   "1 tbs. oil"
+   "1 cup powdered sugar",
+   "1 tbsp oil"
   ],
   "recipeInstructions": [
    {
@@ -9536,11 +9543,11 @@
   "recipeCategory": "Desserts (Cakes, Pies, Etc.)",
   "keywords": "baked, cheese, dessert, eggs",
   "recipeIngredient": [
-   "1 box yellow cake mix",
-   "1/4 lb. margarine",
-   "1 lb. powdered sugar",
+   "1 box cake mix (yellow)",
+   "1/4 lb margarine",
+   "1 lb powdered sugar",
    "8 oz cream cheese",
-   "1-2 flake coconut"
+   "1-2 flake coconuts"
   ],
   "recipeInstructions": [
    {
@@ -9711,20 +9718,20 @@
   "recipeCategory": "Desserts (Cakes, Pies, Etc.)",
   "keywords": "baked, cheese, dessert, nuts",
   "recipeIngredient": [
-   "1 1/2 cups all purpose flour",
+   "1 1/2 cup all-purpose flour",
    "3/4 cup firmly packed brown sugar",
-   "3/4 cup marg./butter",
-   "3/4 cup finely chopped walnuts",
-   "2 cups fresh blueberries",
-   "1-8 oz pkg. cream cheese, softened",
-   "1 tsp. vanilla",
-   "1-7 oz jar marshmallow creme",
+   "3/4 cup margarine || butter",
+   "3/4 cup walnuts, finely chopped",
+   "2 cup fresh blueberries",
+   "1 package (8 oz) cream cheese, softened",
+   "1 tsp vanilla",
+   "7 oz (7 oz) marshmallow crème",
    "1-8 oz container cool whip",
-   "3 cups fresh raspberries",
-   "1 1/4 cups sugar",
+   "3 cup fresh raspberries",
+   "1 1/4 cup sugar",
    "1/4 cup cornstarch",
-   "2 cups water",
-   "1 pkg. raspberry Jell-O"
+   "2 cup water",
+   "1 package raspberry jell-o (raspberry)"
   ],
   "recipeInstructions": [
    {
@@ -9841,22 +9848,22 @@
    "name": "Waldorf Astoria Cake preheat 350°"
   },
   "recipeIngredient": [
-   "1 1/2 cups sugar",
-   "1/2 cup Crisco",
+   "1 1/2 cup sugar",
+   "1/2 cup crisco",
    "2 eggs",
-   "2 tbs. cocoa",
+   "2 tbsp cocoa",
    "2 oz food coloring",
-   "1 cup milk or buttermilk",
-   "1 tsp. salt",
-   "2 1/4 cups flour",
+   "1 cup milk || buttermilk",
+   "1 tsp salt",
+   "2 1/4 cup flour",
    "1 cup butter milk",
-   "1 tsp. baking soda",
-   "1 tsp. vinegar",
-   "3 tbs. flour or cornstarch",
-   "3 tbs. flour or cornstarch",
-   "1 cup milk.",
+   "1 tsp baking soda",
+   "1 tsp vinegar",
+   "3 tbsp flour or cornstarch",
+   "3 tbsp flour or cornstarch",
+   "1 cup milk",
    "1 cup sugar",
-   "1 tsp. vanilla",
+   "1 tsp vanilla",
    "1 cup butter"
   ],
   "recipeInstructions": [
@@ -9925,13 +9932,13 @@
   "recipeCategory": "Desserts (Cakes, Pies, Etc.)",
   "keywords": "baked, chocolate, dessert, eggs",
   "recipeIngredient": [
-   "1-6 oz pkg. semi-sweet choc. chips",
-   "1 3/4 c sugar",
-   "2 1/4 c sifted flour",
-   "1 tsp. vanilla",
-   "1 tsp. baking soda",
+   "6 oz (6 oz) chocolate chips (semi-sweet)",
+   "1 3/4 cup sugar",
+   "2 1/4 cup flour, sifted",
+   "1 tsp vanilla",
+   "1 tsp baking soda",
    "3 eggs",
-   "3/4 tsp. salt"
+   "3/4 tsp salt"
   ],
   "recipeInstructions": [
    {
@@ -9999,12 +10006,12 @@
   "recipeCategory": "Desserts (Cakes, Pies, Etc.)",
   "keywords": "chocolate, dessert",
   "recipeIngredient": [
-   "6 oz semi-sweet choc. chips",
-   "1 tsp. vanilla",
-   "3 tbs. butter",
-   "1/4 tsp. salt",
-   "1/4 c milk",
-   "3 C. sifted powdered sugar"
+   "6 oz chocolate (semi-sweet)",
+   "1 tsp vanilla",
+   "3 tbsp butter",
+   "1/4 tsp salt",
+   "1/4 cup milk",
+   "3 cup powdered sugar, sifted"
   ],
   "recipeInstructions": [
    {
@@ -10050,18 +10057,18 @@
   "recipeCategory": "Desserts (Cakes, Pies, Etc.)",
   "keywords": "baked, beans, chocolate, dessert, eggs",
   "recipeIngredient": [
-   "1 tsp. unsalted butter",
+   "1 tsp butter (unsalted)",
    "4 oz bittersweet or semi-sweet chocolate, melted, cooled",
-   "2 tbs. plus 1/2 cup sugar",
-   "1 1/4 cups milk",
-   "4 large egg yolks",
-   "1/2 vanilla bean, split lengthwise 6 large egg whites",
-   "4 oz semi-sweet chocolate",
+   "1/2 cup sugar",
+   "1 1/4 cup milk",
+   "4 egg yolks (large)",
+   "1/2 vanilla bean, split lengthwise",
+   "4 oz chocolate (semi-sweet)",
    "1/3 cup water",
-   "2 tbs. unsalted butter",
+   "2 tbsp butter (unsalted)",
    "1 cup milk",
    "1/3 cup sugar",
-   "1/2 vanilla bean, split lengthwise 3 large egg yolks"
+   "1/2 vanilla bean, split lengthwise"
   ],
   "recipeInstructions": [
    {
@@ -10233,24 +10240,24 @@
   "recipeCategory": "Desserts (Cakes, Pies, Etc.)",
   "keywords": "baked, chocolate, dessert, eggs, lemon, nuts",
   "recipeIngredient": [
-   "3 c. sifted all purpose flour",
-   "3/4 c. sugar",
-   "1 c. butter",
+   "3 cup all-purpose flour, sifted",
+   "3/4 cup sugar",
+   "1 cup butter",
    "1 egg",
-   "2 cups shelled walnuts",
-   "2 cups. sour cream",
-   "1 1/2 cups powdered sugar",
-   "1 tsp. vanilla",
+   "2 cup walnuts, shelled",
+   "2 cup sour cream",
+   "1 1/2 cup powdered sugar",
+   "1 tsp vanilla",
    "6 oz bittersweet chocolate",
-   "1 tbs. butter",
-   "Hungarian Nut Torte preheat 375°",
+   "1 tbsp butter",
+   "hungarian nut torte preheat 375°",
    "12 egg yolks",
    "1 cup sugar",
-   "1 tsp. baking powder",
-   "1 tsp. vanilla",
-   "1 cup ground cracker crumbs",
-   "1 cup coarsely chopped walnuts",
-   "1 tbs. cake flour",
+   "1 tsp baking powder",
+   "1 tsp vanilla",
+   "1 cup crackers, ground crumbs",
+   "1 cup walnuts, coarsely chopped",
+   "1 tbsp cake flour",
    "12 egg whites, stiffly beaten"
   ],
   "recipeInstructions": [
@@ -10406,13 +10413,13 @@
   "recipeCategory": "Desserts (Cakes, Pies, Etc.)",
   "keywords": "chocolate, dessert",
   "recipeIngredient": [
-   "1 1b. Marshmallows",
+   "1 1b. marshmallow",
    "3/4 cup water",
-   "4 tbs. instant coffee",
-   "1 tsp. vanilla",
-   "1 1/2 pints (3 cups) whipping cream",
-   "3 pkgs. ladyfingers",
-   "12 oz Cool Whip"
+   "4 tbsp coffee (instant)",
+   "1 tsp vanilla",
+   "1 1/2 pt (3 cups) whipping cream",
+   "3 packages ladyfinger",
+   "12 oz cool whip"
   ],
   "recipeInstructions": [
    {
@@ -10463,18 +10470,18 @@
   "recipeCategory": "Desserts (Cakes, Pies, Etc.)",
   "keywords": "cheese, chocolate, contains-alcohol, dessert",
   "recipeIngredient": [
-   "1/2 cups kalhua",
-   "4 oz marscapone cheese*",
-   "4 oz grated semi-sweet",
+   "1/2 cup kalhua",
+   "4 oz marscapone cheese",
+   "4 oz semi-sweet, grated",
    "chocolate",
-   "1 tbs. instant coffee",
-   "1/2 tsp. salt",
-   "1/2 tsp. vanilla",
-   "3/4 cup powdered sugar 1-12 oz cool whip",
-   "1/2 c. hot water",
-   "1 tsp. vanilla",
-   "3 (3 oz) pkg. lady fingers",
-   "3 cups heavy whipping cream"
+   "1 tbsp coffee (instant)",
+   "1/2 tsp salt",
+   "1/2 tsp vanilla",
+   "3/4 cup powdered sugar",
+   "1/2 cup water, hot",
+   "1 tsp vanilla",
+   "3 oz (3 oz) ladyfinger",
+   "3 cup heavy whipping cream"
   ],
   "recipeInstructions": [
    {
@@ -10524,15 +10531,15 @@
   "recipeCategory": "Desserts (Cakes, Pies, Etc.)",
   "keywords": "baked, cheese, dessert, eggs",
   "recipeIngredient": [
-   "26 graham cracker -crumbs",
-   "3/4 c. butter, melted",
-   "1 tbs. brown sugar",
+   "26 graham crackers, crumbs",
+   "3/4 cup butter, melted",
+   "1 tbsp brown sugar",
    "24 oz cream cheese",
    "1 cup sugar",
    "5 eggs",
-   "1 1/2 tsp. vanilla",
-   "1 1/2 pints sour cream",
-   "314 cup sugar"
+   "1 1/2 tsp vanilla",
+   "1 1/2 pt sour cream (white, soft)",
+   "3 1/4 cup sugar"
   ],
   "recipeInstructions": [
    {
@@ -10690,16 +10697,16 @@
   "recipeCategory": "Desserts (Cakes, Pies, Etc.)",
   "keywords": "baked, cheese, chocolate, dessert, eggs",
   "recipeIngredient": [
-   "1 box German choc. cake mix",
+   "1 box german chocolate cake mix (german chocolate)",
    "1 stick margarine, melted",
-   "1 can sm. sack coconut",
+   "1 can coconut (sack coconut, small)",
    "3 eggs",
-   "2-8 oz pkgs. cream cheese",
-   "3/4 - 1 cup sugar",
-   "1 tbs. vanilla",
-   "1 lrg. container sour cream",
-   "1 tbs. vanilla",
-   "3/4 c sugar"
+   "2 packages (8 oz) cream cheese",
+   "3/4-1 cup sugar",
+   "1 tbsp vanilla",
+   "1 container sour cream (large)",
+   "1 tbsp vanilla",
+   "3/4 cup sugar"
   ],
   "recipeInstructions": [
    {
@@ -10761,10 +10768,10 @@
   "keywords": "baked, cheese, dessert, eggs, pumpkin",
   "recipeIngredient": [
    "2-8 oz cream cheese, softened",
-   "1/2 cup white sugar",
-   "1/2 tsp. vanilla",
-   "1/2 cup pumpkin puree",
-   "1/2 tsp. ground cinnamon dash ground cloves",
+   "1/2 cup sugar (white)",
+   "1/2 tsp vanilla",
+   "1/2 cup pumpkin, puree",
+   "1/2 tsp cinnamon, ground",
    "2 eggs"
   ],
   "recipeInstructions": [
@@ -10832,16 +10839,16 @@
   "recipeCategory": "Desserts (Cakes, Pies, Etc.)",
   "keywords": "cheese, dessert, pumpkin",
   "recipeIngredient": [
-   "2 pkgs. (4 serving size) Jell-O vanilla instant",
+   "2 packages (4 serving size) vanilla jell-o (instant, instant, vanilla)",
    "4 oz cream cheese pudding",
-   "1 tbs. milk or half&half",
-   "1 tbs. sugar",
-   "1 1/2 cups thawed cool whip",
-   "1-16 oz can pumpkin",
-   "1 tsp. ground cinnamon",
-   "1/2 tsp. ground ginger",
-   "1/4 tsp. ground cloves",
-   "graham cracker pie crust",
+   "1 tbsp milk || half-and-half",
+   "1 tbsp sugar",
+   "1 1/2 cup cool whip, thawed",
+   "16 oz (16 oz) pumpkin (canned)",
+   "1 tsp cinnamon, ground",
+   "1/2 tsp ginger, ground",
+   "1/4 tsp cloves, ground",
+   "pie crust (graham cracker)",
    "1 cup cold milk or half&half"
   ],
   "recipeInstructions": [
@@ -10908,14 +10915,14 @@
   "recipeIngredient": [
    "4 eggs, beaten",
    "1 can pumpkin",
-   "2 cups packed brown sugar",
-   "2 tsp. cinnamon",
-   "1/2 tsp. cloves",
-   "2 tbs. flour",
-   "3 1/2 cups (2-13 oz cans) evaporated milk",
-   "2 - in. pastry shell, unbaked",
-   "1 tsp. nutmeg",
-   "1 tsp. ginger"
+   "2 cup brown sugar, packed",
+   "2 tsp cinnamon",
+   "1/2 tsp cloves",
+   "2 tbsp flour",
+   "3 1/2 cup (2-13 oz cans) evaporated milk",
+   "2 pastry shells, unbaked",
+   "1 tsp nutmeg",
+   "1 tsp ginger"
   ],
   "recipeInstructions": [
    {
@@ -10971,18 +10978,18 @@
   "recipeCategory": "Desserts (Cakes, Pies, Etc.)",
   "keywords": "baked, cheese, dessert, eggs, nuts, pumpkin",
   "recipeIngredient": [
-   "1 yellow cake mix",
+   "1 box cake mix (yellow)",
    "2 sticks butter",
    "1/2 cup pecans",
-   "1can pumpkin",
+   "1 can pumpkin",
    "1 can evaporated milk",
    "1 cup sugar",
-   "1 tsp. ginger",
-   "1 tsp. cinnamon",
-   "3 beaten eggs",
+   "1 tsp ginger",
+   "1 tsp cinnamon",
+   "3 eggs, beaten",
    "1-8 oz cool whip",
    "1 8 oz cream cheese",
-   "1/2 c. powdered sugar"
+   "1/2 cup powdered sugar"
   ],
   "recipeInstructions": [
    {
@@ -11036,20 +11043,20 @@
   "keywords": "baked, cheese, dessert, eggs, pumpkin",
   "recipeIngredient": [
    "4 eggs",
-   "2 cups sugar",
+   "2 cup sugar",
    "1 cup oil",
-   "1 16 oz can pumpkin",
-   "2 cups flour",
-   "2 tsp. baking powder",
-   "2 tsp. ground cinnamon",
-   "1 tsp. soda",
-   "3/4 tsp. salt",
-   "1/2 tsp. ground ginger",
-   "1/4 tsp. ground cloves",
-   "1 pkg. (3 oz) cream cheese",
-   "1/4 c + 2 tbs. margarine, soft",
-   "1 tsp. vanilla",
-   "2 cups powdered sugar"
+   "16 oz (16 oz) pumpkin (canned)",
+   "2 cup flour",
+   "2 tsp baking powder",
+   "2 tsp cinnamon, ground",
+   "1 tsp soda",
+   "3/4 tsp salt",
+   "1/2 tsp ginger, ground",
+   "1/4 tsp cloves, ground",
+   "1 package (3 oz) cream cheese",
+   "1/4 cup 2 tbs. margarine, soft",
+   "1 tsp vanilla",
+   "2 cup powdered sugar"
   ],
   "recipeInstructions": [
    {
@@ -11114,17 +11121,17 @@
   "recipeCategory": "Desserts (Cakes, Pies, Etc.)",
   "keywords": "baked, dessert, eggs, pumpkin",
   "recipeIngredient": [
-   "1 can (15 oz) pumpkin",
+   "16 oz (15 oz) pumpkin (canned)",
    "1 can (12 oz) evaporated milk",
-   "1 1/2 cups sugar, divided",
-   "1 whole egg",
-   "3 egg white",
-   "1 tsp. vanilla",
-   "1 tsp. ground cinnamon",
-   "1/2 tsp. ground ginger",
-   "1/4 tsp. ground cloves",
-   "1 c. frozen whipped topping, thawed",
-   "8 twists orange peel (optional)"
+   "1 1/2 cup sugar, divided",
+   "1 egg",
+   "3 egg whites",
+   "1 tsp vanilla",
+   "1 tsp cinnamon, ground",
+   "1/2 tsp ginger, ground",
+   "1/4 tsp cloves, ground",
+   "1 cup whipped topping, thawed",
+   "8 orange peels, optional"
   ],
   "recipeInstructions": [
    {
@@ -11208,7 +11215,7 @@
    "2 eggs",
    "13 oz evaporated milk",
    "1/4 cup sugar",
-   "1 tsp. vanilla dash salt"
+   "1 tsp vanilla"
   ],
   "recipeInstructions": [
    {
@@ -11253,23 +11260,23 @@
   "keywords": "baked, chocolate, dessert, eggs, nuts",
   "recipeIngredient": [
    "3 egg yolks",
-   "3/4 cups sugar",
-   "1/4 tsp. salt",
-   "1 tsp. vanilla extract",
-   "5 tsp. cornstarch",
-   "1 1/2 cups milk",
-   "1 tbs. unsalted butter, room temp",
-   "5 oz slivered almonds",
-   "1/2 cup all-purpose flour",
-   "1/2 tsp. baking powder",
-   "12 tbs. unsalted butter, room temp",
    "3/4 cup sugar",
-   "1 tbs. amaretto",
+   "1/4 tsp salt",
+   "1 tsp vanilla",
+   "5 tsp cornstarch",
+   "1 1/2 cup milk",
+   "1 tbsp butter (unsalted), room temp",
+   "5 oz almonds, slivered",
+   "1/2 cup all-purpose flour",
+   "1/2 tsp baking powder",
+   "12 tbsp butter (unsalted), room temp",
+   "3/4 cup sugar",
+   "1 tbsp amaretto",
    "4 eggs",
-   "1 tbs. vanilla",
-   "1 tbs. amaretto",
-   "3 oz milk chocolate",
-   "3 tbs. half&half"
+   "1 tbsp vanilla",
+   "1 tbsp amaretto",
+   "3 oz chocolate (milk chocolate)",
+   "3 tbsp half-and-half"
   ],
   "recipeInstructions": [
    {
@@ -11526,7 +11533,7 @@
   "recipeCategory": "Desserts (Cakes, Pies, Etc.)",
   "keywords": "dessert",
   "recipeIngredient": [
-   "1/3 cup granulated light brown sugar or 1/2 cup packed regular brown sugar"
+   "1/3 cup granulated light brown sugar || 1/2 cup packed brown sugar"
   ],
   "recipeInstructions": [
    {
@@ -11623,11 +11630,11 @@
   "recipeCategory": "Desserts (Cakes, Pies, Etc.)",
   "keywords": "baked, dessert",
   "recipeIngredient": [
-   "9 in. baked pie crust.",
-   "2 1/4 cups milk",
-   "1/4 lb. butter/marg.",
+   "9 pie crusts, baked",
+   "2 1/4 cup milk",
+   "1/4 lb butter/marg",
    "1 cup sugar",
-   "3 1/2 tbs. corn starch"
+   "3 1/2 tbsp corn starch"
   ],
   "recipeInstructions": [
    {
@@ -11742,27 +11749,27 @@
   "recipeCategory": "Desserts (Cakes, Pies, Etc.)",
   "keywords": "apple, baked, dessert, eggs",
   "recipeIngredient": [
-   "3/4 cup white sugar",
+   "3/4 cup sugar (white)",
    "1/4 cup brown sugar",
-   "2 tbs. flour",
-   "1 tsp. cinnamon",
-   "1/4 tsp. nutmeg",
-   "6 cups apples, cored and sliced.",
-   "2 tbs. butter",
-   "1/8 tsp. salt",
+   "2 tbsp flour",
+   "1 tsp cinnamon",
+   "1/4 tsp nutmeg",
+   "6 cup apples, cored and sliced",
+   "2 tbsp butter",
+   "1/8 tsp salt",
    "1 cup zucchini",
-   "1 cup milnot",
+   "1 cup evaporated milk (Milnot brand)",
    "1 egg",
-   "1 tsp. vanilla",
-   "2 tbs. flour",
+   "1 tsp vanilla",
+   "2 tbsp flour",
    "1 cup sugar",
-   "1 1/2 tsp. butter",
-   "A Good and Easy Pie Shell preheat 400°",
-   "1 1/2 cups sifted flour",
-   "1/4 tsp. salt",
+   "1 1/2 tsp butter",
+   "a good and easy pie shell preheat 400°",
+   "1 1/2 cup flour, sifted",
+   "1/4 tsp salt",
    "1/2 cup oil",
-   "2 Tbs. milk",
-   "1 1/2 tbs. sugar"
+   "2 tbsp milk",
+   "1 1/2 tbsp sugar"
   ],
   "recipeInstructions": [
    {
@@ -11867,15 +11874,15 @@
   "recipeCategory": "Desserts (Cakes, Pies, Etc.)",
   "keywords": "baked, dessert, eggs, nuts",
   "recipeIngredient": [
-   "1 unbaked pie crust",
+   "1 pie crust, unbaked",
    "4 eggs",
    "3/4 cup sugar",
-   "1/4 cup light brown sugar",
-   "1 cup light corn syrup",
-   "1 tsp. vanilla",
-   "1 stick melted butter",
-   "1 cup broken pecan pieces",
-   "3/4 cup semi-sweet choc. chips"
+   "1/4 cup brown sugar (light brown sugar)",
+   "1 cup light corn syrup (light)",
+   "1 tsp vanilla",
+   "1 stick butter, melted",
+   "1 cup broken pecan piece",
+   "3/4 cup chocolate (semi-sweet)"
   ],
   "recipeInstructions": [
    {
@@ -11924,14 +11931,14 @@
   "recipeCategory": "Desserts (Cakes, Pies, Etc.)",
   "keywords": "baked, chocolate, dessert, eggs, nuts",
   "recipeIngredient": [
-   "1 cup coarsely chopped pecans, toasted",
+   "1 cup pecans, coarsely chopped, toasted",
    "1/2 cup butter, melted",
    "1 cup sugar",
    "1/2 cup flour",
    "2 eggs, beaten",
-   "1 tsp. vanilla",
+   "1 tsp vanilla",
    "1 cup chocolate chips",
-   "1 unbaked 9in. pie shell"
+   "1 (9in) pie shell (9\"), unbaked"
   ],
   "recipeInstructions": [
    {
@@ -11978,14 +11985,14 @@
   "keywords": "baked, chocolate, dessert, eggs, nuts",
   "recipeIngredient": [
    "1/2 cup shortening",
-   "1 tsp. white vinegar",
-   "4 large eggs",
-   "1 10 oz. pkg. semi-sweet choc. chips",
+   "1 tsp vinegar (white)",
+   "4 eggs (large)",
+   "10 oz (10 oz) chocolate chips (semi-sweet)",
    "3/4 cup dark corn syrup",
    "1/2 cup sugar",
-   "4 tbs. marg/butter melted",
-   "2 tsp. vanilla extract",
-   "2 cups pecan halves"
+   "4 tbsp margarine || butter, melted",
+   "2 tsp vanilla",
+   "2 cup pecans, halve"
   ],
   "recipeInstructions": [
    {
@@ -12101,9 +12108,9 @@
    "1/2 cup corn syrup",
    "1/2 cup butter, melted and cooled",
    "1/4 cup bourbon or apple juice",
-   "1 tsp. vanilla",
+   "1 tsp vanilla",
    "1 cup chocolate chips",
-   "1 unbaked in. pie shell"
+   "1 pie shell, unbaked"
   ],
   "recipeInstructions": [
    {
@@ -12177,12 +12184,12 @@
   "keywords": "cheese, chocolate, dessert",
   "recipeIngredient": [
    "4 oz cream cheese",
-   "2 Tbs. sugar",
-   "1 Tbs. milk",
+   "2 tbsp sugar",
+   "1 tbsp milk",
    "8 oz cool whip",
    "1 chocolate crust",
-   "2 cups cold milk",
-   "2 pkgs. Jell-O instant chocolate pudding"
+   "2 cup cold milk",
+   "2 packages chocolate jell-o (instant pudding, chocolate pudding, instant)"
   ],
   "recipeInstructions": [
    {
@@ -12225,15 +12232,15 @@
   "recipeCategory": "Desserts (Cakes, Pies, Etc.)",
   "keywords": "baked, chocolate, dessert, eggs, freezable, nuts, peanut-butter",
   "recipeIngredient": [
-   "15 Oreo cookies",
+   "15 oreos",
    "1/2 cup dry roasted peanuts",
-   "4 tbs. butter/marg. melted",
-   "3 quarts chocolate ice cream",
-   "7- 1.80z Reese's cups",
+   "4 tbsp butter/marg, melted",
+   "3 qt chocolate ice cream",
+   "7 pieces reeses cups",
    "1 cup heavy whipping cream",
-   "2 tbs. sugar",
+   "2 tbsp sugar",
    "1 cup water",
-   "1/4 tsp. salt",
+   "1/4 tsp salt",
    "4 eggs",
    "1/2 cup butter",
    "1 cup flour"
@@ -12379,10 +12386,10 @@
   "keywords": "chocolate, dessert, eggs",
   "recipeIngredient": [
    "1/2 cup boiling water",
-   "1 tsp. instant coffee",
-   "1 1/2 tbs. sugar",
-   "2 tbs. Grand Marnier",
-   "12 oz melted chocolate chips"
+   "1 tsp coffee (instant)",
+   "1 1/2 tbsp sugar",
+   "2 tbsp grand marnier",
+   "12 oz chocolate chips, melted"
   ],
   "recipeInstructions": [
    {
@@ -12434,12 +12441,12 @@
   "recipeCategory": "Desserts (Cakes, Pies, Etc.)",
   "keywords": "cheese, dessert",
   "recipeIngredient": [
-   "1 lrg. pkg. Oreos",
-   "3 cups milk",
-   "2 small boxes instant French vanilla pudding",
+   "1 oreos (large)",
+   "3 cup milk",
+   "2 boxes instant french vanilla puddings (small)",
    "1 cup sugar",
-   "1-8 oz. pkg. cream cheese",
-   "16 oz. cool whip, thawed",
+   "1 package (8 oz) cream cheese",
+   "16 oz cool whip, thawed",
    "1/4 cup margarine"
   ],
   "recipeInstructions": [
@@ -12504,15 +12511,15 @@
   "keywords": "chocolate, dessert",
   "recipeYield": "Serves 6.",
   "recipeIngredient": [
-   "10 oz pkg. frozen raspberries w/ syrup, thawed",
-   "2 tbs. sugar",
-   "1 tbs. frozen orange juice",
-   "1/4 cup milk chocolate chips.",
-   "1 tsp. oil",
-   "Mousse",
-   "2 cups whipping cream",
-   "6 oz pkg. white baking bar, cut into pieces",
-   "1 tsp. vanilla"
+   "10 oz rasberries (frozen, with syrup, frozen with syrup), thawed",
+   "2 tbsp sugar",
+   "1 tbsp orange juice (frozen)",
+   "1/4 cup chocolate chips (milk chocolate, chips)",
+   "1 tsp oil",
+   "mousse",
+   "2 cup whipping cream",
+   "6 oz white baking bar, cut into pieces",
+   "1 tsp vanilla"
   ],
   "recipeInstructions": [
    {
@@ -12604,12 +12611,12 @@
   "keywords": "chocolate, contains-alcohol, dessert, eggs",
   "recipeIngredient": [
    "10 oz white chocolate, chopped",
-   "5 tbs. butter",
-   "3 tbs. Irish cream liqueur",
+   "5 tbsp butter",
+   "3 tbsp irish cream liqueur",
    "6 egg yolks, well beaten",
-   "8 cups heavy whipping cream",
+   "8 cup heavy whipping cream",
    "6 egg whites",
-   "1 cup granulated sugar pinch salt"
+   "1 cup sugar (granulated)"
   ],
   "recipeInstructions": [
    {
@@ -12669,10 +12676,10 @@
   "recipeCategory": "Desserts (Cakes, Pies, Etc.)",
   "keywords": "chocolate, dessert, eggs, freezable, lemon",
   "recipeIngredient": [
-   "1 quart milk",
-   "6 envelopes unsweetened chocolate",
+   "1 qt milk",
+   "6 packages chocolate (unsweetened)",
    "5 egg yolks",
-   "2 cups sugar"
+   "2 cup sugar"
   ],
   "recipeInstructions": [
    {
@@ -12748,16 +12755,16 @@
   "recipeCategory": "Desserts (Cakes, Pies, Etc.)",
   "keywords": "baked, chocolate, contains-alcohol, dessert, eggs",
   "recipeIngredient": [
-   "2 cups sugar",
+   "2 cup sugar",
    "1/4 cup (1/2 stick) butter",
    "1/2 cup whipping cream",
    "1/2 cup bourbon",
    "1/2 cup all-purpose flour",
-   "2 tbs. unsweetened cocoa powder",
-   "3 tbs. unsalted butter, cut into bits",
-   "1/4 cups plus 2 tbs. water",
-   "1 tbs. sugar",
-   "2 large eggs"
+   "2 tbsp cocoa powder (unsweetened)",
+   "3 tbsp butter (unsalted), cut into bits",
+   "2 tbsp water",
+   "1 tbsp sugar",
+   "2 eggs (large)"
   ],
   "recipeInstructions": [
    {
@@ -12916,18 +12923,18 @@
   "recipeCategory": "Cookies and Brownies",
   "keywords": "baked, chocolate, cookies, dessert, eggs, nuts",
   "recipeIngredient": [
-   "14 oz caramels",
+   "14 oz caramel",
    "1/4 cup milk",
-   "1 can (14 oz) sweetened condensed milk",
-   "1 12 cups flour",
-   "1 cup plus 1 tbs. shortening, melted",
-   "1 tsp. salt",
-   "2 cups sugar",
-   "1 tsp. baking powder",
+   "14 oz (14 oz) sweetened condensed milk",
+   "1 1/2 cup flour",
+   "1 tbsp shortening, melted",
+   "1 tsp salt",
+   "2 cup sugar",
+   "1 tsp baking powder",
    "4 eggs",
    "1 cup (6 oz) semi-sweet choc. chips",
    "3/4 cocoa powder",
-   "1 cup chopped nuts"
+   "1 cup nuts, chopped"
   ],
   "recipeInstructions": [
    {
@@ -13021,30 +13028,30 @@
   "recipeCategory": "Cookies and Brownies",
   "keywords": "baked, chocolate, cookies, dessert, eggs, nuts",
   "recipeIngredient": [
-   "1 oz unsweetened chocolate",
+   "1 oz chocolate (unsweetened)",
    "1 cup flour",
    "1/2 cup butter or margarine",
-   "1 1/2 tsp. baking powder",
+   "1 1/2 tsp baking powder",
    "3/4 cup sugar",
-   "1/2 tsp. salt",
-   "1/2 tsp. vanilla",
+   "1/2 tsp salt",
+   "1/2 tsp vanilla",
    "1/2 cup malted milk powder",
    "2 eggs",
    "1/2 cup pecans",
-   "2 tbs. butter/marg softened",
+   "2 tbsp butter/marg, softened",
    "1/4 cup malted milk powder",
    "1 cup powdered sugar",
-   "1 to 2 tbs. milk.",
-   "1 c. butterscotch pieces",
-   "112 c. margarine",
-   "1 1/2 c. flour",
-   "2/3 c. brown sugar",
-   "1/2 tsp. salt",
-   "1 tsp. vanilla",
+   "1-2 tbsp milk",
+   "1 cup butterscotch piece",
+   "1 1/2 cup margarine",
+   "1 1/2 cup flour",
+   "2/3 cup brown sugar",
+   "1/2 tsp salt",
+   "1 tsp vanilla",
    "2 eggs",
-   "2 cups miniature marshmallows",
-   "2 cups semi-sweet choc. chips",
-   "2 tsp. baking powder"
+   "2 cup marshmallows (mini, miniature)",
+   "2 cup chocolate (semi-sweet)",
+   "2 tsp baking powder"
   ],
   "recipeInstructions": [
    {
@@ -13166,16 +13173,16 @@
   "recipeCategory": "Cookies and Brownies",
   "keywords": "baked, chocolate, cookies, dessert, eggs, nuts",
   "recipeIngredient": [
-   "1/2 cup packed brown sugar",
+   "1/2 cup brown sugar, packed",
    "2/3 cup margarine",
    "1/2 cup sugar",
    "2 eggs",
    "1 cup flour",
-   "3/4 tsp. Salt",
-   "1 cup rolled quick oats",
-   "1-6 oz pkg. choc. chips",
-   "1 tsp. vanilla",
-   "3/4 tsp. baking soda",
+   "3/4 tsp salt",
+   "1 cup oats (rolled quick oats, rolled, quick)",
+   "1 package (6 oz) choc. chips",
+   "1 tsp vanilla",
+   "3/4 tsp baking soda",
    "1/2 cup nuts"
   ],
   "recipeInstructions": [
@@ -13221,13 +13228,13 @@
   "recipeCategory": "Cookies and Brownies",
   "keywords": "baked, cookies, dessert, nuts",
   "recipeIngredient": [
-   "2 cups flour",
-   "3/4 cup packed light brown sugar",
+   "2 cup flour",
+   "3/4 cup brown sugar (light brown sugar, packed), packed",
    "1/2 cup butter, softened",
-   "1 1/2 cups pecan halves",
-   "1/2 cup light brown sugar",
+   "1 1/2 cup pecans, halve",
+   "1/2 cup brown sugar (light brown sugar)",
    "2/3 cup butter",
-   "1 1/2 cups milk choc. chips"
+   "1 1/2 cup chocolate chips (milk chocolate, chips)"
   ],
   "recipeInstructions": [
    {
@@ -13292,10 +13299,10 @@
   "recipeCategory": "Cookies and Brownies",
   "keywords": "baked, cheese, cookies, dessert, eggs",
   "recipeIngredient": [
-   "1 vanilla cake mix",
-   "1 egg slightly beaten",
+   "1 cake mix (vanilla)",
+   "1 egg slightly, beaten",
    "1 stick margarine, melted",
-   "18 oz. cream cheese",
+   "18 oz cream cheese",
    "2 eggs",
    "1 box powdered sugar"
   ],
@@ -13325,11 +13332,11 @@
   "recipeCategory": "Cookies and Brownies",
   "keywords": "chocolate, cookies, dessert, nuts, peanut-butter, rice",
   "recipeIngredient": [
-   "1 c. light corn syrup",
-   "1 c. sugar",
-   "1pkg semi-sweet choc. chips",
-   "1 cup butterscotch morsels",
-   "6 cups rice crispies"
+   "1 cup light corn syrup",
+   "1 cup sugar",
+   "1 package chocolate (semi-sweet)",
+   "1 cup butterscotch morsel",
+   "6 cup rice crispies"
   ],
   "recipeInstructions": [
    {
@@ -13456,17 +13463,17 @@
   "recipeCategory": "Cookies and Brownies",
   "keywords": "baked, cookies, dessert, eggs",
   "recipeIngredient": [
-   "1 c. shortening",
-   "1 c. brown sugar",
-   "1 1/2 cup white sugar",
+   "1 cup shortening",
+   "1 cup brown sugar",
+   "1 1/2 cup sugar (white)",
    "3 egg yolks",
-   "1 tsp. vanilla",
-   "1/2 tsp. salt",
-   "2 1/2 c. flour",
-   "2 tsp. baking powder",
-   "3 egg white",
-   "2 tsp. cinnamon",
-   "3 tbs. milk"
+   "1 tsp vanilla",
+   "1/2 tsp salt",
+   "2 1/2 cup flour",
+   "2 tsp baking powder",
+   "3 egg whites",
+   "2 tsp cinnamon",
+   "3 tbsp milk"
   ],
   "recipeInstructions": [
    {
@@ -13610,21 +13617,21 @@
   "recipeCategory": "Cookies and Brownies",
   "keywords": "baked, chocolate, cookies, dessert, microwave, nuts",
   "recipeIngredient": [
-   "3/4 cup softened butter/marg.",
-   "1/2 tsp. salt",
+   "3/4 cup butter/marg, softened",
+   "1/2 tsp salt",
    "1/2 cup molasses",
-   "1/2 cup finely chopped nuts",
-   "2 1/2 cups sifted all-purpose flour",
-   "2 tsp. almond extract",
-   "1/2 cup sifted powder sugar",
-   "325°",
-   "1 cup salted butter, softened",
-   "3/4 cup light brown sugar, packed",
-   "2 tsp. vanilla",
-   "2 cups all purpose flour",
-   "1 tsp. salted butter",
+   "1/2 cup nuts, finely chopped",
+   "2 1/2 cup all-purpose flour, sifted",
+   "2 tsp almond extract",
+   "1/2 cup powdered sugar, sifted",
+   "325 °s",
+   "1 cup butter (salted), softened",
+   "3/4 cup brown sugar (light brown sugar, packed), packed",
+   "2 tsp vanilla",
+   "2 cup all-purpose flour",
+   "1 tsp butter (salted)",
    "1 cup (6 oz) semi-sweet choc. chips",
-   "1 cup (4 oz) finely chopped pecans melt butter and choc. chips in a double broiler over hot (not boiling) water or in microwave on high. stir choc. every 30 seconds until melted."
+   "1 cup (4 oz) finely chopped pecans melt butter and choc. chips in a double broiler over hot (not boiling) water or in microwave on high. stir choc. every 30 seconds until, melted"
   ],
   "recipeInstructions": [
    {
@@ -13727,17 +13734,17 @@
   "recipeIngredient": [
    "1 cup sugar",
    "1/2 cup shortening",
-   "2 Tbs. milk",
-   "1 tsp. grated lemon peel",
+   "2 tbsp milk",
+   "1 tsp lemon peel, grated",
    "1 egg",
    "1 egg",
-   "2 cups all-purpose flour",
-   "1 tsp. baking soda",
-   "1/2 tsp. salt",
-   "1 1/2 cups powdered sugar",
-   "1/2 tsp. vanilla",
-   "2to",
-   "3 Tbs. water"
+   "2 cup all-purpose flour",
+   "1 tsp baking soda",
+   "1/2 tsp salt",
+   "1 1/2 cup powdered sugar",
+   "1/2 tsp vanilla",
+   "2 tbsp water",
+   "3 tbsp water"
   ],
   "recipeInstructions": [
    {
@@ -13822,19 +13829,19 @@
   "recipeCategory": "Cookies and Brownies",
   "keywords": "baked, cookies, dessert, eggs",
   "recipeIngredient": [
-   "3 1/4 cups all-purpose flour",
-   "1/2 tsp. baking soda",
-   "1/4 tsp. salt",
-   "1 tsp. ground cinnamon",
-   "2 tsp. ground ginger",
-   "1/4 tsp. cloves",
-   "1 cup salted butter, softened",
+   "3 1/4 cup all-purpose flour",
+   "1/2 tsp baking soda",
+   "1/4 tsp salt",
+   "1 tsp cinnamon, ground",
+   "2 tsp ginger, ground",
+   "1/4 tsp cloves",
+   "1 cup butter (salted), softened",
    "3/4 cup dark brown sugar, firmly packed",
-   "1 large egg",
-   "1/2 cup unsulfered molasses",
-   "1/2 cup raisins (optional)",
-   "2/3 cup confectioners' sugar",
-   "1 to 2 tsp. milk"
+   "1 egg (large)",
+   "1/2 cup molasses (unsulfered)",
+   "1/2 cup raisins, optional",
+   "2/3 cup confectioners'' sugar",
+   "1-2 tsp milk"
   ],
   "recipeInstructions": [
    {
@@ -13951,16 +13958,16 @@
   "recipeCategory": "Cookies and Brownies",
   "keywords": "baked, chocolate, cookies, dessert, eggs, nuts",
   "recipeIngredient": [
-   "1/4 tsp. salt",
+   "1/4 tsp salt",
    "1/2 cup butter",
-   "2 tsp. instant coffee",
+   "2 tsp coffee (instant)",
    "1 cup brown sugar",
    "^",
-   "1/4 cups flour",
+   "1/4 cup flour",
    "1 egg",
-   "1 tsp. baking powder",
-   "1 tsp. vanilla",
-   "1 square unsweetened chocolate, melted"
+   "1 tsp baking powder",
+   "1 tsp vanilla",
+   "1 piece chocolate (unsweetened), melted"
   ],
   "recipeInstructions": [
    {
@@ -14027,9 +14034,9 @@
   "recipeIngredient": [
    "1/4 b. butter",
    "1 can evaporated milk",
-   "3 c. chopped pecans.",
-   "2 lb. powder sugar",
-   "1 +so. vanilla"
+   "3 cup pecans, chopped",
+   "2 lb powdered sugar",
+   "1 tsp vanilla"
   ],
   "recipeInstructions": [
    {
@@ -14060,13 +14067,13 @@
   "recipeCategory": "Cookies and Brownies",
   "keywords": "baked, chocolate, cookies, dessert, nuts, peanut-butter",
   "recipeIngredient": [
-   "1 stick butter/marg.",
-   "2 cups sugar",
-   "1/2 cups milk",
+   "1 stick butter/marg",
+   "2 cup sugar",
+   "1/2 cup milk",
    "1 cup crunchy peanut butter",
-   "1 tsp. vanilla",
-   "3 cups oatmeal",
-   "3 Tbs. cocoa powder"
+   "1 tsp vanilla",
+   "3 cup oats",
+   "3 tbsp cocoa powder"
   ],
   "recipeInstructions": [
    {
@@ -14106,14 +14113,14 @@
   "recipeCategory": "Cookies and Brownies",
   "keywords": "baked, cookies, dessert, eggs, nuts, peanut-butter",
   "recipeIngredient": [
-   "1 cup butter/marg.",
+   "1 cup butter/marg",
    "1 cup peanut butter",
    "1 cup sugar",
    "1 cup brown sugar",
-   "2 1/2 cups flour",
-   "1 tsp. baking powder",
-   "1/2 tsp. salt",
-   "1/2 tap baking soda",
+   "2 1/2 cup flour",
+   "1 tsp baking powder",
+   "1/2 tsp salt",
+   "1/2 tsp baking soda",
    "2 eggs"
   ],
   "recipeInstructions": [
@@ -14168,15 +14175,15 @@
   "recipeCategory": "Cookies and Brownies",
   "keywords": "baked, chocolate, cookies, dessert, eggs",
   "recipeIngredient": [
-   "1 1/2 cups butter",
+   "1 1/2 cup butter",
    "4 eggs",
-   "3 cups brown sugar",
-   "2 tsp. vanilla",
-   "5 cups oats",
-   "3 1/2 cups flour",
-   "4 tsp. baking soda",
-   "2 tsp. salt",
-   "1 1/2 cups semi-sweet choc. chips"
+   "3 cup brown sugar",
+   "2 tsp vanilla",
+   "5 cup oats",
+   "3 1/2 cup flour",
+   "4 tsp baking soda",
+   "2 tsp salt",
+   "1 1/2 cup chocolate (semi-sweet)"
   ],
   "recipeInstructions": [
    {
@@ -14214,15 +14221,15 @@
   "keywords": "baked, chocolate, cookies, dessert, eggs, nuts, peanut-butter",
   "recipeIngredient": [
    "3 eggs",
-   "1 1/2 cups brown sugar",
+   "1 1/2 cup brown sugar",
    "1 cup sugar",
-   "3/4 tsp. vanilla",
-   "1 tsp. light corn syrup",
+   "3/4 tsp vanilla",
+   "1 tsp light corn syrup",
    "1 stick margarine, softened",
    "1 1/2 cup peanut butter",
-   "4 1/2 cups oatmeal",
+   "4 1/2 cup oats",
    "2/3 cup chocolate chips",
-   "2/3 cup peanut m&m's"
+   "2/3 cup peanut m&m"
   ],
   "recipeInstructions": [
    {
@@ -14271,14 +14278,14 @@
    "1 cuo butter",
    "1/4 cup candied cherries",
    "1/4 cup broken pecans",
-   "1 oz milk choc., melted",
-   "2 tbs. poppy seeds",
-   "1 tsp. vanilla",
-   "2 1/2 cups flour",
-   "1/2 tsp. salt",
-   "1 1/2 cups sugar",
-   "1 beaten egg",
-   "1 1/2 tsp. baking powder"
+   "1 oz chocolate (milk chocolate), melted",
+   "2 tbsp poppy seed",
+   "1 tsp vanilla",
+   "2 1/2 cup flour",
+   "1/2 tsp salt",
+   "1 1/2 cup sugar",
+   "1 egg, beaten",
+   "1 1/2 tsp baking powder"
   ],
   "recipeInstructions": [
    {
@@ -14368,37 +14375,37 @@
   "recipeCategory": "Cookies and Brownies",
   "keywords": "baked, cookies, dessert, eggs, nuts",
   "recipeIngredient": [
-   "1 c. soft butter",
-   "1 tsp. baking soda",
-   "1 1/2 c. brown sugar",
-   "1/2 tsp. cinnamon",
+   "1 cup butter, soft",
+   "1 tsp baking soda",
+   "1 1/2 cup brown sugar",
+   "1/2 tsp cinnamon",
    "2 eggs",
-   "1/2 tsp. cloves",
-   "3 c. flour",
-   "1 cup finely chopped nuts",
-   "1/4 tsp. salt",
-   "6 oz semi-sweet choc. chips",
-   "1/2 c. butter",
-   "2 tbs. water",
-   "3/4 c. sugar",
-   "1 tsp. vanilla",
+   "1/2 tsp cloves",
+   "3 cup flour",
+   "1 cup nuts, finely chopped",
+   "1/4 tsp salt",
+   "6 oz chocolate (semi-sweet)",
+   "1/2 cup butter",
+   "2 tbsp water",
+   "3/4 cup sugar",
+   "1 tsp vanilla",
    "1 egg",
    "2 cup flour",
-   "1/2 tsp. almond extract",
-   "1/2 tsp. salt",
-   "3/4 cup chopped raisins",
-   "1/4 tsp. baking soda",
-   "12 chopped candied cherries",
+   "1/2 tsp almond extract",
+   "1/2 tsp salt",
+   "3/4 cup raisins, chopped",
+   "1/4 tsp baking soda",
+   "12 candied cherries, chopped",
    "1 cup sugar",
    "1 egg",
    "3/4 cup shortening",
    "1/4 cup molasses",
-   "2 cups all purpose flour",
-   "2 tsp. soda",
-   "1 tsp. ginger",
-   "1 tsp. cinnamon",
-   "1/2 tsp. cloves",
-   "1/2 tsp. salt"
+   "2 cup all-purpose flour",
+   "2 tsp soda",
+   "1 tsp ginger",
+   "1 tsp cinnamon",
+   "1/2 tsp cloves",
+   "1/2 tsp salt"
   ],
   "recipeInstructions": [
    {
@@ -14488,13 +14495,13 @@
    "1 cup sugar",
    "3/4 cup shortening",
    "1 egg",
-   "1/4 cup Grandma's molasses",
-   "2 tsp. soda",
-   "1 tsp. ginger",
-   "1 tsp. cinnamon",
-   "1/2 tsp. cloves",
-   "1/2 tsp. salt",
-   "omit spices and salt add vanilla extract and peanuts"
+   "1/4 cup molasses",
+   "2 tsp soda",
+   "1 tsp ginger",
+   "1 tsp cinnamon",
+   "1/2 tsp cloves",
+   "1/2 tsp salt",
+   "?"
   ],
   "recipeInstructions": [
    {
@@ -14550,8 +14557,7 @@
   ],
   "x-bookOrder": 224,
   "x-allergens": [
-   "eggs",
-   "peanuts"
+   "eggs"
   ]
  },
  {
@@ -14627,11 +14633,11 @@
   "recipeCategory": "Cookies and Brownies",
   "keywords": "baked, cookies, dessert, nuts",
   "recipeIngredient": [
-   "1/4 lb. margarine, melted in 9+13 cake pan sprinkle on the following, one at a time:",
-   "1 1/2 c. graham cracker crumbs",
-   "1 sm. pkg. choc. chips",
+   "1/4 lb margarine, melted",
+   "1 1/2 cup graham cracker, crumbs",
+   "1 chocolate chips (small)",
    "1 can flaked coconut",
-   "1 1/2 c. broken walnuts",
+   "1 1/2 cup broken walnuts",
    "1 can evaporated milk, drizzle on top bake @350° for about 25min. cool before eating"
   ],
   "recipeInstructions": [],
@@ -14651,12 +14657,12 @@
   "recipeCategory": "Cookies and Brownies",
   "keywords": "baked, chocolate, cookies, dessert, eggs, nuts, peanut-butter",
   "recipeIngredient": [
-   "1 cup butter/marg.",
+   "1 cup butter/marg",
    "1 cup peanut butter",
-   "1 cup white sugar",
+   "1 cup sugar (white)",
    "2 eggs",
-   "2 cups flour",
-   "1 tsp. baking soda"
+   "2 cup flour",
+   "1 tsp baking soda"
   ],
   "recipeInstructions": [
    {
@@ -14698,19 +14704,19 @@
   "recipeCategory": "Cookies and Brownies",
   "keywords": "baked, cookies, dessert, eggs, nuts",
   "recipeIngredient": [
-   "2 cups butter",
-   "1 tsp. salt",
-   "4 cups flour",
-   "2 tsp. soda",
-   "1-8 oz Hershey bar-grated",
+   "2 cup butter",
+   "1 tsp salt",
+   "4 cup flour",
+   "2 tsp soda",
+   "1-8 oz chocolate bar (Hershey brand), grated",
    "4 eggs",
-   "2 cups sugar",
-   "2 tsp. baking powder",
-   "5 cups blended oatmeal (measure and blend in blender until a fine powder)",
+   "2 cup sugar",
+   "2 tsp baking powder",
+   "5 cup blended oatmeal, measure and blend in blender until a fine powder",
    "24 oz choc. chips",
-   "2 tsp. vanilla",
-   "2 cups brown sugar",
-   "3 cups chopped nuts"
+   "2 tsp vanilla",
+   "2 cup brown sugar",
+   "3 cup nuts, chopped"
   ],
   "recipeInstructions": [
    {
@@ -14761,16 +14767,16 @@
   "keywords": "baked, chocolate, cookies, dessert, eggs",
   "recipeIngredient": [
    "2 eggs",
-   "1 cup Crisco",
-   "1 cup white sugar",
+   "1 cup crisco",
+   "1 cup sugar (white)",
    "1 cup brown sugar",
-   "1 tsp. vanilla",
+   "1 tsp vanilla",
    "2 cup flour",
-   "2 cups oatmeal",
+   "2 cup oats",
    "1 bag chocolate chips",
-   "1 tsp. salt",
-   "1 tsp. soda",
-   "1 tsp. baking powder"
+   "1 tsp salt",
+   "1 tsp soda",
+   "1 tsp baking powder"
   ],
   "recipeInstructions": [
    {
@@ -14815,9 +14821,9 @@
   "recipeIngredient": [
    "1 box cake mix",
    "1 egg",
-   "1 stick of butter",
+   "1 stick butter",
    "(if using devil's food or chocolate, add",
-   "2 tbs. water)"
+   "2 tbsp water chestnut"
   ],
   "recipeInstructions": [
    {
@@ -14858,16 +14864,16 @@
   "recipeCategory": "Cookies and Brownies",
   "keywords": "baked, chocolate, cookies, dessert, eggs, nuts",
   "recipeIngredient": [
-   "2 1/4 cups all purpose flour",
-   "1/2 tsp. baking soda",
-   "1/4 tsp. salt",
-   "1 cup light brown sugar, firmly packed",
-   "3/4 cup salted butter, softened",
-   "2 large eggs",
-   "2 tsp. pure vanilla extract",
+   "2 1/4 cup all-purpose flour",
+   "1/2 tsp baking soda",
+   "1/4 tsp salt",
+   "1 cup brown sugar (light brown sugar, packed), firmly packed",
+   "3/4 cup butter (salted), softened",
+   "2 eggs (large)",
+   "2 tsp vanilla (pure vanilla extract)",
    "1 cup (4 oz) chopped pecans",
-   "1 1/2 cups (8 oz) white chocolate",
-   "1/2 cup white sugar bar, coarsely chopped"
+   "1 1/2 cup (8 oz) white chocolate",
+   "1/2 cup sugar (bar, white sugar bar), coarsely chopped"
   ],
   "recipeInstructions": [
    {
@@ -14951,16 +14957,16 @@
   "recipeIngredient": [
    "3/4 cup (1 1/2 sticks) unsalted butter",
    "1/4 cup vegetable shortening",
-   "1 1/4 cups sugar",
+   "1 1/4 cup sugar",
    "2 eggs",
-   "2 1/2 tsp. vanilla",
-   "4 oz semi-sweet chocolate, melted, cooled",
-   "1 cup chopped pecans, toasted",
-   "2 1/4 cups all-purpose flour",
-   "1 tsp. baking soda",
-   "1/4 tsp. ground cinnamon",
-   "1/4 tsp. salt",
-   "12 oz semi-sweet choc., 1/2in. chunks"
+   "2 1/2 tsp vanilla",
+   "4 oz chocolate (semi-sweet), melted, cooled",
+   "1 cup pecans, chopped, toasted",
+   "2 1/4 cup all-purpose flour",
+   "1 tsp baking soda",
+   "1/4 tsp cinnamon, ground",
+   "1/4 tsp salt",
+   "12 oz chocolate (semi-sweet), 1/2\" chunks"
   ],
   "recipeInstructions": [
    {
@@ -15038,15 +15044,15 @@
   "recipeCategory": "Cookies and Brownies",
   "keywords": "baked, chocolate, cookies, dessert, eggs, nuts, peanut-butter",
   "recipeIngredient": [
-   "6 square (1 oz) semi-sweet chocolate",
+   "6 pieces chocolate (semi-sweet)",
    "1 cup crunchy peanut butter",
    "3/4 cup brown sugar, packed",
    "1/2 cup (1 stick) butter",
    "1 egg",
-   "1 tsp. vanilla",
-   "1 1/2 cups all-purpose flour",
-   "3/4 tsp. baking soda",
-   "1 1/2 cups semi-sweet chocolate chips"
+   "1 tsp vanilla",
+   "1 1/2 cup all-purpose flour",
+   "3/4 tsp baking soda",
+   "1 1/2 cup chocolate chips (semi-sweet)"
   ],
   "recipeInstructions": [
    {
@@ -15134,14 +15140,14 @@
   "recipeIngredient": [
    "1 cup butter",
    "3 cup brown sugar",
-   "4 tbs. sour milk",
+   "4 tbsp sour milk",
    "4 eggs",
-   "2 tsp. soda",
-   "6 cups flour",
-   "2 cups currants",
+   "2 tsp soda",
+   "6 cup flour",
+   "2 cup currant",
    "1 cup nuts",
-   "1 tsp. cinnamon",
-   "Orange peel"
+   "1 tsp cinnamon",
+   "orange peel"
   ],
   "recipeInstructions": [
    {
@@ -15182,19 +15188,19 @@
   "recipeCategory": "Cookies and Brownies",
   "keywords": "baked, chocolate, cookies, dessert, eggs",
   "recipeIngredient": [
-   "1 1/4 cups all purpose flour",
-   "1/2 tsp. salt",
-   "1/2 cup Dutch processed cocoa",
+   "1 1/4 cup all-purpose flour",
+   "1/2 tsp salt",
+   "1/2 cup dutch processed cocoa",
    "5 oz (1 1/4 sticks) unsalted butter, room temp",
-   "1 tsp. baking soda",
-   "1 1/2 cups granulated sugar",
-   "1/4 tsp. baking powder",
-   "1 large egg",
-   "1 tsp. vanilla extract",
+   "1 tsp baking soda",
+   "1 1/2 cup sugar (granulated)",
+   "1/4 tsp baking powder",
+   "1 egg (large)",
+   "1 tsp vanilla",
    "2 oz (1/2 stick) unsalted butter, room temp",
    "1/4 cup vegetable shortening",
-   "2 tsp. vanilla extract",
-   "2 cups confectioner's",
+   "2 tsp vanilla",
+   "2 cup confectioners'",
    "sugar"
   ],
   "recipeInstructions": [
@@ -15315,11 +15321,11 @@
   "recipeCategory": "Candy",
   "keywords": "candy, nuts, sweet",
   "recipeIngredient": [
-   "2 c. firmly packed brown sugar",
+   "2 cup firmly packed brown sugar",
    "1/2 cup water",
-   "1 1/3 c. condensed milk",
-   "1 tbs. butter",
-   "1/2 tsp. vanilla",
+   "1 1/3 cup condensed milk",
+   "1 tbsp butter",
+   "1/2 tsp vanilla",
    "1 cup nuts"
   ],
   "recipeInstructions": [
@@ -15372,24 +15378,24 @@
   "recipeCategory": "Candy",
   "keywords": "candy, contains-alcohol, microwave, nuts, sweet",
   "recipeIngredient": [
-   "1-6 oz pkg. semi-sweet choc. morsels",
-   "1/2 + sugar",
-   "3 tbs. light corn syrup",
+   "6 oz (6 oz) chocolate chips (semi-sweet)",
+   "1/2 sugar",
+   "3 tbsp light corn syrup",
    "1/3 cup bourbor",
-   "2 1/2 c. (about 5 dozen) finely crushed vanilla wafers",
+   "2 1/2 cup (about 5 dozen) finely crushed vanilla wafer",
    "1 cup walnuts, finely chopped",
-   "3 cups popped com",
+   "3 cup popcorn, popped",
    "1 cup brown sugar",
    "1/2 cup margarine",
-   "1/2 tsp. salt",
-   "1/2 tsp. baking soda",
+   "1/2 tsp salt",
+   "1/2 tsp baking soda",
    "1/4 cup corn syrup",
-   "45 seconds.",
+   "45 seconds",
    "1 cup sugar",
-   "1 cup salted Spanish peanuts",
-   "1 tsp. vanilla",
-   "1 tsp. butter",
-   "1 tsp. baking soda",
+   "1 cup peanuts (salted spanish peanuts)",
+   "1 tsp vanilla",
+   "1 tsp butter",
+   "1 tsp baking soda",
    "1/2 light corn syrup"
   ],
   "recipeInstructions": [
@@ -15535,11 +15541,11 @@
   "recipeCategory": "Candy",
   "keywords": "candy, nuts, sweet",
   "recipeIngredient": [
-   "3 cups sugar",
-   "1 c. light corn syrup",
+   "3 cup sugar",
+   "1 cup light corn syrup",
    "1/2 cup water",
-   "2 cups salted peanuts",
-   "2 tsp. baking soda"
+   "2 cup peanuts (salted)",
+   "2 tsp baking soda"
   ],
   "recipeInstructions": [
    {
@@ -15586,10 +15592,10 @@
   "recipeCategory": "Beverages",
   "keywords": "contains-alcohol, drink",
   "recipeIngredient": [
-   "6 oz frozen limeade",
+   "6 oz limeade (frozen)",
    "1 cup sugar",
-   "3- 2 liter bottles of 7-up",
-   "1/2 pint white rum"
+   "3-2 l bottles of 7-up",
+   "1/2 pt white rum"
   ],
   "recipeInstructions": [],
   "tool": [],
@@ -15603,15 +15609,15 @@
   "recipeCategory": "Beverages",
   "keywords": "apple, contains-alcohol, drink, lemon",
   "recipeIngredient": [
-   "1 sliced orange",
-   "1 sliced apple",
-   "1 sliced strawberry",
+   "1 orange, sliced",
+   "1 apple, sliced",
+   "1 strawberry, sliced",
    "1 bottle dry white wine",
-   "2 cups chilled lemon-lime carbonated beverage mix with ice",
-   "raspberry sherbet",
-   "2 large bottles gingerale",
-   "7-up",
-   "Hawaiian punch"
+   "2 cup chilled lemon-lime carbonated beverage mix with ice",
+   "raspberry sherbet (raspberry)",
+   "2 bottles gingerales (large)",
+   "7 7-ups",
+   "hawaiin punch"
   ],
   "recipeInstructions": [],
   "tool": [],
@@ -15625,13 +15631,13 @@
   "recipeCategory": "Beverages",
   "keywords": "contains-alcohol, drink, lemon",
   "recipeIngredient": [
-   "2-4 can (6 oz) Pineapple juice",
-   "2 lrg bottles club soda",
-   "3 cups orange juice",
+   "18 oz (6 oz) pineapple juice",
+   "2 bottles club sodas (large)",
+   "3 cup orange juice",
    "2 bottles champagne",
-   "2/3 c. lime juice",
-   "2 cups brandy",
-   "1 1/3 c. lemon juice"
+   "2/3 cup lime juice",
+   "2 cup brandy",
+   "1 1/3 cup lemon juice"
   ],
   "recipeInstructions": [],
   "tool": [],
@@ -15665,11 +15671,11 @@
   "recipeCategory": "Beverages",
   "keywords": "chocolate, drink",
   "recipeIngredient": [
-   "2 c. powdered sugar",
-   "1/4 c cocoa",
+   "2 cup powdered sugar",
+   "1/4 cup cocoa",
    "1 cup powdered sugar",
-   "Optional: 1-2 tbs. non-dairy creamer",
-   "1-2 tbs. malted milk powder"
+   "2 tbsp creamer (non-dairy)",
+   "1-2 tbsp malted milk powder"
   ],
   "recipeInstructions": [
    {
@@ -15691,9 +15697,9 @@
   "recipeCategory": "Beverages",
   "keywords": "drink, freezable",
   "recipeIngredient": [
-   "1-46 oz. pineapple juice",
-   "1-6 oz frozen lemonade",
-   "1-4802 cranberry juice",
+   "46 oz (46 oz) pineapple juice",
+   "1-6 oz lemonade (frozen)",
+   "1-4802 cranberry juices",
    "1 cup sugar"
   ],
   "recipeInstructions": [

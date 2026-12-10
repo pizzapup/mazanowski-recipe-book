@@ -142,6 +142,29 @@ The sheet has one row per ingredient line and per step, with recipe id/title on 
 
 The importer compares each cell with a hidden snapshot, so only cells you changed override anything; older corrections and later review-page edits are kept. It writes `data/corrections.json` (backup in `data/corrections.backup.json`), re-parses, and you continue in `data/review.html`. Unedited sheet = "No changes". Step merges in untouched recipes are adopted only with `--accept-suggested`. `.csv` files can be imported too.
 
+### Notes column, ingredient-sorted sheet and bulk editor
+
+The cleanup sheet has an `id` column and a **SUGGESTED notes** column. Write specs there as `key: value` parts separated by `;`:
+
+| Key | Meaning |
+|---|---|
+| `prep:` | how it is prepared (`chopped`, `finely chopped`) |
+| `variant:` | the kind/form (`white`, `canned, whole`; `White \|\| Yellow` = either) |
+| `brand:` (or `pref:`) | brand preference |
+| `size:` / `1 can = 7 oz` | package size |
+| `range: 1/4 to 1/2 cup` | amount range |
+| `note:` | anything else |
+| `split: salt` | adds a separate row (e.g. from "salt and pepper") |
+| `sub: pizza dough` / `or: x` | adds a substitute / "or" alternative row |
+| `sub-for:` / `or-for:` | names the ingredient this row replaces |
+
+Parentheses in the name cell (`Beef (type: ground)`) are also understood. Names are stored lowercase; capitalization changes are ignored.
+
+- `npm run export-sheet -- --by-ingredient` writes `data/recipes-cleanup-by-ingredient.xlsx/.csv`, ingredient rows sorted by name so identical ingredients sit together (rows are matched by the hidden `ref`, so sort freely).
+- `npm run import-sheet -- <file.xlsx> --dry-run` shows what would change; it also writes `data/import-changes.md` (git-ignored) listing every changed row. Rows with no `recipe_id` are reported and skipped. Drop `--dry-run` to apply (a backup goes to `data/corrections.backup.json`).
+- Consistent renames in an imported sheet are saved in `data/learned-aliases.json`; the parser applies them (and rule-based variant/prep extraction) only to rows you have not edited, marked "learned" in the review page and the sheet flag column.
+- In `review.html`, **Ingredients (bulk)** groups every row by ingredient (search, sort, "unsure" / "learned" filters, duplicate-merge suggestions). Rename or set unit/variant/prep for a whole group or ticked rows; each row shows its original OCR line and recipe.
+
 ## Security note
 
 The previous version of this repo tracked a `.env` containing an API key (`REACT_APP_XRAPID_API_KEY`) and Firebase config. The old app was removed and `.env` is now untracked and git-ignored, but **the key remains in git history — revoke/rotate it** at the provider. The new site uses no keys or backend.

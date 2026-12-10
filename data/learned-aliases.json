@@ -1,0 +1,1145 @@
+{
+ "aliases": {
+  "roll of hot sausage": {
+   "name": "sausage",
+   "variant": "spicy"
+  },
+  "worchestire": {
+   "name": "worcestershire"
+  },
+  "pepperidge farm rye bread": {
+   "name": "rye bread"
+  },
+  "bottle ketchup": {
+   "name": "ketchup"
+  },
+  "can beer": {
+   "name": "beer"
+  },
+  "hot italian sausage (roll)-cooked": {
+   "name": "sausage",
+   "variant": "hot italian"
+  },
+  "strips bacon-chopped and fried": {
+   "name": "bacon"
+  },
+  "caraway rye": {
+   "name": "rye bread"
+  },
+  "whole water chestnut": {
+   "name": "water chestnut"
+  },
+  "worcestershire sauce": {
+   "name": "worcestershire"
+  },
+  "loaf rye bread": {
+   "name": "rye bread"
+  },
+  "helmans mayo": {
+   "name": "mayonnaise"
+  },
+  "grated onion worchestire sauce": {
+   "name": "onion"
+  },
+  "fresh basil leave": {
+   "name": "basil"
+  },
+  "ricotta cheese": {
+   "name": "ricotta"
+  },
+  "parmesan pinch ground red pepper": {
+   "name": "parmesan"
+  },
+  "pinenut": {
+   "name": "pine nuts"
+  },
+  "hidden valley ranch i": {
+   "name": "ranch dressing"
+  },
+  "dill weed": {
+   "name": "dill"
+  },
+  "pkg. soft cream cheese": {
+   "name": "cream cheese"
+  },
+  "seafood cocktail sauce": {
+   "name": "cocktail sauce"
+  },
+  "crabmeat": {
+   "name": "crab",
+   "variant": "shredded"
+  },
+  "parsley flakes": {
+   "name": "parsley"
+  },
+  "cuo mavo": {
+   "name": "mayonnaise"
+  },
+  "around red pepper": {
+   "name": "red pepper"
+  },
+  "mayo": {
+   "name": "mayonnaise"
+  },
+  "ground beef - browned and": {
+   "name": "beef"
+  },
+  "velveeta cheese": {
+   "name": "velveeta"
+  },
+  "green chilis": {
+   "name": "green chiles"
+  },
+  "knox vegetable soup mix": {
+   "name": "vegetable soup mix"
+  },
+  "real mayo": {
+   "name": "mayonnaise"
+  },
+  "waterchestnut": {
+   "name": "water chestnut"
+  },
+  "louis kemp crab delight": {
+   "name": "imitation crab"
+  },
+  "mavo": {
+   "name": "mayonnaise"
+  },
+  "liver pate 1 cup": {
+   "name": "liver pate"
+  },
+  "frozen chicken liver": {
+   "name": "chicken liver",
+   "variant": "frozen"
+  },
+  "pepper": {
+   "name": "black pepper"
+  },
+  "season salt": {
+   "name": "seasoned salt"
+  },
+  "taco seasoning black olives": {
+   "name": "taco seasoning"
+  },
+  "freshly squeezed lemon juice": {
+   "name": "lemon juice"
+  },
+  "parsley freshly ground pepper": {
+   "name": "parsley"
+  },
+  "garlic clove": {
+   "name": "garlic"
+  },
+  "lime juice mixed w/ 1-2 tbs. sugar": {
+   "name": "lime juice"
+  },
+  "peeled": {
+   "name": "ginger"
+  },
+  "golden delicious": {
+   "name": "apple",
+   "variant": "golden delicious"
+  },
+  "white vinegar": {
+   "name": "vinegar",
+   "variant": "white"
+  },
+  "ground red pepper": {
+   "name": "red pepper"
+  },
+  "worchestire sauce": {
+   "name": "worcestershire"
+  },
+  "reg. or quick-acting active dry yeast": {
+   "name": "yeast",
+   "variant": "regular or quick active dry"
+  },
+  "warm water": {
+   "name": "water"
+  },
+  "unseasoned lukewarm mashed potato": {
+   "name": "mashed potatoes"
+  },
+  "self-rising flour": {
+   "name": "flour",
+   "variant": "self-rising"
+  },
+  "heaping tbs. sugar": {
+   "name": "sugar"
+  },
+  "plain yogurt": {
+   "name": "yogurt",
+   "variant": "plain"
+  },
+  "unsifted all-purpose flour--set aside one cup": {
+   "name": "flour",
+   "variant": "unsifted, all-purpose"
+  },
+  "non-fat dry milk": {
+   "name": "dry milk",
+   "variant": "non-fat, non-fat, dry"
+  },
+  "portobello mushrooms-stemmed": {
+   "name": "portobello mushrooms"
+  },
+  "olive oil pinch of sugar": {
+   "name": "olive oil"
+  },
+  "sherry vinegar": {
+   "name": "vinegar",
+   "variant": "sherry"
+  },
+  "garlic cloves": {
+   "name": "garlic"
+  },
+  "red-wine vinegar": {
+   "name": "vinegar",
+   "variant": "red wine vinegar"
+  },
+  "parmesan cheese salt": {
+   "name": "parmesan"
+  },
+  "head broccoli-chopped": {
+   "name": "broccoli"
+  },
+  "head cauliflower-chopped": {
+   "name": "cauliflower"
+  },
+  "size red onion-diced": {
+   "name": "onion",
+   "variant": "red onion"
+  },
+  "ground mustard": {
+   "name": "mustard",
+   "variant": "dry"
+  },
+  "freshly ground pepper": {
+   "name": "black pepper"
+  },
+  "or 2 small bunches romaine": {
+   "name": "romaine"
+  },
+  "garlic flavored crouton": {
+   "name": "crouton",
+   "variant": "garlic flavor, garlic"
+  },
+  "ground apples": {
+   "name": "apples"
+  },
+  "whipped cream": {
+   "name": "whipping cream"
+  },
+  "head nappa cabbage": {
+   "name": "nappa cabbage"
+  },
+  "head leaf lettuce": {
+   "name": "leaf lettuce"
+  },
+  "green onion and top": {
+   "name": "green onion"
+  },
+  "mandarin oranges": {
+   "name": "mandarin orange"
+  },
+  "roasted sesame": {
+   "name": "sesame seeds"
+  },
+  "safflower or sesame oil": {
+   "name": "safflower oil || sesame oil"
+  },
+  "ground ginger": {
+   "name": "ginger"
+  },
+  "sesame seed": {
+   "name": "sesame seeds"
+  },
+  "red wine vinegar": {
+   "name": "vinegar",
+   "variant": "red wine vinegar"
+  },
+  "salt/pepper": {
+   "name": "salt"
+  },
+  "ground turkey or lamb": {
+   "name": "turkey (ground) || ground lamb",
+   "variant": "ground"
+  },
+  "onion (1 cup)": {
+   "name": "onion"
+  },
+  "ground fresh black pepper": {
+   "name": "black pepper"
+  },
+  "italian style stewed tomato": {
+   "name": "canned tomato",
+   "variant": "stewed, italian-style, stewed italian-style"
+  },
+  "tomatoes w/luice": {
+   "name": "tomatoes",
+   "variant": "canned, diced, with juice"
+  },
+  "water or beef stock salt": {
+   "name": "water || stock",
+   "variant": "beef"
+  },
+  "ground cumin": {
+   "name": "cumin"
+  },
+  "ground coriander seed": {
+   "name": "coriander seeds"
+  },
+  "green bell pepper": {
+   "name": "bell pepper",
+   "variant": "green"
+  },
+  "freshly cooked rice chopped fresh cilantro": {
+   "name": "rice"
+  },
+  "frozen mixed vegetable": {
+   "name": "mixed vegetables",
+   "variant": "frozen"
+  },
+  "frozen hash brown potato": {
+   "name": "hashbrown potatoes",
+   "variant": "frozen"
+  },
+  "unsalted butter": {
+   "name": "butter",
+   "variant": "unsalted"
+  },
+  "uncooked shrimp": {
+   "name": "shrimp",
+   "variant": "small"
+  },
+  "o2 can tomato": {
+   "name": "canned tomato",
+   "variant": "undrained, chopped"
+  },
+  "whole baby clams with juice": {
+   "name": "baby clams",
+   "variant": "with juice"
+  },
+  "mild green chile": {
+   "name": "green chile"
+  },
+  "ground cloves": {
+   "name": "cloves"
+  },
+  "whole black peppercorn": {
+   "name": "black pepper",
+   "variant": "whole"
+  },
+  "frozen corn": {
+   "name": "corn",
+   "variant": "frozen"
+  },
+  "z can whole peeled tomato": {
+   "name": "tomato",
+   "variant": "canned, whole, peeled, undrained, canned, whole, peeled, undrained"
+  },
+  "ground beef-brown with onion and taco seasoning mix": {
+   "name": "beef"
+  },
+  "hidden valley ranch dressing": {
+   "name": "ranch dressing"
+  },
+  "ground beef sautéed with 3 onion and a little salt": {
+   "name": "beef"
+  },
+  "marg/butter": {
+   "name": "margarine || butter"
+  },
+  "new potato": {
+   "name": "potato"
+  },
+  "water or vegetable stock": {
+   "name": "water || stock",
+   "variant": "vegetable"
+  },
+  "half&half": {
+   "name": "half-and-half"
+  },
+  "stewed tomato": {
+   "name": "tomato",
+   "variant": "canned, stewed, canned, stewed"
+  },
+  "red bell pepper": {
+   "name": "bell pepper",
+   "variant": "red"
+  },
+  "frozen chopped spinach": {
+   "name": "spinach",
+   "variant": "frozen, chopped"
+  },
+  "tos. dried basil": {
+   "name": "basil",
+   "variant": "dried"
+  },
+  "swiss": {
+   "name": "swiss cheese"
+  },
+  "salt dash pepper": {
+   "name": "salt"
+  },
+  "glove garlic": {
+   "name": "garlic"
+  },
+  "shelled": {
+   "name": "shrimp"
+  },
+  "stewed chicken-cut up": {
+   "name": "chicken",
+   "variant": "stewed"
+  },
+  "lipton chicken noodle soup": {
+   "name": "chicken noodle soup"
+  },
+  "rice-uncooked": {
+   "name": "rice"
+  },
+  "frozen broccoli": {
+   "name": "broccoli",
+   "variant": "frozen"
+  },
+  "minutes: 2 cloves minced garlic": {
+   "name": "garlic"
+  },
+  "pounded chicken salt and pepper": {
+   "name": "chicken"
+  },
+  "marsala wine sugar to taste parsley": {
+   "name": "marsala wine"
+  },
+  "paprika sour cream": {
+   "name": "paprika"
+  },
+  "ira. tomato": {
+   "name": "cherry tomato",
+   "variant": "ira tomato"
+  },
+  "z can chopped mild green chill": {
+   "name": "green chilis",
+   "variant": "can"
+  },
+  "green chili salsa": {
+   "name": "green chile salsa"
+  },
+  "monterey jack cheese": {
+   "name": "monterey jack"
+  },
+  "soft butter": {
+   "name": "butter"
+  },
+  "lb": {
+   "name": "chicken breast",
+   "variant": "skinless, boneless"
+  },
+  "plus 1 tsp. sesame oil": {
+   "name": "sesame oil"
+  },
+  "smooth peanut butter": {
+   "name": "peanut butter",
+   "variant": "smooth"
+  },
+  "soft white bread crumbs": {
+   "name": "bread crumbs"
+  },
+  "soy sauce dash of garlic salt": {
+   "name": "soy sauce"
+  },
+  "raisins": {
+   "name": "stuff with {1 piece of apple}",
+   "variant": "{1 tbsp of raisins}, {3 pieces of green onion} and a {cinnamon stick}. tie the legs with a [utensil: string]. place in [utensil: large baking dish]"
+  },
+  "marinade": {
+   "name": "{{marinade}}"
+  },
+  "frozen apple juice": {
+   "name": "apple juice",
+   "variant": "frozen"
+  },
+  "rub meat with olive oil": {
+   "name": "rub {meat} with {olive oil}",
+   "variant": "then {++spices}. place in [temp: 500°] [appliance: over] for [duration: 15 minutes]. then [temp: 350°] for [duration: 1 hour]"
+  },
+  "tenderloin with bacon": {
+   "name": "tenderloin"
+  },
+  "prosciuto ham": {
+   "name": "prosciutto ham || italian salami"
+  },
+  "imported provolone cheese": {
+   "name": "provolone"
+  },
+  "good tomato paste": {
+   "name": "tomato past"
+  },
+  "mild onion": {
+   "name": "onion"
+  },
+  "garlic. finely choooed": {
+   "name": "garlic"
+  },
+  "good red wine extra virgin olive oil": {
+   "name": "red wine"
+  },
+  "sweet italian sausage": {
+   "name": "sausage",
+   "variant": "sweet italian"
+  },
+  "fritos corn chios-crumbled": {
+   "name": "fritos corn chips"
+  },
+  "ground beef-browned and drained with 1 chopped onion add": {
+   "name": "beef"
+  },
+  "pork and beans": {
+   "name": "canned pork and beans"
+  },
+  "roast or steak": {
+   "name": "roast || steak"
+  },
+  "parsley bread crumbs egg": {
+   "name": "parsley"
+  },
+  "paprika pepper": {
+   "name": "paprika"
+  },
+  "real mustard": {
+   "name": "mustard"
+  },
+  "lean ground beef": {
+   "name": "ground beef",
+   "variant": "lean"
+  },
+  "tsp: salt": {
+   "name": "salt"
+  },
+  "ground chuck": {
+   "name": "chuck"
+  },
+  "ground black pepper": {
+   "name": "black pepper"
+  },
+  "pkg. egg noodles": {
+   "name": "egg noodles"
+  },
+  "quick oats": {
+   "name": "oats",
+   "variant": "quick oats"
+  },
+  "lipton pkg. soup": {
+   "name": "lipton soup"
+  },
+  "lemon pepper seasoning": {
+   "name": "lemon pepper"
+  },
+  "tomatoes chopped pita bread": {
+   "name": "tomato",
+   "variant": "small"
+  },
+  "loin or rib lamb chop": {
+   "name": "loin || rib lamb chops"
+  },
+  "linguine pasta": {
+   "name": "linguine"
+  },
+  "red onion": {
+   "name": "onion",
+   "variant": "red"
+  },
+  "white or cider vinegar": {
+   "name": "vinegar",
+   "variant": "white or apple cider"
+  },
+  "spork chop": {
+   "name": "pork chop"
+  },
+  "whole kernel corn": {
+   "name": "corn",
+   "variant": "whole kernel"
+  },
+  "thinnest sliced ham": {
+   "name": "ham",
+   "variant": "thin slice"
+  },
+  "thinnest sliced swiss cheese": {
+   "name": "swiss cheese",
+   "variant": "thin slice"
+  },
+  "onion salt and pepper": {
+   "name": "onion"
+  },
+  "orange roughy fish fillet": {
+   "name": "orange"
+  },
+  "frozen": {
+   "name": "spinach",
+   "variant": "frozen"
+  },
+  "ham": {
+   "name": "prosciutto"
+  },
+  "tos. olive oil": {
+   "name": "olive oil"
+  },
+  "soz cans tomato paste": {
+   "name": "tomato paste"
+  },
+  "salt fresh ground pepper": {
+   "name": "salt"
+  },
+  "pine nut": {
+   "name": "pine nuts"
+  },
+  "ground rock salt": {
+   "name": "rock salt"
+  },
+  "milk salt and peoper": {
+   "name": "milk"
+  },
+  "lemon": {
+   "name": "lemon juice"
+  },
+  "spaghetti-cooked": {
+   "name": "spaghetti"
+  },
+  "parmesan2 well beaten egg": {
+   "name": "egg"
+  },
+  "ground beef or bulk sausage": {
+   "name": "beef || bulk sausage"
+  },
+  "instant chicken bouillon granule": {
+   "name": "chicken bouillon granule",
+   "variant": "instant granule"
+  },
+  "pecans for gamish": {
+   "name": "pecans"
+  },
+  "ground beef medium onion": {
+   "name": "beef"
+  },
+  "mozzarella)": {
+   "name": "mozzarella"
+  },
+  "rib celery": {
+   "name": "celery"
+  },
+  "tubular pasta parmesan cheese": {
+   "name": "tubular pasta"
+  },
+  "gorgonzola cheese": {
+   "name": "gorgonzola"
+  },
+  "whipping cream or half&half": {
+   "name": "whipping cream || half-and-half"
+  },
+  "white pepper grated romano cheese": {
+   "name": "white pepper"
+  },
+  "spinach or cheese tortellini": {
+   "name": "tortellini",
+   "variant": "spinach or cheese"
+  },
+  "whipping cream fresh ground pepper parmesan cheese": {
+   "name": "whipping cream"
+  },
+  "whole milk ricotta cheese": {
+   "name": "ricotta",
+   "variant": "whole milk"
+  },
+  "inedium size carrot": {
+   "name": "carrot"
+  },
+  "teriyaki sauce salt and pepper": {
+   "name": "teriyaki sauce"
+  },
+  "pkg. elbow macaroni": {
+   "name": "elbow macaroni"
+  },
+  "pea pod": {
+   "name": "pea pods"
+  },
+  "inch length cucumber": {
+   "name": "cucumber"
+  },
+  "red or white (mild) onion": {
+   "name": "onion",
+   "variant": "red or white"
+  },
+  "plain/greek yogurt": {
+   "name": "yogurt",
+   "variant": "plain or greek"
+  },
+  "сир тауо": {
+   "name": "mayo"
+  },
+  "ripe olives": {
+   "name": "olives"
+  },
+  "walnut piece": {
+   "name": "walnuts"
+  },
+  "shell pasta": {
+   "name": "pasta",
+   "variant": "small shell"
+  },
+  "oregano salt & pepper": {
+   "name": "oregano"
+  },
+  "veast": {
+   "name": "yeast"
+  },
+  "z. can tomato sauce w/onion": {
+   "name": "tomato sauce",
+   "variant": "with onion"
+  },
+  "whole oregano parmesan": {
+   "name": "oregano",
+   "variant": "parmesan"
+  },
+  "mild italian pork sausage": {
+   "name": "pork sausage",
+   "variant": "mild, italian"
+  },
+  "romano or": {
+   "name": "romano"
+  },
+  "x11 pie plate": {
+   "name": "10\" x 11\" pie plate"
+  },
+  "on ion": {
+   "name": "onion"
+  },
+  "ripe tomato": {
+   "name": "tomato"
+  },
+  "pitted black olives": {
+   "name": "black olives"
+  },
+  "garlic head with skin": {
+   "name": "garlic head"
+  },
+  "yukon gold potato": {
+   "name": "potato",
+   "variant": "yukon gold"
+  },
+  "heavy cream or milk": {
+   "name": "heavy cream || milk"
+  },
+  "unsalted butter salt": {
+   "name": "butter",
+   "variant": "unsalted"
+  },
+  "z can cream of chicken": {
+   "name": "cream of chicken"
+  },
+  "instant rice": {
+   "name": "rice",
+   "variant": "instant"
+  },
+  "optional: 1 can cheddar": {
+   "name": "cheddar"
+  },
+  "mild sausage": {
+   "name": "sausage",
+   "variant": "mild"
+  },
+  "white bread": {
+   "name": "bread",
+   "variant": "white"
+  },
+  "raw egg": {
+   "name": "egg"
+  },
+  "sharp cheddar cheese": {
+   "name": "sharp cheddar"
+  },
+  "loose-packed frozen has-brown potato": {
+   "name": "frozen hashbrown potatoes"
+  },
+  "gouda or swiss cheese": {
+   "name": "gouda || swiss"
+  },
+  "light cream": {
+   "name": "?half-and-half"
+  },
+  "lemon rind": {
+   "name": "lemon peel"
+  },
+  "skim milk": {
+   "name": "milk",
+   "variant": "skim"
+  },
+  "replace": {
+   "name": "flour || cornmeal"
+  },
+  "plus 2 tbs. evaporated skimmed milk": {
+   "name": "evaporated skimmed milk"
+  },
+  "low-salt ham": {
+   "name": "ham",
+   "variant": "lean, low-salt"
+  },
+  "plus 1 tbs. grated parmesan": {
+   "name": "parmesan"
+  },
+  "ground nutmeg": {
+   "name": "nutmeg"
+  },
+  "parmesan crepe": {
+   "name": "parmesan"
+  },
+  "plus 1 tsp. grated orange peel": {
+   "name": "orange peel"
+  },
+  "white or yellow cornmeal": {
+   "name": "cornmeal",
+   "variant": "white or yellow"
+  },
+  "oleo": {
+   "name": "margarine"
+  },
+  "jiffy cornbread": {
+   "name": "cornbread"
+  },
+  "regular corn": {
+   "name": "corn"
+  },
+  "nut": {
+   "name": "nuts"
+  },
+  "ground cinnamon": {
+   "name": "cinnamon"
+  },
+  "white sugar": {
+   "name": "sugar",
+   "variant": "white"
+  },
+  "zest of one lemon": {
+   "name": "lemon",
+   "variant": "zest"
+  },
+  "sugar cinnamon": {
+   "name": "sugar"
+  },
+  "soya flour": {
+   "name": "flour",
+   "variant": "soya flour"
+  },
+  "frozen roll": {
+   "name": "cinnamon rolls",
+   "variant": "frozen"
+  },
+  "whip cream": {
+   "name": "whipping cream"
+  },
+  "pecan halve": {
+   "name": "pecans"
+  },
+  "regular or quick active dry yeast": {
+   "name": "yeast",
+   "variant": "regular or quick active dry"
+  },
+  "very warm milk": {
+   "name": "milk"
+  },
+  "granulated or packed brown sugar": {
+   "name": "granulated sugar || packed brown sugar"
+  },
+  "pecans or": {
+   "name": "pecans"
+  },
+  "the floor": {
+   "name": "1) mix 2 cups of the floor",
+   "variant": "1/3 cup granulated sugar, the salt and yeast in a large bowl. add warm milk, 1/3 cup margarine and the egg. beat with electric mixer on low speed 1 minute, scraping bowl frequently. beat on med. speed 1 minute, scraping bowl frequently. stir in enough remaining flour to make the dough easy to handle. 2) turn the dough onto a lightly floured surface. knead about 5 minutes or until smooth and elastic. place in greased bowl and turn greased side up. cover and let rise in warm place about 1 hour and 30 minutes or until double dough is ready if indent remains when touched. 3) heat one cup brown sugar and 1/2 cup margarine to boiling in a 2-quart saucepan, stirring constantly. remove from heat. stir in corn syrup. pour into ungreased rectangular pan, 13x9×2 inches. sprinkle with pecan halves. 4) punch down dough. flatten with hands or rolling pin into a 15x10 rectangle--on lightly floured surface. spread with 2 tbs. margarine. mix chopped pecans, 1/4 cup granulated sugar and cinnamon"
+  },
+  "white cake mix": {
+   "name": "cake mix",
+   "variant": "white"
+  },
+  "yellow cake mix": {
+   "name": "cake mix",
+   "variant": "yellow"
+  },
+  "marg./butter": {
+   "name": "margarine || butter"
+  },
+  "marshmallow creme": {
+   "name": "marshmallow crème"
+  },
+  "milk or buttermilk": {
+   "name": "milk || buttermilk"
+  },
+  "plus 1/2 cup sugar": {
+   "name": "sugar"
+  },
+  "semi-sweet chocolate": {
+   "name": "chocolate",
+   "variant": "semi-sweet"
+  },
+  "shelled walnuts": {
+   "name": "walnuts"
+  },
+  "ground cracker crumbs": {
+   "name": "crackers"
+  },
+  "instant coffee": {
+   "name": "coffee",
+   "variant": "instant"
+  },
+  "powdered sugar 1-12 oz cool whip": {
+   "name": "powdered sugar"
+  },
+  "hot water": {
+   "name": "water"
+  },
+  "lady finger": {
+   "name": "ladyfinger"
+  },
+  "graham cracker -crumb": {
+   "name": "graham cracker"
+  },
+  "german choc. cake mix": {
+   "name": "german chocolate cake mix",
+   "variant": "german chocolate"
+  },
+  "sack coconut": {
+   "name": "coconut",
+   "variant": "sack coconut, small"
+  },
+  "pumpkin puree": {
+   "name": "pumpkin"
+  },
+  "ground cinnamon dash ground cloves": {
+   "name": "cinnamon"
+  },
+  "jell-o vanilla instant": {
+   "name": "vanilla jell-o",
+   "variant": "instant, instant, vanilla"
+  },
+  "milk or half&half": {
+   "name": "milk || half-and-half"
+  },
+  "graham cracker pie crust": {
+   "name": "pie crust",
+   "variant": "graham cracker"
+  },
+  "in. pastry shell": {
+   "name": "pastry shell"
+  },
+  "whole egg": {
+   "name": "egg"
+  },
+  "frozen whipped topping": {
+   "name": "whipped topping"
+  },
+  "twists orange peel": {
+   "name": "orange peel"
+  },
+  "vanilla dash salt": {
+   "name": "vanilla"
+  },
+  "vanilla extract": {
+   "name": "vanilla"
+  },
+  "slivered almonds": {
+   "name": "almonds"
+  },
+  "milk chocolate": {
+   "name": "chocolate",
+   "variant": "milk chocolate"
+  },
+  "granulated light brown sugar or 1/2 cup packed regular brown sugar": {
+   "name": "granulated light brown sugar || 1/2 cup packed brown sugar"
+  },
+  "in. baked pie crust": {
+   "name": "pie crust"
+  },
+  "milnot": {
+   "name": "evaporated milk"
+  },
+  "unbaked pie crust": {
+   "name": "pie crust"
+  },
+  "unbaked 9in. pie shell": {
+   "name": "pie shell",
+   "variant": "9\""
+  },
+  "unbaked in. pie shell": {
+   "name": "pie shell"
+  },
+  "jell-o instant chocolate pudding": {
+   "name": "chocolate jell-o",
+   "variant": "instant pudding, chocolate pudding, instant"
+  },
+  "oreo cookies": {
+   "name": "oreos"
+  },
+  "z reese's cup": {
+   "name": "reeses cups"
+  },
+  "pkg. oreo": {
+   "name": "oreos"
+  },
+  "pkg. frozen raspberries w/ syrup": {
+   "name": "rasberries",
+   "variant": "frozen, with syrup, frozen with syrup"
+  },
+  "frozen orange juice": {
+   "name": "orange juice",
+   "variant": "frozen"
+  },
+  "milk chocolate chips": {
+   "name": "chocolate chips",
+   "variant": "milk chocolate, chips"
+  },
+  "pkg. white baking bar": {
+   "name": "white baking bar"
+  },
+  "granulated sugar pinch salt": {
+   "name": "sugar",
+   "variant": "granulated"
+  },
+  "unsweetened chocolate": {
+   "name": "chocolate",
+   "variant": "unsweetened"
+  },
+  "unsweetened cocoa powder": {
+   "name": "cocoa powder",
+   "variant": "unsweetened"
+  },
+  "plus 2 tbs. water": {
+   "name": "water"
+  },
+  "plus 1 tbs. shortening": {
+   "name": "shortening"
+  },
+  "miniature marshmallow": {
+   "name": "marshmallows",
+   "variant": "mini, miniature"
+  },
+  "rolled quick oats": {
+   "name": "oats",
+   "variant": "rolled quick oats, rolled, quick"
+  },
+  "milk choc. chips": {
+   "name": "chocolate chips",
+   "variant": "milk chocolate, chips"
+  },
+  "vanilla cake mix": {
+   "name": "cake mix",
+   "variant": "vanilla"
+  },
+  "rice crispy": {
+   "name": "rice crispies"
+  },
+  "salted butter": {
+   "name": "butter",
+   "variant": "salted"
+  },
+  "to": {
+   "name": "water"
+  },
+  "unsulfered molasses": {
+   "name": "molasses",
+   "variant": "unsulfered"
+  },
+  "square unsweetened chocolate": {
+   "name": "chocolate",
+   "variant": "unsweetened"
+  },
+  "so. vanilla": {
+   "name": "vanilla"
+  },
+  "oatmeal": {
+   "name": "oats"
+  },
+  "tap baking soda": {
+   "name": "baking soda"
+  },
+  "peanut m&m'": {
+   "name": "peanut m&m"
+  },
+  "milk choc": {
+   "name": "chocolate",
+   "variant": "milk chocolate"
+  },
+  "grandma's molasses": {
+   "name": "molasses"
+  },
+  "omit spice and salt add vanilla extract and peanuts": {
+   "name": "?"
+  },
+  "graham cracker crumbs": {
+   "name": "graham cracker"
+  },
+  "pkg. choc. chips": {
+   "name": "chocolate chips"
+  },
+  "hershey bar-grated": {
+   "name": "chocolate bar"
+  },
+  "water)": {
+   "name": "water chestnut"
+  },
+  "pure vanilla extract": {
+   "name": "vanilla",
+   "variant": "pure vanilla extract"
+  },
+  "white sugar bar": {
+   "name": "sugar",
+   "variant": "bar, white sugar bar"
+  },
+  "semi-sweet choc": {
+   "name": "chocolate",
+   "variant": "semi-sweet"
+  },
+  "square (1 oz) semi-sweet chocolate": {
+   "name": "chocolate",
+   "variant": "semi-sweet"
+  },
+  "semi-sweet chocolate chips": {
+   "name": "chocolate chips",
+   "variant": "semi-sweet"
+  },
+  "granulated sugar": {
+   "name": "sugar",
+   "variant": "granulated"
+  },
+  "semi-sweet choc. morsel": {
+   "name": "chocolate chips",
+   "variant": "semi-sweet"
+  },
+  "popped corn": {
+   "name": "popcorn"
+  },
+  "salted spanish peanuts": {
+   "name": "peanuts",
+   "variant": "salted spanish peanuts"
+  },
+  "salted peanuts": {
+   "name": "peanuts",
+   "variant": "salted"
+  },
+  "frozen limeade": {
+   "name": "limeade",
+   "variant": "frozen"
+  },
+  "up": {
+   "name": "7-up"
+  },
+  "hawaiian punch": {
+   "name": "hawaiin punch"
+  },
+  "optional: 1-2 tbs. non-dairy creamer": {
+   "name": "creamer",
+   "variant": "non-dairy"
+  },
+  "frozen lemonade": {
+   "name": "lemonade",
+   "variant": "frozen"
+  }
+ }
+}

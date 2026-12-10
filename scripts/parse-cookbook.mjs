@@ -9,6 +9,7 @@ import { fileURLToPath } from 'node:url';
 import { parseIngredientLine, rowFromFields, migrateRow, compactRow, rowHints, rowText, suggestMerges, UNITS, AMOUNT_MODES } from './ingredients.mjs';
 import { analyzeSteps, aggregateIngredients, assignRowIds, isHeader } from './steps.mjs';
 import { guessEntry, lookupEntry, dictKey, ALLERGEN_TAGS, STORAGE, CATEGORIES } from './dictionary.mjs';
+import { suggestFromName } from './notes.mjs';
 import { toJsonLd } from '../site/jsonld.js';
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
@@ -397,6 +398,29 @@ for (const r of recipes)
       i.notes.push(`name merged from "${i.name}"`);
       i.name = nameMerges[i.name];
     }
+
+// Suggestions learned from the owner's own cleanup (data/learned-aliases.json) plus rule-based
+// variant/prep extraction. Only auto-parsed rows get these; hand-edited rows replace them later.
+const learnedFile = resolve(root, 'data/learned-aliases.json');
+const learnedAliases = existsSync(learnedFile) ? JSON.parse(readFileSync(learnedFile, 'utf8')).aliases || {} : {};
+for (const r of recipes)
+  for (const i of r.ingredients) {
+    const al = learnedAliases[i.name];
+    const why = [];
+    if (al && al.name !== i.name) {
+      why.push(`name "${i.name}" → "${al.name}"`);
+      i.name = al.name;
+      if (al.variant && !i.variant) { i.variant = al.variant; why.push(`variant: ${al.variant}`); }
+    }
+    const sg = suggestFromName(i);
+    if (sg) {
+      i.name = sg.name;
+      if (sg.variant && !i.variant) i.variant = sg.variant;
+      if (sg.prep && !i.prep) i.prep = sg.prep;
+      why.push(sg.why);
+    }
+    if (why.length) i.learned = why;
+  }
 
 const applied = [];
 for (const r of recipes) assignRowIds(r.ingredients);

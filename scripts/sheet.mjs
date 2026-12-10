@@ -2,8 +2,10 @@
 // One "long" table: one row per ingredient line and one per step, ORIGINAL columns beside SUGGESTED ones.
 import { UNITS, AMOUNT_MODES, fmtQty, parseIngredient } from './ingredients.mjs';
 import { compileStep, mergeFragments, isHeader } from './steps.mjs';
+import { formatNotes, parseNameCell, parseNotes } from './notes.mjs';
 
 export const COLUMNS = [
+  ['id', 'id', 6],
   ['recipe_id', 'recipe_id', 12],
   ['recipe_title', 'recipe_title', 34],
   ['type', 'type', 11],
@@ -13,7 +15,8 @@ export const COLUMNS = [
   ['orig_ingredient', 'original ingredient', 34],
   ['qty', 'SUGGESTED qty', 11],
   ['unit', 'SUGGESTED unit', 12],
-  ['ingredient', 'SUGGESTED ingredient', 38],
+  ['ingredient', 'SUGGESTED ingredient', 30],
+  ['notes', 'SUGGESTED notes (prep: / variant: / brand: / size: / note:)', 40],
   ['orig_step', 'original step', 50],
   ['step', 'SUGGESTED step', 50],
   ['flag', 'flag', 34],
@@ -21,6 +24,18 @@ export const COLUMNS = [
   ['snap', 'snapshot (do not edit)', 14],
 ];
 export const HIDDEN = ['ref', 'snap'];
+// Map a header cell (ours or the owner's edited copy, where the notes column is called "Column1") to a column key.
+export function headerKey(h) {
+  const t = String(h ?? '').toLowerCase().replace(/\s+/g, ' ').trim();
+  if (!t) return null;
+  const direct = { id: 'id', recipe_id: 'recipe_id', recipe_title: 'recipe_title', type: 'type', order: 'order', 'original qty': 'orig_qty', 'original unit': 'orig_unit',
+    'original ingredient': 'orig_ingredient', 'suggested qty': 'qty', 'suggested unit': 'unit', 'suggested ingredient': 'ingredient', 'original step': 'orig_step', 'suggested step': 'step', flag: 'flag' };
+  if (direct[t]) return direct[t];
+  if (/^column\d+$/.test(t) || /^(suggested )?notes\b/.test(t)) return 'notes';
+  if (t.startsWith('ref')) return 'ref';
+  if (t.startsWith('snapshot')) return 'snap';
+  return null;
+}
 
 const norm = (s) => String(s ?? '').toLowerCase().replace(/[.,;:]/g, '').replace(/\s+/g, ' ').trim();
 export const normTitle = norm;
@@ -38,6 +53,9 @@ export function parseIngredientCell(text) {
   const m = String(text ?? '').trim().match(/^(.*?)(?:\s*\(([^)]*)\))?(?:\s*\[([^\]]*)\])?(?:,\s*(.*))?$/s);
   return { name: (m[1] || '').trim().toLowerCase(), variant: (m[2] || '').trim().toLowerCase(), size: (m[3] || '').trim(), prep: (m[4] || '').trim() };
 }
+// New layout: the ingredient cell holds the plain name; everything else is in the notes cell.
+export const nameCell = (row) => row.name || '';
+export const notesCell = (row, nameOf) => formatNotes(row, nameOf);
 const UF = { '¼': 0.25, '½': 0.5, '¾': 0.75, '⅓': 1 / 3, '⅔': 2 / 3, '⅛': 0.125 };
 function oneNumber(t) {
   t = t.trim().replace(/[¼½¾⅓⅔⅛]/g, (c) => ' ' + UF[c]);
@@ -47,8 +65,10 @@ function oneNumber(t) {
 }
 // -> {quantity, quantityMax, amountMode} or {error}
 export function parseQtyCell(text) {
-  const t = String(text ?? '').trim();
+  let t = String(text ?? '').trim();
   if (!t) return { quantity: null, quantityMax: null, amountMode: null };
+  if (/^garnish$/i.test(t)) t = 'for garnish';
+  if (/^taste$/i.test(t)) t = 'to taste';
   if (AMOUNT_MODES.includes(t.toLowerCase())) return { quantity: null, quantityMax: null, amountMode: t.toLowerCase() };
   const parts = t.split(/\s*(?:-|–|—|\bto\b)\s*/);
   const nums = parts.map(oneNumber);
@@ -99,7 +119,7 @@ export function suggestSteps(r) {
   return out;
 }
 
-const snapIng = (q, u, i) => JSON.stringify([q, u, i]);
+const snapIng = (q, u, i, n) => JSON.stringify([q, u, i, n]);
 export const ingRef = (rid, row) => `${rid}:${row.id}`;
 
 // ---- build the table ----
@@ -110,17 +130,19 @@ export function buildRows(recipes) {
     let n = 0;
     for (const i of r.ingredients) {
       const [oq, ou, oi] = splitOriginal(i.original, i);
-      const q = qtyCell(i), u = i.unit || '', ing = ingredientCell(i);
+      const nameOf = (id) => r.ingredients.find((x) => x.id === id)?.name || '';
+      const q = qtyCell(i), u = i.unit || '', ing = nameCell(i), notes = notesCell(i, nameOf);
       const flags = [];
       if (i.confidence === 'low') flags.push('low confidence');
       for (const f of i.fixes || []) flags.push(`OCR fix: ${f.from} → ${f.to} (${f.why})`);
       if (i.altKind && i.alternativeTo?.length) flags.push(`${i.altKind === 'or' ? 'or' : 'substitute'} for ${i.alternativeTo.join(', ')}`);
       if (i.edited && !(i.fixes || []).length) flags.push('hand-edited earlier');
+      for (const l of i.learned || []) flags.push(`suggested from your earlier edits: ${l}`);
       if (i.note) flags.push(i.note);
       rows.push({
-        ...base, type: 'ingredient', order: ++n, orig_qty: oq, orig_unit: ou, orig_ingredient: oi, qty: q, unit: u, ingredient: ing,
-        flag: flags.join('; '), ref: ingRef(r.id, i), snap: snapIng(q, u, ing),
-        hl: { qty: !!oq !== !!q || norm(oq) !== norm(q), unit: norm(ou) !== norm(u), ingredient: norm(oi) !== norm(ing) },
+        ...base, type: 'ingredient', order: ++n, orig_qty: oq, orig_unit: ou, orig_ingredient: oi, qty: q, unit: u, ingredient: ing, notes,
+        flag: flags.join('; '), ref: ingRef(r.id, i), snap: snapIng(q, u, ing, notes),
+        hl: { qty: !!oq !== !!q || norm(oq) !== norm(q), unit: norm(ou) !== norm(u), ingredient: norm(oi) !== norm(ing), notes: !!notes },
       });
     }
     n = 0;
@@ -147,10 +169,13 @@ export const INSTRUCTIONS = [
   ['Yellow suggested cells differ from the original. The "flag" column explains low-confidence guesses, OCR fixes and earlier hand edits.'],
   [''],
   ['What to edit'],
-  ['Edit ONLY the SUGGESTED columns (qty, unit, ingredient, step), the recipe_title column, and the row order. The original columns are for reference and are ignored on import.'],
-  ['qty: 1, 1/2, 1 1/2, 1.5, a range like 1-2, or one of: to taste, as needed, optional, for garnish, for serving (for salt/pepper with no amount).'],
+  ['Edit ONLY the SUGGESTED columns (qty, unit, ingredient, notes, step) and the recipe_title column. The original columns are for reference and are ignored on import. You can sort or filter the sheet any way you like (for example by ingredient to fix every "sugar" at once): rows are matched by the hidden ref column, and the "order" column keeps each recipe\'s lines in order.'],
+  ['qty: 1, 1/2, 1 1/2, 1.5, a range like 1-2, or one of: to taste, as needed, optional, for garnish, for serving (for salt/pepper with no amount). Type fractions as text (the column is formatted for that) so Excel does not turn 1/2 into a date.'],
   ['unit: pick from the drop-down (tsp, tbsp, cup, oz, lb, package, can, clove, pinch …). Leave blank for plain counts like "2 eggs".'],
-  ['ingredient: name (what it is), then optional (variant) in parentheses, optional [package size] in square brackets, then a comma and the preparation. Example:   cream cheese [8 oz], softened     chicken (breast), boneless, skinless'],
+  ['ingredient: the plain canonical name only, e.g. Sugar, Black Pepper, Cream Cheese (capitals do not matter). Everything else goes in the notes column.'],
+  ['notes: parts separated by ";" using these keys:  prep: finely chopped   variant: frozen   brand: Jiffy   size: 8 oz   note: for garnish   range: 1/4 to 1/2 cup'],
+  ['     also:  1 can = 7 oz (package size)   split: salt (make a separate "salt" row with the same amount)   sub: pizza dough (an optional substitute row)   or: lamb (an either/or row)   sub-for: red pepper, yellow pepper / or-for: … (this row replaces those rows)'],
+  ['     Use || for "or" inside a variant (variant: white || yellow). A bare word like julienne is read as prep. Anything unclear is kept as a note and listed as a warning on import.'],
   ['steps: edit the text. A line starting with ## is a section heading (e.g. ## Cream sauce). Steps and headings keep the order you put them in.'],
   [''],
   ['Splitting a recipe'],

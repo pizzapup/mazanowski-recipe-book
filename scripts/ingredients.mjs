@@ -166,7 +166,7 @@ function fixOcr(text, row) {
 export function parseIngredient(text, group, original) {
   const row = {
     id: null, group: group || null, quantity: null, quantityMax: null, unit: null, amountMode: null, size: null,
-    name: '', variant: '', prep: '', tags: [], note: '', alternativeTo: [], altKind: null,
+    name: '', variant: '', prep: '', brand: '', tags: [], note: '', alternativeTo: [], altKind: null,
     text, original: original ?? text, confidence: 'ok', notes: [], fixes: [],
   };
   const low = (why) => {
@@ -302,12 +302,12 @@ export function rowText(r) {
     w[w.length - 1] = pluralWord(w[w.length - 1]);
     name = w.join(' ');
   }
-  const body = [qty, unit, r.size ? `(${r.size})` : '', name, r.variant ? `(${r.variant})` : ''].filter(Boolean).join(' ');
+  const body = [qty, unit, r.size ? `(${r.size})` : '', name, r.variant ? `(${r.variant})` : '', r.brand ? `(${r.brand} brand)` : ''].filter(Boolean).join(' ');
   return body + [r.prep, r.amountMode].filter(Boolean).map((x) => ', ' + x).join('');
 }
 
 // Fields a person can edit; everything else on a row is derived.
-export const ROW_FIELDS = ['id', 'group', 'quantity', 'quantityMax', 'unit', 'amountMode', 'size', 'name', 'variant', 'prep', 'tags', 'note', 'altKind', 'alternativeTo', 'original'];
+export const ROW_FIELDS = ['id', 'group', 'quantity', 'quantityMax', 'unit', 'amountMode', 'size', 'name', 'variant', 'prep', 'brand', 'tags', 'note', 'altKind', 'alternativeTo', 'original'];
 // Compact form stored in corrections.json: empty values are left out.
 export function compactRow(r) {
   const o = {};
@@ -326,7 +326,7 @@ export function rowFromFields(f) {
     id: f.id || null, group: f.group || null, quantity: n(f.quantity), quantityMax: n(f.quantityMax),
     unit: f.unit && UNITS.includes(f.unit) ? f.unit : null,
     amountMode: AMOUNT_MODES.includes(f.amountMode) ? f.amountMode : null, size: f.size || null,
-    name: (f.name || '').trim(), variant: (f.variant || '').trim(), prep: (f.prep || '').trim(),
+    name: (f.name || '').trim(), variant: (f.variant || '').trim(), prep: (f.prep || '').trim(), brand: (f.brand || '').trim(),
     tags: Array.isArray(f.tags) ? f.tags : [], note: f.note || '',
     altKind: f.altKind || null, alternativeTo: Array.isArray(f.alternativeTo) ? f.alternativeTo : [],
     original: f.original ?? '', confidence: 'ok', notes: [], edited: true,

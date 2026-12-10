@@ -41,7 +41,7 @@ Flagged recipes are listed worst first. For side-by-side review, open data/revie
 - Possibly several ingredients on one line: "3 1/2 to 4 cups all purpose or bread four"
 - Possibly several ingredients on one line: "2 cups of the floor, 1/3 cup granulated sugar, the salt and yeast in a large bowl. add warm milk, 1/3 cup margarine and the egg. beat with electric mixer on low speed 1 minute, scraping bowl frequently. beat on med. speed 1 minute, scraping bowl frequently. stir in enough remaining flour to make the dough easy to handle. 2) Turn the dough onto a lightly floured surface. knead about 5 minutes or until smooth and elastic. place in greased bowl and turn greased side up. cover and let rise in warm place about 1 hour and 30 minutes or until double dough is ready if indent remains when touched. 3) Heat one cup brown sugar and 1/2 cup margarine to boiling in a 2-quart saucepan, stirring constantly. remove from heat. stir in corn syrup. pour into ungreased rectangular pan, 13x9×2 inches. sprinkle with pecan halves. 4) Punch down dough. flatten with hands or rolling pin into a 15x10 rectangle--on lightly floured surface. spread with 2 tbs. margarine. mix chopped pecans, 1/4 cup granulated sugar and cinnamon; sprinkle evenly over margarine. roll rectangle up tightly. pinch edges to seal. stretch and shape until even. cut roll into 15 - 1 in. slices. places slightly apart in pan. cover and let rise in warm place about 30 minutes or until double. 5) Bake 30-35 @350° immediately tum upside down onto tray or serving plate. let stand 1 minute, remove pan. serve warm."
 - Unsure how to read 5 ingredient line(s): "1 cup very warm milk (120° to 130°)" …
-- 18 of 22 ingredients are never mentioned in the steps (possibly a merged recipe)
+- 16 of 22 ingredients are never mentioned in the steps (possibly a merged recipe)
 
 ### 223. Neapolitans-Grandma Kerner (Cookies and Brownies) – priority 8
 - Ingredient lines appear after steps; check order/grouping
@@ -88,12 +88,12 @@ Flagged recipes are listed worst first. For side-by-side review, open data/revie
 ### 34. Westport Salad (Salads, Dressings & Condiments) – priority 5
 - Ingredient lines appear after steps; check order/grouping
 - Unsure how to read 2 ingredient line(s): "2-2" …
-- 12 of 13 ingredients are never mentioned in the steps (possibly a merged recipe)
+- 11 of 13 ingredients are never mentioned in the steps (possibly a merged recipe)
 
 ### 50. 5 Bean Soup (Soups) – priority 5
 - Title contains numbers/OCR noise: 5 Bean Soup
 - Unsure how to read 1 ingredient line(s): "freshly cooked rice chopped fresh cilantro"
-- 10 of 15 ingredients are never mentioned in the steps (possibly a merged recipe)
+- 9 of 15 ingredients are never mentioned in the steps (possibly a merged recipe)
 
 ### 174. German Chocolate Cheesecake (Desserts (Cakes, Pies, Etc.)) – priority 5
 - Ingredient lines appear after steps; check order/grouping
@@ -230,6 +230,11 @@ Flagged recipes are listed worst first. For side-by-side review, open data/revie
 ### 81. Chuck's Bracoile-Italian Beef Roll (Poultry) – priority 3
 - Ingredient lines appear after steps; check order/grouping
 
+### 102. Ham Sauce (Pasta and Sauces) – priority 3
+- Suspicious OCR text: "1 tos. olive oil"
+- Unsure how to read 1 ingredient line(s): "1 tos. olive oil"
+- 5 of 8 ingredients are never mentioned in the steps (possibly a merged recipe)
+
 ### 125. Pizza Dough (Pizza, Etc.) – priority 3
 - Possibly several ingredients on one line: "5 + 1 cups flour"
 - Unsure how to read 1 ingredient line(s): "5 + 1 cups flour"
@@ -352,17 +357,9 @@ Flagged recipes are listed worst first. For side-by-side review, open data/revie
 ### 101. Beer Batter (Fish) – priority 2
 - No steps detected
 
-### 102. Ham Sauce (Pasta and Sauces) – priority 2
-- Suspicious OCR text: "1 tos. olive oil"
-- Unsure how to read 1 ingredient line(s): "1 tos. olive oil"
-
 ### 104. Beer, Bacon and Onion Spaghetti Sauce (Pasta and Sauces) – priority 2
 - Suspicious OCR text: "2 cups fresh basil leaves ^ clove garlic"
 - Unsure how to read 4 ingredient line(s): "3-216" …
-
-### 126. Calzone (Pizza, Etc.) – priority 2
-- Unsure how to read 1 ingredient line(s): "1-80z. can tomato sauce w/onion"
-- 5 of 8 ingredients are never mentioned in the steps (possibly a merged recipe)
 
 ### 160. Wacky Cake (Desserts (Cakes, Pies, Etc.)) – priority 2
 - Unsure how to read 2 ingredient line(s): "can add" …
@@ -397,7 +394,7 @@ Flagged recipes are listed worst first. For side-by-side review, open data/revie
 - Unsure how to read 1 ingredient line(s): "1 large (13.7 oz) can artichoke hearts, drained and chopped"
 
 ### 20. Taco Dip (Appetizers and Dips) – priority 1
-- 7 of 9 ingredients are never mentioned in the steps (possibly a merged recipe)
+- 8 of 9 ingredients are never mentioned in the steps (possibly a merged recipe)
 
 ### 36. Caesar Salad (Salads, Dressings & Condiments) – priority 1
 - Unsure how to read 1 ingredient line(s): "1 large or 2 small bunches romaine"
@@ -410,6 +407,9 @@ Flagged recipes are listed worst first. For side-by-side review, open data/revie
 
 ### 49. French Vegetable Soup (Soups) – priority 1
 - 8 of 8 ingredients are never mentioned in the steps (possibly a merged recipe)
+
+### 51. Chicken Potato Soup (Soups) – priority 1
+- 7 of 11 ingredients are never mentioned in the steps (possibly a merged recipe)
 
 ### 52. Shrimp Butternut Bisque (Soups) – priority 1
 - Unsure how to read 2 ingredient line(s): "1/2 cup unsalted butter (1 stick)" …
@@ -430,7 +430,7 @@ Flagged recipes are listed worst first. For side-by-side review, open data/revie
 - Unsure how to read 1 ingredient line(s): "2 Ira. tomatoes, chopped"
 
 ### 78. Egg Rolls (Poultry) – priority 1
-- 9 of 12 ingredients are never mentioned in the steps (possibly a merged recipe)
+- 8 of 12 ingredients are never mentioned in the steps (possibly a merged recipe)
 
 ### 80. Peppered Beef (Poultry) – priority 1
 - 13 of 14 ingredients are never mentioned in the steps (possibly a merged recipe)
@@ -464,6 +464,9 @@ Flagged recipes are listed worst first. For side-by-side review, open data/revie
 
 ### 120. Golden Baked Elbow Mac & Cheese (Pasta and Sauces) – priority 1
 - Unsure how to read 1 ingredient line(s): "4 cups (1 lb) shredded sharp cheddar"
+
+### 126. Calzone (Pizza, Etc.) – priority 1
+- Unsure how to read 1 ingredient line(s): "1-80z. can tomato sauce w/onion"
 
 ### 129. Eggplant Parmigiana (Vegetarian) – priority 1
 - Unsure how to read 1 ingredient line(s): "2 cups (8 oz) shredded mozzarella"
@@ -506,9 +509,6 @@ Flagged recipes are listed worst first. For side-by-side review, open data/revie
 
 ### 192. Kentucky Pie (Desserts (Cakes, Pies, Etc.)) – priority 1
 - Unsure how to read 1 ingredient line(s): "1 unbaked 9in. pie shell"
-
-### 199. Donna's White Chocolate Mousse w/ Raspberry Sauce (Desserts (Cakes, Pies, Etc.)) – priority 1
-- 6 of 9 ingredients are never mentioned in the steps (possibly a merged recipe)
 
 ### 217. Martha Washington Cookies (Cookies and Brownies) – priority 1
 - Unsure how to read 1 ingredient line(s): "1/4 b. butter"

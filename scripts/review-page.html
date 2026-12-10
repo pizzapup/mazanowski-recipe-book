@@ -52,6 +52,14 @@
   .st.hd input[type=text] { width: 100%; font-weight: 700; background: #e8f0e4; } .fixpill { font-size: .72rem; background: #e0ecff; border-radius: 99px; padding: 0 .4rem; margin-left: .2rem; } details.dict td, details.dict th { padding: 1px 4px; font-size: .8rem; }
   .sum { font-size: .85rem; margin: .3rem 0; } .sum .unusedlist { color: #9a6200; }
   .tools { margin: .3rem 0; padding: .3rem; background: #faf7f0; border-radius: 6px; font-size: .85rem; }
+  .modes button.on { background: #8a2f1b; color: #fff; }
+  #ing { display: none; } body.ingmode #ing { display: block; } body.ingmode #list { display: none; }
+  .grp { background: #fff; border: 1px solid #ddd; border-radius: 6px; margin: .3rem 0; padding: .3rem .5rem; }
+  .grp summary { cursor: pointer; } .grp .n { color: #666; font-size: .8rem; }
+  .grp table { border-collapse: collapse; width: 100%; font-size: .85rem; } .grp td { border-top: 1px solid #eee; padding: 2px 3px; vertical-align: top; }
+  .grp td input[type=text] { width: 100%; } .grp td.orig { color: #666; font-size: .78rem; max-width: 22rem; }
+  .gtools { background: #faf7f0; padding: .3rem; border-radius: 5px; margin: .3rem 0; }
+  .lrn { font-size: .72rem; background: #e3f6e3; border-radius: 99px; padding: 0 .4rem; }
 </style>
 </head>
 <body>
@@ -60,6 +68,8 @@
   <span id="status"></span>
   <label><input type="checkbox" id="showAll"> show all recipes</label>
   <label><input type="checkbox" id="hideDone" checked> hide ones marked OK</label>
+  <span class="modes"><button id="mRec" class="on">Recipes</button><button id="mIng">Ingredients (bulk)</button></span>
+  <span class="modes"><button id="mRec" class="on">Recipes</button><button id="mIng">Ingredients (bulk)</button></span>
   <button id="undo" title="Undo the last change">Undo</button>
   <button id="load">Load corrections.json…</button><input type="file" id="file" accept=".json" hidden>
   <button id="discard" title="Forget edits kept in this browser and start from data/corrections.json">Discard browser edits</button>
@@ -81,6 +91,7 @@
   </ul>
 </details>
 <div id="list"></div>
+<div id="ing"></div>
 </main>
 <script>/*LIB*/</script>
 <script>
@@ -454,6 +465,113 @@ $('#export').onclick = () => {
   a.href = URL.createObjectURL(new Blob([JSON.stringify(out, null, 2) + '\n'], { type: 'application/json' }));
   a.download = 'corrections.json'; a.click();
 };
+
+// ---------- Ingredients (bulk) view ----------
+const IF = ['quantity', 'unit', 'variant', 'prep', 'brand', 'note'];
+const gstate = { q: '', sort: 'count', filter: 'all', open: new Set(), sel: new Set() };
+function allIngRows() {
+  const out = [];
+  for (const r of allRecipes()) {
+    const c = state.recipes[r.id] || {};
+    if (c.delete) continue;
+    const learned = new Map((r.ingredients || []).map((i) => [i.id, i.learned]));
+    rowsFor(r, c).forEach((row) => { if (row.name) out.push({ rid: r.id, title: r.title, row, learned: c.ingredients ? null : learned.get(row.id) }); });
+  }
+  return out;
+}
+function groups() {
+  const m = new Map();
+  for (const x of allIngRows()) { const k = x.row.name; (m.get(k) || m.set(k, []).get(k)).push(x); }
+  const unsure = (g) => g.some((x) => x.row.confidence === 'low' || (x.row.quantity == null && !x.row.amountMode && !x.row.unit));
+  let gs = [...m].map(([name, rows]) => ({ name, rows, unsure: unsure(rows), learned: rows.some((x) => x.learned) }));
+  const q = gstate.q.toLowerCase();
+  if (q) gs = gs.filter((g) => g.name.includes(q) || g.rows.some((x) => (x.row.original || '').toLowerCase().includes(q)));
+  if (gstate.filter === 'unsure') gs = gs.filter((g) => g.unsure);
+  if (gstate.filter === 'learned') gs = gs.filter((g) => g.learned);
+  if (gstate.filter === 'single') gs = gs.filter((g) => g.rows.length === 1);
+  gs.sort(gstate.sort === 'az' ? (a, b) => a.name.localeCompare(b.name) : gstate.sort === 'unsure' ? (a, b) => b.unsure - a.unsure || b.rows.length - a.rows.length : (a, b) => b.rows.length - a.rows.length || a.name.localeCompare(b.name));
+  return gs;
+}
+function ingView() {
+  const gs = groups(), all = allIngRows().length;
+  const merges = suggestMerges(new Map(gs.map((g) => [g.name, g.rows.length]))).slice(0, 40);
+  const h = [`<div class="tools"><input id="gq" placeholder="search ingredient or original text" value="${esc(gstate.q)}">
+   sort <select id="gsort">${[['count', 'most rows'], ['az', 'A–Z'], ['unsure', 'unsure first']].map(([v, l]) => `<option value="${v}" ${gstate.sort === v ? 'selected' : ''}>${l}</option>`).join('')}</select>
+   show <select id="gfilter">${[['all', 'all'], ['unsure', 'unsure / low confidence'], ['learned', 'learned from your edits'], ['single', 'used once']].map(([v, l]) => `<option value="${v}" ${gstate.filter === v ? 'selected' : ''}>${l}</option>`).join('')}</select>
+   <span class="n">${gs.length} ingredients · ${all} rows</span></div>`];
+  if (merges.length && !gstate.q) h.push(`<details class="grp"><summary>Possible duplicates (${merges.length})</summary>${merges.map((m) => `<div>${esc(m.from)} → <b>${esc(m.to)}</b> <button data-gmerge="${esc(m.from)}|${esc(m.to)}">merge</button></div>`).join('')}</details>`);
+  for (const g of gs.slice(0, 300)) {
+    const open = gstate.open.has(g.name);
+    h.push(`<details class="grp" data-g="${esc(g.name)}" ${open ? 'open' : ''}><summary><b>${esc(g.name)}</b> <span class="n">${g.rows.length} row${g.rows.length > 1 ? 's' : ''}</span>${g.unsure ? ' <span class="badge">unsure</span>' : ''}${g.learned ? ' <span class="lrn">learned</span>' : ''}</summary>`);
+    if (open) {
+      h.push(`<div class="gtools">rename <input data-gname value="${esc(g.name)}" size="18"> <button data-gact="rename">apply to ${gstate.sel.size ? 'selected' : 'all'}</button>
+        · set <select data-gset="unit"><option value="">unit…</option>${UNITS.map((u) => `<option>${u}</option>`).join('')}</select>
+        <input data-gset="variant" placeholder="variant" size="10"><input data-gset="prep" placeholder="prep" size="10"><button data-gact="set">apply to ${gstate.sel.size ? 'selected' : 'all'}</button>
+        <button data-gact="selall">select all</button></div>`);
+      h.push('<table>' + g.rows.map((x) => { const k = x.rid + '|' + x.row.id; return `<tr data-rid="${esc(x.rid)}" data-id="${esc(x.row.id)}"><td><input type="checkbox" data-sel="${esc(k)}" ${gstate.sel.has(k) ? 'checked' : ''}></td>
+        <td style="width:4rem"><input type="text" data-bf="quantity" value="${esc(x.row.quantity ?? '')}"></td>
+        <td style="width:6rem"><select data-bf="unit">${options(UNITS, x.row.unit, '(count)')}</select></td>
+        <td><input type="text" data-bf="variant" placeholder="variant" value="${esc(x.row.variant || '')}"></td>
+        <td><input type="text" data-bf="prep" placeholder="prep" value="${esc(x.row.prep || '')}"></td>
+        <td><input type="text" data-bf="brand" placeholder="brand" value="${esc(x.row.brand || '')}"></td>
+        <td class="orig"><a href="#" data-goto="${esc(x.rid)}">${esc(x.title)}</a><br>${esc(x.row.original || '')}${x.learned ? `<br><span class="lrn" title="${esc(x.learned.join('; '))}">learned: ${esc(x.learned.join('; '))}</span>` : ''}</td></tr>`; }).join('') + '</table>');
+    }
+    h.push('</details>');
+  }
+  if (gs.length > 300) h.push(`<p class="n">Showing 300 of ${gs.length}; use search to narrow.</p>`);
+  $('#ing').innerHTML = h.join('');
+}
+function setMode(ing) {
+  document.body.classList.toggle('ingmode', ing);
+  $('#mIng').classList.toggle('on', ing); $('#mRec').classList.toggle('on', !ing);
+  ing ? ingView() : render();
+}
+$('#mIng').onclick = () => setMode(true);
+$('#mRec').onclick = () => setMode(false);
+const bulkEdit = (keys, fn) => {
+  snap(true);
+  for (const k of keys) { const [rid, id] = k.split('|'); const row = editRows(rid).find((r) => r.id === id); if (row) fn(row); }
+  save();
+};
+$('#ing').addEventListener('toggle', (e) => {
+  const d = e.target; if (!d.dataset.g) return;
+  if (d.open && !gstate.open.has(d.dataset.g)) { gstate.open.add(d.dataset.g); const y = scrollY; ingView(); scrollTo(0, y); }
+  else if (!d.open) gstate.open.delete(d.dataset.g);
+}, true);
+$('#ing').addEventListener('input', (e) => {
+  const t = e.target;
+  if (t.id === 'gq') { gstate.q = t.value; clearTimeout(gstate.tm); gstate.tm = setTimeout(() => { ingView(); const q = $('#gq'); q.focus(); q.setSelectionRange(q.value.length, q.value.length); }, 250); return; }
+  const tr = t.closest('tr[data-rid]'); if (!tr || !t.dataset.bf) return;
+  const f = t.dataset.bf; let v = t.value;
+  if (f === 'quantity') { v = parseQty(v); if (Number.isNaN(v)) { t.style.borderColor = '#c00'; return; } t.style.borderColor = ''; }
+  bulkEdit([tr.dataset.rid + '|' + tr.dataset.id], (row) => { row[f] = v; });
+});
+$('#ing').addEventListener('change', (e) => {
+  const t = e.target;
+  if (t.id === 'gsort') { gstate.sort = t.value; ingView(); return; }
+  if (t.id === 'gfilter') { gstate.filter = t.value; ingView(); return; }
+  if (t.dataset.sel) { t.checked ? gstate.sel.add(t.dataset.sel) : gstate.sel.delete(t.dataset.sel); return; }
+  const tr = t.closest('tr[data-rid]');
+  if (tr && t.dataset.bf === 'unit') bulkEdit([tr.dataset.rid + '|' + tr.dataset.id], (row) => { row.unit = t.value; });
+});
+$('#ing').addEventListener('click', (e) => {
+  const t = e.target;
+  if (t.dataset.goto) { e.preventDefault(); $('#showAll').checked = true; setMode(false); setTimeout(() => $(`.rec[data-id="${CSS.escape(t.dataset.goto)}"]`)?.scrollIntoView(), 0); return; }
+  if (t.dataset.gmerge) { const [from, to] = t.dataset.gmerge.split('|'); snap(true); bulkEdit(allIngRows().filter((x) => x.row.name === from).map((x) => x.rid + '|' + x.row.id), (row) => { row.name = to; }); ingView(); return; }
+  if (!t.dataset.gact) return;
+  const g = t.closest('.grp'), name = g.dataset.g;
+  const keys = [...g.querySelectorAll('tr[data-rid]')].map((tr) => tr.dataset.rid + '|' + tr.dataset.id);
+  if (t.dataset.gact === 'selall') { keys.forEach((k) => gstate.sel.add(k)); ingView(); return; }
+  const target = gstate.sel.size ? keys.filter((k) => gstate.sel.has(k)) : keys;
+  if (t.dataset.gact === 'rename') {
+    const nn = $('[data-gname]', g).value.trim().toLowerCase(); if (!nn) return;
+    bulkEdit(target, (row) => { row.name = nn; });
+  } else {
+    const u = $('select[data-gset]', g).value, v = $('input[data-gset=variant]', g).value.trim(), p = $('input[data-gset=prep]', g).value.trim();
+    bulkEdit(target, (row) => { if (u) row.unit = u; if (v) row.variant = v; if (p) row.prep = p; });
+  }
+  gstate.sel.clear(); ingView();
+});
 render();
 </script>
 </body>

@@ -5,3 +5,4 @@ dist/
 .env.*
 npm-debug.log*
 data/corrections.backup.json
+data/import-changes.md
