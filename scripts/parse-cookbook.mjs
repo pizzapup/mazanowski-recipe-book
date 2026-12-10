@@ -22,6 +22,8 @@ const OUT_ING_CSV = resolve(root, 'data/ingredients.csv');
 const OUT_AUDIT = resolve(root, 'data/ingredient-audit.md');
 const CORRECTIONS = resolve(root, 'data/corrections.json');
 const DICT_FILE = resolve(root, 'data/ingredient-dictionary.json');
+const STRUCTURE = resolve(root, 'data/structure.json');
+const OUT_LINES = resolve(root, 'data/structure-lines.json');
 const OUT_JSONLD = resolve(root, 'data/recipes.jsonld');
 
 // Manual fixes that survive re-runs; see README ("Reviewing and correcting").
@@ -56,6 +58,17 @@ const lines = xml
   .map((p) => p.replace(/[\u200b-\u200f\ufeff\u00a0]/g, ' ').replace(/\s+/g, ' ').trim());
 
 // ---------- 2. section + recipe segmentation ----------
+// data/structure.json (written by import-structure) holds the owner's per-line decisions:
+// { lines: { "<line>": { label, text? }, "<line>.<n>": {label, text} (inserted after <line>) } }
+// labels: section | title | ingredient | step | note | ignore | cont (continues the previous line)
+const SO = (existsSync(STRUCTURE) ? JSON.parse(readFileSync(STRUCTURE, 'utf8')).lines : null) || {};
+const work = [];
+lines.forEach((t, i) => {
+  const o = SO[i];
+  work.push({ i: String(i), text: o?.text != null ? String(o.text).replace(/\s+/g, ' ').trim() : t, orig: t });
+  for (let n = 1; SO[`${i}.${n}`]; n++) work.push({ i: `${i}.${n}`, text: String(SO[`${i}.${n}`].text || '').replace(/\s+/g, ' ').trim(), orig: '' });
+});
+const lineLabel = {}; // line key -> section | title | ignore | body
 const SECTION_FIXES = {
   'SALADS, DRESSINGS & CONDIMEN IS': 'Salads, Dressings & Condiments',
   'PORK/HAM': 'Pork & Ham',
@@ -105,24 +118,57 @@ const pushCur = () => {
   cur = null;
 };
 let afterBlank = true;
-for (let i = 0; i < lines.length; i++) {
-  const l = lines[i];
+const newRec = (titleRaw, titleIdx) => ({ titleRaw, titleIdx, lines: [], idx: [], forced: {}, kinds: [] });
+const SECTION_OPEN = (name) => {
+  if (!(sections.length === 1 && curSection.recipes.length === 0 && /^appetizers/i.test(name))) {
+    curSection = { name, recipes: [] };
+    sections.push(curSection);
+  }
+};
+for (let i = 0; i < work.length; i++) {
+  const l = work[i].text, key = work[i].i, lab = SO[key]?.label;
   if (!l) {
     afterBlank = true;
     continue;
   }
-  if (/^\d{4,}$/.test(l)) continue; // stray OCR number such as "38995"
-  if (isSectionHeading(l)) {
+  if (lab === 'ignore' || (!lab && /^\d{4,}$/.test(l))) { lineLabel[key] = 'ignore'; continue; } // e.g. stray OCR number "38995"
+  if (lab === 'cont' && cur) {
+    if (cur.lines.length) cur.lines[cur.lines.length - 1] += ' ' + l;
+    else cur.titleRaw += ' ' + l;
+    lineLabel[key] = 'cont';
+    continue;
+  }
+  if (lab === 'section') {
     pushCur();
-    const name = SECTION_FIXES[l] || titleCase(l);
-    if (!(sections.length === 1 && curSection.recipes.length === 0 && /^appetizers/i.test(name))) {
-      curSection = { name, recipes: [] };
-      sections.push(curSection);
-    }
+    SECTION_OPEN(SECTION_FIXES[l] || (/[a-z]/.test(l) ? l : titleCase(l)));
+    lineLabel[key] = 'section';
     afterBlank = true;
     continue;
   }
-  const next = lines.slice(i + 1).find(Boolean);
+  if (lab === 'title') {
+    pushCur();
+    cur = newRec(l, key);
+    lineLabel[key] = 'title';
+    afterBlank = false;
+    continue;
+  }
+  if (['ingredient', 'step', 'note'].includes(lab)) {
+    if (!cur) cur = newRec('(untitled)', null);
+    cur.lines.push(l);
+    cur.idx.push(key);
+    cur.forced[cur.lines.length - 1] = lab;
+    afterBlank = false;
+    continue;
+  }
+  if (isSectionHeading(l)) {
+    pushCur();
+    lineLabel[key] = 'section';
+    const name = SECTION_FIXES[l] || titleCase(l);
+    SECTION_OPEN(name);
+    afterBlank = true;
+    continue;
+  }
+  const next = work.slice(i + 1).map((w) => w.text).find(Boolean);
   const lastLine = cur && cur.lines[cur.lines.length - 1];
   const prevIsStep = !cur || !lastLine || isStepLike(lastLine);
   const titleCased = /^[A-Z][^\s]*(\s+(?:[A-Z][^\s]*|and|of|the|with|w\/|in|a|for|n'))+$/.test(l) && !/[()]/.test(l);
@@ -136,12 +182,14 @@ for (let i = 0; i < lines.length; i++) {
   const mergedTitle = cur && looksLikeTitleAfterStep(l, lastLine, next);
   if (forcedSplit || digitTitle || mergedTitle || (isTitleCandidate(l, next) && (afterBlank || prevIsStep || (prevIsIngredient && titleCased)))) {
     pushCur();
-    cur = { titleRaw: l, lines: [] };
+    cur = newRec(l, key);
+    lineLabel[key] = 'title';
     afterBlank = false;
     continue;
   }
-  if (!cur) cur = { titleRaw: '(untitled)', lines: [] };
+  if (!cur) cur = newRec('(untitled)', null);
   cur.lines.push(l);
+  cur.idx.push(key);
   afterBlank = false;
 }
 pushCur();
@@ -251,6 +299,9 @@ for (const sec of sections) {
     title = title.replace(/\s+/g, ' ').replace(/[:,\s]+$/, '').trim();
     if (title === '(untitled)' && r.lines[0] && r.lines[0].length < 70 && /^[A-Z]/.test(r.lines[0]) && !isStepLike(r.lines[0])) {
       title = r.lines.shift();
+      r.titleIdx = r.idx.shift();
+      r.kinds.shift();
+      lineLabel[r.titleIdx] = 'title';
       flags.push('Title was guessed from the first line; confirm boundaries');
     }
     if (!title || title === '(untitled)') flags.push('No title found');
@@ -261,9 +312,11 @@ for (const sec of sections) {
     let group = null;
     let inSteps = false;
     let ingAfterSteps = false;
-    for (const rawLine of r.lines) {
+    for (let k = 0; k < r.lines.length; k++) {
+      const rawLine = r.lines[k];
       let line = rawLine;
-      const gm = line.match(GROUP_LABEL);
+      r.kinds[k] = 'ingredient';
+      const gm = r.forced[k] ? null : line.match(GROUP_LABEL);
       if (gm && !isStepLike(gm[1]) ) {
         group = gm[1][0].toUpperCase() + gm[1].slice(1).toLowerCase();
         line = gm[2];
@@ -272,7 +325,11 @@ for (const sec of sections) {
       }
       const [clean, ch] = cleanText(line);
       ch.forEach((c) => fixes.add(c));
-      if (!clean) continue;
+      if (!clean) { r.kinds[k] = 'ignore'; continue; }
+      const fk = r.forced[k];
+      if (fk === 'note') { r.kinds[k] = 'note'; notes.push(clean); continue; }
+      if (fk === 'step') { r.kinds[k] = 'step'; inSteps = true; splitSteps(clean).forEach((s) => steps.push(s)); continue; }
+      if (fk === 'ingredient') { ingredients.push(...parseIngredientLine(clean, group, line)); continue; }
       if (!inSteps && isStepLike(clean)) inSteps = true;
       const looksIngredient =
         QTY_START.test(clean) && clean.length < 70 && !/^\d+\s*(-\s*\d+\s*)?(minutes?|hrs?|hours?|degrees)\b/i.test(clean);
@@ -280,6 +337,7 @@ for (const sec of sections) {
         ingredients.push(...parseIngredientLine(clean, group, line));
         ingAfterSteps = true;
       } else if (inSteps) {
+        r.kinds[k] = 'step';
         splitSteps(clean).forEach((s) => steps.push(s));
       } else {
         ingredients.push(...parseIngredientLine(clean, group, line));
@@ -361,6 +419,7 @@ for (const sec of sections) {
       reviewScore: 0,
       autoFixes: [...fixes],
       rawText,
+      _src: { titleIdx: r.titleIdx ?? null, idx: r.idx, kinds: r.kinds },
     });
   }
 }
@@ -389,6 +448,39 @@ const parseIngLines = (arr) =>
     return parseIngredientLine(cleanText(gm ? gm[2] : l)[0], gm ? gm[1] : null, l);
   });
 const editable = (i) => compactRow(i);
+
+// Per-line proposal for the structure sheet (data/structure-lines.json): what each source line became.
+{
+  const byLine = new Map();
+  const secOf = new Map();
+  for (const sec of sections) for (const r of sec.recipes) secOf.set(r, sec.name);
+  for (const r of recipes) {
+    const src = r._src; if (!src) continue;
+    if (src.titleIdx != null) byLine.set(src.titleIdx, { label: 'title', recipe: r.id, flag: '' });
+    src.idx.forEach((k, n) => byLine.set(k, { label: src.kinds[n] === 'ignore' ? 'ignore' : src.kinds[n], recipe: r.id, flag: '' }));
+  }
+  const strong = /^(No title|Title|Possible second|Very long|No ingredients|No steps|Ingredient lines appear)/;
+  for (const r of recipes) {
+    const src = r._src; if (!src) continue;
+    const fl = r.reviewFlags.filter((f) => strong.test(f));
+    if (!fl.length) continue;
+    const t = byLine.get(src.titleIdx);
+    if (t) t.flag = fl.join('; ');
+    for (const f of fl) {
+      const m = f.match(/^Possible second recipe starting at "(.*)"/);
+      if (m) for (const [k, v] of byLine) if (v.recipe === r.id && v.label !== 'title' && (work.find((w) => w.i === k)?.text || '') === m[1]) v.flag = 'might be a new recipe title';
+    }
+  }
+  const out = [];
+  for (const w of work) {
+    if (!w.text) continue;
+    const info = byLine.get(w.i);
+    const label = lineLabel[w.i] === 'section' ? 'section' : lineLabel[w.i] === 'ignore' ? 'ignore' : lineLabel[w.i] === 'cont' ? 'cont' : info?.label || 'ignore';
+    out.push({ line: w.i, label, text: w.text, orig: w.orig, recipe: info?.recipe || '', flag: info?.flag || '' });
+  }
+  writeFileSync(OUT_LINES, JSON.stringify(out));
+  for (const r of recipes) delete r._src;
+}
 
 // nameMerges in corrections.json rename an ingredient everywhere, e.g. {"powdered sugar": "confectioners' sugar"}
 const nameMerges = corrections.nameMerges || {};

@@ -8,7 +8,8 @@ import { fileURLToPath } from 'url';
 import { execFileSync } from 'child_process';
 import ExcelJS from 'exceljs';
 import { compactRow, rowFromFields, parseIngredient } from './ingredients.mjs';
-import { COLUMNS, headerKey, normTitle, parseQtyCell, parseUnitCell, suggestSteps } from './sheet.mjs';
+import { COLUMNS, headerKey, normTitle, parseQtyCell, parseUnitCell, suggestSteps, buildRows } from './sheet.mjs';
+import { readDoc } from './docx-recipes.mjs';
 import { parseNotes, parseNameCell } from './notes.mjs';
 import { rowText } from './ingredients.mjs';
 
@@ -18,6 +19,7 @@ const flag = (f) => args.includes(f);
 const file = resolve(args.find((a) => !a.startsWith('--')) || resolve(root, 'data/recipes-cleanup.xlsx'));
 const CORR = resolve(root, 'data/corrections.json');
 const warnings = [];
+const fold = (x) => String(x ?? '').replace(/[\u2018\u2019]/g, "'").replace(/[\u201c\u201d]/g, '"').replace(/\s+/g, ' ').trim();
 const warn = (m) => warnings.push(m);
 
 // ---------- read the sheet ----------
@@ -55,12 +57,21 @@ function parseCsv(text) {
   return rows;
 }
 
-const table = await readTable(file);
+const data = JSON.parse(readFileSync(resolve(root, 'site/data/recipes.json'), 'utf8'));
+let docMeta = new Map();
+const isDoc = /\.docx$/i.test(file);
+let table, docRows;
+if (isDoc) {
+  const d = await readDoc(file, buildRows(data.recipes));
+  d.warnings.forEach(warn);
+  docMeta = d.meta;
+  docRows = d.rows;
+} else table = await readTable(file);
 // Columns are found by header name, so the owner's edited copy (extra id and notes columns, any column order) works too.
-let colKeys = table[0].map(headerKey);
-if (!colKeys.includes('recipe_id')) colKeys = COLUMNS.map(([k]) => k).filter((k) => k !== 'id' && k !== 'notes');
-const hasNotes = colKeys.includes('notes');
-const allRows = table.slice(1).map((cells, pos) => {
+let colKeys = isDoc ? [] : table[0].map(headerKey);
+if (!colKeys.includes('recipe_id') && !isDoc) colKeys = COLUMNS.map(([k]) => k).filter((k) => k !== 'id' && k !== 'notes');
+const hasNotes = isDoc || colKeys.includes('notes');
+const allRows = isDoc ? docRows.map((r) => { const o = { ...r }; for (const [k] of COLUMNS) o[k] ??= ''; return o; }) : table.slice(1).map((cells, pos) => {
   const o = { pos };
   colKeys.forEach((k, i) => { if (k) o[k] = String(cells[i] ?? '').trim(); });
   for (const [k] of COLUMNS) o[k] ??= '';
@@ -73,7 +84,6 @@ if (!sheet.length) throw new Error('No ingredient/step rows found in ' + file);
 const ord = (r) => (Number.isFinite(parseFloat(r.order)) ? parseFloat(r.order) : 1e9);
 
 // ---------- current state ----------
-const data = JSON.parse(readFileSync(resolve(root, 'site/data/recipes.json'), 'utf8'));
 const recById = new Map(data.recipes.map((r) => [r.id, r]));
 const corrections = JSON.parse(readFileSync(CORR, 'utf8'));
 const before = JSON.stringify(corrections);
@@ -278,6 +288,21 @@ for (const k of order) {
       }).filter((t) => String(t).trim());
       dirty = true;
     }
+  }
+
+  // --- recipe details from the Word document (category, yield, source, tags, notes) ---
+  const dm = !g.isNew && !g.renamed ? docMeta.get(id) : null;
+  if (dm && cur) {
+    const same = (a, b) => JSON.stringify(a) === JSON.stringify(b);
+    const upd = (key, val, curVal) => { if (val !== undefined && fold(val) !== fold(curVal ?? '')) { c[key] = val; dirty = true; report.push(`${id}: ${key} → ${val}`); } };
+    upd('category', dm.category, cur.category);
+    upd('yield', dm.yield, cur.yield);
+    upd('source', dm.source, cur.source);
+    if (dm.tags !== undefined) {
+      const t = dm.tags.split(/\s*,\s*/).filter(Boolean).map((x) => x.toLowerCase());
+      if (!same(t, cur.tags || [])) { c.tags = t; dirty = true; report.push(`${id}: tags → ${t.join(', ')}`); }
+    }
+    if (!same(dm.note.map(fold), (cur.notes || []).map(fold))) { c.notes = dm.note; dirty = true; report.push(`${id}: notes edited`); }
   }
 
   // --- title / new / delete ---

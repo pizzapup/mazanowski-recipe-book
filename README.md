@@ -129,6 +129,19 @@ The parser repairs clear OCR damage in ingredient quantities (`112 cup` → 1 1/
 - **Move selected**: tick rows/steps, type an existing recipe title or a new name, and click Move. New recipes are saved as `"new-id": {"new": true, "after": "parent-id", "title": "...", "ingredients": [...], "steps": [...]}`.
 - Edits autosave in the browser; **Undo** reverts the last change; **Load corrections.json…** reloads a downloaded file; **Discard browser edits** starts again from `data/corrections.json`.
 
+## Two-pass cleanup (recommended): structure first, then detail
+
+**Pass 1: structure only.** Decide what is a recipe and which lines belong to it.
+
+1. `npm run export-structure` writes `data/structure.xlsx` (and `.csv`): every original line in book order, with the proposed LABEL (title / section / ingredient / step / note / ignore / cont), the recipe it belongs to, and a "check this" column highlighting low-confidence boundaries.
+2. Edit only the LABEL column (drop-down): make a line `title` to start a recipe, change a `title` to `cont`/`ingredient`/`step` to merge it into the previous recipe, relabel mis-typed lines, mark page headers `ignore`. Insert a row (blank line number) to add a line; edit the text cell to fix a title.
+3. `npm run import-structure -- --dry-run` previews (`data/structure-report.md`); without `--dry-run` it saves your decisions in `data/structure.json` and re-parses every recipe from the corrected lines (your line labels decide ingredient vs step vs note). Earlier hand edits stay attached to unchanged recipes; if a recipe's lines changed, its old ingredient/step edits are kept under `archived` in `corrections.json`.
+
+**Pass 2: detail, in Word.** Always generate it after pass 1.
+
+4. `npm run export-doc` writes `data/recipes-detail.docx` (all recipes). Subsets: `npm run export-doc -- --from 1 --to 20`, `--category appetizers-and-dips`, `--ids a,b`, `--flagged`, `--out file.docx`. Each recipe has the grey ORIGINAL text and a CLEANED block (Title/Category/Yield/Source/Tags/Note lines, `qty | unit | ingredient | notes` ingredient lines using the notes syntax above, numbered steps with `##` section headings). Edit the cleaned block only; keep the grey `[[i3]]` tags when moving lines; a second `Title:` line starts a new recipe; a block whose Title matches another recipe merges into it.
+5. `npm run import-doc -- --dry-run` previews, `npm run import-doc` applies (same importer as the spreadsheet, so `--dry-run` and the review page work as before). Recipes you left unchanged are untouched, so a partial document is fine.
+
 ## Spreadsheet cleanup (export and re-import)
 
 For bulk cleanup in Excel/Sheets: `npm install` once, then
