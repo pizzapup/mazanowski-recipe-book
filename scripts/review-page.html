@@ -59,6 +59,10 @@
   .grp table { border-collapse: collapse; width: 100%; font-size: .85rem; } .grp td { border-top: 1px solid #eee; padding: 2px 3px; vertical-align: top; }
   .grp td input[type=text] { width: 100%; } .grp td.orig { color: #666; font-size: .78rem; max-width: 22rem; }
   .gtools { background: #faf7f0; padding: .3rem; border-radius: 5px; margin: .3rem 0; }
+  .cmt { background: #fff3c4; border: 1px solid #e6cf6e; border-radius: 6px; padding: .15rem .4rem; margin: .2rem 0; font-size: .85rem; color: #5a4600; }
+  .pkg { display: inline-block; font-size: .72rem; background: #e3eefc; border-radius: 99px; padding: 0 .4rem; margin-top: .15rem; }
+  .pkg.LOOKUP { background: #fde4c8; }
+  #pkgpanel table { border-collapse: collapse; font-size: .85rem; } #pkgpanel td, #pkgpanel th { border: 1px solid #ddd; padding: .15rem .4rem; text-align: left; }
   .lrn { font-size: .72rem; background: #e3f6e3; border-radius: 99px; padding: 0 .4rem; }
 </style>
 </head>
@@ -90,6 +94,7 @@
       <b>Tag steps</b> adds the markup for what it detects.</li>
   </ul>
 </details>
+<details id="pkgpanel" class="dict"></details>
 <div id="list"></div>
 <div id="ing"></div>
 </main>
@@ -131,6 +136,26 @@ function normRows(arr) {
   });
   assignRowIds(rows);
   return rows.map((r) => compactRow(r));
+}
+const pkgKey = (rid, orig) => rid + '#' + String(orig || '').toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
+const origRow = (r, i) => (r.ingredients || []).find((x) => x.id === i.id) || {};
+const commentsOf = (r, ids) => (r.comments || []).filter((c) => ids.includes(c.id));
+function pkgHtml(r, i) {
+  const o = origRow(r, i), a = (state.packageSizes || {})[pkgKey(r.id, i.original)];
+  const p = o.pkg; if (!p) return '';
+  const size = a?.size || p.size;
+  return `<div class="pkg ${a?.size ? 'ANSWER' : p.basis}" title="${esc(p.note || '')}">${size ? esc((p.count ?? '') + ' × ' + size + ' ' + p.container) + ' · ' + (a?.size ? 'your answer' : p.basis) : 'size to look up' + (p.suggest ? ' (guess ' + esc(p.suggest) + ')' : '')}${p.flags?.length ? ' · ' + esc(p.flags.join(', ')) : ''}</div>`;
+}
+function pkgPanel() {
+  const todo = [];
+  for (const r of RECIPES) for (const i of r.ingredients) if (i.pkg && (i.pkg.basis === 'LOOKUP' || i.pkg.flags?.length)) todo.push([r, i]);
+  const open = todo.filter(([r, i]) => !(state.packageSizes || {})[pkgKey(r.id, i.original)]?.size);
+  $('#pkgpanel').innerHTML = `<summary>Package sizes to look up in the physical book (${open.length} open of ${todo.length})</summary>
+    <p><small>Original text is never changed; your answer is stored as a separate package size. Download corrections.json afterwards.</small></p>
+    <table><thead><tr><th>Recipe</th><th>Line</th><th>Why</th><th>Your answer (e.g. 10.5 oz)</th></tr></thead><tbody>${todo.map(([r, i]) => {
+      const k = pkgKey(r.id, i.original);
+      return `<tr><td>${esc(r.title)}</td><td>${esc(i.original)}</td><td>${esc([i.pkg.suggest && 'guess ' + i.pkg.suggest, ...(i.pkg.flags || []), i.pkg.note].filter(Boolean).join(' · '))}</td><td><input type="text" data-pkgkey="${esc(k)}" value="${esc((state.packageSizes || {})[k]?.size || '')}" size="12"></td></tr>`;
+    }).join('')}</tbody></table>`;
 }
 let state = normState(JSON.parse(localStorage.getItem(KEY) || 'null') || clone(SAVED));
 const undoStack = [];
@@ -204,7 +229,7 @@ function ingTable(r, c, an) {
         ${alt.length ? `<select data-row="${n}" data-f="altKind">${options(['substitute', 'or'], i.altKind || 'substitute')}</select>` : ''}</td>
       <td class="used" data-usedcell="${esc(i.id)}">${used ? esc([...new Set(used.map((u) => u.step))].join(', ')) : alt.length ? '' : '<i>none</i>'}</td>
       <td>${inp(n, 'tags', (i.tags || []).join(', '), 's')}${inp(n, 'note', i.note, 's')}</td>
-      <td class="orig">${esc(i.original ?? '')}</td><td style="white-space:nowrap"><button class="mini" data-split="${n}" title="Split into several rows">✂</button><button class="mini" data-del="${n}" title="Remove this row">✕</button></td></tr>`;
+      <td class="orig">${esc(i.original ?? '')}${commentsOf(r, origRow(r, i).comments || []).map((c) => `<div class="cmt">💬 ${esc(c.text)}</div>`).join('')}${pkgHtml(r, i)}</td><td style="white-space:nowrap"><button class="mini" data-split="${n}" title="Split into several rows">✂</button><button class="mini" data-del="${n}" title="Remove this row">✕</button></td></tr>`;
     }).join('') + `</tbody></table></div><button class="act" data-add="1">+ add ingredient</button>`;
 }
 function stepsBlock(r, c, an) {
@@ -247,6 +272,7 @@ function sectionHtml(r) {
   const others = allRecipes().filter((x) => x.id !== r.id);
   return `<section class="rec ${c.reviewed ? 'done' : ''}" data-id="${esc(r.id)}">
     <h2>#${r.bookOrder} ${esc(c.title ?? r.title)} <small>(${esc(r.category)})</small>${r.reviewScore ? `<span class="score">priority ${r.reviewScore}</span>` : ''}${r.isNew || c.new ? '<span class="score">new</span>' : ''}</h2>
+    ${(r.comments || []).filter((c) => c.kind !== 'ingredient').map((c) => `<div class="cmt">💬 Word comment${c.kind === 'title' ? '' : ` on "${esc(c.line.slice(0, 60))}"`}: ${esc(c.text)}</div>`).join('')}
     ${r.reviewFlags.length ? `<ul class="flags">${r.reviewFlags.map((f) => `<li>${esc(f)}</li>`).join('')}</ul>` : ''}
     <div class="cols">
       <div><small>Original text (click a line to start a new recipe there)</small>
@@ -295,6 +321,11 @@ function refresh(sec) {
 
 // ---------- editing ----------
 document.addEventListener('input', (e) => {
+  if (e.target.dataset.pkgkey) {
+    state.packageSizes ||= {}; const k = e.target.dataset.pkgkey, v = e.target.value.trim();
+    if (v) state.packageSizes[k] = { size: v }; else delete state.packageSizes[k];
+    save(); return;
+  }
   const t = e.target, sec = t.closest('.rec'); if (!sec) return;
   const id = sec.dataset.id;
   if (t.dataset.step != null) { snap(); editSteps(id)[+t.dataset.step] = t.value; save(); refresh(sec); return; }
@@ -452,6 +483,8 @@ $('#load').onclick = () => $('#file').click();
 $('#file').onchange = async (e) => { const f = e.target.files[0]; if (!f) return; snap(true); state = normState(JSON.parse(await f.text())); save(); render(); };
 $('#export').onclick = () => {
   const out = { splitBefore: state.splitBefore, nameMerges: state.nameMerges || {}, recipes: {} };
+  if (state.archived && Object.keys(state.archived).length) out.archived = state.archived;
+  if (state.packageSizes && Object.keys(state.packageSizes).length) out.packageSizes = state.packageSizes;
   for (const [id, c] of Object.entries(state.recipes)) {
     const r = findRec(id), o = {};
     if (c.new) o.new = true, o.after = c.after;
@@ -572,6 +605,7 @@ $('#ing').addEventListener('click', (e) => {
   }
   gstate.sel.clear(); ingView();
 });
+pkgPanel();
 render();
 </script>
 </body>

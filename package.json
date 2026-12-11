@@ -9,6 +9,7 @@
   },
   "scripts": {
     "parse": "node scripts/parse-cookbook.mjs",
+    "package-sizes": "node scripts/export-package-sizes.mjs",
     "build": "node scripts/build.mjs",
     "start": "node scripts/serve.mjs",
     "export-sheet": "node scripts/export-sheet.mjs",

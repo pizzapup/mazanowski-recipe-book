@@ -1,0 +1,323 @@
+# Import report (styled Word file)
+
+Source: src/assets/cookbook.docx. Segmentation follows the Word paragraph styles.
+
+- Recipes identified: **263**
+- Categories: 20
+- Word comments attached: 27 of 27
+- Recipes with no Ingredients-styled paragraph (heuristic fallback): 41
+- Earlier corrections archived (not applied, not lost): 213; still applied: 4
+
+## Recipes per category
+
+- Appetizers and Dips: 28
+- Bread: 4
+- Salads, Dressings & Condiments: 16
+- Soups: 12
+- Poultry: 20
+- Beef: 17
+- Lamb: 1
+- Pork & Ham: 4
+- Fish: 2
+- Pasta and Sauces: 24
+- Pizza, Etc.: 3
+- Vegetarian: 3
+- Vegetables and Side Dishes: 9
+- Breakfast Foods: 9
+- Sweet Breads: 6
+- Coffee Cakes, Morning Rolls and Buns: 10
+- Desserts (Cakes, Pies, Etc.): 45
+- Cookies and Brownies: 37
+- Candy: 6
+- Beverages: 7
+
+## Category names repaired
+
+- "APPETIZERS AND DIPS" -> "Appetizers and Dips"
+- "BREAD" -> "Bread"
+- "SALADS, DRESSINGS & CONDIMEN IS" -> "Salads, Dressings & Condiments"
+- "SOUPS" -> "Soups"
+- "POULTRY" -> "Poultry"
+- "ВЕЕF" -> "Beef"
+- "LAMB" -> "Lamb"
+- "PORK/HAM" -> "Pork & Ham"
+- "FISH" -> "Fish"
+- "PASTA AND SAUCES" -> "Pasta and Sauces"
+- "PIZZA, ETC." -> "Pizza, Etc."
+- "VEGETARIAN" -> "Vegetarian"
+- "VEGETABLES AND SIDE DISHES" -> "Vegetables and Side Dishes"
+- "BREAKFAST FOODS" -> "Breakfast Foods"
+- "SWEET BREADS" -> "Sweet Breads"
+- "COFFEE CAKES, MORNING ROLLS AND BUNS" -> "Coffee Cakes, Morning Rolls and Buns"
+- "DESSERTS (CAKES, PIES, ETC.)" -> "Desserts (Cakes, Pies, Etc.)"
+- "COOKIES AND BROWNIES" -> "Cookies and Brownies"
+- "CANDY" -> "Candy"
+- "BEVERAGES" -> "Beverages"
+
+## Recipes without Ingredients-styled paragraphs (41)
+
+Ingredients here were found by the older heuristics and need a glance.
+
+- Crock Pot Stroganoff (Beef): 6 ingredients, 3 steps
+- Beef Stroganoff (Beef): 7 ingredients, 9 steps
+- Greek Pita (Beef): 16 ingredients, 4 steps
+- Boston Lamb Chops (Lamb): 11 ingredients, 9 steps
+- Pork Tenderloin - Winter's Warmest (Pork & Ham): 7 ingredients, 7 steps
+- Pork Chop Potato Bake (Pork & Ham): 9 ingredients, 8 steps
+- Mexican Style Pork Chops (Pork & Ham): 8 ingredients, 1 steps
+- Ham and Cheese Croissants (Pork & Ham): 8 ingredients, 11 steps
+- Orange Roughy w/Spinach Stuffing (Fish): 8 ingredients, 18 steps
+- Beer Batter (Fish): 7 ingredients, 0 steps
+- Ham Sauce (Pasta and Sauces): 8 ingredients, 6 steps
+- Mom's Spaghetti Meat Sauce (Pasta and Sauces): 15 ingredients, 4 steps
+- Beer, Bacon and Onion Spaghetti Sauce (Pasta and Sauces): 15 ingredients, 16 steps
+- Pesto Sauce (Pasta and Sauces): 6 ingredients, 4 steps
+- Spaghetti Sauce (Pasta and Sauces): 11 ingredients, 3 steps
+- Karen's Chicken Sauce (Pasta and Sauces): 14 ingredients, 10 steps
+- White Sauce (Pasta and Sauces): 3 ingredients, 5 steps
+- White Sauce - Alfredo (Pasta and Sauces): 0 ingredients, 4 steps
+- Linguine w/ Zucchini Sauce (Pasta and Sauces): 8 ingredients, 9 steps
+- Marinated Chicken in Pepper Cream Sauce-over Fettuccine (Pasta and Sauces): 18 ingredients, 20 steps
+- Cannelloni (Pasta and Sauces): 28 ingredients, 18 steps
+- Spaghetti Pie (Pasta and Sauces): 12 ingredients, 10 steps
+- Chicken Pecan Fettuccine (Pasta and Sauces): 13 ingredients, 16 steps
+- Spaghetti Casserole (Pasta and Sauces): 13 ingredients, 11 steps
+- Fusilli with bacon (Pasta and Sauces): 7 ingredients, 9 steps
+- Pasta Fajioli (Pasta and Sauces): 12 ingredients, 5 steps
+- Fettuccine Gorgonzola (Pasta and Sauces): 5 ingredients, 6 steps
+- Tortellini w/Tomato Cream Sauce (Pasta and Sauces): 9 ingredients, 14 steps
+- Lasagna Torte (Pasta and Sauces): 12 ingredients, 28 steps
+- Mom's Noodle Stir-fry (Pasta and Sauces): 6 ingredients, 15 steps
+- Golden Baked Elbow Mac & Cheese (Pasta and Sauces): 7 ingredients, 11 steps
+- Chinese Chicken Pasta Salad (Pasta and Sauces): 9 ingredients, 3 steps
+- Greek Yogurt Topping with pasta (Pasta and Sauces): 10 ingredients, 8 steps
+- Mediterranean Pasta Salad (Pasta and Sauces): 15 ingredients, 6 steps
+- Pizza Sauce- Jenny Pintozzi (Pizza, Etc.): 6 ingredients, 6 steps
+- Pizza Dough (Pizza, Etc.): 5 ingredients, 6 steps
+- Calzone (Pizza, Etc.): 8 ingredients, 12 steps
+- Apple Cake (Coffee Cakes, Morning Rolls and Buns): 17 ingredients, 8 steps
+- Red, White, and Blueberry Squares (Desserts (Cakes, Pies, Etc.)): 14 ingredients, 19 steps
+- Chocolate Scotcheroos (Cookies and Brownies): 5 ingredients, 5 steps
+- Buckeye's (Candy): 5 ingredients, 2 steps
+
+## Unmapped / failed
+
+- Comments not attached to a recipe: 0
+- Recipes without any ingredients: White Sauce - Alfredo
+- Corrections ids matching no recipe: none
+
+## Archived corrections (kept in corrections.json > archived)
+
+- Polish Mistakes (polish-mistakes): Word source text changed since this edit was made
+- Drunken Meatballs (drunken-meatballs): Word source text changed since this edit was made
+- Sausage Cheese Balls (sausage-cheese-balls): Word source text changed since this edit was made
+- Manhattan Pizzas (manhattan-pizzas): Word source text changed since this edit was made
+- Bacon - Waterchestnuts (bacon-waterchestnuts): Word source text changed since this edit was made
+- Ryebread Cheese Thins (ryebread-cheese-thins): Word source text changed since this edit was made
+- Pesto Cheese Stuffed Mushrooms (pesto-cheese-stuffed-mushrooms): Word source text changed since this edit was made
+- Stuffed Mushrooms (stuffed-mushrooms): Word source text changed since this edit was made
+- Spiced Oyster Crackers (spiced-oyster-crackers): Word source text changed since this edit was made
+- Crabmeat Dip (crabmeat-dip): Word source text changed since this edit was made
+- Fiesta Dip (fiesta-dip): Word source text changed since this edit was made
+- Dill Dip (dill-dip): Word source text changed since this edit was made
+- Mexican Chili Dip (mexican-chili-dip): Word source text changed since this edit was made
+- Artichoke Dip (artichoke-dip): Word source text changed since this edit was made
+- Spinach and Artichoke Dip (spinach-and-artichoke-dip): Word source text changed since this edit was made
+- Creamy Crab And Artichoke Dip (creamy-crab-and-artichoke-dip): Word source text changed since this edit was made
+- Beef Dip (beef-dip): Word source text changed since this edit was made
+- Taco Dip (taco-dip): Word source text changed since this edit was made
+- White Bean and Feta Dip (white-bean-and-feta-dip): Word source text changed since this edit was made
+- Hummus (hummus): Word source text changed since this edit was made
+- Texas Caviar (texas-caviar): Word source text changed since this edit was made
+- Salsa (salsa): Word source text changed since this edit was made
+- Cranberry Chutney (cranberry-chutney): Word source text changed since this edit was made
+- Refrigerator Roll Dough (refrigerator-roll-dough): Word source text changed since this edit was made
+- Swiss Twist (swiss-twist): Word source text changed since this edit was made
+- Beer Bread (beer-bread): Word source text changed since this edit was made
+- Mushroom Bread (mushroom-bread): Word source text changed since this edit was made
+- Grilled Portobello, Spinach and Corn Salad (grilled-portobello-spinach-and-corn-salad): Word source text changed since this edit was made
+- Basil, Cucumber, Garlic and Mozzarella (basil-cucumber-garlic-and-mozzarella): Word source text changed since this edit was made
+- Westport Salad (westport-salad): Word source text changed since this edit was made
+- Angie Bowman's Salad Dressing (angie-bowmans-salad-dressing): Word source text changed since this edit was made
+- Caesar Salad (caesar-salad): Word source text changed since this edit was made
+- Spinach Salad Dressing (spinach-salad-dressing): Word source text changed since this edit was made
+- Cranberry Salad - Whaley's (cranberry-salad-whaleys): Word source text changed since this edit was made
+- Nappa Cabbage Salad (nappa-cabbage-salad): Word source text changed since this edit was made
+- Mandarin Orange Dressing (mandarin-orange-dressing): Word source text changed since this edit was made
+- Chinese Dressing (chinese-dressing): Word source text changed since this edit was made
+- Oriental Dressing (oriental-dressing): Word source text changed since this edit was made
+- Basic Vinaigrette (basic-vinaigrette): Word source text changed since this edit was made
+- Greek Chili (greek-chili): Word source text changed since this edit was made
+- French Vegetable Soup (french-vegetable-soup): Word source text changed since this edit was made
+- 5 Bean Soup (5-bean-soup): Word source text changed since this edit was made
+- Chicken Potato Soup (chicken-potato-soup): Word source text changed since this edit was made
+- Scallop Tomato Chowder (scallop-tomato-chowder): Word source text changed since this edit was made
+- Clam Chowder (clam-chowder): Word source text changed since this edit was made
+- White Bean Chicken Chili (white-bean-chicken-chili): Word source text changed since this edit was made
+- Chicken Tortilla Soup (chicken-tortilla-soup): Word source text changed since this edit was made
+- Taco Soup (taco-soup): Word source text changed since this edit was made
+- Vegetable Corn Chowder (vegetable-corn-chowder): Word source text changed since this edit was made
+- Hearty Vegetable Chowder (hearty-vegetable-chowder): Word source text changed since this edit was made
+- Chicken Puffs (chicken-puffs): Word source text changed since this edit was made
+- Creole Chicken (creole-chicken): Word source text changed since this edit was made
+- Chicken Almond Casserole (chicken-almond-casserole): Word source text changed since this edit was made
+- Chicken Portuquese (chicken-portuquese): Word source text changed since this edit was made
+- Chicken Marsala (chicken-marsala): Word source text changed since this edit was made
+- Chicken Paprika (chicken-paprika): Word source text changed since this edit was made
+- Chicken Fajita Marinade (chicken-fajita-marinade): Word source text changed since this edit was made
+- Gonzalez' Chicken Enchiladas (gonzalez-chicken-enchiladas): Word source text changed since this edit was made
+- Easy Chicken and Rice (easy-chicken-and-rice): Word source text changed since this edit was made
+- Chicken Chili Casserole (chicken-chili-casserole): Word source text changed since this edit was made
+- Peanut Chicken and Noodles (peanut-chicken-and-noodles): Word source text changed since this edit was made
+- Oven Fried Chicken Parmesan (oven-fried-chicken-parmesan): Word source text changed since this edit was made
+- Egg Rolls (egg-rolls): Word source text changed since this edit was made
+- Cornish Game Hens (cornish-game-hens): Word source text changed since this edit was made
+- Peppered Beef (peppered-beef): Word source text changed since this edit was made
+- Chuck's Bracoile-Italian Beef Roll (chucks-bracoile-italian-beef-roll): Word source text changed since this edit was made
+- Mexican Casserole (mexican-casserole): Word source text changed since this edit was made
+- Taco Casserole (taco-casserole): Word source text changed since this edit was made
+- Taco Bake (taco-bake): Word source text changed since this edit was made
+- Calico Beans (calico-beans): Word source text changed since this edit was made
+- Beef Rolls - Dutch (beef-rolls-dutch): Word source text changed since this edit was made
+- Barbecued Brisket (barbecued-brisket): Word source text changed since this edit was made
+- Sloppy Joes (sloppy-joes): Word source text changed since this edit was made
+- Mom's Meat Loaf (moms-meat-loaf): Word source text changed since this edit was made
+- Mushroom Meatloaf (mushroom-meatloaf): Word source text changed since this edit was made
+- Stroganoff Meatballs (stroganoff-meatballs): Word source text changed since this edit was made
+- Beef Stroganoff (beef-stroganoff): Word source text changed since this edit was made
+- Greek Pita (greek-pita): Word source text changed since this edit was made
+- Boston Lamb Chops (boston-lamb-chops): Word source text changed since this edit was made
+- Pork Chop Potato Bake (pork-chop-potato-bake): Word source text changed since this edit was made
+- Mexican Style Pork Chops (mexican-style-pork-chops): Word source text changed since this edit was made
+- Ham and Cheese Croissants (ham-and-cheese-croissants): Word source text changed since this edit was made
+- Orange Roughy w/Spinach Stuffing (orange-roughy-w-spinach-stuffing): Word source text changed since this edit was made
+- Ham Sauce (ham-sauce): Word source text changed since this edit was made
+- Mom's Spaghetti Meat Sauce (moms-spaghetti-meat-sauce): Word source text changed since this edit was made
+- Beer, Bacon and Onion Spaghetti Sauce (beer-bacon-and-onion-spaghetti-sauce): Word source text changed since this edit was made
+- Spaghetti Sauce (spaghetti-sauce): Word source text changed since this edit was made
+- White Sauce (white-sauce): Word source text changed since this edit was made
+- Linguine w/ Zucchini Sauce (linguine-w-zucchini-sauce): Word source text changed since this edit was made
+- Marinated Chicken in Pepper Cream Sauce-over Fettuccine (marinated-chicken-in-pepper-cream-sauce-over-fettuccine): Word source text changed since this edit was made
+- Spaghetti Pie (spaghetti-pie): Word source text changed since this edit was made
+- Chicken Pecan Fettuccine (chicken-pecan-fettuccine): Word source text changed since this edit was made
+- Spaghetti Casserole (spaghetti-casserole): Word source text changed since this edit was made
+- Fusilli with bacon (fusilli-with-bacon): Word source text changed since this edit was made
+- Pasta Fajioli (pasta-fajioli): Word source text changed since this edit was made
+- Fettuccine Gorgonzola (fettuccine-gorgonzola): Word source text changed since this edit was made
+- Tortellini w/Tomato Cream Sauce (tortellini-w-tomato-cream-sauce): Word source text changed since this edit was made
+- Lasagna Torte (lasagna-torte): Word source text changed since this edit was made
+- Mom's Noodle Stir-fry (moms-noodle-stir-fry): Word source text changed since this edit was made
+- Golden Baked Elbow Mac & Cheese (golden-baked-elbow-mac-and-cheese): Word source text changed since this edit was made
+- Chinese Chicken Pasta Salad (chinese-chicken-pasta-salad): Word source text changed since this edit was made
+- Greek Yogurt Topping with pasta (greek-yogurt-topping-with-pasta): Word source text changed since this edit was made
+- Mediterranean Pasta Salad (mediterranean-pasta-salad): Word source text changed since this edit was made
+- Pizza Sauce- Jenny Pintozzi (pizza-sauce-jenny-pintozzi): Word source text changed since this edit was made
+- Pizza Dough (pizza-dough): Word source text changed since this edit was made
+- Calzone (calzone): Word source text changed since this edit was made
+- Eggplant Casserole (eggplant-casserole): Word source text changed since this edit was made
+- Eggplant Parmigiana (eggplant-parmigiana): Word source text changed since this edit was made
+- Crunchy Green Beans (crunchy-green-beans): Word source text changed since this edit was made
+- Broiled Tomato slices w/ Provencal (broiled-tomato-slices-w-provencal): Word source text changed since this edit was made
+- Roasted Garlic Mashed Potatoes (roasted-garlic-mashed-potatoes): Word source text changed since this edit was made
+- Creamy Potluck Potatoes (creamy-potluck-potatoes): Word source text changed since this edit was made
+- Baked Beans (baked-beans): Word source text changed since this edit was made
+- Hoppin John (hoppin-john): Word source text changed since this edit was made
+- Green Bean Casserole (green-bean-casserole): Word source text changed since this edit was made
+- Zucchini Casserole (zucchini-casserole): Word source text changed since this edit was made
+- Oven Omelet (oven-omelet): Word source text changed since this edit was made
+- Breakfast Casserole (breakfast-casserole): Word source text changed since this edit was made
+- Ham Roll (ham-roll): Word source text changed since this edit was made
+- John Walker's (not our John Walker) Hash Brown Quiche (john-walkers-not-our-john-walker-hash-brown-quiche): Word source text changed since this edit was made
+- Basic Crepes (basic-crepes): Word source text changed since this edit was made
+- Cheesy Ham and Mushroom Crepes (cheesy-ham-and-mushroom-crepes): Word source text changed since this edit was made
+- Souffled Spinach Crepes (souffled-spinach-crepes): Word source text changed since this edit was made
+- Eggnog Poppy Seed Bread (eggnog-poppy-seed-bread): Word source text changed since this edit was made
+- Double Cornbread (double-cornbread): Word source text changed since this edit was made
+- Banana Bread (banana-bread): Word source text changed since this edit was made
+- Pumpkin Bread (pumpkin-bread): Word source text changed since this edit was made
+- Sour Cream Coffee Cake (sour-cream-coffee-cake): Word source text changed since this edit was made
+- Butterfly Streusel Coffee Cake (butterfly-streusel-coffee-cake): Word source text changed since this edit was made
+- Chocolate Swirl Coffee Cake (chocolate-swirl-coffee-cake): Word source text changed since this edit was made
+- Lemon Crunch Cake (lemon-crunch-cake): Word source text changed since this edit was made
+- Coffee Crumb Cake (coffee-crumb-cake): Word source text changed since this edit was made
+- Easy Cinnamon Rolls (easy-cinnamon-rolls): Word source text changed since this edit was made
+- Caramel Pecan Sticky Rolls (caramel-pecan-sticky-rolls): Word source text changed since this edit was made
+- Christmas Cake (christmas-cake): Word source text changed since this edit was made
+- Chess Cakes (chess-cakes): Word source text changed since this edit was made
+- Red, White, and Blueberry Squares (red-white-and-blueberry-squares): Word source text changed since this edit was made
+- Chocolate Velvet Cake (chocolate-velvet-cake): Word source text changed since this edit was made
+- Chocolate Soufflé (chocolate-souffl): Word source text changed since this edit was made
+- Sour Cream Torte (7-layer) (sour-cream-torte-7-layer): Word source text changed since this edit was made
+- Ladyfinger Coffee Mouse Cake (ladyfinger-coffee-mouse-cake): Word source text changed since this edit was made
+- Tiramisu (tiramisu): Word source text changed since this edit was made
+- German Chocolate Cheesecake (german-chocolate-cheesecake): Word source text changed since this edit was made
+- Pumpkin Cheesecake (pumpkin-cheesecake): Word source text changed since this edit was made
+- Double Layer Pumpkin Pie (double-layer-pumpkin-pie): Word source text changed since this edit was made
+- Pumpkin Pie (pumpkin-pie): Word source text changed since this edit was made
+- Pumpkin Crunch Cake (pumpkin-crunch-cake): Word source text changed since this edit was made
+- Pumpkin Spice Bars (pumpkin-spice-bars): Word source text changed since this edit was made
+- Pumpkin Flan (pumpkin-flan): Word source text changed since this edit was made
+- Flan (flan): Word source text changed since this edit was made
+- Little Boston Cream Pies (little-boston-cream-pies): Word source text changed since this edit was made
+- Old Fashioned Cream Pie (old-fashioned-cream-pie): Word source text changed since this edit was made
+- Apple Pie (apple-pie): Word source text changed since this edit was made
+- Kentucky Derby Pie (kentucky-derby-pie): Word source text changed since this edit was made
+- Kentucky Pie (kentucky-pie): Word source text changed since this edit was made
+- Chocolate Pecan Tart (chocolate-pecan-tart): Word source text changed since this edit was made
+- Chocolate Chip Pecan Pie (chocolate-chip-pecan-pie): Word source text changed since this edit was made
+- Pudding Pie (pudding-pie): Word source text changed since this edit was made
+- Chocolate Peanut Butter Ice Cream Pie (chocolate-peanut-butter-ice-cream-pie): Word source text changed since this edit was made
+- Sue Hughes Rich Chocolate Dessert (sue-hughes-rich-chocolate-dessert): Word source text changed since this edit was made
+- Dirt Pudding (dirt-pudding): Word source text changed since this edit was made
+- Donna's White Chocolate Mousse w/ Raspberry Sauce (donnas-white-chocolate-mousse-w-raspberry-sauce): Word source text changed since this edit was made
+- Lazarus White Chocolate Mousse (lazarus-white-chocolate-mousse): Word source text changed since this edit was made
+- Chocolate Tartufo (chocolate-tartufo): Word source text changed since this edit was made
+- Bourbonnaise Sauce (bourbonnaise-sauce): Word source text changed since this edit was made
+- Caramel Brownies (caramel-brownies): Word source text changed since this edit was made
+- Chocolate Malt Brownies (chocolate-malt-brownies): Word source text changed since this edit was made
+- Chocolate Chip Picnic Bars (chocolate-chip-picnic-bars): Word source text changed since this edit was made
+- Butter Pecan Turtle Bars (butter-pecan-turtle-bars): Word source text changed since this edit was made
+- Texas Gold Bars (texas-gold-bars): Word source text changed since this edit was made
+- Chocolate Scotcheroos (chocolate-scotcheroos): Word source text changed since this edit was made
+- Christmas Cookie Canes (christmas-cookie-canes): Word source text changed since this edit was made
+- Gingerbread Men (gingerbread-men): Word source text changed since this edit was made
+- Mocha Rounds (mocha-rounds): Word source text changed since this edit was made
+- Martha Washington Cookies (martha-washington-cookies): Word source text changed since this edit was made
+- No Bake Cookies (no-bake-cookies): Word source text changed since this edit was made
+- Classic Peanut Butter Cookies (classic-peanut-butter-cookies): Word source text changed since this edit was made
+- Oatmeal Chocolate Chip Cookies (oatmeal-chocolate-chip-cookies): Word source text changed since this edit was made
+- Monster Cookies (monster-cookies): Word source text changed since this edit was made
+- Ribbon Cookies-Grandma Kemer (ribbon-cookies-grandma-kemer): Word source text changed since this edit was made
+- Neapolitans-Grandma Kerner (neapolitans-grandma-kerner): Word source text changed since this edit was made
+- Delicious Ginger Snaps (delicious-ginger-snaps): Word source text changed since this edit was made
+- Seven-Layer Cookie (seven-layer-cookie): Word source text changed since this edit was made
+- Peanut Butter Chocolate Chip Cookies (peanut-butter-chocolate-chip-cookies): Word source text changed since this edit was made
+- Nieman Marcus Cookies (nieman-marcus-cookies): Word source text changed since this edit was made
+- Best Chocolate Chip Cookies (best-chocolate-chip-cookies): Word source text changed since this edit was made
+- Cake Mix Cookies (cake-mix-cookies): Word source text changed since this edit was made
+- Nutty White Chunk Cookies (nutty-white-chunk-cookies): Word source text changed since this edit was made
+- Chocolate Bittersweet Cookies (chocolate-bittersweet-cookies): Word source text changed since this edit was made
+- Double Chocolate Peanut Butter Chunks (double-chocolate-peanut-butter-chunks): Word source text changed since this edit was made
+- Hermits (hermits): Word source text changed since this edit was made
+- Just Like Oreos (just-like-oreos): Word source text changed since this edit was made
+- Failure Proof Penuchi (Fudge) (failure-proof-penuchi-fudge): Word source text changed since this edit was made
+- Bourbon Balls (bourbon-balls): Word source text changed since this edit was made
+- Janie's Peanut Brittle (janies-peanut-brittle): Word source text changed since this edit was made
+- Frozen Daiquiris (frozen-daiquiris): Word source text changed since this edit was made
+- White Zinfandel Punch (white-zinfandel-punch): Word source text changed since this edit was made
+- Champagne Punch (champagne-punch): Word source text changed since this edit was made
+- Cocoa Mix (cocoa-mix): Word source text changed since this edit was made
+- Punch (punch): Word source text changed since this edit was made
+- Shrimp Cocktail Sauce ketchup (shrimp-cocktail-sauce-ketchup): no recipe with this title in the cleaned Word file
+- BBQ Sauce (bbq-sauce): no recipe with this title in the cleaned Word file
+- Mom's Chili (moms-chili): no recipe with this title in the cleaned Word file
+- Chicken-sauté 1 sm. onion, chopped (chicken-saut-1-sm-onion-chopped): no recipe with this title in the cleaned Word file
+- Stew meat (stew-meat): no recipe with this title in the cleaned Word file
+- Pork Tenderloin (pork-tenderloin): no recipe with this title in the cleaned Word file
+- Bear-cheese Pie (bear-cheese-pie): no recipe with this title in the cleaned Word file
+- Red Cake (red-cake): no recipe with this title in the cleaned Word file
+- Chocolate Velvet Frosting (chocolate-velvet-frosting): no recipe with this title in the cleaned Word file
+- Cheese Cake (cheese-cake): no recipe with this title in the cleaned Word file
+- Delicate, Brittle Glaze (delicate-brittle-glaze): no recipe with this title in the cleaned Word file
+- Sandtarts (sandtarts): no recipe with this title in the cleaned Word file
+- Santa Claus Cookies - 1 1/ (santa-claus-cookies-1-1): no recipe with this title in the cleaned Word file

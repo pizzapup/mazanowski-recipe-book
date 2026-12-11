@@ -25,7 +25,7 @@ The site will be at `https://<owner>.github.io/mazanowski-recipe-book/` (all pat
 
 ## Re-running the data cleanup
 
-The source is `src/assets/cookbook.docx` (2020 OCR text). To regenerate the data:
+The source is `src/assets/cookbook.docx`: the owner's hand-cleaned copy using Word paragraph styles (original OCR text from 2020). To regenerate the data:
 
 ```sh
 npm run parse                      # uses src/assets/cookbook.docx
@@ -177,6 +177,18 @@ Parentheses in the name cell (`Beef (type: ground)`) are also understood. Names 
 - `npm run import-sheet -- <file.xlsx> --dry-run` shows what would change; it also writes `data/import-changes.md` (git-ignored) listing every changed row. Rows with no `recipe_id` are reported and skipped. Drop `--dry-run` to apply (a backup goes to `data/corrections.backup.json`).
 - Consistent renames in an imported sheet are saved in `data/learned-aliases.json`; the parser applies them (and rule-based variant/prep extraction) only to rows you have not edited, marked "learned" in the review page and the sheet flag column.
 - In `review.html`, **Ingredients (bulk)** groups every row by ingredient (search, sort, "unsure" / "learned" filters, duplicate-merge suggestions). Rename or set unit/variant/prep for a whole group or ticked rows; each row shows its original OCR line and recipe.
+
+## Styled Word source, Word comments, package sizes
+
+**Styles drive segmentation.** `scripts/docx-styled.mjs` reads the paragraph styles: `Category` = category, `Recipe` = recipe title, `Ingredients` = ingredient line, `RecipeSubsection` and `Frosting` = sub-group labels (Filling, Topping, ...; the `Frosting` style actually holds labels such as "Topping | Apple Cake"), everything else (`Normal`) = steps/notes. Recipes with no `Ingredients`-styled paragraph (41; listed in `data/import-report.md`) fall back to the older heuristics and are flagged. Category names are repaired (Cyrillic look-alikes, OCR typos) against a known list.
+
+**Word comments** (27) are attached to the recipe/line they anchor on: `comments` on the recipe and rows in `recipes.json`, a "Book check" review flag, a yellow note in `data/review.html`, a section in `data/review-report.md`, and `word_comments` columns in `recipes.csv`/`ingredients.csv`. They are never dropped.
+
+**Reports** written on every parse: `data/import-report.md` (recipe count, per-category counts, untagged recipes, unmapped items, archived corrections) and `data/diff-previous-parse.md` (vs the old 245-recipe parse stored in `data/previous-parse.json`).
+
+**Earlier corrections** are matched by recipe id (from title). If a recipe's Word text changed since the correction was made, the correction is moved to `corrections.json` > `archived` (not applied, not lost; the pre-change file is `data/corrections.pre-styled-docx.json`). To reuse one, move it back under `recipes`.
+
+**Package sizes** (`scripts/package-sizes.mjs`, rules in `scripts/package-rules.mjs`): for every can/package/jar/box/bottle/bag line, the parser adds a separate `pkg` record `{container, count, size, basis, note, suggest, flags}` to the row; `original`, `quantity`, `unit` and `size` are untouched. `basis`: `STATED` (line says the size), `ANSWER` (you entered it), `BOOK` (book states it elsewhere), `STD` (common store size), `LOOKUP` (needs the physical book; any guess is in `suggest` and not applied). The review page has a "Package sizes to look up" panel where answers are typed and saved in `corrections.json` > `packageSizes` (keyed by recipe id + original line). `npm run package-sizes` writes `data/package-sizes.xlsx` (Lines / By ingredient / Need lookup) and `data/package-sizes-lookup.md`.
 
 ## Security note
 

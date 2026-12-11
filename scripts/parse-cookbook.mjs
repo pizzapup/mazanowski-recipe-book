@@ -11,6 +11,8 @@ import { analyzeSteps, aggregateIngredients, assignRowIds, isHeader } from './st
 import { guessEntry, lookupEntry, dictKey, ALLERGEN_TAGS, STORAGE, CATEGORIES } from './dictionary.mjs';
 import { suggestFromName } from './notes.mjs';
 import { toJsonLd } from '../site/jsonld.js';
+import { readStyled } from './docx-styled.mjs';
+import { applyPackages, lookupList } from './package-sizes.mjs';
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const DOCX = process.argv[2] || resolve(root, 'src/assets/cookbook.docx');
@@ -37,6 +39,10 @@ const xml = execFileSync('unzip', ['-p', DOCX, 'word/document.xml'], {
   encoding: 'utf8',
   maxBuffer: 1 << 28,
 });
+// A document that uses the Word styles Recipe / Ingredients / Category is segmented by those styles (STYLED);
+// otherwise the older heuristics below decide everything.
+const styled = await readStyled(DOCX);
+const STYLED = styled.paragraphs.some((p) => p.style === 'Recipe');
 const decode = (s) =>
   s
     .replace(/&lt;/g, '<')
@@ -56,6 +62,22 @@ const lines = xml
   )
   .flatMap((p) => p.split('\n'))
   .map((p) => p.replace(/[\u200b-\u200f\ufeff\u00a0]/g, ' ').replace(/\s+/g, ' ').trim());
+// styled documents: one line per Word paragraph, so line numbers are paragraph numbers
+const styledLines = styled.paragraphs.map((p) => p.text);
+if (STYLED) { lines.length = 0; lines.push(...styledLines); }
+const STYLE_OF = (i) => styled.paragraphs[i]?.style;
+// recipes whose Word paragraphs contain no Ingredients/Frosting style: their ingredient lines are untagged
+const untaggedAt = new Set();
+if (STYLED) {
+  let start = -1, tagged = false;
+  const close = () => { if (start >= 0 && !tagged) untaggedAt.add(start); };
+  styled.paragraphs.forEach((p) => {
+    if (p.style === 'Recipe') { close(); start = p.i; tagged = false; }
+    else if (p.style === 'Category') { close(); start = -1; }
+    else if (p.style === 'Ingredients') tagged = true;
+  });
+  close();
+}
 
 // ---------- 2. section + recipe segmentation ----------
 // data/structure.json (written by import-structure) holds the owner's per-line decisions:
@@ -74,6 +96,25 @@ const SECTION_FIXES = {
   'PORK/HAM': 'Pork & Ham',
   'PIZZA, ETC.': 'Pizza, Etc.',
   'DESSERTS (CAKES, PIES, ETC.)': 'Desserts (Cakes, Pies, Etc.)',
+};
+// OCR damage in category names: Cyrillic look-alikes, "IS" for "TS", etc. Matched against the known category list.
+const LOOKALIKE = { А: 'A', В: 'B', С: 'C', Е: 'E', Н: 'H', К: 'K', М: 'M', О: 'O', Р: 'P', Т: 'T', Х: 'X', І: 'I', Ѕ: 'S' };
+const KNOWN_CATEGORIES = ['Appetizers and Dips', 'Bread', 'Salads, Dressings & Condiments', 'Soups', 'Poultry', 'Beef', 'Lamb', 'Pork & Ham', 'Fish', 'Pasta and Sauces', 'Pizza, Etc.', 'Vegetarian', 'Vegetables and Side Dishes', 'Breakfast Foods', 'Sweet Breads', 'Coffee Cakes, Morning Rolls and Buns', 'Desserts (Cakes, Pies, Etc.)', 'Cookies and Brownies', 'Candy', 'Beverages'];
+const catKey = (x) => x.toUpperCase().replace(/[А-ЯІЅ]/g, (c) => LOOKALIKE[c] || c).replace(/\bAND\b/g, '&').replace(/[^A-Z0-9&]/g, '');
+const editDist = (a, b) => {
+  const d = Array.from({ length: a.length + 1 }, (_, i) => [i, ...Array(b.length).fill(0)]);
+  for (let j = 0; j <= b.length; j++) d[0][j] = j;
+  for (let i = 1; i <= a.length; i++) for (let j = 1; j <= b.length; j++) d[i][j] = Math.min(d[i - 1][j] + 1, d[i][j - 1] + 1, d[i - 1][j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1));
+  return d[a.length][b.length];
+};
+const categoryFixes = [];
+const canonCategory = (raw) => {
+  const k = catKey(raw);
+  let best = null, bd = 99;
+  for (const c of KNOWN_CATEGORIES) { const dd = editDist(k, catKey(c)); if (dd < bd) { bd = dd; best = c; } }
+  if (best && bd <= Math.max(2, Math.floor(k.length / 6))) { if (best !== raw) categoryFixes.push([raw, best]); return best; }
+  categoryFixes.push([raw, '(not recognised, kept as written)']);
+  return null;
 };
 const titleCase = (s) =>
   s
@@ -118,7 +159,12 @@ const pushCur = () => {
   cur = null;
 };
 let afterBlank = true;
-const newRec = (titleRaw, titleIdx) => ({ titleRaw, titleIdx, lines: [], idx: [], forced: {}, kinds: [] });
+const pendingComments = [];
+const newRec = (titleRaw, titleIdx) => ({ titleRaw, titleIdx, lines: [], idx: [], forced: {}, kinds: [], comments: [], untagged: false });
+const STYLE_LABEL = { Category: 'section', Recipe: 'title', Ingredients: 'ingredient', Frosting: 'group', RecipeSubsection: 'group', Normal: 'step', ListParagraph: 'step' };
+const orphanComments = [];
+const seenComments = new Set();
+const catOf = (name) => canonCategory(name) || SECTION_FIXES[name] || (/[a-z]/.test(name) ? name : titleCase(name));
 const SECTION_OPEN = (name) => {
   if (!(sections.length === 1 && curSection.recipes.length === 0 && /^appetizers/i.test(name))) {
     curSection = { name, recipes: [] };
@@ -126,7 +172,21 @@ const SECTION_OPEN = (name) => {
   }
 };
 for (let i = 0; i < work.length; i++) {
-  const l = work[i].text, key = work[i].i, lab = SO[key]?.label;
+  const key = work[i].i, pi = STYLED && /^\d+$/.test(key) ? Number(key) : null;
+  const l = work[i].text;
+  let lab = SO[key]?.label;
+  if (!lab && pi != null) {
+    lab = STYLE_LABEL[STYLE_OF(pi)];
+    // a recipe with no Ingredients style: its Normal paragraphs are classified by the old heuristics
+    if (lab === 'step' && cur && cur.untagged) lab = undefined;
+  }
+  if (pi != null && styled.paragraphs[pi].comments.length) {
+    // a comment on a title belongs to the recipe that title starts; otherwise to the recipe in progress
+    const cs = styled.paragraphs[pi].comments.filter((id) => !seenComments.has(id) && seenComments.add(id)).map((id) => ({ ...styled.comments.get(id), line: l, kind: lab === 'title' ? 'title' : lab === 'ingredient' ? 'ingredient' : 'step' }));
+    if (lab === 'title' || lab === 'section') pendingComments.push(...cs);
+    else if (cur) cur.comments.push(...cs);
+    else orphanComments.push(...cs);
+  }
   if (!l) {
     afterBlank = true;
     continue;
@@ -140,7 +200,7 @@ for (let i = 0; i < work.length; i++) {
   }
   if (lab === 'section') {
     pushCur();
-    SECTION_OPEN(SECTION_FIXES[l] || (/[a-z]/.test(l) ? l : titleCase(l)));
+    SECTION_OPEN(catOf(l));
     lineLabel[key] = 'section';
     afterBlank = true;
     continue;
@@ -148,11 +208,13 @@ for (let i = 0; i < work.length; i++) {
   if (lab === 'title') {
     pushCur();
     cur = newRec(l, key);
+    if (pi != null) cur.untagged = untaggedAt.has(pi);
+    cur.comments.push(...pendingComments.splice(0));
     lineLabel[key] = 'title';
     afterBlank = false;
     continue;
   }
-  if (['ingredient', 'step', 'note'].includes(lab)) {
+  if (['ingredient', 'step', 'note', 'group'].includes(lab)) {
     if (!cur) cur = newRec('(untitled)', null);
     cur.lines.push(l);
     cur.idx.push(key);
@@ -160,10 +222,17 @@ for (let i = 0; i < work.length; i++) {
     afterBlank = false;
     continue;
   }
+  if (STYLED && pi != null) {
+    if (!cur) cur = newRec('(untitled)', null);
+    cur.lines.push(l);
+    cur.idx.push(key);
+    afterBlank = false;
+    continue;
+  }
   if (isSectionHeading(l)) {
     pushCur();
     lineLabel[key] = 'section';
-    const name = SECTION_FIXES[l] || titleCase(l);
+    const name = catOf(l);
     SECTION_OPEN(name);
     afterBlank = true;
     continue;
@@ -254,7 +323,7 @@ const TAG_RULES = [
   ['slow-cooker', /crock\s?pot|slow cooker/i], ['microwave', /microwave/i],
 ];
 const SECTION_TAG = {
-  'Appetizers and Dips': ['appetizer'], Bread: ['bread'], Soups: ['soup'], Poultry: ['main-dish'],
+  'Appetizers and Dips': ['appetizer'], Beef: ['main-dish'], Bread: ['bread'], Soups: ['soup'], Poultry: ['main-dish'],
   Lamb: ['main-dish'], 'Pork & Ham': ['main-dish'], Fish: ['main-dish'],
   'Pasta and Sauces': ['pasta'], 'Pizza, Etc.': ['main-dish'], Vegetarian: ['main-dish'],
   'Vegetables and Side Dishes': ['side-dish', 'vegetable'], 'Breakfast Foods': ['breakfast'],
@@ -265,6 +334,23 @@ const SECTION_TAG = {
 
 const slugify = (s) =>
   s.toLowerCase().replace(/&/g, 'and').replace(/['’]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+// RecipeSubsection / Frosting paragraphs are often written "Recipe title | Part" or "Part | Recipe title"; keep the part.
+const subsectionName = (text, title) => {
+  const t = text.replace(/[:\s]+$/, '');
+  const key = slugify(title);
+  const near = (x) => { const k = slugify(x); return k && (k === key || key.includes(k) || k.includes(key)); };
+  for (const sep of ['|', ' - ', ' – ']) {
+    const parts = t.split(sep).map((x) => x.trim());
+    if (parts.length !== 2 || !parts[0] || !parts[1]) continue;
+    const [a, b] = parts;
+    if (slugify(a) === key) return b;
+    if (slugify(b) === key) return a;
+    if (near(a) && !near(b)) return b;
+    if (near(b) && !near(a)) return a;
+    if (sep === '|') return /frosting|topping|glaze|icing|sauce|crust|filling/i.test(b) ? b : /frosting|topping|glaze|icing|sauce|crust|filling/i.test(a) ? a : b;
+  }
+  return t;
+};
 const GROUP_LABEL = /^(?!add\b|optional\b|note\b)([A-Za-z][A-Za-z ]{1,25}?)\s*:\s*(.*)$/i;
 
 const recipes = [];
@@ -312,10 +398,20 @@ for (const sec of sections) {
     let group = null;
     let inSteps = false;
     let ingAfterSteps = false;
+    const subsections = r.lines.filter((_, k) => r.forced[k] === 'group').length;
+    let stepGroup = null;
     for (let k = 0; k < r.lines.length; k++) {
       const rawLine = r.lines[k];
       let line = rawLine;
       r.kinds[k] = 'ingredient';
+      if (r.forced[k] === 'group') {
+        // RecipeSubsection: "Cheesecake | Crust", "Cannelloni - cream sauce:", "Filling:" -> group name
+        const g = subsectionName(line, title);
+        group = g ? g[0].toUpperCase() + g.slice(1) : null;
+        inSteps = false;
+        r.kinds[k] = 'group';
+        continue;
+      }
       const gm = r.forced[k] ? null : line.match(GROUP_LABEL);
       if (gm && !isStepLike(gm[1]) ) {
         group = gm[1][0].toUpperCase() + gm[1].slice(1).toLowerCase();
@@ -328,7 +424,13 @@ for (const sec of sections) {
       if (!clean) { r.kinds[k] = 'ignore'; continue; }
       const fk = r.forced[k];
       if (fk === 'note') { r.kinds[k] = 'note'; notes.push(clean); continue; }
-      if (fk === 'step') { r.kinds[k] = 'step'; inSteps = true; splitSteps(clean).forEach((s) => steps.push(s)); continue; }
+      if (fk === 'step') {
+        r.kinds[k] = 'step';
+        inSteps = true;
+        if (subsections > 1 && group && group !== stepGroup) { steps.push('## ' + group); stepGroup = group; }
+        splitSteps(clean).forEach((s) => steps.push(s));
+        continue;
+      }
       if (fk === 'ingredient') { ingredients.push(...parseIngredientLine(clean, group, line)); continue; }
       if (!inSteps && isStepLike(clean)) inSteps = true;
       const looksIngredient =
@@ -351,6 +453,7 @@ for (const sec of sections) {
       }
     }
 
+    if (r.untagged) flags.push('Ingredients are not tagged in the Word file: split into ingredients and steps by guesswork');
     if (ingredients.length === 0) flags.push('No ingredients detected');
     if (steps.length === 0) flags.push('No steps detected');
     if (ingAfterSteps) flags.push('Ingredient lines appear after steps; check order/grouping');
@@ -419,6 +522,8 @@ for (const sec of sections) {
       reviewScore: 0,
       autoFixes: [...fixes],
       rawText,
+      untagged: !!r.untagged,
+      comments: r.comments.map(({ id, text, author, line, kind }) => ({ id, text, author, line, kind })),
       _src: { titleIdx: r.titleIdx ?? null, idx: r.idx, kinds: r.kinds },
     });
   }
@@ -428,6 +533,7 @@ for (const sec of sections) {
 const FLAG_WEIGHTS = [
   [/^No title|^Possible second|^Title looks|^Title was guessed|^Very long/, 5],
   [/^No ingredients/, 5],
+  [/^Book check/, 2],
   [/^Title contains/, 3],
   [/^Ingredient lines appear after/, 3],
   [/^Possibly several|^Quantity not understood|^No steps/, 2],
@@ -528,6 +634,41 @@ for (const [nid, c] of Object.entries(corrections.recipes || {})) {
     splitFrom: parent.id,
   });
 }
+// The Word file is the owner's hand-cleaned source. A correction that replaces ingredients/steps is only kept while the
+// recipe's source text is the same as in the previous parse; otherwise it is archived (never deleted) and listed in the report.
+const baselineFile = resolve(root, 'data/previous-parse.json');
+const baseline = existsSync(baselineFile) ? JSON.parse(readFileSync(baselineFile, 'utf8')).recipes : [];
+const norm = (t) => String(t || '').toLowerCase().replace(/[^a-z0-9]+/g, '');
+const archivedNow = [];
+{
+  let changed = false;
+  corrections.archived ||= {};
+  const oldRaw = new Map(baseline.map((b) => [b.id, b.rawText]));
+  for (const r of recipes) {
+    const c = (corrections.recipes || {})[r.id];
+    if (!c || c.new || c.delete || !(c.ingredients || c.steps)) continue;
+    if (!oldRaw.has(r.id) || norm(oldRaw.get(r.id)) === norm(r.rawText)) continue;
+    corrections.archived[r.id] = { ...(corrections.archived[r.id] || {}), reason: 'Word source text changed since this edit was made', ingredients: c.ingredients, steps: c.steps };
+    delete c.ingredients;
+    delete c.steps;
+    if (!Object.keys(c).length) delete corrections.recipes[r.id];
+    archivedNow.push({ id: r.id, title: r.title, why: 'source text changed in the cleaned Word file' });
+    changed = true;
+  }
+  for (const id of Object.keys(corrections.recipes || {})) {
+    const c = corrections.recipes[id];
+    if (recipes.some((r) => r.id === id) || (c.new && recipes.some((r) => r.id === c.after))) continue;
+    corrections.archived[id] = { ...(corrections.archived[id] || {}), ...c, reason: 'no recipe with this title in the cleaned Word file' };
+    delete corrections.recipes[id];
+    const old = baseline.find((b) => b.id === id);
+    archivedNow.push({ id, title: old?.title || id, why: 'recipe title no longer exists' });
+    changed = true;
+  }
+  if (changed) {
+    writeFileSync(resolve(root, 'data/corrections.backup.json'), readFileSync(CORRECTIONS));
+    writeFileSync(CORRECTIONS, JSON.stringify(corrections, null, 2) + '\n');
+  }
+}
 for (const r of [...recipes]) {
   const c = (corrections.recipes || {})[r.id];
   if (!c) continue;
@@ -602,12 +743,21 @@ for (const r of recipes) {
     !r.steps.some((t) => /\b(remaining|other|rest of the|all|these|the|dry|wet) ingredients|seasonings?\b/i.test(t)))
     r.reviewFlags.push(`${an.unused.length} of ${real.length} ingredients are never mentioned in the steps (possibly a merged recipe)`);
   if (!r.reviewed && warn.length) r.reviewFlags.push(`Step markup problems: ${warn[0]}${warn.length > 1 ? ' …' : ''}`);
+  // Word comments are the owner's "check against the physical book" notes: attach to the row they anchor on and keep as flags even if reviewed
+  for (const cm of r.comments || []) {
+    const hit = cm.kind === 'ingredient' ? r.ingredients.filter((row) => norm(row.original) === norm(cm.line)) : [];
+    hit.forEach((row) => (row.comments = [...(row.comments || []), cm.id]));
+    cm.rowIds = hit.map((row) => row.id);
+    r.reviewFlags.push(cm.kind === 'title' ? `Book check: ${cm.text}` : `Book check at "${cm.line.slice(0, 70)}": ${cm.text}`);
+  }
   r.needsReview = r.reviewFlags.length > 0;
 }
 recipes.forEach((r, i) => {
   r.bookOrder = i + 1;
   r.reviewScore = score(r.reviewFlags);
 });
+// Package sizes are computed after all corrections so they see the final rows; original text is never touched
+const packageLines = applyPackages(recipes, corrections.packageSizes || {});
 const unknownCorrections = Object.keys(corrections.recipes || {}).filter((id) => !recipes.some((r) => r.id === id) && !applied.includes(id));
 
 const catOrder = [];
@@ -636,7 +786,7 @@ writeFileSync(OUT_JSONLD, JSON.stringify(publicRecipes.map(toJsonLd), null, 1) +
 
 // Flat CSV for Excel/pandas (UTF-8 with BOM)
 const csvCell = (v) => '"' + String(v ?? '').replace(/"/g, '""') + '"';
-const csvRows = [['id', 'title', 'category', 'book_order', 'ingredients', 'steps', 'notes', 'tags', 'equipment', 'flags', 'review_score', 'raw_text']];
+const csvRows = [['id', 'title', 'category', 'book_order', 'ingredients', 'steps', 'notes', 'tags', 'equipment', 'flags', 'word_comments', 'review_score', 'raw_text']];
 for (const r of recipes)
   csvRows.push([
     r.id, r.title, r.category, r.bookOrder,
@@ -646,16 +796,17 @@ for (const r of recipes)
     r.tags.join('; '),
     r.equipment.join('; '),
     r.reviewFlags.join(' | '),
+    (r.comments || []).map((c) => `${c.text} [${c.line.slice(0, 50)}]`).join(' | '),
     r.reviewScore,
     r.rawText,
   ]);
 writeFileSync(OUT_CSV, '\ufeff' + csvRows.map((row) => row.map(csvCell).join(',')).join('\r\n') + '\r\n');
 
 // One row per ingredient (qty / unit / ingredient / prep), for pandas or a spreadsheet
-const ingRows = [['recipe_id', 'recipe_title', 'row', 'id', 'group', 'quantity', 'quantity_max', 'unit', 'size', 'amount_mode', 'ingredient', 'variant', 'prep', 'tags', 'alt_kind', 'alternative_to', 'note', 'used_in_steps', 'family', 'form', 'storage', 'category', 'allergens', 'original_line', 'confidence', 'notes']];
+const ingRows = [['recipe_id', 'recipe_title', 'row', 'id', 'group', 'quantity', 'quantity_max', 'unit', 'size', 'amount_mode', 'ingredient', 'variant', 'prep', 'tags', 'alt_kind', 'alternative_to', 'note', 'used_in_steps', 'family', 'form', 'storage', 'category', 'allergens', 'original_line', 'confidence', 'notes', 'word_comment', 'package_size', 'package_basis', 'package_note']];
 for (const r of recipes)
   r.ingredients.forEach((i, n) =>
-    ingRows.push([r.id, r.title, n + 1, i.id, i.group, i.quantity, i.quantityMax, i.unit, i.size, i.amountMode, i.name, i.variant, i.prep, (i.tags || []).join('; '), i.altKind, (i.alternativeTo || []).join('; '), i.note, (i.usedInSteps || []).join('; '), i.family, i.form, i.storage, i.category, (i.allergens || []).join('; '), i.original, i.confidence, i.notes.join('; ')])
+    ingRows.push([r.id, r.title, n + 1, i.id, i.group, i.quantity, i.quantityMax, i.unit, i.size, i.amountMode, i.name, i.variant, i.prep, (i.tags || []).join('; '), i.altKind, (i.alternativeTo || []).join('; '), i.note, (i.usedInSteps || []).join('; '), i.family, i.form, i.storage, i.category, (i.allergens || []).join('; '), i.original, i.confidence, i.notes.join('; '), (i.comments || []).map((id) => (recipes.find((x) => x.id === r.id).comments.find((c) => c.id === id) || {}).text).join(' | '), i.pkg ? i.pkg.size : '', i.pkg ? i.pkg.basis : '', i.pkg ? i.pkg.note : ''])
   );
 writeFileSync(OUT_ING_CSV, '\ufeff' + ingRows.map((row) => row.map(csvCell).join(',')).join('\r\n') + '\r\n');
 
@@ -700,7 +851,7 @@ writeFileSync(
     .replace('/*LIB*/', () => inlineLib())
     .replace('/*DATA*/null', () => safeJson(reviewData))
     .replace('/*DICT*/null', () => safeJson(dict))
-    .replace('/*CORRECTIONS*/null', () => safeJson({ splitBefore: corrections.splitBefore || [], nameMerges: corrections.nameMerges || {}, recipes: corrections.recipes || {} }))
+    .replace('/*CORRECTIONS*/null', () => safeJson({ splitBefore: corrections.splitBefore || [], nameMerges: corrections.nameMerges || {}, recipes: corrections.recipes || {}, archived: corrections.archived || {}, packageSizes: corrections.packageSizes || {} }))
 );
 
 const flagged = recipes.filter((r) => r.needsReview).sort((a, b) => b.reviewScore - a.reviewScore || a.bookOrder - b.bookOrder);
@@ -710,7 +861,38 @@ rep += `Flagged recipes are listed worst first. For side-by-side review, open da
 rep += `## Categories\n\n${categories.map((c) => `- ${c.name}: ${c.count}`).join('\n')}\n\n## Flagged recipes\n\n`;
 for (const r of flagged)
   rep += `### ${r.bookOrder}. ${r.title} (${r.category}) – priority ${r.reviewScore}\n${r.reviewFlags.map((f) => `- ${f}`).join('\n')}\n\n`;
+const allComments = recipes.flatMap((r) => (r.comments || []).map((c) => ({ ...c, recipe: r.title, bookOrder: r.bookOrder })));
+rep += `## Verify against the book: Word comments (${allComments.length})\n\nThe owner's own comments from the Word file, attached to the recipe/line they sit on. They are also shown in review.html and kept in recipes.json, recipes.csv and ingredients.csv.\n\n`;
+for (const c of allComments) rep += `- **${c.recipe}**${c.kind === 'title' ? ' (title)' : ` - "${c.line.slice(0, 80)}"`}: ${c.text}${c.author ? ` (${c.author})` : ''}\n`;
+const lookups = lookupList(packageLines);
+rep += `\n## Package sizes to look up (${lookups.length})\n\nSee data/package-sizes-lookup.md and data/package-sizes.xlsx.\n\n`;
+for (const l of lookups) rep += `- ${l.recipe}: "${l.original}"${l.suggest ? ` (guess ${l.suggest})` : ''}${l.flags.length ? ` [${l.flags.join(', ')}]` : ''}\n`;
 writeFileSync(OUT_REPORT, rep);
+
+// Import report: what the styled Word file produced and what could not be mapped
+const archivedAll = Object.entries(corrections.archived || {}).map(([id, a]) => ({ id, title: (recipes.find((r) => r.id === id) || baseline.find((b) => b.id === id) || {}).title || id, why: a.reason }));
+const untagged = recipes.filter((r) => r.untagged);
+const mapped = new Set(allComments.map((c) => c.id));
+let imp = `# Import report (styled Word file)\n\nSource: src/assets/cookbook.docx. Segmentation follows the Word paragraph styles.\n\n- Recipes identified: **${recipes.length}**\n- Categories: ${categories.length}\n- Word comments attached: ${mapped.size} of ${styled.comments.size}\n- Recipes with no Ingredients-styled paragraph (heuristic fallback): ${untagged.length}\n- Earlier corrections archived (not applied, not lost): ${archivedAll.length}; still applied: ${Object.keys(corrections.recipes || {}).length}\n\n## Recipes per category\n\n${categories.map((c) => `- ${c.name}: ${c.count}`).join('\n')}\n\n## Category names repaired\n\n${categoryFixes.map(([a, b]) => `- "${a}" -> "${b}"`).join('\n') || '- none'}\n\n`;
+imp += `## Recipes without Ingredients-styled paragraphs (${untagged.length})\n\nIngredients here were found by the older heuristics and need a glance.\n\n`;
+for (const r of untagged) imp += `- ${r.title} (${r.category}): ${r.ingredients.length} ingredients, ${r.steps.length} steps\n`;
+imp += `\n## Unmapped / failed\n\n- Comments not attached to a recipe: ${orphanComments.length}\n- Recipes without any ingredients: ${recipes.filter((r) => !r.ingredients.length).map((r) => r.title).join(', ') || 'none'}\n- Corrections ids matching no recipe: ${unknownCorrections.join(', ') || 'none'}\n\n## Archived corrections (kept in corrections.json > archived)\n\n`;
+imp += archivedAll.map((a) => `- ${a.title} (${a.id}): ${a.why}`).join('\n') + '\n';
+writeFileSync(resolve(root, 'data/import-report.md'), imp);
+
+// Diff against the previous 245-recipe parse
+const prev = JSON.parse(readFileSync(resolve(root, 'data/previous-parse.json'), 'utf8')).recipes;
+const pById = new Map(prev.map((p) => [p.id, p]));
+const nById = new Map(recipes.map((r) => [r.id, r]));
+const added = recipes.filter((r) => !pById.has(r.id));
+const removed = prev.filter((p) => !nById.has(p.id));
+const words = (t) => new Set(String(t).toLowerCase().match(/[a-z]{3,}/g) || []);
+const sim = (a, b) => { const A = words(a), B = words(b); let n = 0; for (const w of A) if (B.has(w)) n++; return n / Math.max(1, Math.min(A.size, B.size)); };
+const catChanged = recipes.filter((r) => pById.has(r.id) && pById.get(r.id).category !== r.category);
+let dif = `# Diff against the previous parse (${prev.length} recipes) -> now ${recipes.length}\n\n- Same id in both: ${recipes.length - added.length}\n- New: ${added.length}\n- Gone (title/id changed or removed): ${removed.length}\n\n## Gone\n\n`;
+for (const p of removed) { const best = [...added].map((a) => [a, sim(p.title, a.title)]).sort((x, y) => y[1] - x[1])[0]; dif += `- ${p.title} (${p.category})${best && best[1] >= 0.5 ? ` - probably now "${best[0].title}"` : ''}\n`; }
+dif += `\n## New\n\n${added.map((a) => `- ${a.title} (${a.category})`).join('\n')}\n\n## Category changed (previous category names were OCR damaged, so many differ only in spelling)\n\n${catChanged.map((r) => `- ${r.title}: ${pById.get(r.id).category} -> ${r.category}`).join('\n') || '- none'}\n`;
+writeFileSync(resolve(root, 'data/diff-previous-parse.md'), dif);
 if (unknownCorrections.length) console.warn('corrections.json ids not found (ids come from the parsed title): ' + unknownCorrections.join(', '));
 console.log(`Wrote ${OUT_CSV} and ${OUT_REVIEW}`);
 console.log(`Parsed ${recipes.length} recipes in ${categories.length} categories; ${flagged.length} flagged.`);
