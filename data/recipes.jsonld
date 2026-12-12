@@ -13,7 +13,7 @@
    "1/2 teaspoon garlic powder",
    "1 teaspoon oregano",
    "1/2 teaspoon Worchester",
-   "1 package Rye Bread (Pepperidge Farm)"
+   "1 package Rye Bread"
   ],
   "recipeInstructions": [
    {
@@ -38,7 +38,7 @@
    },
    {
     "@type": "HowToStep",
-    "text": "Bake 20-25 minutes @350°"
+    "text": "Bake 20-25 minutes at 350°F"
    }
   ],
   "tool": [],
@@ -56,7 +56,7 @@
   "keywords": "appetizer, beef, contains-alcohol",
   "recipeIngredient": [
    "3 lb. ground beef",
-   "1 onion (large) - grated",
+   "1 onion",
    "salt to taste",
    "pepper to taste",
    "1 teaspoon garlic powder",
@@ -96,18 +96,22 @@
   "recipeCategory": "Appetizers and Dips",
   "keywords": "appetizer, baked, cheese, freezable, pork",
   "recipeIngredient": [
-   "1 lb. hot Italian sausage roll - cooked, drained, cooled",
+   "1 lb. hot Italian sausage roll",
    "3 cups Bisquick",
-   "10 oz cheddar - shredded"
+   "10 oz Cheddar, shredded"
   ],
   "recipeInstructions": [
+   {
+    "@type": "HowToStep",
+    "text": "Cook, drain, and cool sausage."
+   },
    {
     "@type": "HowToStep",
     "text": "Mix all together, form balls."
    },
    {
     "@type": "HowToStep",
-    "text": "Bake @350° for 10 minute or until brown."
+    "text": "Bake at 350°F for 10 minute or until brown."
    },
    {
     "@type": "HowToStep",
@@ -129,13 +133,17 @@
   "recipeCategory": "Appetizers and Dips",
   "keywords": "appetizer, cheese, pork",
   "recipeIngredient": [
-   "8 oz cheddar - grated",
-   "4 strips bacon - chopped and fried",
-   "1/4 cup onion - chopped",
+   "8 oz Cheddar",
+   "4 strips bacon",
+   "1/4 cup onion",
    "1/2 cup ketchup",
-   "24 slices rye bread (caraway)"
+   "24 slices rye bread"
   ],
   "recipeInstructions": [
+   {
+    "@type": "HowToStep",
+    "text": "Chop and fry the bacon."
+   },
    {
     "@type": "HowToStep",
     "text": "Combine cheese, bacon, onion, and ketchup."
@@ -204,9 +212,9 @@
   "keywords": "appetizer, baked, cheese",
   "recipeIngredient": [
    "1 Loaf rye bread - sliced (or store-bought pizza dough)",
-   "2/3 cup parmesan - grated",
-   "1 cup mayonnaise (Helman’s)",
-   "1 onion - grated",
+   "2/3 cup parmesan",
+   "1 cup mayonnaise",
+   "1 onion",
    "Worchester",
    "1/2 teaspoon parsley"
   ],
@@ -217,7 +225,7 @@
    },
    {
     "@type": "HowToStep",
-    "text": "Bake @350° until brown."
+    "text": "Bake at 350°F until brown."
    }
   ],
   "tool": [],
@@ -236,24 +244,32 @@
   "recipeCategory": "Appetizers and Dips",
   "keywords": "appetizer, baked, cheese, mushroom, nuts",
   "recipeIngredient": [
-   "1 to 2 lbs mushrooms - stems removed",
+   "1 to 2 lbs mushrooms",
    "1 tablespoon olive oil",
-   "1 to 2 cloves garlic - crushed",
-   "1/2 cup basil – fresh leaves",
+   "1 to 2 cloves garlic",
+   "1/2 cup basil (fresh)",
    "3 tablespoon ricotta cheese",
    "2 tablespoon breadcrumbs",
-   "2 tablespoon Parmesan - grated",
+   "2 tablespoon Parmesan",
    "pinch of ground red pepper",
-   "1 tablespoon pinenuts - chopped"
+   "1 tablespoon pinenuts"
   ],
   "recipeInstructions": [
    {
     "@type": "HowToStep",
-    "text": "Preheat 400°."
+    "text": "Preheat 400°F."
+   },
+   {
+    "@type": "HowToStep",
+    "text": "Separate stems from mushrooms."
    },
    {
     "@type": "HowToStep",
     "text": "Chop mushroom stems."
+   },
+   {
+    "@type": "HowToStep",
+    "text": "Crush garlic."
    },
    {
     "@type": "HowToStep",
@@ -269,7 +285,7 @@
    },
    {
     "@type": "HowToStep",
-    "text": "Add ricotta cheese, breadcrumbs, parmesan, red pepper and pinenuts."
+    "text": "Add ricotta cheese, breadcrumbs, parmesan, red pepper, and pinenuts."
    },
    {
     "@type": "HowToStep",
@@ -296,9 +312,9 @@
   "recipeCategory": "Appetizers and Dips",
   "keywords": "appetizer, baked, cheese, mushroom",
   "recipeIngredient": [
-   "24 mushrooms, stems removed.",
-   "2 cloves garlic, finely chopped",
-   "1 cup soft breadcrumbs",
+   "24 mushrooms",
+   "2 cloves garlic",
+   "1 cup breadcrumbs, soft",
    "8 tablespoon butter",
    "1/2 cup parmesan",
    "1/2 teaspoon salt",
@@ -306,6 +322,14 @@
    "2 tablespoon parsley"
   ],
   "recipeInstructions": [
+   {
+    "@type": "HowToStep",
+    "text": "Separate stems from mushrooms."
+   },
+   {
+    "@type": "HowToStep",
+    "text": "Finely chop garlic."
+   },
    {
     "@type": "HowToStep",
     "text": "Sauté stems in garlic and 4 tablespoon butter."
@@ -328,7 +352,7 @@
    },
    {
     "@type": "HowToStep",
-    "text": "Bake for 15 minutes at 315°"
+    "text": "Bake for 15 minutes at 315°F"
    }
   ],
   "tool": [],
@@ -372,7 +396,7 @@
    },
    {
     "@type": "HowToStep",
-    "text": "Place in oven at 250° until golden brown."
+    "text": "Place in oven at 250°F until golden brown."
    }
   ],
   "tool": [],
@@ -425,9 +449,9 @@
    "8 oz soft cream cheese",
    "1 bottle seafood cocktail sauce",
    "2 tablespoon lemon juice",
-   "1 package crabmeat, shredded",
-   "2 tablespoon onion - minced",
-   "parsley flakes"
+   "1 package crabmeat",
+   "2 tablespoon onion",
+   "parsley flakes to taste"
   ],
   "recipeInstructions": [
    {
@@ -470,9 +494,9 @@
    "1 cup sour cream",
    "1 teaspoon seasoned salt",
    "1/4 teaspoon onion powder",
-   "2 tablespoon salsa",
+   "2 tablespoons of salsa",
    "1/8 teaspoon ground red pepper",
-   "1/2 cup cheddar - shredded"
+   "1/2 cup cheddar, shredded"
   ],
   "recipeInstructions": [
    {
@@ -529,12 +553,20 @@
   "recipeCategory": "Appetizers and Dips",
   "keywords": "appetizer, beans, beef, cheese, slow-cooker",
   "recipeIngredient": [
-   "1 lb. ground beef - browned and drained",
-   "1 lb. Velveeta cheese, cut up",
+   "1 lb. ground beef",
+   "1 lb. Velveeta cheese",
    "1 can of no-bean chili",
    "1 can of chopped green chilis"
   ],
   "recipeInstructions": [
+   {
+    "@type": "HowToStep",
+    "text": "Brown and drain beef."
+   },
+   {
+    "@type": "HowToStep",
+    "text": "Cut up Velveeta cheese."
+   },
    {
     "@type": "HowToStep",
     "text": "Mix all ingredients."
@@ -564,7 +596,7 @@
   "recipeCategory": "Appetizers and Dips",
   "keywords": "appetizer",
   "recipeIngredient": [
-   "1 package of Vegetable Soup Mix (Knox Vegetable Soup Mix)",
+   "1 package of Vegetable Soup Mix",
    "1 package of chopped frozen spinach - thawed and drained",
    "1 cup sour cream",
    "1 tablespoon onion - finely chopped",
@@ -595,9 +627,13 @@
    "2 cup mayonnaise",
    "1 cup parmesan",
    "8 oz cream cheese",
-   "16 oz artichoke hearts in water - drain and chop"
+   "16 oz artichoke hearts in water (can)"
   ],
   "recipeInstructions": [
+   {
+    "@type": "HowToStep",
+    "text": "Drain and chop the artichoke hearts."
+   },
    {
     "@type": "HowToStep",
     "text": "Mix mayonnaise and cheeses."
@@ -608,7 +644,7 @@
    },
    {
     "@type": "HowToStep",
-    "text": "Bake @325° for 40 minutes."
+    "text": "Bake at 325°F for 40 minutes."
    }
   ],
   "tool": [],
@@ -626,16 +662,20 @@
   "recipeCategory": "Appetizers and Dips",
   "keywords": "appetizer, baked, cheese",
   "recipeIngredient": [
-   "13 oz artichoke hearts, chopped fine",
+   "13 oz (can) artichoke hearts",
    "10 oz frozen spinach, thawed and squeezed dry",
    "1 cup mayonnaise",
-   "1 cup grated parmesan",
+   "1 cup parmesan, grated",
    "2.5 cups shredded Monterey jack (leave « out to sprinkle on top)"
   ],
   "recipeInstructions": [
    {
     "@type": "HowToStep",
-    "text": "Bake in middle of oven @350° for 15 minutes."
+    "text": "Finely chop artichoke hearts."
+   },
+   {
+    "@type": "HowToStep",
+    "text": "Bake in middle of oven at 350°F for 15 minutes."
    }
   ],
   "tool": [],
@@ -656,11 +696,19 @@
    "1 package Louis Kemp Crab Delights",
    "8 oz softened cream cheese",
    "1 cup mayonnaise",
-   "1/3 cup onion - chopped",
-   "13.7 oz artichoke hearts, drained and chopped",
+   "1/3 cup onion",
+   "13.7 oz (can) artichoke hearts",
    "3/4 cup shredded parmesan"
   ],
   "recipeInstructions": [
+   {
+    "@type": "HowToStep",
+    "text": "Chop onion."
+   },
+   {
+    "@type": "HowToStep",
+    "text": "Drain and chop artichoke hearts."
+   },
    {
     "@type": "HowToStep",
     "text": "Mix all ingredients."
@@ -671,7 +719,7 @@
    },
    {
     "@type": "HowToStep",
-    "text": "Bake @375 for 15-18 minutes"
+    "text": "Bake at 375°F for 15-18 minutes"
    }
   ],
   "tool": [
@@ -697,15 +745,15 @@
   "recipeIngredient": [
    "8 oz cream cheese",
    "2 tablespoon milk",
-   "1 package dried beef--finely chopped",
-   "1/4 cup chopped green pepper",
+   "1 package dried beef",
+   "1/4 cup green pepper",
    "2 tablespoon dry onion",
    "1/2 teaspoon garlic salt"
   ],
   "recipeInstructions": [
    {
     "@type": "HowToStep",
-    "text": "Mix together."
+    "text": "Mix."
    }
   ],
   "tool": [],
@@ -722,16 +770,16 @@
   "recipeCategory": "Appetizers and Dips",
   "keywords": "appetizer, chicken, pork",
   "recipeIngredient": [
-   "8 oz frozen chicken livers, thawed",
-   "1/4 cup margarine or butter, soft",
+   "8 oz frozen chicken livers",
+   "1/4 cup margarine or butter",
    "1/2 cup chicken broth",
-   "1 onion, chopped fine",
-   "1 clove garlic, finely chopped",
-   "1 teaspoon chopped thyme fresh (or 1/4 teaspoon dry thyme)",
-   "3 strips bacon, crisply cooked & crumbled",
+   "1 onion",
+   "1 clove garlic",
+   "1 teaspoon thyme (fresh)",
+   "3 strips bacon",
    "1/4 teaspoon dry mustard",
    "1/8 teaspoon salt",
-   "Black pepper to taste"
+   "Pepper to taste"
   ],
   "recipeInstructions": [
    {
@@ -812,7 +860,7 @@
   "recipeInstructions": [
    {
     "@type": "HowToStep",
-    "text": "Mix together."
+    "text": "Mix."
    },
    {
     "@type": "HowToStep",
@@ -837,17 +885,17 @@
   "recipeCategory": "Appetizers and Dips",
   "keywords": "appetizer, cheese, lemon",
   "recipeIngredient": [
-   "3 avocados (large)",
+   "3 avocados",
    "1 tablespoon lemon juice",
-   "1 Onion (small) - chopped",
+   "1 Onion",
    "1/4 taco sauce",
    "1 teaspoon season salt",
    "1/2 package taco seasoning",
    "black olives, sliced",
-   "1 pint sour cream",
+   "1-pint sour cream",
    "4 oz Monterey jack",
-   "4 oz cheddar",
-   "green onion, chopped"
+   "4 oz Cheddar",
+   "Green onion"
   ],
   "recipeInstructions": [
    {
@@ -856,7 +904,7 @@
    },
    {
     "@type": "HowToStep",
-    "text": "Top with cheese, onions and olives."
+    "text": "Top with cheese, green onions and olives."
    }
   ],
   "tool": [],
@@ -873,14 +921,14 @@
   "recipeCategory": "Appetizers and Dips",
   "keywords": "appetizer, beans, lemon",
   "recipeIngredient": [
-   "28 oz Cannellini beans, drained",
-   "1 to 2 cloves garlic, crushed",
+   "28 oz (can) Cannellini beans",
+   "1 to 2 cloves garlic",
    "3 tablespoon olive oil",
-   "6 tablespoons freshly squeezed lemon juice",
-   "14 oz chickpeas, drained",
-   "2 oz crumbled feta",
-   "2 tablespoon finely chopped parsley",
-   "freshly ground black pepper"
+   "6 tablespoons lemon juice",
+   "14 oz (can) chickpeas",
+   "2 oz feta",
+   "2 tablespoon parsley",
+   "ground pepper to taste"
   ],
   "recipeInstructions": [
    {
@@ -934,9 +982,9 @@
   "recipeIngredient": [
    "2 to 3 tablespoons of water",
    "3 to 4 tablespoon lemon juice",
-   "1 garlic clove (medium)",
+   "1 garlic clove",
    "1/4 cup tahini",
-   "17 oz garbanzo beans, drained"
+   "17 oz (can) garbanzo beans"
   ],
   "recipeInstructions": [
    {
@@ -963,12 +1011,12 @@
   "recipeCategory": "Appetizers and Dips",
   "keywords": "appetizer",
   "recipeIngredient": [
-   "14 oz black eyed peas, drained",
-   "15.5 oz white hominy, drained",
-   "2 tomatoes (medium), seeded and chopped",
-   "4 green onions, thinly sliced",
-   "2 cloves minced garlic",
-   "1/2 cup chopped onion",
+   "14 oz black eyed peas",
+   "15.5 oz white hominy",
+   "2 tomatoes",
+   "4 green onions",
+   "2 cloves garlic",
+   "1/2 cup onion",
    "1/4 cup parsley",
    "1 cup salsa"
   ],
@@ -993,18 +1041,26 @@
   "recipeCategory": "Appetizers and Dips",
   "keywords": "appetizer",
   "recipeIngredient": [
-   "3 tomatoes (large), seeded and chopped",
-   "1 tablespoon finely chopped jalapeno",
-   "1 sm. green pepper, chopped",
+   "3 tomatoes",
+   "1 tablespoon jalapeno - finely chopped",
+   "1 sm. green pepper",
    "2 tablespoon lime juice",
    "1 to 2 tablespoon sugar",
-   "3 cloves garlic, finely chopped",
+   "3 cloves garlic",
    "1/2 teaspoon salt",
-   "1/2 cup sliced green onions",
-   "2 tablespoon chopped fresh cilantro",
-   "Mix 2 tablespoons lime juice with 1 to 2 tablespoons of sugar. Mix together."
+   "1/2 cup green onions",
+   "2 tablespoon cilantro"
   ],
-  "recipeInstructions": [],
+  "recipeInstructions": [
+   {
+    "@type": "HowToStep",
+    "text": "Mix 2 tablespoons lime juice with 1 to 2 tablespoons of sugar."
+   },
+   {
+    "@type": "HowToStep",
+    "text": "Mix all together."
+   }
+  ],
   "tool": [],
   "x-bookOrder": 26
  },
@@ -1016,16 +1072,16 @@
   "recipeCategory": "Appetizers and Dips",
   "keywords": "appetizer, apple, lemon",
   "recipeIngredient": [
-   "3 pears (medium), chopped small",
-   "2 tablespoons finely chopped peeled, fresh ginger",
-   "3 medium golden delicious apples, chopped small",
+   "3 pears",
+   "2 tablespoons ginger",
+   "3 medium apples",
    "2 tablespoon lemon juice",
    "1 cup white vinegar",
    "1 teaspoon salt",
    "1 cup sugar",
    "1/4 teaspoon ground red pepper",
    "1/2 brown sugar",
-   "1 cup fresh cranberries."
+   "1 cup cranberries"
   ],
   "recipeInstructions": [
    {
@@ -1060,7 +1116,12 @@
    "1/4 cup brown sugar",
    "1 cup ketchup"
   ],
-  "recipeInstructions": [],
+  "recipeInstructions": [
+   {
+    "@type": "HowToStep",
+    "text": "Mix"
+   }
+  ],
   "tool": [],
   "x-bookOrder": 28
  },
@@ -1073,14 +1134,23 @@
   "keywords": "baked, bread, eggs, freezable, potato",
   "recipeIngredient": [
    "1 package of regular or quick-acting active dry yeast",
-   "1.5 cups water – warmed to 105° -115°",
-   "1 cup unseasoned mashed potatoes - lukewarm",
+   "1.5 cups water",
+   "1 cup mashed potatoes",
    "2/3 cups sugar",
    "2/3 cups shortening",
    "1.5 teaspoon salt",
    "2 eggs",
    "6 to 7 cups all-purpose flour",
-   "[same ingredients as Refridgerator Roll Dough but sub 3-4 cups of the all-purpose flour with whole wheat flour]",
+   "[same ingredients as Refrigerator Roll Dough but sub 3-4 cups of the all-purpose flour with whole wheat flour]",
+   "1 package of regular or quick-acting active dry yeast",
+   "1.5 cups water",
+   "1 cup mashed potatoes",
+   "2/3 cups sugar",
+   "2/3 cups shortening",
+   "1.5 teaspoon salt",
+   "2 eggs",
+   "3 to 4 cups all-purpose flour",
+   "3 to 4 cups whole wheat flour",
    "Refrigerator roll dough",
    "Refrigerator roll dough",
    "Refrigerator roll dough"
@@ -1138,7 +1208,7 @@
     "itemListElement": [
      {
       "@type": "HowToStep",
-      "text": "[same steps as as refrigerator roll dough but substitute 3-4 cups whole wheat flour for the 2nd addition of all-purpose flour.]"
+      "text": "[same steps as refrigerator roll dough but substitute 3-4 cups whole wheat flour for the 2nd addition of all-purpose flour.]"
      }
     ]
    },
@@ -1156,7 +1226,7 @@
      },
      {
       "@type": "HowToStep",
-      "text": "Heat oven to 275°."
+      "text": "Heat oven to 275°F."
      },
      {
       "@type": "HowToStep",
@@ -1172,7 +1242,7 @@
      },
      {
       "@type": "HowToStep",
-      "text": "At serving time, heat oven to 400° degrees."
+      "text": "At serving time, heat oven to 400°F."
      },
      {
       "@type": "HowToStep",
@@ -1210,15 +1280,11 @@
      },
      {
       "@type": "HowToStep",
-      "text": "Heat oven to 400°."
+      "text": "Heat oven to 400°F."
      },
      {
       "@type": "HowToStep",
-      "text": "Bake"
-     },
-     {
-      "@type": "HowToStep",
-      "text": "15-20 minutes."
+      "text": "Bake for 15-20 minutes."
      }
     ]
    },
@@ -1236,7 +1302,7 @@
      },
      {
       "@type": "HowToStep",
-      "text": "Circle about 1/4in thick on well floured surface."
+      "text": "Circle about 1/4in thick on well-floured surface."
      },
      {
       "@type": "HowToStep",
@@ -1268,7 +1334,7 @@
      },
      {
       "@type": "HowToStep",
-      "text": "Heat oven to 400° degrees."
+      "text": "Heat oven to 400°F."
      },
      {
       "@type": "HowToStep",
@@ -1310,7 +1376,7 @@
   "recipeCategory": "Bread",
   "keywords": "baked, bread, eggs",
   "recipeIngredient": [
-   "4 1/2 cups unsifted flour",
+   "4.5 cups unsifted flour",
    "1/2 cup sugar",
    "1.5 teaspoon salt",
    "2 package yeast",
@@ -1331,11 +1397,7 @@
    },
    {
     "@type": "HowToStep",
-    "text": "Heat milk, water and margarine to 120°-130°; add to dry ingredients and beat 2"
-   },
-   {
-    "@type": "HowToStep",
-    "text": "Minutes at med. Speed, scraping bowl occasionally."
+    "text": "Heat milk, water and margarine to 120°F-130°F; add to dry ingredients and beat 2 minutes at med. Speed, scraping bowl occasionally."
    },
    {
     "@type": "HowToStep",
@@ -1363,7 +1425,7 @@
    },
    {
     "@type": "HowToStep",
-    "text": "Roll each piece into 12 rope."
+    "text": "Roll each piece into 12 ropes."
    },
    {
     "@type": "HowToStep",
@@ -1371,7 +1433,7 @@
    },
    {
     "@type": "HowToStep",
-    "text": "Gently brush with egg white/milk mixture and bake at 350° for 23-30 minutes"
+    "text": "Gently brush with egg white/milk mixture and bake at 350°F for 23-30 minutes"
    }
   ],
   "tool": [
@@ -1405,7 +1467,7 @@
   "recipeYield": "Makes one 9x5 inch loaf.",
   "recipeIngredient": [
    "3 cups self-rising flour",
-   "3 heaping tablespoon sugar",
+   "4 tablespoon sugar",
    "12 oz beer",
    "2 tablespoon milk"
   ],
@@ -1424,7 +1486,7 @@
    },
    {
     "@type": "HowToStep",
-    "text": "If mix seems dry and hard-splash with water."
+    "text": "If mix seems dry and hard splash with water."
    },
    {
     "@type": "HowToStep",
@@ -1451,19 +1513,19 @@
   "recipeCategory": "Bread",
   "keywords": "bread, cheese, eggs, lemon, mushroom",
   "recipeIngredient": [
-   "2 pounds of. mushrooms - sliced",
-   "1 onion (small) - chopped",
+   "2 pounds of. mushrooms",
+   "1 onion",
    "3 tablespoon oil",
    "8 oz cream cheese",
-   "1 cup breadcrumbs – fine, dry",
-   "1/2 cup plain yogurt",
-   "1/3 cup parsley, chopped",
-   "2 cloves garlic, finely chopped",
+   "1 cup breadcrumbs",
+   "1/2 cup yogurt",
+   "1/3 cup parsley",
+   "2 cloves garlic",
    "2 tablespoon lemon juice",
    "1/2 teaspoon caraway seeds",
    "1/2 teaspoon pepper",
    "1/2 cup sour cream",
-   "10 cups unsifted all-purpose flour--set aside one cup",
+   "10 cups unsifted all-purpose flour",
    "1/3 cup non-fat dry milk",
    "2.5 cups water",
    "1 tablespoon sugar",
@@ -1480,7 +1542,15 @@
     "itemListElement": [
      {
       "@type": "HowToStep",
-      "text": "Sauté onion and mushroom until liquid is evaporated."
+      "text": "Slice mushrooms."
+     },
+     {
+      "@type": "HowToStep",
+      "text": "Chop onions."
+     },
+     {
+      "@type": "HowToStep",
+      "text": "Sauté onion and mushroom in oil until liquid is evaporated."
      },
      {
       "@type": "HowToStep",
@@ -1488,7 +1558,7 @@
      },
      {
       "@type": "HowToStep",
-      "text": "Stir in remaining ingredients."
+      "text": "Stir in remaining ingredients (breadcrumbs, yogurt, parsley, garlic, lemon juice, caraway seeds, pepper, and sour cream)."
      }
     ]
    },
@@ -1498,7 +1568,11 @@
     "itemListElement": [
      {
       "@type": "HowToStep",
-      "text": "Mix dry ingredients."
+      "text": "Set aside one cup of flour."
+     },
+     {
+      "@type": "HowToStep",
+      "text": "Mix dry ingredients: flour (9 cups), sugar, salt, yeast."
      },
      {
       "@type": "HowToStep",
@@ -1506,7 +1580,7 @@
      },
      {
       "@type": "HowToStep",
-      "text": "Heat to warm-can touch but not keep finger in for long."
+      "text": "Heat to warm (when you can touch but not keep finger in for long)."
      },
      {
       "@type": "HowToStep",
@@ -1562,15 +1636,11 @@
      },
      {
       "@type": "HowToStep",
-      "text": "Let rise"
+      "text": "Let rise 45 minutes."
      },
      {
       "@type": "HowToStep",
-      "text": "45 minutes."
-     },
-     {
-      "@type": "HowToStep",
-      "text": "Cook @350° for 45 minutes."
+      "text": "Cook at 350°F for 45 minutes."
      },
      {
       "@type": "HowToStep",
@@ -1601,12 +1671,12 @@
   "recipeCategory": "Salads, Dressings & Condiments",
   "keywords": "mushroom",
   "recipeIngredient": [
-   "3 cups fresh corn",
-   "4 portobello mushrooms-stemmed",
+   "3 cups corn",
+   "4 portobello mushrooms",
    "7 tablespoon olive oil",
-   "pinch of sugar",
-   "salt",
-   "pepper",
+   "Pinch of sugar",
+   "salt to taste",
+   "pepper to taste",
    "4 cups baby spinach leaves",
    "3 tablespoon sherry vinegar"
   ],
@@ -1667,17 +1737,21 @@
   "recipeCategory": "Salads, Dressings & Condiments",
   "keywords": "cheese, contains-alcohol",
   "recipeIngredient": [
-   "2 tomatoes (medium) - cut into 1/4 slices",
+   "2 tomatoes",
    "1/8 teaspoon salt",
    "1 cucumber, sliced",
    "1/4 cup + 1 tablespoon olive oil",
    "3 drops red pepper sauce",
-   "2 large garlic cloves, finely chopped",
-   "2 tablespoon chopped fresh basil",
-   "8 oz fresh mozzarella, slices",
+   "2 large garlic cloves",
+   "2 tablespoon basil– prep: chopped",
+   "8 oz mozzarella",
    "3 tablespoon red-wine vinegar"
   ],
   "recipeInstructions": [
+   {
+    "@type": "HowToStep",
+    "text": "Cut tomatoes into 1/4 slices."
+   },
    {
     "@type": "HowToStep",
     "text": "Mix and refrigerate 3 hours"
@@ -1696,24 +1770,29 @@
   "name": "Westport Salad",
   "recipeCategory": "Salads, Dressings & Condiments",
   "keywords": "cheese, lemon",
-  "recipeYield": "Make ahead and chill",
+  "recipeYield": "Make ahead and chill.",
   "recipeIngredient": [
-   "1 cup real mayonnaise",
-   "1 clove minced garlic",
+   "1 cup mayonnaise",
+   "1 clove garlic",
    "1 tablespoon lemon juice",
    "1 tablespoon Parmesan cheese",
-   "Salt",
-   "pepper",
+   "Salt to taste",
+   "Pepper to taste",
    "1 head Iceberg lettuce",
    "1 head Romaine",
-   "2 slices Bread (buttered, crumbed)",
-   "1/2 head Cauliflower (chopped)"
+   "2 slices Bread",
+   "1/2 head Cauliflower"
   ],
   "recipeInstructions": [
    {
     "@type": "HowToSection",
     "name": "Dressing",
-    "itemListElement": []
+    "itemListElement": [
+     {
+      "@type": "HowToStep",
+      "text": "Mix."
+     }
+    ]
    },
    {
     "@type": "HowToSection",
@@ -1751,12 +1830,12 @@
   "recipeCategory": "Salads, Dressings & Condiments",
   "keywords": "cheese, pork",
   "recipeIngredient": [
-   "1 head broccoli (large) - chopped",
-   "2 slices American cheese - diced",
-   "1 head cauliflower (small) - chopped",
+   "1 head broccoli",
+   "2 slices American cheese",
+   "1 head cauliflower",
    "1/2 cup raisins",
-   "1 red onion (medium) - diced",
-   "10 to 12 slices bacon-fried and crumbled",
+   "1 red onion",
+   "10 to 12 slices bacon",
    "1 cup mayonnaise",
    "2 to 2.5 tablespoon white vinegar",
    "1/2 cup sugar"
@@ -1768,7 +1847,15 @@
     "itemListElement": [
      {
       "@type": "HowToStep",
-      "text": "Combine and mix well"
+      "text": "Fry and crumble bacon."
+     },
+     {
+      "@type": "HowToStep",
+      "text": "Combine all ingredients and mix well."
+     },
+     {
+      "@type": "HowToStep",
+      "text": "Serve with “Broccoli Salad | Dressing”"
      }
     ]
    },
@@ -1804,9 +1891,9 @@
   "recipeIngredient": [
    "1/4 cup vinegar",
    "1 teaspoon dry basil",
-   "2 tablespoon Water",
-   "1/2 teaspoon black pepper",
-   "213 cup oil ***",
+   "2 tablespoon water",
+   "1/2 teaspoon pepper",
+   "2/3 cup oil",
    "1 teaspoon garlic salt",
    "1 tablespoon sugar",
    "1 teaspoon onion flakes",
@@ -1814,7 +1901,12 @@
    "1 teaspoon celery seed",
    "1 tablespoon parsley"
   ],
-  "recipeInstructions": [],
+  "recipeInstructions": [
+   {
+    "@type": "HowToStep",
+    "text": "Mix"
+   }
+  ],
   "tool": [],
   "x-bookOrder": 37
  },
@@ -1826,16 +1918,16 @@
   "recipeCategory": "Salads, Dressings & Condiments",
   "keywords": "cheese, lemon",
   "recipeIngredient": [
-   "1 clove garlic, cut in 1/2",
-   "8 anchovy fillets, cut up",
+   "1 clove garlic",
+   "8 anchovy fillets",
    "1/3 cup olive oil",
    "3 tablespoon lemon juice",
    "1 teaspoon Worcestershire",
    "1/4 teaspoon salt",
-   "1/4 teaspoon ground mustard (dry)",
-   "freshly ground pepper",
-   "1 large or 2 small bunches romaine",
-   "1 cup garlic flavored croutons",
+   "1/4 teaspoon ground dry mustard",
+   "ground pepper to taste",
+   "1 to 2 bunches of romaine",
+   "1 cup croutons; variant/flavor: garlic",
    "1/3 grated Parmesan"
   ],
   "recipeInstructions": [
@@ -1888,7 +1980,12 @@
    "1/2 cup sugar",
    "1/3 cup cider"
   ],
-  "recipeInstructions": [],
+  "recipeInstructions": [
+   {
+    "@type": "HowToStep",
+    "text": "Mix"
+   }
+  ],
   "tool": [],
   "x-bookOrder": 39,
   "x-allergens": [
@@ -1903,9 +2000,9 @@
   "recipeCategory": "Salads, Dressings & Condiments",
   "keywords": "apple, nuts",
   "recipeIngredient": [
-   "1 package cranberries, ground",
-   "2 ground apples",
-   "1 bag marshmallows, ground up",
+   "1 package cranberries",
+   "2 apples",
+   "1 bag marshmallows – prep ground",
    "1 cup whipped cream",
    "1 cup sugar"
   ],
@@ -1933,28 +2030,28 @@
   "recipeCategory": "Salads, Dressings & Condiments",
   "keywords": "baked, cheese",
   "recipeIngredient": [
-   "2 & 2/3 cup pretzels, crushed",
+   "2 & 2/3 cup pretzels",
    "3 tablespoon sugar",
-   "3/4 cup melted margarine",
+   "3/4 cup margarine",
    "8 oz cream cheese",
    "1 cup sugar",
    "8 oz cool whip",
-   "2 cups boiling water",
+   "2 cups water",
    "6 oz box strawberry Jell-O",
    "1 pt. box frozen strawberries, defrosted"
   ],
   "recipeInstructions": [
    {
     "@type": "HowToStep",
-    "text": "Mix pretzels, 3 tablespoon sugar and margarine."
+    "text": "Preheat oven to 350. Mix pretzels, 3 tablespoon sugar, and margarine."
    },
    {
     "@type": "HowToStep",
-    "text": "Press into 9×13 dish."
+    "text": "Press into 9 × 13 dish."
    },
    {
     "@type": "HowToStep",
-    "text": "Bake @350 for 10 minutes."
+    "text": "Bake at 350°F for 10 minutes."
    },
    {
     "@type": "HowToStep",
@@ -1974,7 +2071,7 @@
    },
    {
     "@type": "HowToStep",
-    "text": "Mix water and Jell-O. Add strawberries and chill until partially set."
+    "text": "Mix boiling water and Jell-O. Add strawberries and chill until partially set."
    },
    {
     "@type": "HowToStep",
@@ -2000,13 +2097,13 @@
   "recipeCategory": "Salads, Dressings & Condiments",
   "keywords": "baked, nuts, pasta",
   "recipeIngredient": [
-   "1 small head Nappa cabbage",
-   "1 small head leaf lettuce",
-   "6 small green onions and tops",
+   "1 head Nappa cabbage",
+   "1 head leaf lettuce",
+   "6 green onions and tops",
    "1 package \"Raman noodles\"",
    "1/2 stick margarine",
    "1/4 cup sesame seeds",
-   "1/2 package slivered almond (roasted in oven first)",
+   "1/2 package slivered almond",
    "1 cup oil",
    "2 tablespoon soy sauce",
    "1 cup sugar",
@@ -2022,18 +2119,6 @@
     "@type": "HowToSection",
     "name": "Steps",
     "itemListElement": [
-     {
-      "@type": "HowToStep",
-      "text": "Cut up:"
-     },
-     {
-      "@type": "HowToStep",
-      "text": "Sauté"
-     },
-     {
-      "@type": "HowToStep",
-      "text": "Then add:"
-     },
      {
       "@type": "HowToStep",
       "text": "Cut up Nappa cabbage, leaf lettuce, and small green onions (including tops)."
@@ -2059,6 +2144,16 @@
      {
       "@type": "HowToStep",
       "text": "Mix the dressing the blender."
+     }
+    ]
+   },
+   {
+    "@type": "HowToSection",
+    "name": "Nappa Dressing - Lisa's",
+    "itemListElement": [
+     {
+      "@type": "HowToStep",
+      "text": "Mix"
      }
     ]
    }
@@ -2123,7 +2218,7 @@
   "recipeIngredient": [
    "2 tablespoon brown sugar",
    "2 tablespoon vinegar",
-   "1/4 oil",
+   "1/4 ? oil",
    "1 tablespoon parsley",
    "2 tablespoon sugar",
    "1 teaspoon salt",
@@ -2180,9 +2275,14 @@
    "1 tablespoon roasted sesame",
    "2 tablespoon lemon juice",
    "1/2 teaspoon garlic salt",
-   "1/4 cup safflower or sesame oil"
+   "1/4 cup safflower || or 1/4 cup sesame oil"
   ],
-  "recipeInstructions": [],
+  "recipeInstructions": [
+   {
+    "@type": "HowToStep",
+    "text": "Mix"
+   }
+  ],
   "tool": [],
   "x-bookOrder": 45,
   "x-allergens": [
@@ -2200,14 +2300,19 @@
   "keywords": "apple, contains-alcohol, rice",
   "recipeIngredient": [
    "1/3 cup rice wine vinegar",
-   "2 tablespoon dry sherry or apple juice",
+   "2 tablespoon dry sherry || or 2 tablespoons apple juice",
    "1/4 cup vegetable oil",
    "1 teaspoon ground ginger",
    "3 tablespoon soy sauce",
    "2 drops dark sesame oil",
    "1 tablespoon sesame seeds"
   ],
-  "recipeInstructions": [],
+  "recipeInstructions": [
+   {
+    "@type": "HowToStep",
+    "text": "Mix"
+   }
+  ],
   "tool": [],
   "x-bookOrder": 46,
   "x-allergens": [
@@ -2227,9 +2332,9 @@
    "1/4 cup red wine vinegar",
    "3/4 cup oil",
    "1 teaspoon Dijon mustard",
-   "Salt",
-   "pepper",
-   "1 clove garlic. minced",
+   "Salt to taste",
+   "Pepper to taste",
+   "1 clove garlic",
    "pinch of sugar"
   ],
   "recipeInstructions": [
@@ -2255,7 +2360,7 @@
    "1 cup salad oil",
    "1/2 cup sugar",
    "1/3 cup cider vinegar",
-   "1 tablespoon grated onion",
+   "1 tablespoon onion",
    "1 teaspoon salt",
    "1 teaspoon dry mustard",
    "1 tablespoon poppy seeds"
@@ -2296,17 +2401,17 @@
   "recipeIngredient": [
    "1 lb. ground turkey or lamb",
    "1 teaspoon olive oil",
-   "1 onion (large), chopped (1 cup)",
+   "1 onion",
    "1 teaspoon garlic powder",
    "1 teaspoon dried oregano",
    "1/2 teaspoon dried thyme",
    "2 bay leaves",
-   "1/4 teaspoon ground fresh black pepper",
-   "14 oz Italian style stewed tomatoes (x1 can 14 oz)",
-   "14 1/2 oz diced tomatoes (x1 can 14.5 oz)",
-   "14 oz artichoke hearts (x1 can 14 oz)",
-   "19 oz chickpeas, rinsed and drained (x1 can 19 oz)",
-   "2.25 oz can sliced black olives (x1 can 2.25 oz)",
+   "1/4 teaspoon ground pepper",
+   "14 oz Italian style stewed tomatoes (canned)",
+   "14.5 oz diced tomatoes (canned)",
+   "14 oz artichoke hearts (canned)",
+   "19 oz chickpeas, rinsed and drained (canned)",
+   "2.25 oz can sliced black olives (canned)",
    "drained crumbled feta cheese"
   ],
   "recipeInstructions": [
@@ -2361,7 +2466,7 @@
   "recipeCategory": "Soups",
   "keywords": "chicken, eggs, pasta, potato, soup",
   "recipeIngredient": [
-   "2 carrot (large), sliced",
+   "2 carrot, sliced",
    "29.5 oz diced tomatoes w/juice (x1 can 29.5 oz)",
    "2 celery ribs, diced",
    "49 oz chicken broth (x1 can 49 oz)",
@@ -2397,7 +2502,7 @@
   "tool": [
    {
     "@type": "HowToTool",
-    "name": "pot"
+    "name": "large pot"
    }
   ],
   "x-bookOrder": 50,
@@ -2421,19 +2526,19 @@
    "1/2 cup black beans",
    "3.5 cups water or beef stock salt",
    "1 celery stalk, diced",
-   "1 onion (large), chopped",
+   "1 onion",
    "1.5 teaspoon ground cumin",
    "2 tablespoon dry sherry",
    "1 teaspoon ground coriander seeds",
-   "3 garlic cloves, minced",
+   "3 garlic cloves",
    "1 teaspoon grated orange peel",
    "1 large green bell pepper, seeded and diced",
-   "1/4 teaspoon fresh ground pepper",
-   "1 carrot (large), diced",
+   "1/4 teaspoon ground pepper",
+   "1 carrot, diced",
    "1/4 teaspoon red pepper flakes",
    "sour cream",
-   "freshly cooked rice",
-   "chopped fresh cilantro"
+   "rice",
+   "cilantro"
   ],
   "recipeInstructions": [
    {
@@ -2675,16 +2780,16 @@
   "keywords": "chicken, freezable, pork, potato, seafood, soup",
   "recipeIngredient": [
    "6 slices bacon",
-   "1 onion (large), chopped",
-   "1 small green pepper, chopped",
+   "1 onion",
+   "1 small green pepper",
    "1 carrot, peeled and thinly sliced",
-   "1 tablespoon fresh chopped parsley",
+   "1 tablespoon parsley",
    "1/2 teaspoon salt",
    "1 bay leaf",
    "2 drops hot pepper sauce",
-   "1 tablespoon fresh thyme (1 teaspoon dry)",
+   "1 tablespoon thyme || 1 teaspoon dry thyme",
    "1.5 cups chicken broth",
-   "28 oz tomatoes, undrained, chopped",
+   "28 oz tomatoes, undrained",
    "2 potatoes (medium), peeled & diced (2 « cups)",
    "7.5 oz clam juice",
    "1 lb. bay scallops, rinsed, drained and patted dry",
@@ -2760,9 +2865,8 @@
   "recipeCategory": "Soups",
   "keywords": "mushroom, soup",
   "recipeIngredient": [
-   "1 onion (large), chopped",
+   "1 onion",
    "1 stick margarine",
-   "add:",
    "4 large cans clam chowder",
    "2 small cans cream of mushroom soup",
    "4 cans chopped clams, drained.",
@@ -2778,7 +2882,7 @@
    },
    {
     "@type": "HowToStep",
-    "text": "Add clam chowder, cream of mushroom soup, chopped clams, baby clams, and Tabasco."
+    "text": "Add clam chowder, cream of mushroom soup - prep: chopped clams, baby clams, and Tabasco."
    },
    {
     "@type": "HowToStep",
@@ -2803,8 +2907,8 @@
    "1 lb. dried great northern white beans",
    "2 pounds of chicken pieces",
    "1 tablespoon olive oil",
-   "2 onion (medium), chopped",
-   "4 cloves garlic, minced",
+   "2 onion (medium)",
+   "4 cloves garlic",
    "8 oz chopped mild green chiles",
    "2 teaspoon ground cumin",
    "1.5 teaspoon oregano",
@@ -2814,7 +2918,7 @@
    "3 cups shredded Monterey jack, divided",
    "salt",
    "pepper",
-   "Fresh chopped cilantro",
+   "cilantro",
    "Salsa",
    "sour cream (optional)"
   ],
@@ -2914,20 +3018,20 @@
    "3 pounds of chicken pieces",
    "1/4 teaspoon ground red pepper",
    "4 quarts water",
-   "1/4 teaspoon black pepper",
+   "1/4 teaspoon pepper",
    "1 teaspoon celery seeds",
-   "1 teaspoon whole black peppercorn",
-   "1 garlic clove, minced",
+   "1 teaspoon whole peppercorn",
+   "1 garlic clove",
    "10 oz frozen corn",
    "2 garlic cloves, peeled",
    "4 green onions, coarsely chopped",
    "16 oz whole peeled tomatoes, undrained",
    "1 cup cooked rice",
    "1 onion, cut into 1-inch pieces",
-   "2 tablespoon minced fresh parsley",
+   "2 tablespoon parsley",
    "1 green bell pepper, cut into 1-inch squares",
    "tortilla chips, slightly crushed",
-   "3 sprigs fresh cilantro",
+   "3 sprigs cilantro",
    "Grated cheddar (optional)",
    "1/2 teaspoon ground cumin"
   ],
@@ -3026,7 +3130,7 @@
    "1/2 teaspoon pepper",
    "1.5 teaspoon cumin",
    "2.5 teaspoon + to taste Salt",
-   "Black Pepper"
+   "Pepper"
   ],
   "recipeInstructions": [
    {
@@ -3093,7 +3197,7 @@
    "1 tablespoon margarine or butter",
    "3/4 lb. new potatoes, cut into chunks (2.5 cups)",
    "1 med. green pepper, coarsely chopped",
-   "1 tablespoon chopped fresh thyme (1 teaspoon dry)",
+   "1 tablespoon chopped thyme || or 1 teaspoon dry thyme",
    "3/4 cup sliced green onions (7 medium)",
    "1/2 teaspoon salt",
    "3 cups water or vegetable stock",
@@ -3158,7 +3262,7 @@
    "2 carrots, peeled and julienned",
    "15 oz kidney beans, drained",
    "2 tablespoon dried parsley",
-   "1 onion (large), chopped",
+   "1 onion",
    "2 tos. dried basil",
    "2 cloves garlic, crushed",
    "2 tablespoon ground cumin",
@@ -3226,7 +3330,7 @@
    },
    {
     "@type": "HowToStep",
-    "text": "Bake on top level @ 400° for 20 minutes"
+    "text": "Bake on top level at 400°F for 20 minutes"
    }
   ],
   "tool": [],
@@ -3253,7 +3357,7 @@
    "1/2 teaspoon pepper",
    "1 tablespoon dry basil",
    "1/4 cup margarine",
-   "3 onions (small) - finely chopped",
+   "3 onions - finely chopped",
    "1 lb. shelled, de-veined shrimp"
   ],
   "recipeInstructions": [
@@ -3302,18 +3406,22 @@
   "keywords": "baked, chicken, main-dish, mushroom, nuts, pasta, pork, rice",
   "recipeYield": "Serves 20.",
   "recipeIngredient": [
-   "5 pounds of stewed chicken - cut up",
+   "5 pounds of stewed chicken",
    "1 lb. sausage",
-   "2 can mushroom soup",
-   "8.5 cup boiling chicken broth",
+   "2 cans mushroom soup",
+   "8.5 cup chicken broth",
    "1 green pepper",
-   "almond slivers - roasted",
+   "almond slivers",
    "3 packages Lipton chicken noodle soup",
-   "1 onion",
-   "2 cups rice - uncooked",
+   "1 oniog",
+   "2 cups rice",
    "1 cup celery"
   ],
   "recipeInstructions": [
+   {
+    "@type": "HowToStep",
+    "text": "Boil chicken broth."
+   },
    {
     "@type": "HowToStep",
     "text": "Cook chicken, broth, Lipton soup and rice until done."
@@ -3348,7 +3456,7 @@
    },
    {
     "@type": "HowToStep",
-    "text": "Bake 40 minutes @350°"
+    "text": "Bake 40 minutes at 350°F"
    }
   ],
   "tool": [
@@ -3375,7 +3483,7 @@
    "2 package frozen broccoli",
    "1/2 cup mayonnaise",
    "2 can cream of chicken soup",
-   "1 cup shredded cheddar"
+   "1 cup ] cheddar, shredded"
   ],
   "recipeInstructions": [
    {
@@ -3392,7 +3500,7 @@
    },
    {
     "@type": "HowToStep",
-    "text": "Bake @350° for 45 minutes."
+    "text": "Bake at 350°F for 45 minutes."
    }
   ],
   "tool": [],
@@ -3410,18 +3518,18 @@
   "recipeCategory": "Poultry",
   "keywords": "beans, cheese, chicken, main-dish",
   "recipeIngredient": [
-   "1 onion, chopped",
+   "1 onion",
    "green pepper",
-   "2 cloves garlic, minced",
+   "2 cloves garlic",
    "1-2 tablespoon olive oil",
    "1 can black beans",
    "1/2 cup sherry",
    "1/2 cup salsa",
-   "1 onion (small), chopped",
+   "1 onion",
    "2 cloves minced garlic",
-   "1.5 lbs. pounded chicken",
-   "salt",
-   "pepper"
+   "1.5 lbs. chicken",
+   "salt to taste",
+   "pepper to taste"
   ],
   "recipeInstructions": [
    {
@@ -3448,7 +3556,7 @@
     "itemListElement": [
      {
       "@type": "HowToStep",
-      "text": "Sauté onion and garlic for 6-8min."
+      "text": "Sauté onion and garlic for 6-8 min."
      },
      {
       "@type": "HowToStep",
@@ -3483,14 +3591,14 @@
   "recipeIngredient": [
    "8 chicken breasts",
    "flour",
-   "salt",
-   "pepper",
+   "salt to taste",
+   "pepper to taste",
    "2 chopped onions",
-   "1-10 oz can tomato sauce",
+   "10 oz tomato sauce (canned)",
    "6 oz red wine",
    "6 oz chicken broth",
    "2 cans water chestnuts",
-   "1/2 lb. fresh mushrooms, sliced"
+   "1/2 lb. mushrooms"
   ],
   "recipeInstructions": [
    {
@@ -3515,7 +3623,7 @@
    },
    {
     "@type": "HowToStep",
-    "text": "Pour over chicken and bake @350° for 45 minutes."
+    "text": "Pour over chicken and bake at 350°F for 45 minutes."
    },
    {
     "@type": "HowToStep",
@@ -3550,11 +3658,10 @@
   "keywords": "beef, chicken, contains-alcohol, main-dish, mushroom",
   "recipeIngredient": [
    "1 lb. Chicken breasts",
-   "4 tablespoon butter or olive oil",
+   "4 tablespoon butter or 4 tablespoon olive oil",
    "2 to 3 tablespoon cornstarch",
-   "1/2 to 3/4 lb. sliced mushrooms",
-   "2 tablespoon beef bouillon w/",
-   "1/2 cup water",
+   "1/2 to 3/4 lb. mushrooms",
+   "2 tablespoon beef bouillon",
    "1/2 cup Marsala wine",
    "sugar to taste",
    "parsley for garnish"
@@ -3617,10 +3724,10 @@
   "keywords": "chicken, main-dish, pasta",
   "recipeIngredient": [
    "1 chicken",
-   "2 onion (medium), chopped",
+   "2 onion (medium)",
    "2.5 tablespoon paprika",
    "sour cream",
-   "2 Ira. tomatoes, chopped"
+   "2 Ira. tomatoes"
   ],
   "recipeInstructions": [
    {
@@ -3703,7 +3810,7 @@
    },
    {
     "@type": "HowToStep",
-    "text": "Bake @325° for 1.5 hours."
+    "text": "Bake at 325°F for 1.5 hours."
    }
   ],
   "tool": [],
@@ -3787,7 +3894,7 @@
    },
    {
     "@type": "HowToStep",
-    "text": "Bake uncovered @375° for 1hour, basting with remaining sauce."
+    "text": "Bake uncovered at 375°F for 1 hour, basting with remaining sauce."
    }
   ],
   "tool": [
@@ -3809,7 +3916,7 @@
   "recipeCategory": "Poultry",
   "keywords": "baked, cheese, chicken, main-dish",
   "recipeIngredient": [
-   "2 cups cooked, chopped chicken",
+   "2 cups cooked",
    "4 oz chopped mild green chills",
    "7 oz (half can) green chili salsa",
    "1/2 teaspoon salt",
@@ -3840,7 +3947,7 @@
    },
    {
     "@type": "HowToStep",
-    "text": "Bake uncovered @350° for 20-25 minutes."
+    "text": "Bake uncovered at 350°F for 20-25 minutes."
    }
   ],
   "tool": [
@@ -3877,11 +3984,11 @@
   "recipeInstructions": [
    {
     "@type": "HowToStep",
-    "text": "Mix (save some of cheese for topping)and put into a 9x13 pan."
+    "text": "Mix (save some of cheese for topping) and put into a 9x13 pan."
    },
    {
     "@type": "HowToStep",
-    "text": "Cover and cook @350 for 1 to 1.5 hours make sure rice is done."
+    "text": "Cover and cook at 350°F for 1 to 1.5 hours make sure rice is done."
    },
    {
     "@type": "HowToStep",
@@ -3938,7 +4045,7 @@
    },
    {
     "@type": "HowToStep",
-    "text": "Cover and bake @400 for 25-30 minutes."
+    "text": "Cover and bake at 400°F for 25-30 minutes."
    },
    {
     "@type": "HowToStep",
@@ -4107,7 +4214,7 @@
   "recipeIngredient": [
    "1 package egg roll skins - chilled",
    "2 cups Chinese cabbage",
-   "1/2 onion (medium), chopped",
+   "1/2 onion (medium)",
    "1 can Chinese vegetable - drained",
    "2 eggs",
    "1 lb. cooked chicken, strips",
@@ -4193,7 +4300,7 @@
    "1/4 cup cider vinegar",
    "paprika",
    "1/4 cup Dijon mustard",
-   "1 tablespoon fresh tarragon (1 teaspoon dry)",
+   "1 tablespoon tarragon || or 1 teaspoon dry tarragon",
    "1/2 teaspoon pepper",
    "3 tablespoon vegetable oil",
    "1 teaspoon paprika"
@@ -4229,7 +4336,7 @@
    },
    {
     "@type": "HowToStep",
-    "text": "Preheat oven to 350°."
+    "text": "Preheat oven to 350°F."
    },
    {
     "@type": "HowToStep",
@@ -4340,7 +4447,7 @@
   "recipeCategory": "Beef",
   "keywords": "beef, lemon, main-dish",
   "recipeIngredient": [
-   "2 teaspoon course ground black pepper",
+   "2 teaspoon course ground pepper",
    "1/2 teaspoon thyme",
    "1 teaspoon garlic powder",
    "1/2 teaspoon oregano",
@@ -4359,11 +4466,11 @@
    },
    {
     "@type": "HowToStep",
-    "text": "Place in 500° over for 15 minutes."
+    "text": "Place in 500°F over for 15 minutes."
    },
    {
     "@type": "HowToStep",
-    "text": "Then 350° for 1 hour"
+    "text": "Then 350°F for 1 hour"
    },
    {
     "@type": "HowToStep",
@@ -4394,7 +4501,7 @@
   "recipeInstructions": [
    {
     "@type": "HowToStep",
-    "text": "Bake tenderloin @450° for 10-15 minutes."
+    "text": "Bake tenderloin at 450°F for 10-15 minutes."
    },
    {
     "@type": "HowToStep",
@@ -4425,14 +4532,14 @@
    "3 cloves Garlic – very finely chopped",
    "4 hard boiled eggs",
    "1/4 lb. thinly sliced prosciutto ham (or Italian salami)",
-   "1/4 lb. thinly sliced imported provolone cheese (domestic can be substituted, but imported is MUCH better)",
-   "3-4 large cans of good tomato sauce",
-   "2 cans of good tomato paste",
-   "1 large mild onion finely chopped",
-   "1/2 cup finely chopped celery",
-   "1/4 cup fresh parsley finely chopped",
-   "1 carrot (small) finely chopped",
-   "1/2 teaspoon black pepper",
+   "1/4 lb. provolone cheese, thinly sliced",
+   "3 to 4 large cans tomato sauce",
+   "2 cans of tomato paste",
+   "1 onion",
+   "1/2 cup celery",
+   "1/4 cup parsley",
+   "1 carrot",
+   "1/2 teaspoon pepper",
    "1/2 teaspoon salt",
    "1 teaspoon oregano",
    "1 tablespoon sugar",
@@ -4485,6 +4592,7 @@
   "tool": [],
   "x-bookOrder": 83,
   "x-allergens": [
+   "dairy",
    "eggs"
   ]
  },
@@ -4550,11 +4658,11 @@
    "1 cup mayonnaise",
    "1 chopped onion",
    "1 cup sour cream",
-   "large can tomatoes, chopped and drained",
-   "Optional/to-taste: oregano",
-   "Optional/to-taste: salt",
-   "Optional/to-taste: pepper",
-   "Optional/to-taste: green pepper"
+   "large can tomatoes",
+   "oregano",
+   "salt",
+   "pepper",
+   "green pepper"
   ],
   "recipeInstructions": [
    {
@@ -4587,7 +4695,7 @@
    },
    {
     "@type": "HowToStep",
-    "text": "Cover with foil bake 30 minutes @350°"
+    "text": "Cover with foil bake 30 minutes at 350°F"
    }
   ],
   "tool": [
@@ -4617,7 +4725,7 @@
    "15 oz chili beans (x1 can 15 oz)",
    "3/4 of",
    "10 oz bag shredded cheddar",
-   "3 tomatoes, chopped"
+   "3 tomatoes"
   ],
   "recipeInstructions": [
    {
@@ -4630,7 +4738,7 @@
    },
    {
     "@type": "HowToStep",
-    "text": "Bake 15 minutes @350° top with shredded cheddar, shredded lettuce and chopped tomatoes"
+    "text": "Bake 15 minutes at 350°F top with shredded cheddar, shredded lettuce and chopped tomatoes"
    }
   ],
   "tool": [],
@@ -4647,8 +4755,8 @@
   "recipeCategory": "Beef",
   "keywords": "baked, beef, cheese, main-dish",
   "recipeIngredient": [
-   "1 onion (small), chopped",
-   "2 cloves garlic, chopped",
+   "1 onion",
+   "2 cloves garlic",
    "1 can tomato soup",
    "1 cup salsa",
    "1 c shredded cheddar cheese",
@@ -4695,7 +4803,7 @@
    },
    {
     "@type": "HowToStep",
-    "text": "Cook 30 minutes @350°."
+    "text": "Cook 30 minutes at 350°F."
    },
    {
     "@type": "HowToStep",
@@ -4731,7 +4839,7 @@
   "keywords": "baked, beans, beef, main-dish, pork",
   "recipeIngredient": [
    "1 lb. hamburger",
-   "1/4 bacon, chopped",
+   "1/4 bacon",
    "1/2 cup chopped onion",
    "20 oz kidney beans (x1 can 20 oz)",
    "20 oz lima beans (x1 can 20 oz)",
@@ -4770,7 +4878,7 @@
    },
    {
     "@type": "HowToStep",
-    "text": "Bake @350 for 40 minutes."
+    "text": "Bake at 350°F for 40 minutes."
    }
   ],
   "tool": [],
@@ -4857,7 +4965,7 @@
    },
    {
     "@type": "HowToStep",
-    "text": "Keep covered in a 300° oven for hours."
+    "text": "Keep covered in a 300°F oven for hours."
    },
    {
     "@type": "HowToStep",
@@ -4952,10 +5060,10 @@
    "1 tablespoon Worcestershire sauce",
    "3 slices bread, torn into small pieces OR 3/4 cup breadcrumbs",
    "1 teaspoon parsley",
-   "1 onion (small), chopped (1/4 cup)",
+   "1 onion",
    "1/2 tsp: salt",
    "1 cup ketchup",
-   "1/2 teaspoon ground mustard (dry)",
+   "1/2 teaspoon ground dry mustard",
    "1/2 cup brown sugar",
    "1/4 teaspoon pepper",
    "1 large egg"
@@ -4975,7 +5083,7 @@
    },
    {
     "@type": "HowToStep",
-    "text": "Bake 1- 1.25 hours @350. Let stand for 5 minutes then remove from pan."
+    "text": "Bake 1- 1.25 hours at 350°F. Let stand for 5 minutes then remove from pan."
    }
   ],
   "tool": [
@@ -5000,10 +5108,10 @@
   "keywords": "baked, eggs, main-dish, mushroom",
   "recipeIngredient": [
    "2 lbs. ground chuck",
-   "1/2 pound mushrooms, minced except for 6",
+   "1/2 pound mushrooms",
    "1/2 cup ketchup",
    "2 eggs, beaten",
-   "1.5 teaspoon ground black pepper",
+   "1.5 teaspoon ground pepper",
    "1/2 cup minced onion",
    "3/4 soft breadcrumbs",
    "1.5 teaspoon salt"
@@ -5011,11 +5119,11 @@
   "recipeInstructions": [
    {
     "@type": "HowToStep",
-    "text": "Preheat oven to 350°."
+    "text": "Preheat oven to 350°F."
    },
    {
     "@type": "HowToStep",
-    "text": "In a large bowl, mix meat, minced mushrooms, breadcrumbs, eggs, ketchup, salt and pepper."
+    "text": "In a large bowl, mix meat - prep: minced mushrooms, breadcrumbs, eggs, ketchup, salt and pepper."
    },
    {
     "@type": "HowToStep",
@@ -5060,12 +5168,12 @@
   "recipeIngredient": [
    "8 oz package egg noodles",
    "1/2 teaspoon salt",
-   "1 tablespoon fresh parsley",
+   "1 tablespoon parsley",
    "1 lb. ground beef",
    "1/4 cup quick oats",
    "1 egg",
    "2 tablespoon chopped onion",
-   "1 tablespoon marg/butter",
+   "1 tablespoon margarine or 1 tablespoon butter",
    "1 can cream of mushroom soup",
    "1/2 cup sour cream",
    "1/2 cup milk",
@@ -5083,7 +5191,7 @@
    },
    {
     "@type": "HowToStep",
-    "text": "Place in baking dish and bake @450 for 8-10 minutes or until done."
+    "text": "Place in baking dish and bake at 450°F for 8-10 minutes or until done."
    },
    {
     "@type": "HowToStep",
@@ -5218,7 +5326,7 @@
    },
    {
     "@type": "HowToStep",
-    "text": "Cover and cook @325-350 for 1 hour."
+    "text": "Cover and cook at 325°F-350 for 1 hour."
    },
    {
     "@type": "HowToStep",
@@ -5249,7 +5357,7 @@
   "keywords": "beef, lemon, main-dish, mushroom",
   "recipeIngredient": [
    "1 lb. ground beef",
-   "8 oz mushrooms, chopped",
+   "8 oz mushrooms",
    "garlic crushed",
    "2 tablespoon lemon pepper seasoning",
    "14 cup onion",
@@ -5299,11 +5407,11 @@
   "keywords": "lamb, main-dish, pasta",
   "recipeIngredient": [
    "12 loin or rib lamb chops",
-   "2 tablespoon fresh chopped oregano (2 tsp dry)",
+   "2 tablespoon oregano",
    "salt and pepper to taste",
    "salt and pepper to taste",
    "4 tablespoon olive oil",
-   "1 clove garlic, minced",
+   "1 clove garlic",
    "3 med. tomatoes, cut in wedges",
    "314 teaspoon dried basil",
    "Linguine pasta, cooked and drained",
@@ -5414,7 +5522,7 @@
    "1 teaspoon vegetable oil",
    "1/2 cup sour cream",
    "pork chops, 1/2 to 3/4 inch thick",
-   "1/4 teaspoon black pepper",
+   "1/4 teaspoon pepper",
    "Season Salt",
    "24 oz frozen hash brown potatoes, thawed",
    "1 can condensed cream of celery soup",
@@ -5445,7 +5553,7 @@
    },
    {
     "@type": "HowToStep",
-    "text": "Bake covered @350 for 35-40 minutes or until chops are done."
+    "text": "Bake covered at 350°F for 35-40 minutes or until chops are done."
    },
    {
     "@type": "HowToStep",
@@ -5566,7 +5674,7 @@
    },
    {
     "@type": "HowToStep",
-    "text": "Bake @350 for 15-25 minutes."
+    "text": "Bake at 350°F for 15-25 minutes."
    }
   ],
   "tool": [],
@@ -5587,11 +5695,11 @@
    "2 tablespoon butter",
    "1/4 cup green onions, finely chopped",
    "1 clove garlic. crushed",
-   "1 (10 oz) package frozen, chopped spinach, thawed and drained",
+   "1 (10 oz) package frozen",
    "1/2 cup fine dry breadcrumbs",
    "1/4 cup feta, crumbled",
    "1/2 cup dry white wine",
-   "freshly ground pepper",
+   "ground pepper to taste",
    "lemon slices",
    "butter",
    "1 cup flour",
@@ -5605,7 +5713,7 @@
   "recipeInstructions": [
    {
     "@type": "HowToStep",
-    "text": "Preheat oven to 375°."
+    "text": "Preheat oven to 375°F."
    },
    {
     "@type": "HowToStep",
@@ -5709,10 +5817,10 @@
    "5 tablespoon butter",
    "1 tablespoon olive oil",
    "cup chicken broth",
-   "freshly ground pepper",
-   "2 tablespoon parsley, chopped",
+   "ground pepper to taste",
+   "2 tablespoon parsley",
    "2 cups heavy cream",
-   "2 tablespoon freshly grated Romano cheese"
+   "2 tablespoon grated Romano cheese"
   ],
   "recipeInstructions": [
    {
@@ -5754,10 +5862,10 @@
   "recipeCategory": "Pasta and Sauces",
   "keywords": "beef, pasta",
   "recipeIngredient": [
-   "?oz cans tomato paste",
-   "? cans tomatoes, chopped",
-   "1 large garlic clove, minced",
-   "2 onion (large), chopped",
+   "oz cans tomato paste",
+   "cans tomatoes",
+   "1 large garlic clove",
+   "2 onion",
    "1 teaspoon chopped parsley",
    "1.5 teaspoon basil",
    "1.5 teaspoon oregano",
@@ -5791,7 +5899,7 @@
   "tool": [
    {
     "@type": "HowToTool",
-    "name": "pot"
+    "name": "large pot"
    }
   ],
   "x-bookOrder": 105
@@ -5804,22 +5912,22 @@
   "recipeCategory": "Pasta and Sauces",
   "keywords": "beef, contains-alcohol, pasta, pork",
   "recipeIngredient": [
-   "1/2 lb. bacon, chopped",
+   "1/2 lb. bacon",
    "5 teaspoon oregano",
    "2.5 lb. ground beef",
    "5 teaspoon basil",
    "3 cups finely chopped onion",
    "1 cup finely chopped green pepper",
-   "6 cloves garlic, chopped",
+   "6 cloves garlic",
    "3-216",
    "3 oz cans Italian plum tomatoes",
    "18 oz tomato paste",
-   "2.25 -cups water",
+   "2.25 cups water",
    "1/2 cup chopped parsley",
    "2 teaspoon thyme",
    "2 bay leaves",
    "2 teaspoon salt",
-   "2 teaspoon fresh ground pepper",
+   "2 teaspoon ground pepper",
    "2/3 to 1 can of beer"
   ],
   "recipeInstructions": [
@@ -5902,7 +6010,7 @@
   "recipeCategory": "Pasta and Sauces",
   "keywords": "cheese, nuts, pasta",
   "recipeIngredient": [
-   "2 cups fresh basil leaves",
+   "2 cups basil leaves",
    "^ clove garlic",
    "2 tablespoon grated Romano",
    "1/2 cup olive oil",
@@ -5955,7 +6063,7 @@
    "1/3 cup chopped celery",
    "ground rock salt",
    "1/3 cup chopped carrots",
-   "freshly ground pepper",
+   "ground pepper to taste",
    "1/2 teaspoon minced garlic",
    "1 tablespoon tomato paste",
    "6 tomatoes large, peeled and chopped or 28 oz can peeled Italian tomatoes, drained and chopped."
@@ -5985,9 +6093,9 @@
   "recipeCategory": "Pasta and Sauces",
   "keywords": "cheese, chicken, contains-alcohol, mushroom, pasta",
   "recipeIngredient": [
-   "1 lb. chicken, cooked and chopped",
-   "1 onion, chopped",
-   "3 cloves garlic, minced",
+   "1 lb. chicken",
+   "1 onion",
+   "3 cloves garlic",
    "1 stick butter",
    "2 tablespoon flour",
    "2 cups chicken stock",
@@ -6217,7 +6325,7 @@
    "1/2 teaspoon salt",
    "3 tablespoon red pepper flakes, crushed",
    "3/4 cup freshly grated parmesan",
-   "2 teaspoon garlic, minced",
+   "2 teaspoon garlic",
    "1/4 cup fresh chopped basil",
    "5 tablespoon butter, divided",
    "1 red pepper (medium), julienne",
@@ -6279,7 +6387,7 @@
    },
    {
     "@type": "HowToStep",
-    "text": "Can refrigerate up to 24hours."
+    "text": "Can refrigerate up to 24 hours."
    },
    {
     "@type": "HowToStep",
@@ -6451,7 +6559,7 @@
      },
      {
       "@type": "HowToStep",
-      "text": "Bake at 350° for about 30 minutes."
+      "text": "Bake at 350°F for about 30 minutes."
      },
      {
       "@type": "HowToStep",
@@ -6536,7 +6644,7 @@
    },
    {
     "@type": "HowToStep",
-    "text": "Bake, uncovered @350° for 20 minutes Sprinkle mozzarella on top."
+    "text": "Bake, uncovered at 350°F for 20 minutes Sprinkle mozzarella on top."
    },
    {
     "@type": "HowToStep",
@@ -6674,12 +6782,12 @@
   "keywords": "baked, beef, cheese, contains-alcohol, pasta",
   "recipeIngredient": [
    "8 oz spaghetti",
-   "?lbs. ground beef onion (medium), chopped",
-   "1 garlic clove (large), chopped",
+   "lbs. ground beef onion (medium)",
+   "1 garlic clove",
    "med. green or red pepper, cored, seeded and diced",
    "15-16 oz tomato sauce",
    "1 cup red wine",
-   "1 tablespoon fresh oregano (1 tsp dry)",
+   "1 tablespoon oregano (fresh) or 1 teaspoon dry oregano",
    "1 teaspoon sugar",
    "1/2 teaspoon salt",
    "1/2 teaspoon pepper",
@@ -6690,7 +6798,7 @@
   "recipeInstructions": [
    {
     "@type": "HowToStep",
-    "text": "Preheat 325°"
+    "text": "Preheat 325°F"
    },
    {
     "@type": "HowToStep",
@@ -6722,7 +6830,7 @@
    },
    {
     "@type": "HowToStep",
-    "text": "Bake 30-40 minutes @325°."
+    "text": "Bake 30-40 minutes at 325°F."
    },
    {
     "@type": "HowToStep",
@@ -6756,9 +6864,9 @@
    "1/2 lb. fusilli pasta",
    "3 tablespoon olive oil",
    "10 bacon slices, finely chopped",
-   "1 onion (large), chopped",
+   "1 onion",
    "1/3 cup dry white wine",
-   "1-28 oz. can plum tomatoes, chopped, juices reserved",
+   "1-28 oz. can plum tomatoes",
    "2 teaspoon dried basil",
    "cayenne pepper",
    "freshly grated parmesan"
@@ -6825,7 +6933,7 @@
    "1 onion",
    "1 rib celery",
    "4 strips bacon (or ground beef)",
-   "1 clove garlic, minced",
+   "1 clove garlic",
    "1 tablespoon oil",
    "14 oz tomatoes (1 & 3/4 cup)",
    "1 & 3/4 cup chicken stock or broth",
@@ -6834,7 +6942,7 @@
    "pepper",
    "19 oz can white beans, drained and rinsed",
    "1/2 cup tubular pasta parmesan cheese",
-   "2 tablespoon chopped fresh parsley"
+   "2 tablespoon parsley (fresh)"
   ],
   "recipeInstructions": [
    {
@@ -7022,18 +7130,18 @@
   "keywords": "baked, cheese, pasta",
   "recipeIngredient": [
    "1 tablespoon olive oil",
-   "2 lbs. fresh spinach or 2-10 oz package frozen, thawed and drained and squeezed dry",
-   "1 onion, finely chopped",
+   "2 lbs. spinach (fresh) || or 20 oz Frozen Spinach",
+   "1 onion - prep finely chopped",
    "28 oz tomatoes in juice",
    "12 lasagna noodles",
-   "2 cloves finely chopped garlic",
+   "2 cloves garlic prep - finely chopped",
    "2 cups whole milk ricotta cheese",
-   "2 carrots (medium), pared and shredded",
-   "1/2 cup grated parmesan",
-   "14 cup fresh basil",
+   "2 carrots",
+   "1/2 cup parmesan, grated",
+   "14 cup basil (fresh)",
    "1/4 teaspoon pepper",
    "1/2 teaspoon salt",
-   "2 cups shredded fontina cheese"
+   "2 cups fontina cheese, shredded"
   ],
   "recipeInstructions": [
    {
@@ -7094,7 +7202,7 @@
    },
    {
     "@type": "HowToStep",
-    "text": "Preheat oven to 350°."
+    "text": "Preheat oven to 350°F."
    },
    {
     "@type": "HowToStep",
@@ -7134,7 +7242,7 @@
    },
    {
     "@type": "HowToStep",
-    "text": "Bake @350° until hot, 50-60 minutes."
+    "text": "Bake at 350°F until hot, 50-60 minutes."
    },
    {
     "@type": "HowToStep",
@@ -7186,7 +7294,7 @@
   "keywords": "chicken, mushroom, pasta",
   "recipeIngredient": [
    "3 cloves garlic, crushed",
-   "1/2 head broccoli, chopped",
+   "1/2 head broccoli",
    "1/2 lb. mushrooms, sliced",
    "1 red pepper, julienned",
    "1/4 to 1/2 cup teriyaki sauce",
@@ -7362,7 +7470,7 @@
    "1/4 cup sliced green onions",
    "1/4 teaspoon hot pepper sauce",
    "3 cup rotini, cooked and drained",
-   "2 cups cooked, chopped chicken"
+   "2 cups cooked"
   ],
   "recipeInstructions": [
    {
@@ -7405,8 +7513,8 @@
    "1 red or white (mild) onion, finely chopped",
    "2 tablespoon chopped capers",
    "4 tablespoon chopped parsley",
-   "2 bottled mild green chiles, chopped",
-   "2 tablespoon chopped fresh tarragon or cilantro",
+   "2 bottled mild green chiles",
+   "2 tablespoon tarragon (fresh)",
    "2 cups plain or Greek yogurt"
   ],
   "recipeInstructions": [
@@ -7464,17 +7572,17 @@
   "recipeIngredient": [
    "1 tablespoon brandy",
    "3/4 сир тауо",
-   "1 clove garlic, minced",
+   "1 clove garlic",
    "1 teaspoon capers",
    "1/2 teaspoon salt",
    "1/2 teaspoon tarragon",
    "1/4 teaspoon white pepper",
    "1 small can mandarin oranges, drained",
-   "2 cups cooked, chopped chicken, about 4 breasts",
-   "1 green pepper, chopped",
-   "3 green onions, chopped",
+   "2 cups cooked",
+   "1 green pepper",
+   "3 green onions",
    "1 cup feta cheese, crumbled",
-   "1/4 cup ripe olives, chopped",
+   "1/4 cup ripe olives",
    "1/4 cup walnut pieces",
    "8 oz small shell pasta"
   ],
@@ -7599,7 +7707,7 @@
    },
    {
     "@type": "HowToStep",
-    "text": "Bake at 400° for 20 minutes. (1/2 recipe makes 2 round pizza pans try the rest as bread sticks w/seasonings)."
+    "text": "Bake at 400°F for 20 minutes. (1/2 recipe makes 2 round pizza pans try the rest as bread sticks w/seasonings)."
    }
   ],
   "tool": [],
@@ -7672,7 +7780,7 @@
    },
    {
     "@type": "HowToStep",
-    "text": "Bake 6 minutes @500 on greased cookie sheet."
+    "text": "Bake 6 minutes at 500°F on greased cookie sheet."
    }
   ],
   "tool": [
@@ -7733,7 +7841,7 @@
    },
    {
     "@type": "HowToStep",
-    "text": "Bake @375° for 25 minutes"
+    "text": "Bake at 375°F for 25 minutes"
    }
   ],
   "tool": [
@@ -7758,8 +7866,8 @@
   "keywords": "main-dish, mushroom",
   "recipeIngredient": [
    "3 large eggplants, cut into 1” cubes",
-   "2 onion (large), chopped",
-   "1 lb. mushrooms, chopped",
+   "2 onion",
+   "1 lb. mushrooms",
    "5 tablespoon butter",
    "2 tomatoes, cubed",
    "2 teaspoon oregano",
@@ -7805,7 +7913,7 @@
   "keywords": "baked, cheese, eggs, lemon, main-dish",
   "recipeIngredient": [
    "1/2 cup corn oil",
-   "1 clove garlic, minced",
+   "1 clove garlic",
    "1/4 cup finely chopped onion",
    "1 tablespoon finely chopped parsley",
    "3-8 oz cans tomato sauce",
@@ -7861,7 +7969,7 @@
    },
    {
     "@type": "HowToStep",
-    "text": "Bake @350 for 30 minutes."
+    "text": "Bake at 350°F for 30 minutes."
    }
   ],
   "tool": [
@@ -7890,7 +7998,7 @@
   "keywords": "beans, side-dish, vegetable",
   "recipeIngredient": [
    "2 tablespoon olive oil",
-   "3 green onions, chopped",
+   "3 green onions",
    "1 b. green beans, washed and trimmed toasted",
    "2 tablespoon balsamic vinegar",
    "1 tablespoon Dijon mustard",
@@ -7953,7 +8061,7 @@
    "2 tablespoon unsalted butter",
    "1/4 cup finely chopped onion",
    "3/4 cup soft breadcrumbs",
-   "3/4 cup pitted black olives, chopped",
+   "3/4 cup pitted black olives",
    "3 tablespoon chopped parsley",
    "1 tablespoon grated parmesan",
    "3 anchovy fillets, finely chopped (optional)"
@@ -8169,7 +8277,7 @@
    },
    {
     "@type": "HowToStep",
-    "text": "Bake uncovered @350 for 30-35 minutes."
+    "text": "Bake uncovered at 350°F for 30-35 minutes."
    },
    {
     "@type": "HowToStep",
@@ -8214,7 +8322,7 @@
    },
    {
     "@type": "HowToStep",
-    "text": "Bake @350 for 30-40 minutes."
+    "text": "Bake at 350°F for 30-40 minutes."
    }
   ],
   "tool": [
@@ -8240,7 +8348,7 @@
   "recipeIngredient": [
    "2 jars beans",
    "1 lb. bacon, cut up leave some strips to top beans",
-   "3 onions, chopped",
+   "3 onions",
    "pepper",
    "Salt",
    "1 & 1/3 cups ketchup",
@@ -8258,7 +8366,7 @@
    },
    {
     "@type": "HowToStep",
-    "text": "Bake @250 for 2.5 to 3 hours."
+    "text": "Bake at 250°F for 2.5 to 3 hours."
    }
   ],
   "tool": [],
@@ -8276,7 +8384,7 @@
    "3/4 cup chopped onion",
    "1/2 cup finely chopped green pepper",
    "1/3 cup chopped celery",
-   "2 cloves garlic, minced",
+   "2 cloves garlic",
    "1-15 oz can black-eyed peas, drain",
    "112 cup beef broth",
    "1/2 teaspoon dried thyme",
@@ -8351,7 +8459,7 @@
    },
    {
     "@type": "HowToStep",
-    "text": "Bake @350 for 25 minutes or until hot."
+    "text": "Bake at 350°F for 25 minutes or until hot."
    },
    {
     "@type": "HowToStep",
@@ -8392,11 +8500,11 @@
    "10.5 oz cream of mushroom soup",
    "1 teaspoon salt",
    "2 cups small curd cottage cheese soup (add to center layer)",
-   "1 onion (medium), chopped",
+   "1 onion (medium)",
    "1 cup instant rice",
    "1 teaspoon oregano",
    "1 cup grated cheddar",
-   "Optional: 1 can cheddar"
+   "1 can cheddar"
   ],
   "recipeInstructions": [
    {
@@ -8421,7 +8529,7 @@
    },
    {
     "@type": "HowToStep",
-    "text": "Bake uncovered @350 for 35-40 minutes."
+    "text": "Bake uncovered at 350°F for 35-40 minutes."
    }
   ],
   "tool": [
@@ -8459,7 +8567,7 @@
    },
    {
     "@type": "HowToStep",
-    "text": "Bake in greased pan @350° for 40 minutes."
+    "text": "Bake in greased pan at 350°F for 40 minutes."
    }
   ],
   "tool": [
@@ -8513,7 +8621,7 @@
    },
    {
     "@type": "HowToStep",
-    "text": "Bake @350° for 45 minutes."
+    "text": "Bake at 350°F for 45 minutes."
    }
   ],
   "tool": [],
@@ -8551,7 +8659,7 @@
    },
    {
     "@type": "HowToStep",
-    "text": "Bake covered for 30 minutes @350°"
+    "text": "Bake covered for 30 minutes at 350°F"
    }
   ],
   "tool": [],
@@ -8598,7 +8706,7 @@
    },
    {
     "@type": "HowToStep",
-    "text": "Bake in 425° oven for 25 minutes."
+    "text": "Bake in 425°F oven for 25 minutes."
    },
    {
     "@type": "HowToStep",
@@ -8606,7 +8714,7 @@
    },
    {
     "@type": "HowToStep",
-    "text": "Reduce oven temp. to 350°."
+    "text": "Reduce oven temp. to 350°F."
    },
    {
     "@type": "HowToStep",
@@ -8626,7 +8734,7 @@
    },
    {
     "@type": "HowToStep",
-    "text": "Bake uncovered in 350° oven for"
+    "text": "Bake uncovered in 350°F oven for"
    },
    {
     "@type": "HowToStep",
@@ -8683,7 +8791,7 @@
    },
    {
     "@type": "HowToStep",
-    "text": "Pour 1/4 c batter onto 300° degree skillet, 1 minute each side."
+    "text": "Pour 1/4 c batter onto 300°F skillet, 1 minute each side."
    },
    {
     "@type": "HowToStep",
@@ -8813,7 +8921,7 @@
     "itemListElement": [
      {
       "@type": "HowToStep",
-      "text": "[same instructions as Basic Crepes …] add 1 tablespoon each: minced fresh parsley, minced fresh oregano minced fresh basil to milk mixture."
+      "text": "[same instructions as Basic Crepes …] add 1 tablespoon each: minced fresh parsley - prep: minced fresh oregano minced fresh basil to milk mixture."
      }
     ]
    },
@@ -8879,7 +8987,7 @@
   "recipeIngredient": [
    "1 teaspoon margarine",
    "1 cup chopped onion",
-   "4 cups sliced fresh mushrooms",
+   "4 cups sliced mushrooms",
    "3/4 cup plus 2 tablespoon evaporated skimmed milk, divided",
    "1.25 cups lean, low-salt ham (6 oz)",
    "1 cup (4 oz) shredded, low fat Swiss",
@@ -8928,7 +9036,7 @@
    },
    {
     "@type": "HowToStep",
-    "text": "Cover and bake @350 degrees for 15 minutes"
+    "text": "Cover and bake at 350°F for 15 minutes"
    },
    {
     "@type": "HowToStep",
@@ -9156,7 +9264,7 @@
   "recipeInstructions": [
    {
     "@type": "HowToStep",
-    "text": "Preheat 425°"
+    "text": "Preheat 425°F"
    },
    {
     "@type": "HowToStep",
@@ -9176,7 +9284,7 @@
    },
    {
     "@type": "HowToStep",
-    "text": "Pour into a greased 9×13. bake 25-30 minutes @425° until top is golden brown."
+    "text": "Pour into a greased 9×13. bake 25-30 minutes at 425°F until top is golden brown."
    }
   ],
   "tool": [],
@@ -9206,7 +9314,7 @@
   "recipeInstructions": [
    {
     "@type": "HowToStep",
-    "text": "Mix and bake in a 9x13 for 35 minutes @350."
+    "text": "Mix and bake in a 9x13 for 35 minutes at 350°F."
    }
   ],
   "tool": [],
@@ -9232,14 +9340,14 @@
    "1 teaspoon baking soda",
    "1 teaspoon salt",
    "1 tablespoon cinnamon",
-   "1 cup nuts, chopped",
+   "1 cup nuts",
    "1 teaspoon lemon juice",
    "1 teaspoon vanilla"
   ],
   "recipeInstructions": [
    {
     "@type": "HowToStep",
-    "text": "Preheat 350°"
+    "text": "Preheat 350°F"
    },
    {
     "@type": "HowToStep",
@@ -9311,7 +9419,7 @@
   "recipeInstructions": [
    {
     "@type": "HowToStep",
-    "text": "Preheat 350°"
+    "text": "Preheat 350°F"
    },
    {
     "@type": "HowToStep",
@@ -9327,7 +9435,7 @@
    },
    {
     "@type": "HowToStep",
-    "text": "Bake @350° for 50-60. if a cake, frost with cream cheese frosting."
+    "text": "Bake at 350°F for 50-60. if a cake, frost with cream cheese frosting."
    }
   ],
   "tool": [],
@@ -9485,7 +9593,7 @@
   "recipeInstructions": [
    {
     "@type": "HowToStep",
-    "text": "Preheat 375°"
+    "text": "Preheat 375°F"
    },
    {
     "@type": "HowToStep",
@@ -9521,7 +9629,7 @@
    },
    {
     "@type": "HowToStep",
-    "text": "Bake @375° for 30 minutes."
+    "text": "Bake at 375°F for 30 minutes."
    }
   ],
   "tool": [
@@ -9579,7 +9687,7 @@
    },
    {
     "@type": "HowToStep",
-    "text": "Bake @375° for 25-30 minutes."
+    "text": "Bake at 375°F for 25-30 minutes."
    }
   ],
   "tool": [
@@ -9608,13 +9716,13 @@
    "3/4 cup sugar",
    "1/4 cup milk",
    "2 eggs",
-   "1/4 cup fresh lemon juice",
+   "1/4 cup lemon juice",
    "1/2 cup sugar"
   ],
   "recipeInstructions": [
    {
     "@type": "HowToStep",
-    "text": "Preheat 350°"
+    "text": "Preheat 350°F"
    },
    {
     "@type": "HowToStep",
@@ -9687,7 +9795,7 @@
   "recipeInstructions": [
    {
     "@type": "HowToStep",
-    "text": "Preheat 350°."
+    "text": "Preheat 350°F."
    },
    {
     "@type": "HowToStep",
@@ -9699,7 +9807,7 @@
    },
    {
     "@type": "HowToStep",
-    "text": "Bake @ 350° for 25"
+    "text": "Bake at 350°F for 25"
    },
    {
     "@type": "HowToStep",
@@ -9750,7 +9858,7 @@
   "recipeInstructions": [
    {
     "@type": "HowToStep",
-    "text": "Preheat 400°"
+    "text": "Preheat 400°F"
    },
    {
     "@type": "HowToStep",
@@ -9794,7 +9902,7 @@
    },
    {
     "@type": "HowToStep",
-    "text": "Bake @400° for 30 minutes."
+    "text": "Bake at 400°F for 30 minutes."
    }
   ],
   "tool": [
@@ -9858,7 +9966,7 @@
    },
    {
     "@type": "HowToStep",
-    "text": "Bake @350° for 20-25 minutes."
+    "text": "Bake at 350°F for 20-25 minutes."
    }
   ],
   "tool": [
@@ -9892,7 +10000,7 @@
   "recipeInstructions": [
    {
     "@type": "HowToStep",
-    "text": "Preheat 450°"
+    "text": "Preheat 450°F"
    },
    {
     "@type": "HowToStep",
@@ -9912,7 +10020,7 @@
    },
    {
     "@type": "HowToStep",
-    "text": "Bake 10-12 minutes @ 450°."
+    "text": "Bake 10-12 minutes at 450°F."
    }
   ],
   "tool": [
@@ -10055,7 +10163,7 @@
    },
    {
     "@type": "HowToStep",
-    "text": "5) Bake 30-35 @350° immediately tum upside down onto tray or serving plate."
+    "text": "5) Bake 30-35 at 350°F immediately tum upside down onto tray or serving plate."
    },
    {
     "@type": "HowToStep",
@@ -10149,7 +10257,7 @@
    },
    {
     "@type": "HowToStep",
-    "text": "Bake at 350° for 30-35 minutes."
+    "text": "Bake at 350°F for 30-35 minutes."
    },
    {
     "@type": "HowToStep",
@@ -10207,7 +10315,7 @@
   "recipeInstructions": [
    {
     "@type": "HowToStep",
-    "text": "Preheat 350°"
+    "text": "Preheat 350°F"
    },
    {
     "@type": "HowToStep",
@@ -10290,7 +10398,7 @@
    },
    {
     "@type": "HowToStep",
-    "text": "Bake until brown @350° for 15-20 minutes."
+    "text": "Bake until brown at 350°F for 15-20 minutes."
    }
   ],
   "tool": [
@@ -10332,7 +10440,7 @@
   "recipeInstructions": [
    {
     "@type": "HowToStep",
-    "text": "Blend and bake 9x13 @ 350° for 30 minutes."
+    "text": "Blend and bake 9x13 at 350°F for 30 minutes."
    }
   ],
   "tool": [],
@@ -10373,7 +10481,7 @@
    },
    {
     "@type": "HowToStep",
-    "text": "Bake @350 for 20 minutes."
+    "text": "Bake at 350°F for 20 minutes."
    },
    {
     "@type": "HowToStep",
@@ -10424,12 +10532,12 @@
    "3/4 cup firmly packed brown sugar",
    "3/4 cup margarine or butter",
    "3/4 cup finely chopped walnuts",
-   "2 cups fresh blueberries",
+   "2 cups blueberries",
    "1-8 oz package cream cheese, softened",
    "1 teaspoon vanilla",
    "1-7 oz jar marshmallow creme",
    "1-8 oz container cool whip",
-   "3 cups fresh raspberries",
+   "3 cups raspberries",
    "1.25 cups sugar",
    "1/4 cup cornstarch",
    "2 cups water",
@@ -10458,7 +10566,7 @@
    },
    {
     "@type": "HowToStep",
-    "text": "Bake @325 for 10 -15 minutes, until golden brown."
+    "text": "Bake at 325°F for 10 -15 minutes, until golden brown."
    },
    {
     "@type": "HowToStep",
@@ -10567,7 +10675,7 @@
   "recipeInstructions": [
    {
     "@type": "HowToStep",
-    "text": "Preheat 350°"
+    "text": "Preheat 350°F"
    },
    {
     "@type": "HowToStep",
@@ -10595,7 +10703,7 @@
    },
    {
     "@type": "HowToStep",
-    "text": "Bake at 350° for 25-30 minutes in two 8 or 9in."
+    "text": "Bake at 350°F for 25-30 minutes in two 8 or 9in."
    },
    {
     "@type": "HowToStep",
@@ -10687,7 +10795,7 @@
    },
    {
     "@type": "HowToStep",
-    "text": "Bake @375° for 30-35 minutes."
+    "text": "Bake at 375°F for 30-35 minutes."
    },
    {
     "@type": "HowToStep",
@@ -10753,7 +10861,7 @@
   "recipeInstructions": [
    {
     "@type": "HowToStep",
-    "text": "Preheat oven to 400°."
+    "text": "Preheat oven to 400°F."
    },
    {
     "@type": "HowToStep",
@@ -10829,11 +10937,11 @@
    },
    {
     "@type": "HowToStep",
-    "text": "Bake 10 minutes @400°."
+    "text": "Bake 10 minutes at 400°F."
    },
    {
     "@type": "HowToStep",
-    "text": "Lower heat to 375°, bake 25-30 minutes or until high and firm."
+    "text": "Lower heat to 375°F, bake 25-30 minutes or until high and firm."
    },
    {
     "@type": "HowToStep",
@@ -10942,7 +11050,7 @@
   "recipeInstructions": [
    {
     "@type": "HowToStep",
-    "text": "Preheat 350°"
+    "text": "Preheat 350°F"
    },
    {
     "@type": "HowToStep",
@@ -10966,7 +11074,7 @@
    },
    {
     "@type": "HowToStep",
-    "text": "Bake 10-12 minutes @350, or until edges begin to brown lightly."
+    "text": "Bake 10-12 minutes at 350°F, or until edges begin to brown lightly."
    },
    {
     "@type": "HowToStep",
@@ -11030,7 +11138,7 @@
   "recipeInstructions": [
    {
     "@type": "HowToStep",
-    "text": "Preheat 375°."
+    "text": "Preheat 375°F."
    },
    {
     "@type": "HowToStep",
@@ -11258,7 +11366,7 @@
      },
      {
       "@type": "HowToStep",
-      "text": "Bake @325° for 40 minutes."
+      "text": "Bake at 325°F for 40 minutes."
      },
      {
       "@type": "HowToStep",
@@ -11276,7 +11384,7 @@
      },
      {
       "@type": "HowToStep",
-      "text": "Bake @400° for 10 minutes."
+      "text": "Bake at 400°F for 10 minutes."
      },
      {
       "@type": "HowToStep",
@@ -11332,7 +11440,7 @@
      },
      {
       "@type": "HowToStep",
-      "text": "Bake @350 for 10 minutes, cool on rack."
+      "text": "Bake at 350°F for 10 minutes, cool on rack."
      },
      {
       "@type": "HowToStep",
@@ -11449,7 +11557,7 @@
   "recipeInstructions": [
    {
     "@type": "HowToStep",
-    "text": "Preheat 350°."
+    "text": "Preheat 350°F."
    },
    {
     "@type": "HowToStep",
@@ -11469,7 +11577,7 @@
    },
    {
     "@type": "HowToStep",
-    "text": "Bake @350° for 22-25 minutes."
+    "text": "Bake at 350°F for 22-25 minutes."
    },
    {
     "@type": "HowToStep",
@@ -11512,7 +11620,7 @@
   "recipeInstructions": [
    {
     "@type": "HowToStep",
-    "text": "Preheat 325°"
+    "text": "Preheat 325°F"
    },
    {
     "@type": "HowToStep",
@@ -11540,7 +11648,7 @@
    },
    {
     "@type": "HowToStep",
-    "text": "Bake @325° for"
+    "text": "Bake at 325°F for"
    },
    {
     "@type": "HowToStep",
@@ -11678,11 +11786,11 @@
    },
    {
     "@type": "HowToStep",
-    "text": "Bake @425° for 15 minutes."
+    "text": "Bake at 425°F for 15 minutes."
    },
    {
     "@type": "HowToStep",
-    "text": "Reduce heat to 350° and continue baking for 35-40 minutes or until knife inserted near center comes out clean."
+    "text": "Reduce heat to 350°F and continue baking for 35-40 minutes or until knife inserted near center comes out clean."
    },
    {
     "@type": "HowToStep",
@@ -11753,7 +11861,7 @@
    },
    {
     "@type": "HowToStep",
-    "text": "Bake @350° for an hour."
+    "text": "Bake at 350°F for an hour."
    }
   ],
   "tool": [],
@@ -11792,7 +11900,7 @@
   "recipeInstructions": [
    {
     "@type": "HowToStep",
-    "text": "Heat oven to 350°."
+    "text": "Heat oven to 350°F."
    },
    {
     "@type": "HowToStep",
@@ -11867,7 +11975,7 @@
   "recipeInstructions": [
    {
     "@type": "HowToStep",
-    "text": "Preheat 325°"
+    "text": "Preheat 325°F"
    },
    {
     "@type": "HowToStep",
@@ -11899,7 +12007,7 @@
    },
    {
     "@type": "HowToStep",
-    "text": "Bake @325° for 55-65 minutes, until knife comes out clean."
+    "text": "Bake at 325°F for 55-65 minutes, until knife comes out clean."
    },
    {
     "@type": "HowToStep",
@@ -11956,7 +12064,7 @@
   "recipeInstructions": [
    {
     "@type": "HowToStep",
-    "text": "Preheat 325°"
+    "text": "Preheat 325°F"
    },
    {
     "@type": "HowToStep",
@@ -11976,7 +12084,7 @@
    },
    {
     "@type": "HowToStep",
-    "text": "Bake @325° for 50-55 minutes in a pan of water."
+    "text": "Bake at 325°F for 50-55 minutes in a pan of water."
    }
   ],
   "tool": [
@@ -12370,7 +12478,7 @@
   "recipeInstructions": [
    {
     "@type": "HowToStep",
-    "text": "Preheat 375°"
+    "text": "Preheat 375°F"
    },
    {
     "@type": "HowToStep",
@@ -12390,7 +12498,7 @@
    },
    {
     "@type": "HowToStep",
-    "text": "Sprinkle with nutmeg and bake10 minutes @375°"
+    "text": "Sprinkle with nutmeg and bake10 minutes at 375°F"
    }
   ],
   "tool": [],
@@ -12416,7 +12524,7 @@
   "recipeInstructions": [
    {
     "@type": "HowToStep",
-    "text": "Drop on cooking sheet, bake @425 for 15-20 minutes"
+    "text": "Drop on cooking sheet, bake at 425°F for 15-20 minutes"
    }
   ],
   "tool": [],
@@ -12461,7 +12569,7 @@
    },
    {
     "@type": "HowToStep",
-    "text": "Bake @350 for 30-40 minutes. (If you like more \"crisp\" than apples, do 1.5 times the oat mixture i.e.: 1 cup sugar, 3/4 cup flour, 3/4 cup oats, etc.)"
+    "text": "Bake at 350°F for 30-40 minutes. (If you like more \"crisp\" than apples, do 1.5 times the oat mixture i.e.: 1 cup sugar, 3/4 cup flour, 3/4 cup oats, etc.)"
    }
   ],
   "tool": [
@@ -12516,7 +12624,7 @@
    },
    {
     "@type": "HowToStep",
-    "text": "Bake @425° for 10 minutes."
+    "text": "Bake at 425°F for 10 minutes."
    },
    {
     "@type": "HowToStep",
@@ -12606,7 +12714,7 @@
   "recipeInstructions": [
    {
     "@type": "HowToStep",
-    "text": "Preheat 400°"
+    "text": "Preheat 400°F"
    },
    {
     "@type": "HowToStep",
@@ -12622,7 +12730,7 @@
    },
    {
     "@type": "HowToStep",
-    "text": "Bake 10-15 minutes @400°"
+    "text": "Bake 10-15 minutes at 400°F"
    }
   ],
   "tool": [
@@ -12658,7 +12766,7 @@
   "recipeInstructions": [
    {
     "@type": "HowToStep",
-    "text": "Preheat 350°"
+    "text": "Preheat 350°F"
    },
    {
     "@type": "HowToStep",
@@ -12714,7 +12822,7 @@
   "recipeInstructions": [
    {
     "@type": "HowToStep",
-    "text": "Preheat oven to 350° Stir together melted butter, sugar, flour, eggs and vanilla."
+    "text": "Preheat oven to 350°F Stir together melted butter, sugar, flour, eggs and vanilla."
    },
    {
     "@type": "HowToStep",
@@ -12726,7 +12834,7 @@
    },
    {
     "@type": "HowToStep",
-    "text": "Bake 30-40 minutes @350°-or until the center is just set."
+    "text": "Bake 30-40 minutes at 350°F-or until the center is just set."
    },
    {
     "@type": "HowToStep",
@@ -12882,7 +12990,7 @@
   "recipeInstructions": [
    {
     "@type": "HowToStep",
-    "text": "Preheat oven to 350°."
+    "text": "Preheat oven to 350°F."
    },
    {
     "@type": "HowToStep",
@@ -12906,7 +13014,7 @@
    },
    {
     "@type": "HowToStep",
-    "text": "Bake @350° for"
+    "text": "Bake at 350°F for"
    },
    {
     "@type": "HowToStep",
@@ -13010,7 +13118,7 @@
   "recipeInstructions": [
    {
     "@type": "HowToStep",
-    "text": "Preheat oven 400°"
+    "text": "Preheat oven 400°F"
    },
    {
     "@type": "HowToStep",
@@ -13146,7 +13254,7 @@
    },
    {
     "@type": "HowToStep",
-    "text": "Bake @400° for 45 minutes. (makes 8 large.)"
+    "text": "Bake at 400°F for 45 minutes. (makes 8 large.)"
    }
   ],
   "tool": [
@@ -13431,7 +13539,7 @@
   "recipeCategory": "Desserts (Cakes, Pies, Etc.)",
   "keywords": "chocolate, contains-alcohol, dessert, eggs",
   "recipeIngredient": [
-   "10 oz white chocolate, chopped",
+   "10 oz white chocolate",
    "5 tablespoon butter",
    "3 tablespoon Irish cream liqueur",
    "6 egg yolks, well beaten",
@@ -13724,7 +13832,7 @@
   "keywords": "chocolate, contains-alcohol, dessert",
   "recipeYield": "Makes about 1 cup",
   "recipeIngredient": [
-   "6 oz fine bittersweet chocolate, chopped",
+   "6 oz fine bittersweet chocolate",
    "3 tablespoon water",
    "1/4 cup heavy cream",
    "2 tablespoon Kahlua"
@@ -13769,7 +13877,7 @@
   "recipeInstructions": [
    {
     "@type": "HowToStep",
-    "text": "Preheat 350°"
+    "text": "Preheat 350°F"
    },
    {
     "@type": "HowToStep",
@@ -13880,7 +13988,7 @@
   "recipeInstructions": [
    {
     "@type": "HowToStep",
-    "text": "Preheat 350°"
+    "text": "Preheat 350°F"
    },
    {
     "@type": "HowToStep",
@@ -13971,7 +14079,7 @@
   "recipeInstructions": [
    {
     "@type": "HowToStep",
-    "text": "Preheat 350°"
+    "text": "Preheat 350°F"
    },
    {
     "@type": "HowToStep",
@@ -14003,7 +14111,7 @@
    },
    {
     "@type": "HowToStep",
-    "text": "Bake @350° for 20-25 minutes."
+    "text": "Bake at 350°F for 20-25 minutes."
    },
    {
     "@type": "HowToStep",
@@ -14062,11 +14170,11 @@
    },
    {
     "@type": "HowToStep",
-    "text": "Preheat 350°."
+    "text": "Preheat 350°F."
    },
    {
     "@type": "HowToStep",
-    "text": "Pour in greased 9x13. bake 25 minutes @350°."
+    "text": "Pour in greased 9x13. bake 25 minutes at 350°F."
    },
    {
     "@type": "HowToStep",
@@ -14101,7 +14209,7 @@
   "recipeInstructions": [
    {
     "@type": "HowToStep",
-    "text": "Preheat 350°"
+    "text": "Preheat 350°F"
    },
    {
     "@type": "HowToStep",
@@ -14125,7 +14233,7 @@
    },
    {
     "@type": "HowToStep",
-    "text": "Bake @350° for 18-20 minutes or until top layer is bubbly and crust begins to brown."
+    "text": "Bake at 350°F for 18-20 minutes or until top layer is bubbly and crust begins to brown."
    },
    {
     "@type": "HowToStep",
@@ -14175,11 +14283,11 @@
    },
    {
     "@type": "HowToStep",
-    "text": "Preheat 300°"
+    "text": "Preheat 300°F"
    },
    {
     "@type": "HowToStep",
-    "text": "Mix and pour over cake mixture bake @300° for 50 minutes let cool before serving"
+    "text": "Mix and pour over cake mixture bake at 300°F for 50 minutes let cool before serving"
    }
   ],
   "tool": [],
@@ -14253,7 +14361,7 @@
   "recipeInstructions": [
    {
     "@type": "HowToStep",
-    "text": "Preheat 400°"
+    "text": "Preheat 400°F"
    },
    {
     "@type": "HowToStep",
@@ -14305,7 +14413,7 @@
    },
    {
     "@type": "HowToStep",
-    "text": "Bake @400° for 8-10 min."
+    "text": "Bake at 400°F for 8-10 min."
    }
   ],
   "tool": [
@@ -14348,7 +14456,7 @@
   "recipeInstructions": [
    {
     "@type": "HowToStep",
-    "text": "Preheat 400°"
+    "text": "Preheat 400°F"
    },
    {
     "@type": "HowToStep",
@@ -14384,7 +14492,7 @@
    },
    {
     "@type": "HowToStep",
-    "text": "Bake @400° for 8-10 minutes"
+    "text": "Bake at 400°F for 8-10 minutes"
    }
   ],
   "tool": [
@@ -14420,7 +14528,7 @@
   "recipeInstructions": [
    {
     "@type": "HowToStep",
-    "text": "Preheat 350°"
+    "text": "Preheat 350°F"
    },
    {
     "@type": "HowToStep",
@@ -14522,7 +14630,7 @@
    },
    {
     "@type": "HowToStep",
-    "text": "325°"
+    "text": "325°F"
    }
   ],
   "tool": [
@@ -14557,7 +14665,7 @@
   "recipeInstructions": [
    {
     "@type": "HowToStep",
-    "text": "Preheat 325°"
+    "text": "Preheat 325°F"
    },
    {
     "@type": "HowToStep",
@@ -14658,7 +14766,7 @@
   "recipeInstructions": [
    {
     "@type": "HowToStep",
-    "text": "Preheat 400°."
+    "text": "Preheat 400°F."
    },
    {
     "@type": "HowToStep",
@@ -14913,7 +15021,7 @@
    },
    {
     "@type": "HowToStep",
-    "text": "Bake 15 min. @375°"
+    "text": "Bake 15 min. at 375°F"
    }
   ],
   "tool": [
@@ -15055,7 +15163,7 @@
    },
    {
     "@type": "HowToStep",
-    "text": "Bake @ 375° for 10 minutes."
+    "text": "Bake at 375°F for 10 minutes."
    }
   ],
   "tool": [
@@ -15101,7 +15209,7 @@
    },
    {
     "@type": "HowToStep",
-    "text": "Bake at 325° for 10-12 minutes."
+    "text": "Bake at 325°F for 10-12 minutes."
    }
   ],
   "tool": [
@@ -15139,7 +15247,7 @@
   "recipeInstructions": [
    {
     "@type": "HowToStep",
-    "text": "Preheat 350°"
+    "text": "Preheat 350°F"
    },
    {
     "@type": "HowToStep",
@@ -15151,7 +15259,7 @@
    },
    {
     "@type": "HowToStep",
-    "text": "Bake 350° for 10 minutes."
+    "text": "Bake 350°F for 10 minutes."
    },
    {
     "@type": "HowToStep",
@@ -15247,7 +15355,7 @@
    },
    {
     "@type": "HowToStep",
-    "text": "Bake @400° for 10 minutes or until lightly brown."
+    "text": "Bake at 400°F for 10 minutes or until lightly brown."
    }
   ],
   "tool": [
@@ -15327,7 +15435,7 @@
      },
      {
       "@type": "HowToStep",
-      "text": "Chill 24hours."
+      "text": "Chill 24 hours."
      },
      {
       "@type": "HowToStep",
@@ -15335,7 +15443,7 @@
      },
      {
       "@type": "HowToStep",
-      "text": "Bake 400° for 10 minutes."
+      "text": "Bake 400°F for 10 minutes."
      }
     ]
    }
@@ -15389,7 +15497,7 @@
    },
    {
     "@type": "HowToStep",
-    "text": "Bake @375° about 8 minutes."
+    "text": "Bake at 375°F about 8 minutes."
    },
    {
     "@type": "HowToStep",
@@ -15451,7 +15559,7 @@
    },
    {
     "@type": "HowToStep",
-    "text": "Bake @375 about 8 minutes."
+    "text": "Bake at 375°F about 8 minutes."
    },
    {
     "@type": "HowToStep",
@@ -15543,7 +15651,7 @@
    },
    {
     "@type": "HowToStep",
-    "text": "Preheat oven to 375° grease cookie sheets lightly."
+    "text": "Preheat oven to 375°F grease cookie sheets lightly."
    },
    {
     "@type": "HowToStep",
@@ -15610,7 +15718,7 @@
    },
    {
     "@type": "HowToStep",
-    "text": "Bake @350° for about 25min."
+    "text": "Bake at 350°F for about 25 min."
    },
    {
     "@type": "HowToStep",
@@ -15660,7 +15768,7 @@
    },
    {
     "@type": "HowToStep",
-    "text": "Bake @350° for 15 minutes."
+    "text": "Bake at 350°F for 15 minutes."
    }
   ],
   "tool": [
@@ -15722,7 +15830,7 @@
    },
    {
     "@type": "HowToStep",
-    "text": "Bake for 10 minutes @375° makes 112."
+    "text": "Bake for 10 minutes at 375°F makes 112."
    }
   ],
   "tool": [
@@ -15778,7 +15886,7 @@
    },
    {
     "@type": "HowToStep",
-    "text": "Bake @350° for 10 minutes."
+    "text": "Bake at 350°F for 10 minutes."
    },
    {
     "@type": "HowToStep",
@@ -15815,7 +15923,7 @@
    },
    {
     "@type": "HowToStep",
-    "text": "Add chocolate chips, M&Ms, or PB chips Bake 8-9 minutes @350°."
+    "text": "Add chocolate chips, M&Ms, or PB chips Bake 8-9 minutes at 350°F."
    },
    {
     "@type": "HowToStep",
@@ -16151,7 +16259,7 @@
    },
    {
     "@type": "HowToStep",
-    "text": "Bake @ 350"
+    "text": "Bake at 350°F"
    }
   ],
   "tool": [],
@@ -16587,11 +16695,11 @@
    },
    {
     "@type": "HowToStep",
-    "text": "Keep cooking, not stirring until temp. is 280°."
+    "text": "Keep cooking, not stirring until temp. is 280°F."
    },
    {
     "@type": "HowToStep",
-    "text": "Stir in peanuts gradually continue to boil until 300°."
+    "text": "Stir in peanuts gradually continue to boil until 300°F."
    },
    {
     "@type": "HowToStep",
@@ -16704,7 +16812,7 @@
    "2-4 oz brandy",
    "1/2 cup sugar",
    "1 bottle burgundy",
-   "2 tablespoon fresh lemon juice"
+   "2 tablespoon lemon juice"
   ],
   "recipeInstructions": [],
   "tool": [],
@@ -16721,7 +16829,7 @@
    "2 cup powdered sugar",
    "1/4 cup cocoa",
    "1 cup powdered sugar",
-   "Optional: 1-2 tablespoon non-dairy creamer",
+   "1-2 tablespoon non-dairy creamer",
    "1-2 tablespoon malted milk powder"
   ],
   "recipeInstructions": [

@@ -6,7 +6,7 @@ import { execFileSync } from 'node:child_process';
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { parseIngredientLine, rowFromFields, migrateRow, compactRow, rowHints, rowText, suggestMerges, UNITS, AMOUNT_MODES } from './ingredients.mjs';
+import { parseIngredientLine, rowFromFields, migrateRow, compactRow, rowHints, rowText, suggestMerges, UNITS, AMOUNT_MODES, unknownNoteKeys } from './ingredients.mjs';
 import { analyzeSteps, aggregateIngredients, assignRowIds, isHeader } from './steps.mjs';
 import { guessEntry, lookupEntry, dictKey, ALLERGEN_TAGS, STORAGE, CATEGORIES } from './dictionary.mjs';
 import { suggestFromName } from './notes.mjs';
@@ -162,7 +162,7 @@ const pushCur = () => {
 let afterBlank = true;
 const pendingComments = [];
 const newRec = (titleRaw, titleIdx) => ({ titleRaw, titleIdx, lines: [], idx: [], forced: {}, kinds: [], comments: [], untagged: false });
-const STYLE_LABEL = { Category: 'section', Recipe: 'title', Ingredients: 'ingredient', Frosting: 'group', RecipeSubsection: 'group', Normal: 'step', ListParagraph: 'step' };
+const STYLE_LABEL = { Category: 'section', Recipe: 'title', Ingredients: 'ingredient', Frosting: 'group', RecipeSubsection: 'group', 'Recipe-Instructions': 'step', Normal: 'step', ListParagraph: 'step' };
 const orphanComments = [];
 const seenComments = new Set();
 const catOf = (name) => canonCategory(name) || SECTION_FIXES[name] || (/[a-z]/.test(name) ? name : titleCase(name));
@@ -179,7 +179,7 @@ for (let i = 0; i < work.length; i++) {
   if (!lab && pi != null) {
     lab = STYLE_LABEL[STYLE_OF(pi)];
     // a recipe with no Ingredients style: its Normal paragraphs are classified by the old heuristics
-    if (lab === 'step' && cur && cur.untagged) lab = undefined;
+    if (lab === 'step' && cur && cur.untagged && STYLE_OF(pi) !== 'Recipe-Instructions') lab = undefined;
   }
   if (pi != null && styled.paragraphs[pi].comments.length) {
     // a comment on a title belongs to the recipe that title starts; otherwise to the recipe in progress
@@ -293,6 +293,14 @@ function cleanText(text) {
 
 // ---------- 4. structured recipe building ----------
 const ABBREV = /(\b(?:tbs|tsp|oz|lb|lbs|c|pkg|sm|lg|lrg|med|reg|temp|min|approx|[a-z])|\d)\.$/i;
+// "@350°" -> "at 350°F", "400° degrees" -> "400°F", "1hour" -> "1 hour"
+function normStep(t) {
+  return t
+    .replace(/\s*@\s*(\d{3})(?:\s*°)?(?:\s*degrees?\b)?(?![FC]\b)/gi, (all, d) => (+d >= 150 && +d <= 575 ? ` at ${d}°F` : all))
+    .replace(/(\d{3})\s*°(?:\s*degrees?\b)?(?![FC]\b)/gi, '$1°F')
+    .replace(/(\d)(hours?|hrs?|minutes?|mins?)\b/gi, '$1 $2')
+    .replace(/\bat at\b/gi, 'at').replace(/\s{2,}/g, ' ').replace(/\s+([.,;])/g, '$1').trim();
+}
 function splitSteps(paragraph) {
   const out = [];
   let buf = '';
@@ -462,7 +470,7 @@ for (const sec of sections) {
     if (ingAfterSteps) flags.push('Ingredient lines appear after steps; check order/grouping');
     if (/^(top|add|serve|cook|mix|bake)\b/i.test(title)) flags.push('Title looks like an instruction; recipe boundary may be wrong');
     for (const ing of ingredients) {
-      if (/.\s\d+(\s\d\/\d)?\s*(tsp|tbsp|tbs|cups?|c\.|oz|lbs?)\b/i.test(ing.text))
+      if (!/^[\d\s/.]+\s*(to|-|–)\s*\d/.test(ing.text) && /.\s\d+(\s\d\/\d)?\s*(tsp|tbsp|tbs|cups?|c\.|oz|lbs?)\b/i.test(ing.text))
         flags.push(`Possibly several ingredients on one line: "${ing.text}"`);
       if (/[«»{}|_~^<>\\]|\b\d{4,}\b|\btos\.|\bcom\b|\b\d+ \d{2}\b/.test(ing.text))
         flags.push(`Suspicious OCR text: "${ing.text}"`);
@@ -742,6 +750,13 @@ function entryFor(name, variant) {
 // Link steps to ingredients, derive equipment / combined amounts, and flag suspicious structure
 for (const r of recipes) {
   assignRowIds(r.ingredients);
+  r.stepFixes = [];
+  r.steps = r.steps.map((st, si) => {
+    if (isHeader(st)) return st;
+    const n = normStep(st);
+    if (n !== st) r.stepFixes.push({ step: si, from: st, to: n, why: 'temperatures and spacing written in one standard way', confidence: 'high' });
+    return n;
+  });
   const an = analyzeSteps(r.steps, r.ingredients);
   const plainMarkup = r.steps.filter((m) => !isHeader(m));
   r.stepMarkup = plainMarkup.length !== r.steps.length || plainMarkup.some((m, i) => m !== an.steps[i].text) ? [...r.steps] : undefined;
@@ -906,6 +921,22 @@ imp += `## Recipes without Ingredients-styled paragraphs (${untagged.length})\n\
 for (const r of untagged) imp += `- ${r.title} (${r.category}): ${r.ingredients.length} ingredients, ${r.steps.length} steps\n`;
 imp += `\n## Unmapped / failed\n\n- Comments not attached to a recipe: ${orphanComments.length}\n- Recipes without any ingredients: ${recipes.filter((r) => !r.ingredients.length).map((r) => r.title).join(', ') || 'none'}\n- Corrections ids matching no recipe: ${unknownCorrections.join(', ') || 'none'}\n\n## Archived corrections (kept in corrections.json > archived)\n\n`;
 imp += archivedAll.map((a) => `- ${a.title} (${a.id}): ${a.why}`).join('\n') + '\n';
+const riIds = new Set(), normIds = new Set();
+{
+  let curTitle = null;
+  for (const p of styled.paragraphs) {
+    if (p.style === 'Recipe') curTitle = slugify(p.text);
+    else if (p.style === 'Category') curTitle = null;
+    else if (curTitle && p.text.trim()) { if (p.style === 'Recipe-Instructions') riIds.add(curTitle); else if (p.style === 'Normal') normIds.add(curTitle); }
+  }
+}
+const recSlug = (r) => r.id.replace(/-\d+$/, '');
+const withRI = recipes.filter((r) => riIds.has(recSlug(r))).length;
+const normOnly = recipes.filter((r) => !riIds.has(recSlug(r)) && normIds.has(recSlug(r))).length;
+const noSteps = recipes.filter((r) => !r.steps.length).length;
+const stepFixCount = recipes.reduce((n, r) => n + (r.stepFixes || []).length, 0);
+const noteFixCount = recipes.reduce((n, r) => n + r.ingredients.filter((i) => (i.fixes || []).some((f) => f.kind === 'note')).length, 0);
+imp += `\n## Instructions and notes (styles-driven)\n\n- Recipes with Recipe-Instructions paragraphs: ${withRI}\n- Recipes whose steps are only Normal paragraphs (heuristics + flags): ${normOnly}\n- Recipes with no steps: ${noSteps}\n- Step texts normalised (temperatures, spacing): ${stepFixCount}\n- Ingredient lines with inline notes read (prep:/preference:/...): ${noteFixCount}\n- Unknown note keywords (kept as a note): ${unknownNoteKeys.size ? [...unknownNoteKeys].map(([k, n]) => k + ' x' + n).join(', ') : 'none'}\n`;
 writeFileSync(resolve(root, 'data/import-report.md'), imp);
 
 const answersFile = resolve(root, 'data/book-answers.json');

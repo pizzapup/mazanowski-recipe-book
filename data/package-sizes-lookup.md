@@ -1,17 +1,23 @@
 # Package sizes to look up in the physical book
 
-201 container lines across 115 recipes (LOOKUP 33, STATED 99, STD 35, BOOK 34). 45 need a check.
+185 container lines across 110 recipes (LOOKUP 33, STD 36, BOOK 34, STATED 82). 52 need a check.
 
 Enter answers in the review page ("Package sizes to look up"), which saves them to `corrections.json` > `packageSizes`.
 
-- **Polish Mistakes**: "1 package Rye Bread (Pepperidge Farm)" (guess 8 oz, not applied) - Rye bread: Pepperidge Farm cocktail rye is an 8 oz package? Check
-- **Crabmeat Dip**: "1 package crabmeat, shredded" (guess 8 oz, not applied) - Crab (imitation / canned): Which product/size?
+- **Polish Mistakes**: "1 package Rye Bread – preference: Pepperidge Farm" (guess 8 oz, not applied) [OCR?] - Rye bread: Pepperidge Farm cocktail rye is an 8 oz package? Check
+- **Crabmeat Dip**: "1 package crabmeat – prep: shredded" (guess 8 oz, not applied) [OCR?] - Crab (imitation / canned): Which product/size?
+- **Spinach Dip**: "1 package of Vegetable Soup Mix – specified: Knox Vegetable Soup Mix" [OCR?] - Knox vegetable soup mix
 - **Spinach Dip**: "1 can water chestnuts – chopped" [OCR?] - Water chestnuts: Not stated in book
 - **Creamy Crab And Artichoke Dip**: "1 package Louis Kemp Crab Delights" (guess 8 oz, not applied) - Crab (imitation / canned): Which product/size?
-- **Creamy Crab And Artichoke Dip**: "13.7 oz (1 large can) artichoke hearts, drained and chopped" [size word only] - Artichoke hearts
+- **Beef Dip**: "1 package dried beef – prep: chop finely" [OCR?] - Dried / chipped beef
 - **Taco Dip**: "1/2 package taco seasoning" (guess 1 oz, not applied) [partial container] - Taco seasoning
+- **White Bean and Feta Dip**: "28 oz (can) Cannellini beans – prep: drained" [OCR?] - Canned beans
+- **White Bean and Feta Dip**: "14 oz (can) chickpeas – prep: drained" [OCR?] - Canned beans
+- **Hummus**: "17 oz (can) garbanzo beans – prep: drained" [OCR?] - Canned beans
+- **Cranberry Salad - Whaley's**: "1 package cranberries – prep: ground" [OCR?] - Fresh cranberries
+- **Cranberry Salad - Whaley's**: "1 bag marshmallows – prep ground" [OCR?] - Marshmallows: Miniature size is 10 oz; check
 - **Nappa Cabbage Salad**: "1 package "Raman noodles"" - No rule for this item
-- **Nappa Cabbage Salad**: "1/2 package slivered almond (roasted in oven first)" (guess 2.25 oz, not applied) [partial container] - Slivered almonds
+- **Nappa Cabbage Salad**: "1/2 package slivered almond – prep: roasted in oven first" (guess 2.25 oz, not applied) [partial container, OCR?] - Slivered almonds
 - **Clam Chowder**: "4 large cans clam chowder" (guess 18.5 oz, not applied) [size word only] - Canned clam chowder: "large cans"; check
 - **Clam Chowder**: "2 small cans cream of mushroom soup" (guess 10.5 oz, not applied) [size word only] - Condensed cream soup: Book says 10 oz and 10.5 oz; standard can is 10.5 oz (older 10.75)
 - **Chicken Almond Casserole**: "3 packages Lipton chicken noodle soup" - Lipton soup mix: Which Lipton product? onion ~2 oz; noodle soup ~2.6 oz. Check original
@@ -21,8 +27,9 @@ Enter answers in the review page ("Package sizes to look up"), which saves them 
 - **Egg Rolls**: "1 can Chinese vegetable - drained" (guess 14 oz, not applied) - Canned Chinese vegetables
 - **Egg Rolls**: "1/2 can water chestnuts, sliced thin soy sauce" (guess 8 oz, not applied) [partial container] - Water chestnuts: Not stated in book
 - **Sweet and Sour Sauce **(move to correct category)**: "cook over medium heat till thick and bubbling (1-2min) can add 1 tablespoon more sugar to thicken." [size word only] - No rule for this item
-- **Chuck's Bracoile-Italian Beef Roll**: "3-4 large cans of good tomato sauce" (guess 15 oz, not applied) [size word only] - Tomato sauce: Book states 8, 10 and 15 oz in different recipes. Use stated size where given; unspecified = 15 oz (8 oz is the small can)
-- **Mexican Casserole**: "large can tomatoes, chopped and drained" (guess 14.5 oz, not applied) [size word only] - Canned tomatoes: Book: 14, 14.5, 16, 28, 29.5 oz. Regular can 14.5 oz; "large/giant" = 28 oz
+- **Chuck's Bracoile-Italian Beef Roll**: "3 to 4 large cans tomato sauce – specification/preference: good tomato sauce" (guess 15 oz, not applied) [size word only, OCR?] - Tomato sauce: Book states 8, 10 and 15 oz in different recipes. Use stated size where given; unspecified = 15 oz (8 oz is the small can)
+- **Chuck's Bracoile-Italian Beef Roll**: "2 cans of tomato paste – specification/preference: good tomato paste" [OCR?] - Tomato paste: Book states 6 oz
+- **Mexican Casserole**: "large can tomatoes - prep: chopped and drained" (guess 14.5 oz, not applied) [size word only] - Canned tomatoes: Book: 14, 14.5, 16, 28, 29.5 oz. Regular can 14.5 oz; "large/giant" = 28 oz
 - **Taco Casserole**: "10 oz Fritos corn chips – crumbled (x1 10 oz bag)" [OCR?] - Fritos
 - **Taco Casserole**: "¾ of 10 oz bag shredded cheddar (x1 10 oz bag)" [OCR?] - Shredded cheddar
 - **Taco Casserole**: "¾ of 10 oz bag shredded cheddar (x1 10 oz bag)" [OCR?] - Shredded cheddar

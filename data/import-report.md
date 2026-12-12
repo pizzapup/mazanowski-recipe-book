@@ -4,7 +4,7 @@ Source: src/assets/cookbook.docx. Segmentation follows the Word paragraph styles
 
 - Recipes identified: **261**
 - Categories: 20
-- Word comments attached: 36 of 36
+- Word comments attached: 37 of 37
 - Recipes with no Ingredients-styled paragraph (heuristic fallback): 4
 - Earlier corrections archived (not applied, not lost): 213; still applied: 4
 
@@ -284,3 +284,12 @@ Ingredients here were found by the older heuristics and need a glance.
 - Delicate, Brittle Glaze (delicate-brittle-glaze): no recipe with this title in the cleaned Word file
 - Sandtarts (sandtarts): no recipe with this title in the cleaned Word file
 - Santa Claus Cookies - 1 1/ (santa-claus-cookies-1-1): no recipe with this title in the cleaned Word file
+
+## Instructions and notes (styles-driven)
+
+- Recipes with Recipe-Instructions paragraphs: 55
+- Recipes whose steps are only Normal paragraphs (heuristics + flags): 190
+- Recipes with no steps: 8
+- Step texts normalised (temperatures, spacing): 166
+- Ingredient lines with inline notes read (prep:/preference:/...): 170
+- Unknown note keywords (kept as a note): none

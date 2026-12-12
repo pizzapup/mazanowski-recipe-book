@@ -423,11 +423,68 @@ export function splitNames(name) {
 
 // One ingredient line may hold several ingredients or a substitution note. Returns rows.
 const PKG_PAREN_RE = /^(.*?\S)\s*\(((?:x\s*)?\d+(?:\/\d+)?\s*(?:x\s*)?(?:\d+(?:\.\d+)?\s*(?:oz|ounces?|lbs?|g|ml)\.?\s*)?(?:(?:large|small|medium)\s+)?(?:cans?|jars?|packages?|pkgs?|boxes|box|bottles?|bags?|sticks?|containers?|cartons?)(?:\s*=\s*[^()]*)?)\)\s*(.*)$/i;
+// The owner's inline note syntax: "2 onions - prep: grated", "1 cup mayonnaise – preference: Hellmann's", "(brand preference: X)".
+const INLINE_KEYS = {
+  prep: 'prep', preparation: 'prep', cut: 'prep',
+  variant: 'variant', type: 'variant', flavor: 'variant', flavour: 'variant', kind: 'variant', form: 'variant',
+  brand: 'brand', preference: 'brand', pref: 'brand', 'brand preference': 'brand',
+  specified: 'variant', specification: 'variant',
+  size: 'size', note: 'note', notes: 'note', optional: 'note', substitute: 'note', sub: 'note',
+};
+export const unknownNoteKeys = new Map();
+const INLINE_START = /\s+[-–—]\s*[A-Za-z][A-Za-z /]{1,30}:/;
+const INLINE_PAREN_RE = /\s*\(\s*([A-Za-z][A-Za-z ]{1,24}?):\s*([^)]+)\)/g;
+function extractInline(text) {
+  const found = [];
+  const i = text.search(INLINE_START);
+  if (i > 0) {
+    const parts = text.slice(i).replace(/^\s*[-–—]\s*/, '').split(/\s*;\s*|\s+[-–—]\s*(?=[A-Za-z /]{2,30}:)/).filter(Boolean);
+    const parsed = parts.map((p) => p.match(/^([A-Za-z][A-Za-z /]{1,30}?):\s*(.+)$/));
+    if (parsed.every(Boolean)) {
+      for (const m of parsed) {
+        const key = m[1].trim().toLowerCase();
+        const mapped = INLINE_KEYS[key] || INLINE_KEYS[key.split('/')[0]];
+        if (mapped) found.push([mapped, m[2].trim(), key]);
+        else { unknownNoteKeys.set(key, (unknownNoteKeys.get(key) || 0) + 1); found.push(['note', `${key}: ${m[2].trim()}`, key]); }
+      }
+      text = text.slice(0, i);
+    }
+  }
+  text = text.replace(INLINE_PAREN_RE, (all, k, v) => { const key = k.trim().toLowerCase(); if (INLINE_KEYS[key]) { found.push([INLINE_KEYS[key], v.trim(), key]); return ''; } return all; });
+  return { text: text.trim(), found };
+}
 export function parseIngredientLine(text, group, original) {
+  if (/^add:?$/i.test(text.trim())) return [];
+  const lead = text.match(/^(optional|to[- ]taste)(?:\/(optional|to[- ]taste))?:\s*(.+)$/i);
+  if (lead) {
+    const rows = parseIngredientLine(lead[3], group, original);
+    const taste = /taste/i.test(lead[1] + (lead[2] || ''));
+    rows.forEach((r) => { if (!r.amountMode) r.amountMode = taste ? 'to taste' : 'optional'; r.fixes = [...(r.fixes || []), { kind: 'note', from: text, to: r.amountMode, why: 'a leading "' + lead[1] + ':" label means the amount mode', confidence: 'high' }]; });
+    return rows;
+  }
+  const unsure = text.startsWith('?');
+  if (unsure) text = text.replace(/^\?\s*/, '');
+  const ex = extractInline(text);
+  if (ex.found.length || unsure) {
+    const rows = parseIngredientLineBase(ex.text, group, original);
+    const row = rows[0];
+    for (const [key, v, raw] of ex.found) {
+      if (key === 'prep' || key === 'variant') row[key] = [row[key], key === 'prep' ? v.toLowerCase() : v.toLowerCase()].filter(Boolean).join(', ');
+      else if (key === 'brand') { row.brand = v; if (raw !== 'brand') row.notes.push(`${raw}: ${v}`); }
+      else if (key === 'size') row.size = row.size || v;
+      else row.note = [row.note, v].filter(Boolean).join('; ');
+      row.fixes = [...(row.fixes || []), { kind: 'note', from: `- ${raw}: ${v}`, to: key + ': ' + v, why: 'read from the inline note syntax', confidence: 'high' }];
+    }
+    if (unsure) { row.confidence = 'low'; row.notes.push('the line starts with "?": the owner was unsure about it'); }
+    return rows;
+  }
+  return parseIngredientLineBase(text, group, original);
+}
+function parseIngredientLineBase(text, group, original) {
   // "14 oz ketchup (x1 14 oz bottle)": the parenthesis only restates the container; keep it as a note instead of splitting the line on its numbers
   const pp = text.match(PKG_PAREN_RE);
   if (pp && /^\d/.test(pp[1])) {
-    const rows = parseIngredientLine((pp[1] + ' ' + pp[3]).trim(), group, original);
+    const rows = parseIngredientLineBase((pp[1] + ' ' + pp[3]).trim(), group, original);
     if (rows[0]) rows[0].note = [rows[0].note, 'container: ' + pp[2].trim()].filter(Boolean).join('; ');
     return rows;
   }

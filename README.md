@@ -207,3 +207,10 @@ Allergens/dietary filters, nutrition, servings/unit conversion, substitutions, s
 - Earlier hand corrections that no longer match the text stay archived; where the same original line still exists, only unsure fields (quantity, unit, size) are restored and marked `restored` in the row's fixes.
 - Inferred values (e.g. a yield stated in the directions) go to `recipe.inferred` with source text and confidence; they are not applied.
 - `data/diff-previous-parse-263.md` compares with the previous 263-recipe parse (now 261).
+
+## Instructions after ingredients, inline notes, step tidy-up
+
+- The Word style `Recipe-Instructions` marks steps; they come *after* the ingredient block under each Recipe heading. One paragraph may hold several sentences, which are split into steps (RecipeSubsection/Frosting headings still start sections). Normal paragraphs in a recipe with Ingredients-styled lines are still steps/notes (ingredient-looking ones are flagged in the Book check); recipes with no Ingredients style fall back to the old heuristics and are flagged. `data/import-report.md` counts recipes with Recipe-Instructions, Normal-only steps and no steps.
+- Inline ingredient notes are read as fields, original text kept: `- prep: grated`, `– preference: Hellmann's` (brand), `specification:`/`type:`/`flavor:` (variant), `(brand preference: X)`, `size:`, `note:`, several joined with `;`, a leading `?` (low confidence) and `Optional/to-taste:`. Unknown keywords are kept as a note and listed in the import report.
+- Step text is normalised (`@350°` -> `at 350°F`, `400° degrees` -> `400°F`, `1hour` -> `1 hour`); each change is recorded in the recipe's `stepFixes` with the original and a confidence. Temperatures, durations and equipment come from the existing step analysis.
+- `node scripts/diff-parses.mjs <old recipes.json> <new recipes.json> <out.md>` compares two parses (see `data/diff-previous-parse-261.md`).
