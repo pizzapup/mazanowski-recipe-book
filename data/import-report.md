@@ -2,10 +2,10 @@
 
 Source: src/assets/cookbook.docx. Segmentation follows the Word paragraph styles.
 
-- Recipes identified: **263**
+- Recipes identified: **261**
 - Categories: 20
-- Word comments attached: 27 of 27
-- Recipes with no Ingredients-styled paragraph (heuristic fallback): 41
+- Word comments attached: 36 of 36
+- Recipes with no Ingredients-styled paragraph (heuristic fallback): 4
 - Earlier corrections archived (not applied, not lost): 213; still applied: 4
 
 ## Recipes per category
@@ -18,8 +18,8 @@ Source: src/assets/cookbook.docx. Segmentation follows the Word paragraph styles
 - Beef: 17
 - Lamb: 1
 - Pork & Ham: 4
-- Fish: 2
-- Pasta and Sauces: 24
+- Fish: 1
+- Pasta and Sauces: 23
 - Pizza, Etc.: 3
 - Vegetarian: 3
 - Vegetables and Side Dishes: 9
@@ -54,47 +54,10 @@ Source: src/assets/cookbook.docx. Segmentation follows the Word paragraph styles
 - "CANDY" -> "Candy"
 - "BEVERAGES" -> "Beverages"
 
-## Recipes without Ingredients-styled paragraphs (41)
+## Recipes without Ingredients-styled paragraphs (4)
 
 Ingredients here were found by the older heuristics and need a glance.
 
-- Crock Pot Stroganoff (Beef): 6 ingredients, 3 steps
-- Beef Stroganoff (Beef): 7 ingredients, 9 steps
-- Greek Pita (Beef): 16 ingredients, 4 steps
-- Boston Lamb Chops (Lamb): 11 ingredients, 9 steps
-- Pork Tenderloin - Winter's Warmest (Pork & Ham): 7 ingredients, 7 steps
-- Pork Chop Potato Bake (Pork & Ham): 9 ingredients, 8 steps
-- Mexican Style Pork Chops (Pork & Ham): 8 ingredients, 1 steps
-- Ham and Cheese Croissants (Pork & Ham): 8 ingredients, 11 steps
-- Orange Roughy w/Spinach Stuffing (Fish): 8 ingredients, 18 steps
-- Beer Batter (Fish): 7 ingredients, 0 steps
-- Ham Sauce (Pasta and Sauces): 8 ingredients, 6 steps
-- Mom's Spaghetti Meat Sauce (Pasta and Sauces): 15 ingredients, 4 steps
-- Beer, Bacon and Onion Spaghetti Sauce (Pasta and Sauces): 15 ingredients, 16 steps
-- Pesto Sauce (Pasta and Sauces): 6 ingredients, 4 steps
-- Spaghetti Sauce (Pasta and Sauces): 11 ingredients, 3 steps
-- Karen's Chicken Sauce (Pasta and Sauces): 14 ingredients, 10 steps
-- White Sauce (Pasta and Sauces): 3 ingredients, 5 steps
-- White Sauce - Alfredo (Pasta and Sauces): 0 ingredients, 4 steps
-- Linguine w/ Zucchini Sauce (Pasta and Sauces): 8 ingredients, 9 steps
-- Marinated Chicken in Pepper Cream Sauce-over Fettuccine (Pasta and Sauces): 18 ingredients, 20 steps
-- Cannelloni (Pasta and Sauces): 28 ingredients, 18 steps
-- Spaghetti Pie (Pasta and Sauces): 12 ingredients, 10 steps
-- Chicken Pecan Fettuccine (Pasta and Sauces): 13 ingredients, 16 steps
-- Spaghetti Casserole (Pasta and Sauces): 13 ingredients, 11 steps
-- Fusilli with bacon (Pasta and Sauces): 7 ingredients, 9 steps
-- Pasta Fajioli (Pasta and Sauces): 12 ingredients, 5 steps
-- Fettuccine Gorgonzola (Pasta and Sauces): 5 ingredients, 6 steps
-- Tortellini w/Tomato Cream Sauce (Pasta and Sauces): 9 ingredients, 14 steps
-- Lasagna Torte (Pasta and Sauces): 12 ingredients, 28 steps
-- Mom's Noodle Stir-fry (Pasta and Sauces): 6 ingredients, 15 steps
-- Golden Baked Elbow Mac & Cheese (Pasta and Sauces): 7 ingredients, 11 steps
-- Chinese Chicken Pasta Salad (Pasta and Sauces): 9 ingredients, 3 steps
-- Greek Yogurt Topping with pasta (Pasta and Sauces): 10 ingredients, 8 steps
-- Mediterranean Pasta Salad (Pasta and Sauces): 15 ingredients, 6 steps
-- Pizza Sauce- Jenny Pintozzi (Pizza, Etc.): 6 ingredients, 6 steps
-- Pizza Dough (Pizza, Etc.): 5 ingredients, 6 steps
-- Calzone (Pizza, Etc.): 8 ingredients, 12 steps
 - Apple Cake (Coffee Cakes, Morning Rolls and Buns): 17 ingredients, 8 steps
 - Red, White, and Blueberry Squares (Desserts (Cakes, Pies, Etc.)): 14 ingredients, 19 steps
 - Chocolate Scotcheroos (Cookies and Brownies): 5 ingredients, 5 steps
@@ -103,7 +66,7 @@ Ingredients here were found by the older heuristics and need a glance.
 ## Unmapped / failed
 
 - Comments not attached to a recipe: 0
-- Recipes without any ingredients: White Sauce - Alfredo
+- Recipes without any ingredients: none
 - Corrections ids matching no recipe: none
 
 ## Archived corrections (kept in corrections.json > archived)

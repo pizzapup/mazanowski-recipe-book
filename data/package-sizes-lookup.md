@@ -1,6 +1,6 @@
 # Package sizes to look up in the physical book
 
-226 container lines across 117 recipes (LOOKUP 33, STATED 123, STD 35, BOOK 35). 46 need a check.
+201 container lines across 115 recipes (LOOKUP 33, STATED 99, STD 35, BOOK 34). 45 need a check.
 
 Enter answers in the review page ("Package sizes to look up"), which saves them to `corrections.json` > `packageSizes`.
 
@@ -24,14 +24,13 @@ Enter answers in the review page ("Package sizes to look up"), which saves them 
 - **Chuck's Bracoile-Italian Beef Roll**: "3-4 large cans of good tomato sauce" (guess 15 oz, not applied) [size word only] - Tomato sauce: Book states 8, 10 and 15 oz in different recipes. Use stated size where given; unspecified = 15 oz (8 oz is the small can)
 - **Mexican Casserole**: "large can tomatoes, chopped and drained" (guess 14.5 oz, not applied) [size word only] - Canned tomatoes: Book: 14, 14.5, 16, 28, 29.5 oz. Regular can 14.5 oz; "large/giant" = 28 oz
 - **Taco Casserole**: "10 oz Fritos corn chips – crumbled (x1 10 oz bag)" [OCR?] - Fritos
-- **Taco Casserole**: "10 oz Fritos corn chips – crumbled (x1 10 oz bag)" [OCR?] - Fritos
 - **Taco Casserole**: "¾ of 10 oz bag shredded cheddar (x1 10 oz bag)" [OCR?] - Shredded cheddar
 - **Taco Casserole**: "¾ of 10 oz bag shredded cheddar (x1 10 oz bag)" [OCR?] - Shredded cheddar
 - **Crock Pot Stroganoff**: "1 envelope Lipton package soup" - Lipton soup mix: Which Lipton product? onion ~2 oz; noodle soup ~2.6 oz. Check original
 - **Beef Stroganoff**: "2 small cans cream of mushroom" (guess 10.5 oz, not applied) [size word only] - Condensed cream soup: Book says 10 oz and 10.5 oz; standard can is 10.5 oz (older 10.75)
 - **Beer, Bacon and Onion Spaghetti Sauce**: "3-216 3 oz cans Italian plum tomatoes" [OCR?] - Canned tomatoes
 - **Beer, Bacon and Onion Spaghetti Sauce**: "3-216 3 oz cans Italian plum tomatoes" [OCR?] - Canned tomatoes
-- **Spaghetti Sauce**: "6 tomatoes large, peeled and chopped or 1-28 oz can peeled Italian tomatoes, drained and chopped." [size word only] - Canned tomatoes
+- **Spaghetti Sauce**: "6 tomatoes large, peeled and chopped or 28 oz can peeled Italian tomatoes, drained and chopped." [size word only] - Canned tomatoes
 - **Mediterranean Pasta Salad**: "1 small can mandarin oranges, drained" (guess 11 oz, not applied) [size word only] - Mandarin oranges
 - **Creamy Potluck Potatoes**: "8 oz package cream cheese (1/2 package = 8 oz)" [partial container] - Cream cheese
 - **Easy Cinnamon Rolls**: "1 package frozen rolls" (guess 3 lb, not applied) - Frozen rolls: ~24 rolls. Check original

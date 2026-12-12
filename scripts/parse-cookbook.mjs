@@ -13,6 +13,7 @@ import { suggestFromName } from './notes.mjs';
 import { toJsonLd } from '../site/jsonld.js';
 import { readStyled } from './docx-styled.mjs';
 import { applyPackages, lookupList } from './package-sizes.mjs';
+import { buildBookCheck } from './book-check.mjs';
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const DOCX = process.argv[2] || resolve(root, 'src/assets/cookbook.docx');
@@ -419,7 +420,9 @@ for (const sec of sections) {
         inSteps = false;
         if (!line) continue;
       }
-      const [clean, ch] = cleanText(line);
+      // answers typed into the Book check (data/book-answers.json import) replace the text of one line; the original line is kept
+      const lineAnswer = (corrections.lineAnswers || {})[slugify(title) + '#' + String(rawLine).toLowerCase().replace(/[^a-z0-9]+/g, '')];
+      const [clean, ch] = cleanText(lineAnswer || line);
       ch.forEach((c) => fixes.add(c));
       if (!clean) { r.kinds[k] = 'ignore'; continue; }
       const fk = r.forced[k];
@@ -692,6 +695,31 @@ for (const r of [...recipes]) {
   r.corrected = true;
   applied.push(r.id);
 }
+// Re-use earlier hand corrections row by row where the same line still exists and the parser is unsure; the archived entry itself is kept.
+// Only gaps are filled: old edits were stored as whole rows made with older parser rules, so they must not override a cleaner parse of the owner's tidied text.
+const RESTORE_FIELDS = ['quantity', 'quantityMax', 'unit', 'amountMode', 'size'];
+let restoredRows = 0;
+const restoredRecipes = new Set();
+for (const r of recipes) {
+  const a = (corrections.archived || {})[r.id];
+  if (!a || !a.ingredients || (corrections.recipes || {})[r.id]?.ingredients) continue;
+  const byOrig = new Map();
+  for (const ar of a.ingredients) if (ar.original && !ar.altKind && !(ar.alternativeTo || []).length) byOrig.set(norm(ar.original), ar);
+  for (const row of r.ingredients) {
+    const ar = byOrig.get(norm(row.original));
+    if (!ar || row.altKind || row.alternativeTo?.length) continue;
+    if (row.confidence === 'ok' && !(row.quantity == null && !row.amountMode && ar.quantity != null)) continue;
+    const changes = RESTORE_FIELDS.filter((f) => ar[f] !== undefined && JSON.stringify(ar[f] ?? null) !== JSON.stringify(row[f] ?? null) && !(f === 'tags' && !(ar[f] || []).length && !(row[f] || []).length));
+    if (!changes.length) continue;
+    const from = rowText(row);
+    for (const f of changes) row[f] = ar[f];
+    row.edited = true;
+    row.confidence = 'ok';
+    row.fixes = [...(row.fixes || []), { from, to: rowText(row), why: 'filled from your earlier hand correction (same line still in the Word file; the parser was unsure)', confidence: 'high', kind: 'restored' }];
+    restoredRows++;
+    restoredRecipes.add(r.id);
+  }
+}
 // Ingredient dictionary (name -> family/form/storage/category/allergen tags); new names get a guessed entry marked auto
 const dict = existsSync(DICT_FILE) ? JSON.parse(readFileSync(DICT_FILE, 'utf8')) : {};
 const usedKeys = new Set();
@@ -879,6 +907,13 @@ for (const r of untagged) imp += `- ${r.title} (${r.category}): ${r.ingredients.
 imp += `\n## Unmapped / failed\n\n- Comments not attached to a recipe: ${orphanComments.length}\n- Recipes without any ingredients: ${recipes.filter((r) => !r.ingredients.length).map((r) => r.title).join(', ') || 'none'}\n- Corrections ids matching no recipe: ${unknownCorrections.join(', ') || 'none'}\n\n## Archived corrections (kept in corrections.json > archived)\n\n`;
 imp += archivedAll.map((a) => `- ${a.title} (${a.id}): ${a.why}`).join('\n') + '\n';
 writeFileSync(resolve(root, 'data/import-report.md'), imp);
+
+const answersFile = resolve(root, 'data/book-answers.json');
+const bookAnswers = existsSync(answersFile) ? JSON.parse(readFileSync(answersFile, 'utf8')).answers || {} : {};
+const bc = buildBookCheck({ recipes, packageLines, answers: bookAnswers });
+for (const inf of bc.inferred) { const rr = recipes.find((x) => x.id === inf.recipeId); if (rr) rr.inferred = { ...(rr.inferred || {}), [inf.field]: { value: inf.value, from: inf.from, confidence: inf.confidence } }; }
+writeFileSync(resolve(root, 'data/book-check.json'), JSON.stringify({ generatedFrom: 'src/assets/cookbook.docx', recipeCount: recipes.length, questions: bc.questions, inferred: bc.inferred }, null, 1) + '\n');
+console.log(`Book check: ${bc.questions.length} questions in ${new Set(bc.questions.map((q) => q.recipeId)).size} recipes`);
 
 // Diff against the previous 245-recipe parse
 const prev = JSON.parse(readFileSync(resolve(root, 'data/previous-parse.json'), 'utf8')).recipes;

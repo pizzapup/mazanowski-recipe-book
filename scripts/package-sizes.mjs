@@ -20,6 +20,9 @@ export function isContainerLine(row) {
 
 function statedSize(original, row) {
   if (row.size) return String(row.size);
+  // the owner's "(x2 14 oz cans)" / "(1 can = 16 oz)" parentheses state the container size
+  const pm = original.match(/\((?:x\s*)?(?:\d+\s*(?:x\s*)?)?(\d+(?:\.\d+)?)\s*(oz|ounces?|lbs?|ml|l)\.?\s*(?:cans?|jars?|packages?|pkgs?|boxes|box|bottles?|bags?|containers?|cartons?)/i) || original.match(/\(\s*\d+\s*(?:large |small )?(?:cans?|jars?|packages?|pkgs?|boxes|box|bottles?|bags?|containers?|cartons?)\s*=\s*(\d+(?:\.\d+)?)\s*(?:to\s*\d+(?:\.\d+)?\s*)?(oz|ounces?|lbs?)/i);
+  if (pm) return `${pm[1]} ${UNIT_NAME[pm[2].toLowerCase()] || pm[2].toLowerCase()}`;
   // "1 (10.5 oz) can", "12oz can", "1 10-oz. can", "2 15 oz. cans" - but not a leading plain quantity such as "2 lb. bag"
   const m = original.match(SIZE_RE);
   if (!m) return null;

@@ -127,20 +127,23 @@ function splitPrep(rest) {
 
 // Obvious OCR damage that is safe to repair automatically. Every repair is recorded in row.fixes (audit trail).
 const FRAC_DEN = new Set([2, 3, 4, 8]);
-const VOL_UNIT = String.raw`(?:cups?|c|tsp|tbsp|tbs|t|T)`;
+const VOL_UNIT = String.raw`(?:cups?|c|tsp|tbsp|tbs|t|T|teaspoons?|tablespoons?)`;
 function fixOcr(text, row) {
   let t = text;
   const fix = (to, why, low) => {
-    row.fixes.push({ from: text, to, why });
+    row.fixes.push({ from: text, to, why, confidence: low ? 'medium' : 'high' });
     if (low) {
       row.confidence = 'low';
       row.notes.push('auto-fixed: ' + why);
     }
   };
   let m;
-  if ((m = t.match(new RegExp(String.raw`^(\d)(\d)(\d)(?=\.?\s*${VOL_UNIT}\b)`))) && +m[2] < +m[3] && FRAC_DEN.has(+m[3])) {
+  if ((m = t.match(/^(\d+)\s*(?:&|and)\s+(\d+\/\d+)(?=\s)/i))) {
+    t = `${m[1]} ${m[2]}` + t.slice(m[0].length);
+    fix(t, `"${m[0]}" is the mixed number ${m[1]} ${m[2]}`);
+  } else if ((m = t.match(new RegExp(String.raw`^(\d)(\d)(\d)(?=\.?\s*${VOL_UNIT}\b)`))) && +m[2] < +m[3] && FRAC_DEN.has(+m[3])) {
     t = `${m[1]} ${m[2]}/${m[3]}` + t.slice(m[0].length).replace(/^\./, '');
-    fix(t, `"${m[0]}" is a mixed number whose fraction bar was lost (${m[1]} ${m[2]}/${m[3]})`);
+    fix(t, `"${m[0]}" is a mixed number whose fraction bar was lost (${m[1]} ${m[2]}/${m[3]}${m[2] === '1' ? `; it could also be ${m[1]}/${m[3]} with the bar read as a 1` : ''})`, m[2] === '1');
   } else if ((m = t.match(new RegExp(String.raw`^(\d+)\s+([1-3])([2348])(?=\.?\s*${VOL_UNIT}\b)`))) && +m[2] < +m[3]) {
     t = `${m[1]} ${m[2]}/${m[3]}` + t.slice(m[0].length);
     fix(t, `"${m[1]} ${m[2]}${m[3]}" lost its fraction bar (${m[1]} ${m[2]}/${m[3]})`);
@@ -419,7 +422,15 @@ export function splitNames(name) {
 }
 
 // One ingredient line may hold several ingredients or a substitution note. Returns rows.
+const PKG_PAREN_RE = /^(.*?\S)\s*\(((?:x\s*)?\d+(?:\/\d+)?\s*(?:x\s*)?(?:\d+(?:\.\d+)?\s*(?:oz|ounces?|lbs?|g|ml)\.?\s*)?(?:(?:large|small|medium)\s+)?(?:cans?|jars?|packages?|pkgs?|boxes|box|bottles?|bags?|sticks?|containers?|cartons?)(?:\s*=\s*[^()]*)?)\)\s*(.*)$/i;
 export function parseIngredientLine(text, group, original) {
+  // "14 oz ketchup (x1 14 oz bottle)": the parenthesis only restates the container; keep it as a note instead of splitting the line on its numbers
+  const pp = text.match(PKG_PAREN_RE);
+  if (pp && /^\d/.test(pp[1])) {
+    const rows = parseIngredientLine((pp[1] + ' ' + pp[3]).trim(), group, original);
+    if (rows[0]) rows[0].note = [rows[0].note, 'container: ' + pp[2].trim()].filter(Boolean).join('; ');
+    return rows;
+  }
   let m = text.match(/^\(?\s*(?:you\s+)?(?:can|may)?\s*substitut\w*\s+(?:with\s+)?(.*?)\)?\.?$/i);
   if (m) {
     return m[1].split(/\s*(?:,|\bor\b)\s*/i).filter(Boolean).map((part) => {
@@ -432,7 +443,7 @@ export function parseIngredientLine(text, group, original) {
     });
   }
   m = text.match(/^(.*?\S)\s+(\d+(?:\s\d\/\d|\/\d)?\s*(?:tsp|tbsp|tbs|cups?|c\.|oz|lbs?|pkg)\b\.?\s.*)$/i);
-  if (m && !/(\bor|\band|\bplus|\bto|\+|-|\()$/i.test(m[1]) && !/^[\d\s/]+$/.test(m[1])) {
+  if (m && !/(\bor|\band|&|\bplus|\bto|\+|-|\()$/i.test(m[1]) && !/^[\d\s/]+$/.test(m[1])) {
     const rows = [parseIngredient(m[1], group, original), parseIngredient(m[2], group, original)];
     rows.forEach((r) => {
       r.confidence = 'low';

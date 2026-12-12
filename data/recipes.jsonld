@@ -61,10 +61,8 @@
    "pepper to taste",
    "1 teaspoon garlic powder",
    "1/4 cup water",
-   "14 oz ketchup (1",
-   "14 oz bottle)",
-   "12 oz beer (1x",
-   "12 oz can)"
+   "14 oz ketchup",
+   "12 oz beer"
   ],
   "recipeInstructions": [
    {
@@ -157,8 +155,8 @@
  {
   "@context": "https://schema.org",
   "@type": "Recipe",
-  "@id": "bacon-waterchestnuts",
-  "name": "Bacon - Waterchestnuts",
+  "@id": "bacon-water-chestnuts",
+  "name": "Bacon - Water chestnuts",
   "recipeCategory": "Appetizers and Dips",
   "keywords": "appetizer, pork",
   "recipeIngredient": [
@@ -348,7 +346,7 @@
   "recipeCategory": "Appetizers and Dips",
   "keywords": "appetizer, baked, lemon, seafood",
   "recipeIngredient": [
-   "12 oz to 16 oz of oyster crackers (1 package = 12 to 16 oz)",
+   "12 oz to 16 oz of oyster crackers",
    "1 package of hidden valley ranch",
    "1/4 to 1/2 teaspoon lemon pepper",
    "1/2 to 3/4 teaspoon dill weed",
@@ -424,7 +422,7 @@
   "recipeCategory": "Appetizers and Dips",
   "keywords": "appetizer, cheese, lemon, seafood",
   "recipeIngredient": [
-   "8 oz soft cream cheese (1 package = 8 oz)",
+   "8 oz soft cream cheese",
    "1 bottle seafood cocktail sauce",
    "2 tablespoon lemon juice",
    "1 package crabmeat, shredded",
@@ -597,7 +595,7 @@
    "2 cup mayonnaise",
    "1 cup parmesan",
    "8 oz cream cheese",
-   "16 oz artichoke hearts in water - drain and chop (1 can = 16 oz)"
+   "16 oz artichoke hearts in water - drain and chop"
   ],
   "recipeInstructions": [
    {
@@ -628,8 +626,8 @@
   "recipeCategory": "Appetizers and Dips",
   "keywords": "appetizer, baked, cheese",
   "recipeIngredient": [
-   "13 oz (1 can) artichoke hearts, chopped fine",
-   "10 oz (1 package) frozen spinach, thawed and squeezed dry",
+   "13 oz artichoke hearts, chopped fine",
+   "10 oz frozen spinach, thawed and squeezed dry",
    "1 cup mayonnaise",
    "1 cup grated parmesan",
    "2.5 cups shredded Monterey jack (leave « out to sprinkle on top)"
@@ -656,10 +654,10 @@
   "keywords": "appetizer, baked, cheese, seafood",
   "recipeIngredient": [
    "1 package Louis Kemp Crab Delights",
-   "8 oz (1 package) softened cream cheese",
+   "8 oz softened cream cheese",
    "1 cup mayonnaise",
    "1/3 cup onion - chopped",
-   "13.7 oz (1 large can) artichoke hearts, drained and chopped",
+   "13.7 oz artichoke hearts, drained and chopped",
    "3/4 cup shredded parmesan"
   ],
   "recipeInstructions": [
@@ -724,8 +722,8 @@
   "recipeCategory": "Appetizers and Dips",
   "keywords": "appetizer, chicken, pork",
   "recipeIngredient": [
-   "8 oz (1 package) frozen chicken livers, thawed",
-   "1/4 cup (1/2 stick) margarine or butter, soft",
+   "8 oz frozen chicken livers, thawed",
+   "1/4 cup margarine or butter, soft",
    "1/2 cup chicken broth",
    "1 onion, chopped fine",
    "1 clove garlic, finely chopped",
@@ -875,13 +873,11 @@
   "recipeCategory": "Appetizers and Dips",
   "keywords": "appetizer, beans, lemon",
   "recipeIngredient": [
-   "28 oz Cannellini beans, drained (x2",
-   "14 oz cans)",
+   "28 oz Cannellini beans, drained",
    "1 to 2 cloves garlic, crushed",
    "3 tablespoon olive oil",
    "6 tablespoons freshly squeezed lemon juice",
-   "14 oz chickpeas, drained (x1",
-   "14 oz can)",
+   "14 oz chickpeas, drained",
    "2 oz crumbled feta",
    "2 tablespoon finely chopped parsley",
    "freshly ground black pepper"
@@ -940,8 +936,7 @@
    "3 to 4 tablespoon lemon juice",
    "1 garlic clove (medium)",
    "1/4 cup tahini",
-   "17 oz garbanzo beans, drained (x1",
-   "17 oz can)"
+   "17 oz garbanzo beans, drained"
   ],
   "recipeInstructions": [
    {
@@ -968,9 +963,8 @@
   "recipeCategory": "Appetizers and Dips",
   "keywords": "appetizer",
   "recipeIngredient": [
-   "14 oz black eyed peas, drained (x1",
-   "14 oz can)",
-   "15.5 oz white hominy, drained (x1 15.5 oz can)",
+   "14 oz black eyed peas, drained",
+   "15.5 oz white hominy, drained",
    "2 tomatoes (medium), seeded and chopped",
    "4 green onions, thinly sliced",
    "2 cloves minced garlic",
@@ -1412,8 +1406,7 @@
   "recipeIngredient": [
    "3 cups self-rising flour",
    "3 heaping tablespoon sugar",
-   "12 oz beer (x1",
-   "12 oz can)",
+   "12 oz beer",
    "2 tablespoon milk"
   ],
   "recipeInstructions": [
@@ -1940,8 +1933,7 @@
   "recipeCategory": "Salads, Dressings & Condiments",
   "keywords": "baked, cheese",
   "recipeIngredient": [
-   "2 &",
-   "2/3 cup pretzels, crushed",
+   "2 & 2/3 cup pretzels, crushed",
    "3 tablespoon sugar",
    "3/4 cup melted margarine",
    "8 oz cream cheese",
@@ -2542,11 +2534,9 @@
   "recipeIngredient": [
    "7 cups water",
    "2 cups milk",
-   "16 oz frozen mixed vegetables (x1",
-   "16 oz package)",
+   "16 oz frozen mixed vegetables",
    "1 lb. Velveeta, cubed",
-   "10 oz broccoli pieces (x1",
-   "10 oz package)",
+   "10 oz broccoli pieces",
    "2 cans cream of chicken soup",
    "1 to 2 lb. bag frozen hash brown potatoes (cubed)",
    "1/2 teaspoon pepper",
@@ -2694,10 +2684,9 @@
    "2 drops hot pepper sauce",
    "1 tablespoon fresh thyme (1 teaspoon dry)",
    "1.5 cups chicken broth",
-   "28 oz tomatoes, undrained, chopped (x1",
-   "28 oz can)",
+   "28 oz tomatoes, undrained, chopped",
    "2 potatoes (medium), peeled & diced (2 « cups)",
-   "7.5 oz clam juice (x1 7.5 oz bottle)",
+   "7.5 oz clam juice",
    "1 lb. bay scallops, rinsed, drained and patted dry",
    "salt",
    "pepper"
@@ -2816,8 +2805,7 @@
    "1 tablespoon olive oil",
    "2 onion (medium), chopped",
    "4 cloves garlic, minced",
-   "8 oz chopped mild green chiles (x2",
-   "4 oz cans)",
+   "8 oz chopped mild green chiles",
    "2 teaspoon ground cumin",
    "1.5 teaspoon oregano",
    "1/4 teaspoon ground cloves",
@@ -2930,12 +2918,10 @@
    "1 teaspoon celery seeds",
    "1 teaspoon whole black peppercorn",
    "1 garlic clove, minced",
-   "10 oz frozen corn (x1",
-   "10 oz package)",
+   "10 oz frozen corn",
    "2 garlic cloves, peeled",
    "4 green onions, coarsely chopped",
-   "16 oz whole peeled tomatoes, undrained (x1",
-   "16 oz can)",
+   "16 oz whole peeled tomatoes, undrained",
    "1 cup cooked rice",
    "1 onion, cut into 1-inch pieces",
    "2 tablespoon minced fresh parsley",
@@ -3167,10 +3153,10 @@
    "1 cup green bell pepper, diced",
    "1 cup red bell pepper, diced",
    "2 potatoes (medium), peeled and chopped",
-   "10 oz frozen chopped spinach, thawed (1 package)",
-   "15 oz garbanzo beans, drained (1 can)",
+   "10 oz frozen chopped spinach, thawed",
+   "15 oz garbanzo beans, drained",
    "2 carrots, peeled and julienned",
-   "15 oz kidney beans, drained (1 can)",
+   "15 oz kidney beans, drained",
    "2 tablespoon dried parsley",
    "1 onion (large), chopped",
    "2 tos. dried basil",
@@ -3824,7 +3810,7 @@
   "keywords": "baked, cheese, chicken, main-dish",
   "recipeIngredient": [
    "2 cups cooked, chopped chicken",
-   "4 oz (1 can) chopped mild green chills",
+   "4 oz chopped mild green chills",
    "7 oz (half can) green chili salsa",
    "1/2 teaspoon salt",
    "2 cups heavy whipping cream",
@@ -3924,8 +3910,7 @@
   "recipeIngredient": [
    "4 cups diced, cooked chicken",
    "9 corn tortillas",
-   "4 oz chilis, finely chopped (x1",
-   "4 oz can)",
+   "4 oz chilis, finely chopped",
    "4 tablespoon soft butter",
    "1 onion (medium), finely chopped",
    "1 lb. sharp cheddar, shredded"
@@ -4625,14 +4610,13 @@
   "recipeCategory": "Beef",
   "keywords": "baked, beans, beef, cheese, main-dish",
   "recipeIngredient": [
-   "10 oz Fritos corn chips – crumbled (x1",
-   "10 oz bag)",
+   "10 oz Fritos corn chips – crumbled",
    "1 lb. ground beef-browned and drained",
    "1 chopped onion",
    "15 oz tomato sauce (x1 can 15 oz)",
    "15 oz chili beans (x1 can 15 oz)",
    "3/4 of",
-   "10 oz bag shredded cheddar (x1 10 oz bag)",
+   "10 oz bag shredded cheddar",
    "3 tomatoes, chopped"
   ],
   "recipeInstructions": [
@@ -4917,8 +4901,7 @@
    "1/2 green pepper",
    "1 teaspoon salt",
    "1/4 teaspoon pepper",
-   "14 oz ketchup (x1",
-   "14 oz bottle)",
+   "14 oz ketchup",
    "1 tablespoon vinegar",
    "2 tablespoon sugar",
    "salt to taste",
@@ -5199,7 +5182,8 @@
   "recipeCategory": "Beef",
   "keywords": "beef, main-dish, mushroom, pasta",
   "recipeIngredient": [
-   "a whole boneless round steak, cut off fat 2 sweet onions, cut into strips",
+   "a whole boneless round steak, cut off fat",
+   "2 sweet onions, cut into strips",
    "1/2 lb. mushrooms, sliced",
    "2 small cans cream of mushroom",
    "1/4 teaspoon red pepper",
@@ -5429,19 +5413,16 @@
   "recipeIngredient": [
    "1 teaspoon vegetable oil",
    "1/2 cup sour cream",
-   "spork chops, 1/2 to 3/4 inch thick",
+   "pork chops, 1/2 to 3/4 inch thick",
    "1/4 teaspoon black pepper",
-   "1-24 oz frozen hash brown potatoes, thawed",
+   "Season Salt",
+   "24 oz frozen hash brown potatoes, thawed",
    "1 can condensed cream of celery soup",
    "1 cup shredded cheddar",
    "1/2 cup milk",
    "1.5 cups French fried onions"
   ],
   "recipeInstructions": [
-   {
-    "@type": "HowToStep",
-    "text": "Season Salt"
-   },
    {
     "@type": "HowToStep",
     "text": "In large skillet, heat oil and brown pork chops on both sides; drain."
@@ -5498,7 +5479,7 @@
   "recipeCategory": "Pork & Ham",
   "keywords": "main-dish, pork, rice",
   "recipeIngredient": [
-   "6 pork chops, brown with onions. Add:",
+   "6 pork chops",
    "2/3 cups rice",
    "1 lb. can chopped tomatoes",
    "1 cup water",
@@ -5508,6 +5489,18 @@
    "1/2 chopped onion"
   ],
   "recipeInstructions": [
+   {
+    "@type": "HowToStep",
+    "text": "Brown pork chops with onions."
+   },
+   {
+    "@type": "HowToStep",
+    "text": "Add rice, tomatoes, water, and corn."
+   },
+   {
+    "@type": "HowToStep",
+    "text": "Salt and pepper to taste."
+   },
    {
     "@type": "HowToStep",
     "text": "Cover and simmer 35 minutes."
@@ -5523,6 +5516,7 @@
   "name": "Ham and Cheese Croissants",
   "recipeCategory": "Pork & Ham",
   "keywords": "baked, cheese, contains-alcohol, main-dish, mushroom, pork",
+  "recipeYield": "Makes 8 sandwiches.",
   "recipeIngredient": [
    "1 lb. thinnest sliced ham",
    "1 can mushrooms",
@@ -5531,7 +5525,7 @@
    "4 tablespoon four",
    "2 cups milk",
    "2 teaspoon finely chopped onion salt and pepper",
-   "4-6 tablespoon white wine"
+   "4 to 6 tablespoon white wine"
   ],
   "recipeInstructions": [
    {
@@ -5572,11 +5566,7 @@
    },
    {
     "@type": "HowToStep",
-    "text": "Bake @350 for"
-   },
-   {
-    "@type": "HowToStep",
-    "text": "15-25 minutes."
+    "text": "Bake @350 for 15-25 minutes."
    }
   ],
   "tool": [],
@@ -5588,10 +5578,10 @@
  {
   "@context": "https://schema.org",
   "@type": "Recipe",
-  "@id": "orange-roughy-w-spinach-stuffing",
-  "name": "Orange Roughy w/Spinach Stuffing",
+  "@id": "orange-roughy-with-spinach-stuffing",
+  "name": "Orange Roughy with Spinach Stuffing",
   "recipeCategory": "Fish",
-  "keywords": "baked, contains-alcohol, lemon, main-dish, seafood",
+  "keywords": "baked, contains-alcohol, eggs, lemon, main-dish, seafood",
   "recipeIngredient": [
    "4 orange Roughy fish fillets, rinsed and wiped dry",
    "2 tablespoon butter",
@@ -5600,7 +5590,17 @@
    "1 (10 oz) package frozen, chopped spinach, thawed and drained",
    "1/2 cup fine dry breadcrumbs",
    "1/4 cup feta, crumbled",
-   "1/2 cup dry white wine freshly ground pepper lemon slices butter"
+   "1/2 cup dry white wine",
+   "freshly ground pepper",
+   "lemon slices",
+   "butter",
+   "1 cup flour",
+   "1 egg",
+   "1 teaspoon garlic salt",
+   "1 can beer",
+   "1 teaspoon paprika",
+   "1 teaspoon salt",
+   "1 teaspoon baking powder"
   ],
   "recipeInstructions": [
    {
@@ -5693,29 +5693,6 @@
   "x-bookOrder": 103,
   "x-allergens": [
    "dairy",
-   "gluten"
-  ]
- },
- {
-  "@context": "https://schema.org",
-  "@type": "Recipe",
-  "@id": "beer-batter",
-  "name": "Beer Batter",
-  "recipeCategory": "Fish",
-  "keywords": "contains-alcohol, eggs, main-dish",
-  "recipeIngredient": [
-   "1 cup flour",
-   "1 egg",
-   "1 teaspoon garlic salt",
-   "1 can beer",
-   "1 teaspoon paprika",
-   "1 teaspoon salt",
-   "1 teaspoon baking powder"
-  ],
-  "recipeInstructions": [],
-  "tool": [],
-  "x-bookOrder": 104,
-  "x-allergens": [
    "eggs",
    "gluten"
   ]
@@ -5728,9 +5705,9 @@
   "recipeCategory": "Pasta and Sauces",
   "keywords": "cheese, chicken, pasta, pork",
   "recipeIngredient": [
-   "1/2 lb. sliced ham (prosciuto)",
+   "1/2 lb. sliced ham (prosciutto)",
    "5 tablespoon butter",
-   "1 tos. olive oil",
+   "1 tablespoon olive oil",
    "cup chicken broth",
    "freshly ground pepper",
    "2 tablespoon parsley, chopped",
@@ -5764,7 +5741,7 @@
    }
   ],
   "tool": [],
-  "x-bookOrder": 105,
+  "x-bookOrder": 104,
   "x-allergens": [
    "dairy"
   ]
@@ -5777,8 +5754,8 @@
   "recipeCategory": "Pasta and Sauces",
   "keywords": "beef, pasta",
   "recipeIngredient": [
-   "2-Soz cans tomato paste",
-   "2-42 cans tomatoes, chopped",
+   "?oz cans tomato paste",
+   "? cans tomatoes, chopped",
    "1 large garlic clove, minced",
    "2 onion (large), chopped",
    "1 teaspoon chopped parsley",
@@ -5788,10 +5765,10 @@
    "1/2 teaspoon salt",
    "1/4 teaspoon pepper",
    "5 cups water",
-   "2 bav leaves",
+   "2 bay leaves",
    "1/3 cup sugar",
    "1/4 teaspoon rosemary",
-   "1-2 pounds of around beef, fried and drained"
+   "1 to 2 pounds of around beef, fried and drained"
   ],
   "recipeInstructions": [
    {
@@ -5817,7 +5794,7 @@
     "name": "pot"
    }
   ],
-  "x-bookOrder": 106
+  "x-bookOrder": 105
  },
  {
   "@context": "https://schema.org",
@@ -5836,11 +5813,13 @@
    "6 cloves garlic, chopped",
    "3-216",
    "3 oz cans Italian plum tomatoes",
-   "3-6 oz cans tomato paste",
+   "18 oz tomato paste",
    "2.25 -cups water",
    "1/2 cup chopped parsley",
    "2 teaspoon thyme",
-   "2 bay leaves 2 teaspoon salt fresh ground pepper",
+   "2 bay leaves",
+   "2 teaspoon salt",
+   "2 teaspoon fresh ground pepper",
    "2/3 to 1 can of beer"
   ],
   "recipeInstructions": [
@@ -5910,7 +5889,7 @@
    }
   ],
   "tool": [],
-  "x-bookOrder": 107,
+  "x-bookOrder": 106,
   "x-allergens": [
    "gluten"
   ]
@@ -5923,7 +5902,8 @@
   "recipeCategory": "Pasta and Sauces",
   "keywords": "cheese, nuts, pasta",
   "recipeIngredient": [
-   "2 cups fresh basil leaves ^ clove garlic",
+   "2 cups fresh basil leaves",
+   "^ clove garlic",
    "2 tablespoon grated Romano",
    "1/2 cup olive oil",
    "1 teaspoon salt",
@@ -5954,7 +5934,7 @@
     "name": "food processor"
    }
   ],
-  "x-bookOrder": 108,
+  "x-bookOrder": 107,
   "x-allergens": [
    "dairy",
    "tree nuts"
@@ -5978,7 +5958,7 @@
    "freshly ground pepper",
    "1/2 teaspoon minced garlic",
    "1 tablespoon tomato paste",
-   "6 tomatoes large, peeled and chopped or 1-28 oz can peeled Italian tomatoes, drained and chopped."
+   "6 tomatoes large, peeled and chopped or 28 oz can peeled Italian tomatoes, drained and chopped."
   ],
   "recipeInstructions": [
    {
@@ -5995,7 +5975,7 @@
    }
   ],
   "tool": [],
-  "x-bookOrder": 109
+  "x-bookOrder": 108
  },
  {
   "@context": "https://schema.org",
@@ -6016,7 +5996,7 @@
    "1/2 teaspoon basil",
    "1/2 teaspoon fresh parsley",
    "1/8 teaspoon red pepper",
-   "1/2 cup-1 cup cream",
+   "1/2 cup to 1 cup cream",
    "1/2 lb. Mushrooms, sliced",
    "1/2 cup fresh parmesan"
   ],
@@ -6068,7 +6048,7 @@
     "name": "pan"
    }
   ],
-  "x-bookOrder": 110,
+  "x-bookOrder": 109,
   "x-allergens": [
    "dairy",
    "gluten"
@@ -6080,36 +6060,73 @@
   "@id": "white-sauce",
   "name": "White Sauce",
   "recipeCategory": "Pasta and Sauces",
-  "keywords": "pasta",
+  "keywords": "cheese, mushroom, pasta",
   "recipeIngredient": [
    "3 tablespoon butter",
    "1/3 cup flour",
-   "2.5 cups milk salt and pepper"
+   "2.5 cups milk",
+   "salt",
+   "pepper"
   ],
   "recipeInstructions": [
    {
-    "@type": "HowToStep",
-    "text": "Melt butter."
+    "@type": "HowToSection",
+    "name": "Steps",
+    "itemListElement": [
+     {
+      "@type": "HowToStep",
+      "text": "Melt butter."
+     },
+     {
+      "@type": "HowToStep",
+      "text": "Stir in flour, then reduce heat a little and slowly pour in milk, stirring constantly."
+     },
+     {
+      "@type": "HowToStep",
+      "text": "Continue stirring until the sauce boils."
+     },
+     {
+      "@type": "HowToStep",
+      "text": "Reduce the heat and simmer for 3 minutes, stirring occasionally."
+     },
+     {
+      "@type": "HowToStep",
+      "text": "Add salt and pepper to taste."
+     }
+    ]
    },
    {
-    "@type": "HowToStep",
-    "text": "Stir in flour, then reduce heat a little and slowly pour in milk, stirring constantly."
+    "@type": "HowToSection",
+    "name": "Alfredo",
+    "itemListElement": [
+     {
+      "@type": "HowToStep",
+      "text": "[same as white sauce but…] add 1 cup parmesan at the end of cooking time."
+     },
+     {
+      "@type": "HowToStep",
+      "text": "Stir until incorporated into sauce."
+     }
+    ]
    },
    {
-    "@type": "HowToStep",
-    "text": "Continue stirring until the sauce boils."
-   },
-   {
-    "@type": "HowToStep",
-    "text": "Reduce the heat and simmer for 3 minutes, stirring occasionally."
-   },
-   {
-    "@type": "HowToStep",
-    "text": "Add salt and pepper to taste."
+    "@type": "HowToSection",
+    "name": "Mushroom sauce",
+    "itemListElement": [
+     {
+      "@type": "HowToStep",
+      "text": "[same as white sauce but…] cook 2 cups thickly sliced button mushrooms in butter before adding the flour."
+     },
+     {
+      "@type": "HowToStep",
+      "text": "Cook until mushroom liquid has evaporated before stirring in flour and finishing sauce."
+     }
+    ]
    }
   ],
   "tool": [],
-  "x-bookOrder": 111,
+  "totalTime": "PT3M",
+  "x-bookOrder": 110,
   "x-allergens": [
    "dairy",
    "gluten"
@@ -6118,37 +6135,8 @@
  {
   "@context": "https://schema.org",
   "@type": "Recipe",
-  "@id": "white-sauce-alfredo",
-  "name": "White Sauce - Alfredo",
-  "recipeCategory": "Pasta and Sauces",
-  "keywords": "cheese, mushroom, pasta",
-  "recipeIngredient": [],
-  "recipeInstructions": [
-   {
-    "@type": "HowToStep",
-    "text": "[same as white sauce but…] add 1 cup parmesan at the end of cooking time."
-   },
-   {
-    "@type": "HowToStep",
-    "text": "Stir until incorporated into sauce."
-   },
-   {
-    "@type": "HowToStep",
-    "text": "[same as white sauce but…] cook 2 cups thickly sliced button mushrooms in butter before adding the flour."
-   },
-   {
-    "@type": "HowToStep",
-    "text": "Cook until mushroom liquid has evaporated before stirring in flour and finishing sauce."
-   }
-  ],
-  "tool": [],
-  "x-bookOrder": 112
- },
- {
-  "@context": "https://schema.org",
-  "@type": "Recipe",
-  "@id": "linguine-w-zucchini-sauce",
-  "name": "Linguine w/ Zucchini Sauce",
+  "@id": "linguine-with-zucchini-sauce",
+  "name": "Linguine with Zucchini Sauce",
   "recipeCategory": "Pasta and Sauces",
   "keywords": "cheese, pasta",
   "recipeIngredient": [
@@ -6205,7 +6193,7 @@
     "name": "large skillet"
    }
   ],
-  "x-bookOrder": 113,
+  "x-bookOrder": 111,
   "x-allergens": [
    "dairy",
    "gluten"
@@ -6219,9 +6207,9 @@
   "recipeCategory": "Pasta and Sauces",
   "keywords": "cheese, chicken, contains-alcohol, lemon, mushroom, pasta",
   "recipeIngredient": [
-   "2 bs. boneless, skinless chicken breast",
+   "2 lbs. boneless, skinless chicken breast",
    "1/2 cup chicken broth",
-   "3 bs. lemon juice",
+   "3 tablespoons lemon juice",
    "2 cups heavy cream",
    "112. cup olive oil",
    "1 cup sliced mushrooms",
@@ -6232,8 +6220,8 @@
    "2 teaspoon garlic, minced",
    "1/4 cup fresh chopped basil",
    "5 tablespoon butter, divided",
-   "1 med. red pepper, julienne",
-   "1 med. vellow pepper, julienne",
+   "1 red pepper (medium), julienne",
+   "1 yellow pepper (medium), julienne",
    "1/2 dry white wine"
   ],
   "recipeInstructions": [
@@ -6332,7 +6320,7 @@
     "name": "2nd large skillet"
    }
   ],
-  "x-bookOrder": 114,
+  "x-bookOrder": 112,
   "x-allergens": [
    "dairy"
   ]
@@ -6483,7 +6471,7 @@
    }
   ],
   "totalTime": "PT1H17M",
-  "x-bookOrder": 115,
+  "x-bookOrder": 113,
   "x-allergens": [
    "dairy",
    "eggs",
@@ -6502,7 +6490,9 @@
    "1-8 oz can tomatoes, cut up",
    "2 tablespoon margarine",
    "1-6 oz can tomato paste",
-   "1/3 grated parmesan2 well beaten eggs 1 teaspoon sugar",
+   "1/3 grated parmesan",
+   "2 well beaten eggs",
+   "1 teaspoon sugar",
    "1 cup cottage cheese (8 oz)",
    "1 teaspoon dried oregano",
    "1 lb. ground beef or bulk sausage",
@@ -6538,7 +6528,7 @@
    },
    {
     "@type": "HowToStep",
-    "text": "Stir in undrained tomatoes, tomato past, sugar, oregano and garlic salt; heat through."
+    "text": "Stir in undrained tomatoes, tomato paste, sugar, oregano and garlic salt; heat through."
    },
    {
     "@type": "HowToStep",
@@ -6563,7 +6553,7 @@
     "name": "skillet"
    }
   ],
-  "x-bookOrder": 116,
+  "x-bookOrder": 114,
   "x-allergens": [
    "dairy",
    "eggs",
@@ -6589,7 +6579,7 @@
    "2 minced garlic cloves",
    "8 oz fettuccine, cooked",
    "a cup water",
-   "toasted pecans for gamish",
+   "toasted pecans for garnish",
    "2 lbs. all-purpose flour"
   ],
   "recipeInstructions": [
@@ -6668,7 +6658,7 @@
     "name": "pan"
    }
   ],
-  "x-bookOrder": 117,
+  "x-bookOrder": 115,
   "x-allergens": [
    "dairy",
    "gluten",
@@ -6684,27 +6674,23 @@
   "keywords": "baked, beef, cheese, contains-alcohol, pasta",
   "recipeIngredient": [
    "8 oz spaghetti",
-   "1.1.5 lbs. ground beef onion (medium), chopped",
-   "1 lrg. garlic clove, chopped",
-   "1 can (15-160z) tomato sauce",
+   "?lbs. ground beef onion (medium), chopped",
+   "1 garlic clove (large), chopped",
+   "med. green or red pepper, cored, seeded and diced",
+   "15-16 oz tomato sauce",
    "1 cup red wine",
    "1 tablespoon fresh oregano (1 tsp dry)",
    "1 teaspoon sugar",
    "1/2 teaspoon salt",
    "1/2 teaspoon pepper",
    "1/2 grated parmesan",
-   "1 cup Cheddar (or 1/2 cheddar-",
-   "1/2 mozzarella)",
+   "1 cup Cheddar (or 1/2 cheddar + 1/2 mozzarella)",
    "1/2 teaspoon Worcestershire sauce"
   ],
   "recipeInstructions": [
    {
     "@type": "HowToStep",
     "text": "Preheat 325°"
-   },
-   {
-    "@type": "HowToStep",
-    "text": "Med. green or red pepper, cored, seeded and diced"
    },
    {
     "@type": "HowToStep",
@@ -6753,7 +6739,7 @@
     "name": "greased casserole dish"
    }
   ],
-  "x-bookOrder": 118,
+  "x-bookOrder": 116,
   "x-allergens": [
    "dairy",
    "gluten"
@@ -6773,7 +6759,9 @@
    "1 onion (large), chopped",
    "1/3 cup dry white wine",
    "1-28 oz. can plum tomatoes, chopped, juices reserved",
-   "2 teaspoon dried basil cayenne pepper freshly grated parmesan"
+   "2 teaspoon dried basil",
+   "cayenne pepper",
+   "freshly grated parmesan"
   ],
   "recipeInstructions": [
    {
@@ -6819,7 +6807,7 @@
     "name": "bowl"
    }
   ],
-  "x-bookOrder": 119,
+  "x-bookOrder": 117,
   "x-allergens": [
    "dairy",
    "gluten"
@@ -6839,9 +6827,11 @@
    "4 strips bacon (or ground beef)",
    "1 clove garlic, minced",
    "1 tablespoon oil",
-   "14 oz tomatoes (1 3/4 cup)",
-   "1 3/4 cup chicken stock or broth",
-   "1 bay leaf salt/pepper",
+   "14 oz tomatoes (1 & 3/4 cup)",
+   "1 & 3/4 cup chicken stock or broth",
+   "1 bay leaf",
+   "Salt",
+   "pepper",
    "19 oz can white beans, drained and rinsed",
    "1/2 cup tubular pasta parmesan cheese",
    "2 tablespoon chopped fresh parsley"
@@ -6869,7 +6859,7 @@
    }
   ],
   "tool": [],
-  "x-bookOrder": 120,
+  "x-bookOrder": 118,
   "x-allergens": [
    "gluten"
   ]
@@ -6920,7 +6910,7 @@
     "name": "large saucepan"
    }
   ],
-  "x-bookOrder": 121,
+  "x-bookOrder": 119,
   "x-allergens": [
    "dairy",
    "gluten"
@@ -6942,7 +6932,9 @@
    "2 tablespoon salt",
    "1/4 teaspoon sugar",
    "1 package spinach or cheese tortellini",
-   "1/2 cup whipping cream fresh ground pepper parmesan cheese"
+   "1/2 cup whipping cream",
+   "fresh ground pepper",
+   "parmesan cheese"
   ],
   "recipeInstructions": [
    {
@@ -7016,7 +7008,7 @@
     "name": "saucepan"
    }
   ],
-  "x-bookOrder": 122,
+  "x-bookOrder": 120,
   "x-allergens": [
    "dairy"
   ]
@@ -7029,13 +7021,14 @@
   "recipeCategory": "Pasta and Sauces",
   "keywords": "baked, cheese, pasta",
   "recipeIngredient": [
-   "(1 tablespoon olive oil",
+   "1 tablespoon olive oil",
    "2 lbs. fresh spinach or 2-10 oz package frozen, thawed and drained and squeezed dry",
-   "1 irg onion, finely chopped (28 oz) can tomatoes in juice",
+   "1 onion, finely chopped",
+   "28 oz tomatoes in juice",
    "12 lasagna noodles",
    "2 cloves finely chopped garlic",
    "2 cups whole milk ricotta cheese",
-   "2 inedium size carrots, pared and shredded",
+   "2 carrots (medium), pared and shredded",
    "1/2 cup grated parmesan",
    "14 cup fresh basil",
    "1/4 teaspoon pepper",
@@ -7178,7 +7171,7 @@
     "name": "foil"
    }
   ],
-  "x-bookOrder": 123,
+  "x-bookOrder": 121,
   "x-allergens": [
    "dairy",
    "gluten"
@@ -7192,11 +7185,13 @@
   "recipeCategory": "Pasta and Sauces",
   "keywords": "chicken, mushroom, pasta",
   "recipeIngredient": [
-   "3 big cloves garlic, crushed",
+   "3 cloves garlic, crushed",
    "1/2 head broccoli, chopped",
    "1/2 lb. mushrooms, sliced",
    "1 red pepper, julienned",
-   "1/4-1/2 cup teriyaki sauce salt and pepper to taste",
+   "1/4 to 1/2 cup teriyaki sauce",
+   "salt to taste",
+   "pepper to taste",
    "1 lb. chicken (optional)"
   ],
   "recipeInstructions": [
@@ -7267,7 +7262,7 @@
     "name": "pan"
    }
   ],
-  "x-bookOrder": 124
+  "x-bookOrder": 122
  },
  {
   "@context": "https://schema.org",
@@ -7279,7 +7274,7 @@
   "recipeIngredient": [
    "1 lb. package elbow macaroni",
    "4 cups (1 lb) shredded sharp cheddar",
-   "1/2 cup marg/butter",
+   "1/2 cup butter or margarine",
    "1/3 cup unsifted flour",
    "2 teaspoon dry mustard",
    "1.5 teaspoon salt",
@@ -7345,7 +7340,7 @@
     "name": "dish"
    }
   ],
-  "x-bookOrder": 125,
+  "x-bookOrder": 123,
   "x-allergens": [
    "dairy",
    "gluten"
@@ -7389,7 +7384,7 @@
     "name": "large bowl"
    }
   ],
-  "x-bookOrder": 126,
+  "x-bookOrder": 124,
   "x-allergens": [
    "gluten",
    "soy"
@@ -7412,7 +7407,7 @@
    "4 tablespoon chopped parsley",
    "2 bottled mild green chiles, chopped",
    "2 tablespoon chopped fresh tarragon or cilantro",
-   "2 cups plain/Greek yogurt"
+   "2 cups plain or Greek yogurt"
   ],
   "recipeInstructions": [
    {
@@ -7454,7 +7449,7 @@
     "name": "bowl"
    }
   ],
-  "x-bookOrder": 127,
+  "x-bookOrder": 125,
   "x-allergens": [
    "dairy"
   ]
@@ -7515,7 +7510,7 @@
     "name": "large bowl"
    }
   ],
-  "x-bookOrder": 128,
+  "x-bookOrder": 126,
   "x-allergens": [
    "dairy",
    "eggs",
@@ -7535,7 +7530,7 @@
    "1/4 cup chopped onion",
    "1 clove minced garlic",
    "1 lb. chopped tomatoes",
-   "1-6 oz. can tomato paste",
+   "6 oz. can tomato paste",
    "1 teaspoon oregano salt & pepper"
   ],
   "recipeInstructions": [
@@ -7565,7 +7560,7 @@
    }
   ],
   "tool": [],
-  "x-bookOrder": 129
+  "x-bookOrder": 127
  },
  {
   "@context": "https://schema.org",
@@ -7575,7 +7570,7 @@
   "recipeCategory": "Pizza, Etc.",
   "keywords": "baked, main-dish",
   "recipeIngredient": [
-   "1 tablespoon veast",
+   "1 tablespoon yeast",
    "2 cups warm water",
    "1 teaspoon salt",
    "5 + 1 cups flour",
@@ -7608,7 +7603,7 @@
    }
   ],
   "tool": [],
-  "x-bookOrder": 130,
+  "x-bookOrder": 128,
   "x-allergens": [
    "gluten"
   ]
@@ -7621,14 +7616,14 @@
   "recipeCategory": "Pizza, Etc.",
   "keywords": "baked, cheese, main-dish, pork",
   "recipeIngredient": [
-   "1-10 oz can refrigerated rolls",
-   "1-80z. can tomato sauce w/onion",
+   "10 oz can refrigerated rolls",
+   "8 oz can tomato sauce w/onion",
    "1 teaspoon basil",
    "1 teaspoon whole oregano parmesan",
    "2 mild Italian pork sausages",
    "3 tablespoon olive oil",
    "2.5 cups shredded mozzarella",
-   "1.5 cups shredded romano or"
+   "1.5 cups shredded Romano"
   ],
   "recipeInstructions": [
    {
@@ -7686,7 +7681,7 @@
     "name": "greased cookie sheet"
    }
   ],
-  "x-bookOrder": 131,
+  "x-bookOrder": 129,
   "x-allergens": [
    "dairy",
    "gluten"
@@ -7747,7 +7742,7 @@
     "name": "pie plate"
    }
   ],
-  "x-bookOrder": 132,
+  "x-bookOrder": 130,
   "x-allergens": [
    "dairy",
    "eggs",
@@ -7796,7 +7791,7 @@
    }
   ],
   "tool": [],
-  "x-bookOrder": 133,
+  "x-bookOrder": 131,
   "x-allergens": [
    "dairy"
   ]
@@ -7879,7 +7874,7 @@
     "name": "baking dish"
    }
   ],
-  "x-bookOrder": 134,
+  "x-bookOrder": 132,
   "x-allergens": [
    "dairy",
    "eggs",
@@ -7941,7 +7936,7 @@
     "name": "small bowl"
    }
   ],
-  "x-bookOrder": 135,
+  "x-bookOrder": 133,
   "x-allergens": [
    "sesame"
   ]
@@ -8019,7 +8014,7 @@
     "name": "large skillet"
    }
   ],
-  "x-bookOrder": 136,
+  "x-bookOrder": 134,
   "x-allergens": [
    "dairy",
    "fish",
@@ -8118,7 +8113,7 @@
     "name": "mixing bowl"
    }
   ],
-  "x-bookOrder": 137,
+  "x-bookOrder": 135,
   "x-allergens": [
    "dairy"
   ]
@@ -8132,10 +8127,9 @@
   "keywords": "baked, cheese, chicken, potato, side-dish, vegetable",
   "recipeIngredient": [
    "5 large potatoes, peeled and chopped",
-   "10 oz cream of chicken (x1",
-   "10 oz can)",
+   "10 oz cream of chicken",
    "1/2 cup sour cream",
-   "8 oz package cream cheese (1/2 package = 8 oz)",
+   "8 oz package cream cheese",
    "1/4 cup sliced green onion",
    "1/4 cup milk",
    "1 tablespoon dried parsley",
@@ -8187,7 +8181,7 @@
    }
   ],
   "tool": [],
-  "x-bookOrder": 138,
+  "x-bookOrder": 136,
   "x-allergens": [
    "dairy"
   ]
@@ -8229,7 +8223,7 @@
     "name": "casserole"
    }
   ],
-  "x-bookOrder": 139,
+  "x-bookOrder": 137,
   "x-allergens": [
    "dairy",
    "gluten",
@@ -8249,8 +8243,7 @@
    "3 onions, chopped",
    "pepper",
    "Salt",
-   "1 &",
-   "1/3 cups ketchup",
+   "1 & 1/3 cups ketchup",
    "1 cup brown sugar",
    "1/3 cup molasses"
   ],
@@ -8269,7 +8262,7 @@
    }
   ],
   "tool": [],
-  "x-bookOrder": 140
+  "x-bookOrder": 138
  },
  {
   "@context": "https://schema.org",
@@ -8334,7 +8327,7 @@
     "name": "skillet"
    }
   ],
-  "x-bookOrder": 141
+  "x-bookOrder": 139
  },
  {
   "@context": "https://schema.org",
@@ -8349,8 +8342,7 @@
    "1 teaspoon soy sauce",
    "dash of pepper",
    "4 cup cooked cut green beans",
-   "1 &",
-   "1/3 cups French fried onions"
+   "1 & 1/3 cups French fried onions"
   ],
   "recipeInstructions": [
    {
@@ -8380,7 +8372,7 @@
     "name": "casserole dish"
    }
   ],
-  "x-bookOrder": 142,
+  "x-bookOrder": 140,
   "x-allergens": [
    "dairy",
    "gluten",
@@ -8397,7 +8389,7 @@
   "recipeIngredient": [
    "1.25 1b. Zucchini (slice 1/4\" thick - 6 cups)",
    "1 lb. ground beef",
-   "10.5 oz cream of mushroom soup (x1 10.5 oz can)",
+   "10.5 oz cream of mushroom soup",
    "1 teaspoon salt",
    "2 cups small curd cottage cheese soup (add to center layer)",
    "1 onion (medium), chopped",
@@ -8438,7 +8430,7 @@
     "name": "casserole dish"
    }
   ],
-  "x-bookOrder": 143,
+  "x-bookOrder": 141,
   "x-allergens": [
    "dairy"
   ]
@@ -8476,7 +8468,7 @@
     "name": "greased pan"
    }
   ],
-  "x-bookOrder": 144,
+  "x-bookOrder": 142,
   "x-allergens": [
    "dairy",
    "eggs"
@@ -8493,7 +8485,7 @@
    "6 eggs",
    "2 cup milk",
    "1 teaspoon mustard",
-   "4 oz shredded cheddar (1 package = 4 oz)",
+   "4 oz shredded cheddar",
    "1 lb. mild sausage, browned and drained",
    "1 teaspoon salt",
    "2 sliced white bread, cubed"
@@ -8525,7 +8517,7 @@
    }
   ],
   "tool": [],
-  "x-bookOrder": 145,
+  "x-bookOrder": 143,
   "x-allergens": [
    "dairy",
    "eggs",
@@ -8563,7 +8555,7 @@
    }
   ],
   "tool": [],
-  "x-bookOrder": 146,
+  "x-bookOrder": 144,
   "x-allergens": [
    "dairy",
    "eggs",
@@ -8655,7 +8647,7 @@
     "name": "bowl"
    }
   ],
-  "x-bookOrder": 147,
+  "x-bookOrder": 145,
   "x-allergens": [
    "dairy",
    "eggs"
@@ -8704,7 +8696,7 @@
     "name": "skillet"
    }
   ],
-  "x-bookOrder": 148,
+  "x-bookOrder": 146,
   "x-allergens": [
    "dairy",
    "eggs",
@@ -8785,7 +8777,7 @@
     "name": "pan"
    }
   ],
-  "x-bookOrder": 149,
+  "x-bookOrder": 147,
   "x-allergens": [
    "dairy",
    "eggs",
@@ -8871,7 +8863,7 @@
    }
   ],
   "tool": [],
-  "x-bookOrder": 150,
+  "x-bookOrder": 148,
   "x-allergens": [
    "dairy",
    "gluten"
@@ -8953,7 +8945,7 @@
     "name": "small bowl"
    }
   ],
-  "x-bookOrder": 151,
+  "x-bookOrder": 149,
   "x-allergens": [
    "dairy",
    "gluten"
@@ -9071,7 +9063,7 @@
     "name": "mixer"
    }
   ],
-  "x-bookOrder": 152,
+  "x-bookOrder": 150,
   "x-allergens": [
    "dairy",
    "eggs",
@@ -9137,7 +9129,7 @@
     "name": "wire rack"
    }
   ],
-  "x-bookOrder": 153,
+  "x-bookOrder": 151,
   "x-allergens": [
    "eggs",
    "gluten"
@@ -9159,8 +9151,7 @@
    "4 eggs, slightly beaten",
    "2 cups milk",
    "6 tablespoon Oleo, melted",
-   "16 oz creamed corn (x1",
-   "16 oz can)"
+   "16 oz creamed corn"
   ],
   "recipeInstructions": [
    {
@@ -9189,7 +9180,7 @@
    }
   ],
   "tool": [],
-  "x-bookOrder": 154,
+  "x-bookOrder": 152,
   "x-allergens": [
    "dairy",
    "eggs",
@@ -9219,7 +9210,7 @@
    }
   ],
   "tool": [],
-  "x-bookOrder": 155,
+  "x-bookOrder": 153,
   "x-allergens": [
    "dairy",
    "eggs"
@@ -9285,7 +9276,7 @@
     "name": "bowl"
    }
   ],
-  "x-bookOrder": 156,
+  "x-bookOrder": 154,
   "x-allergens": [
    "dairy",
    "eggs",
@@ -9340,7 +9331,7 @@
    }
   ],
   "tool": [],
-  "x-bookOrder": 157,
+  "x-bookOrder": 155,
   "x-allergens": [
    "dairy",
    "eggs",
@@ -9395,7 +9386,7 @@
    }
   ],
   "tool": [],
-  "x-bookOrder": 158,
+  "x-bookOrder": 156,
   "x-allergens": [
    "eggs",
    "gluten"
@@ -9461,7 +9452,7 @@
     "name": "pan"
    }
   ],
-  "x-bookOrder": 159,
+  "x-bookOrder": 157,
   "x-allergens": [
    "dairy",
    "eggs",
@@ -9539,7 +9530,7 @@
     "name": "pan"
    }
   ],
-  "x-bookOrder": 160,
+  "x-bookOrder": 158,
   "x-allergens": [
    "dairy",
    "eggs",
@@ -9597,7 +9588,7 @@
     "name": "pan"
    }
   ],
-  "x-bookOrder": 161,
+  "x-bookOrder": 159,
   "x-allergens": [
    "dairy",
    "tree nuts"
@@ -9660,7 +9651,7 @@
     "name": "pan"
    }
   ],
-  "x-bookOrder": 162,
+  "x-bookOrder": 160,
   "x-allergens": [
    "dairy",
    "eggs",
@@ -9728,7 +9719,7 @@
    }
   ],
   "tool": [],
-  "x-bookOrder": 163,
+  "x-bookOrder": 161,
   "x-allergens": [
    "dairy",
    "eggs",
@@ -9812,7 +9803,7 @@
     "name": "greased pie plate"
    }
   ],
-  "x-bookOrder": 164,
+  "x-bookOrder": 162,
   "x-allergens": [
    "eggs",
    "gluten",
@@ -9876,7 +9867,7 @@
     "name": "pan"
    }
   ],
-  "x-bookOrder": 165,
+  "x-bookOrder": 163,
   "x-allergens": [
    "dairy",
    "gluten",
@@ -9930,7 +9921,7 @@
     "name": "greased baking sheet"
    }
   ],
-  "x-bookOrder": 166,
+  "x-bookOrder": 164,
   "x-allergens": [
    "dairy",
    "gluten"
@@ -10101,7 +10092,7 @@
     "name": "rolling pin"
    }
   ],
-  "x-bookOrder": 167,
+  "x-bookOrder": 165,
   "x-allergens": [
    "dairy",
    "eggs",
@@ -10187,7 +10178,7 @@
     "name": "wire rack"
    }
   ],
-  "x-bookOrder": 168,
+  "x-bookOrder": 166,
   "x-allergens": [
    "dairy",
    "gluten",
@@ -10253,7 +10244,7 @@
     "name": "loaf pan"
    }
   ],
-  "x-bookOrder": 169,
+  "x-bookOrder": 167,
   "x-allergens": [
    "dairy",
    "eggs",
@@ -10312,7 +10303,7 @@
     "name": "pan"
    }
   ],
-  "x-bookOrder": 170,
+  "x-bookOrder": 168,
   "x-allergens": [
    "dairy",
    "gluten"
@@ -10345,7 +10336,7 @@
    }
   ],
   "tool": [],
-  "x-bookOrder": 171,
+  "x-bookOrder": 169,
   "x-allergens": [
    "gluten"
   ]
@@ -10415,7 +10406,7 @@
     "name": "pan"
    }
   ],
-  "x-bookOrder": 172,
+  "x-bookOrder": 170,
   "x-allergens": [
    "dairy",
    "gluten"
@@ -10540,7 +10531,7 @@
     "name": "medium saucepan"
    }
   ],
-  "x-bookOrder": 173,
+  "x-bookOrder": 171,
   "x-allergens": [
    "dairy",
    "gluten",
@@ -10628,7 +10619,7 @@
    }
   ],
   "tool": [],
-  "x-bookOrder": 174,
+  "x-bookOrder": 172,
   "x-allergens": [
    "dairy",
    "eggs",
@@ -10644,8 +10635,7 @@
   "keywords": "baked, chocolate, dessert, eggs",
   "recipeIngredient": [
    "6 oz semi-sweet chocolate chips (1 package – 6 oz)",
-   "1 &",
-   "3/4 cup sugar",
+   "1 & 3/4 cup sugar",
    "2.25 cups sifted flour",
    "1 teaspoon vanilla",
    "1 teaspoon baking soda",
@@ -10734,7 +10724,7 @@
     "name": "saucepan"
    }
   ],
-  "x-bookOrder": 175,
+  "x-bookOrder": 173,
   "x-allergens": [
    "dairy",
    "eggs",
@@ -10924,7 +10914,7 @@
     "name": "pan"
    }
   ],
-  "x-bookOrder": 176,
+  "x-bookOrder": 174,
   "x-allergens": [
    "dairy",
    "eggs"
@@ -11005,7 +10995,7 @@
     "name": "cookie sheet"
    }
   ],
-  "x-bookOrder": 177,
+  "x-bookOrder": 175,
   "x-allergens": [
    "dairy",
    "eggs",
@@ -11096,7 +11086,7 @@
    }
   ],
   "tool": [],
-  "x-bookOrder": 178,
+  "x-bookOrder": 176,
   "x-allergens": [
    "dairy",
    "eggs",
@@ -11156,7 +11146,7 @@
     "name": "pan"
    }
   ],
-  "x-bookOrder": 179,
+  "x-bookOrder": 177,
   "x-allergens": [
    "dairy"
   ]
@@ -11179,8 +11169,7 @@
    "12 oz cool whip",
    "1/2 cup hot water",
    "1 teaspoon vanilla",
-   "3 (3 oz) packages lady fingers (x3",
-   "3 oz packages)",
+   "3 (3 oz) packages lady fingers",
    "3 cups heavy whipping cream",
    "8 oz cream cheese",
    "6 tablespoon milk",
@@ -11222,7 +11211,7 @@
    }
   ],
   "tool": [],
-  "x-bookOrder": 180,
+  "x-bookOrder": 178,
   "x-allergens": [
    "dairy"
   ]
@@ -11303,7 +11292,7 @@
    }
   ],
   "totalTime": "PT2H",
-  "x-bookOrder": 181,
+  "x-bookOrder": 179,
   "x-allergens": [
    "dairy",
    "eggs",
@@ -11431,7 +11420,7 @@
    }
   ],
   "totalTime": "PT1H",
-  "x-bookOrder": 182,
+  "x-bookOrder": 180,
   "x-allergens": [
    "dairy",
    "eggs",
@@ -11450,8 +11439,7 @@
    "1 stick margarine, melted",
    "1 can small sack coconut",
    "3 eggs",
-   "16 oz cream cheese (x2",
-   "8 oz packages)",
+   "16 oz cream cheese",
    "3/4 to 1 cup sugar",
    "1 tablespoon vanilla",
    "1 large container sour cream",
@@ -11498,7 +11486,7 @@
     "name": "pan"
    }
   ],
-  "x-bookOrder": 183,
+  "x-bookOrder": 181,
   "x-allergens": [
    "dairy",
    "eggs",
@@ -11513,8 +11501,7 @@
   "recipeCategory": "Desserts (Cakes, Pies, Etc.)",
   "keywords": "baked, cheese, dessert, eggs, pumpkin",
   "recipeIngredient": [
-   "16 oz cream cheese (x2",
-   "8 oz packages) - softened",
+   "16 oz cream cheese - softened",
    "1/2 cup white sugar",
    "1/2 teaspoon vanilla",
    "1/2 cup pumpkin puree",
@@ -11569,7 +11556,7 @@
    }
   ],
   "tool": [],
-  "x-bookOrder": 184,
+  "x-bookOrder": 182,
   "x-allergens": [
    "dairy",
    "eggs"
@@ -11588,8 +11575,7 @@
    "1 tablespoon milk or half-and-half",
    "1 tablespoon sugar",
    "1.5 cups cool whip - thawed",
-   "16 oz pumpkin (x1",
-   "16 oz can)",
+   "16 oz pumpkin",
    "1 teaspoon ground cinnamon",
    "1/2 teaspoon ground ginger",
    "1/4 teaspoon ground cloves",
@@ -11644,7 +11630,7 @@
     "name": "large bowl"
    }
   ],
-  "x-bookOrder": 185,
+  "x-bookOrder": 183,
   "x-allergens": [
    "dairy",
    "gluten"
@@ -11664,8 +11650,7 @@
    "2 teaspoon cinnamon",
    "1/2 teaspoon cloves",
    "2 tablespoon flour",
-   "3.5 cups evaporated milk ((x2",
-   "13 oz cans)",
+   "3.5 cups evaporated milk (",
    "2 - in. pastry shell, unbaked",
    "1 teaspoon nutmeg",
    "1 teaspoon ginger"
@@ -11709,7 +11694,7 @@
    }
   ],
   "tool": [],
-  "x-bookOrder": 186,
+  "x-bookOrder": 184,
   "x-allergens": [
    "dairy",
    "eggs",
@@ -11772,7 +11757,7 @@
    }
   ],
   "tool": [],
-  "x-bookOrder": 187,
+  "x-bookOrder": 185,
   "x-allergens": [
    "dairy",
    "eggs",
@@ -11852,7 +11837,7 @@
     "name": "pan"
    }
   ],
-  "x-bookOrder": 188,
+  "x-bookOrder": 186,
   "x-allergens": [
    "dairy",
    "eggs",
@@ -11947,7 +11932,7 @@
     "name": "pie plate"
    }
   ],
-  "x-bookOrder": 189,
+  "x-bookOrder": 187,
   "x-allergens": [
    "dairy",
    "eggs"
@@ -12000,7 +11985,7 @@
     "name": "pan"
    }
   ],
-  "x-bookOrder": 190,
+  "x-bookOrder": 188,
   "x-allergens": [
    "dairy",
    "eggs"
@@ -12136,7 +12121,7 @@
    }
   ],
   "totalTime": "PT50M",
-  "x-bookOrder": 191,
+  "x-bookOrder": 189,
   "x-allergens": [
    "dairy",
    "eggs",
@@ -12362,7 +12347,7 @@
    }
   ],
   "totalTime": "PT14H42M",
-  "x-bookOrder": 192,
+  "x-bookOrder": 190,
   "x-allergens": [
    "dairy",
    "eggs"
@@ -12409,7 +12394,7 @@
    }
   ],
   "tool": [],
-  "x-bookOrder": 193,
+  "x-bookOrder": 191,
   "x-allergens": [
    "dairy",
    "gluten"
@@ -12435,7 +12420,7 @@
    }
   ],
   "tool": [],
-  "x-bookOrder": 194,
+  "x-bookOrder": 192,
   "x-allergens": [
    "dairy",
    "eggs"
@@ -12485,7 +12470,7 @@
     "name": "pan"
    }
   ],
-  "x-bookOrder": 195,
+  "x-bookOrder": 193,
   "x-allergens": [
    "dairy",
    "gluten"
@@ -12543,7 +12528,7 @@
    }
   ],
   "tool": [],
-  "x-bookOrder": 196,
+  "x-bookOrder": 194,
   "x-allergens": [
    "dairy",
    "gluten"
@@ -12597,7 +12582,7 @@
     "name": "blender"
    }
   ],
-  "x-bookOrder": 197,
+  "x-bookOrder": 195,
   "x-allergens": [
    "dairy",
    "eggs",
@@ -12646,7 +12631,7 @@
     "name": "pie plate"
    }
   ],
-  "x-bookOrder": 198,
+  "x-bookOrder": 196,
   "x-allergens": [
    "dairy",
    "gluten"
@@ -12701,7 +12686,7 @@
    }
   ],
   "tool": [],
-  "x-bookOrder": 199,
+  "x-bookOrder": 197,
   "x-allergens": [
    "dairy",
    "eggs",
@@ -12754,7 +12739,7 @@
     "name": "wire rack"
    }
   ],
-  "x-bookOrder": 200,
+  "x-bookOrder": 198,
   "x-allergens": [
    "dairy",
    "eggs",
@@ -12868,7 +12853,7 @@
     "name": "wire rack"
    }
   ],
-  "x-bookOrder": 201,
+  "x-bookOrder": 199,
   "x-allergens": [
    "dairy",
    "eggs",
@@ -12950,7 +12935,7 @@
     "name": "wire rack"
    }
   ],
-  "x-bookOrder": 202,
+  "x-bookOrder": 200,
   "x-allergens": [
    "dairy",
    "eggs",
@@ -13000,7 +12985,7 @@
    }
   ],
   "tool": [],
-  "x-bookOrder": 203,
+  "x-bookOrder": 201,
   "x-allergens": [
    "dairy",
    "gluten"
@@ -13110,7 +13095,7 @@
     "name": "wire rack"
    }
   ],
-  "x-bookOrder": 204,
+  "x-bookOrder": 202,
   "x-allergens": [
    "dairy",
    "peanuts"
@@ -13170,7 +13155,7 @@
     "name": "cookie sheet"
    }
   ],
-  "x-bookOrder": 205,
+  "x-bookOrder": 203,
   "x-allergens": [
    "dairy",
    "eggs",
@@ -13245,7 +13230,7 @@
     "name": "foil"
    }
   ],
-  "x-bookOrder": 206,
+  "x-bookOrder": 204,
   "x-allergens": [
    "dairy",
    "eggs"
@@ -13315,7 +13300,7 @@
     "name": "dish"
    }
   ],
-  "x-bookOrder": 207,
+  "x-bookOrder": 205,
   "x-allergens": [
    "dairy"
   ]
@@ -13433,7 +13418,7 @@
    }
   ],
   "totalTime": "PT6H",
-  "x-bookOrder": 208,
+  "x-bookOrder": 206,
   "x-allergens": [
    "dairy"
   ]
@@ -13498,7 +13483,7 @@
     "name": "mixer"
    }
   ],
-  "x-bookOrder": 209,
+  "x-bookOrder": 207,
   "x-allergens": [
    "dairy",
    "eggs"
@@ -13575,7 +13560,7 @@
     "name": "saucepan"
    }
   ],
-  "x-bookOrder": 210,
+  "x-bookOrder": 208,
   "x-allergens": [
    "dairy",
    "eggs"
@@ -13590,7 +13575,7 @@
   "keywords": "contains-alcohol, dessert",
   "recipeIngredient": [
    "2 cups sugar",
-   "1/4 cup butter (1/2 stick)",
+   "1/4 cup butter",
    "1/2 cup whipping cream",
    "1/2 cup bourbon"
   ],
@@ -13634,7 +13619,7 @@
     "name": "heavy skillet"
    }
   ],
-  "x-bookOrder": 211,
+  "x-bookOrder": 209,
   "x-allergens": [
    "dairy"
   ]
@@ -13723,7 +13708,7 @@
     "name": "baking sheet"
    }
   ],
-  "x-bookOrder": 212,
+  "x-bookOrder": 210,
   "x-allergens": [
    "dairy",
    "eggs",
@@ -13755,7 +13740,7 @@
    }
   ],
   "tool": [],
-  "x-bookOrder": 213,
+  "x-bookOrder": 211,
   "x-allergens": [
    "dairy"
   ]
@@ -13861,7 +13846,7 @@
     "name": "foil"
    }
   ],
-  "x-bookOrder": 214,
+  "x-bookOrder": 212,
   "x-allergens": [
    "dairy",
    "eggs",
@@ -13956,7 +13941,7 @@
     "name": "pan"
    }
   ],
-  "x-bookOrder": 215,
+  "x-bookOrder": 213,
   "x-allergens": [
    "dairy",
    "eggs",
@@ -14031,7 +14016,7 @@
     "name": "pan"
    }
   ],
-  "x-bookOrder": 216,
+  "x-bookOrder": 214,
   "x-allergens": [
    "dairy",
    "eggs",
@@ -14089,7 +14074,7 @@
    }
   ],
   "tool": [],
-  "x-bookOrder": 217,
+  "x-bookOrder": 215,
   "x-allergens": [
    "dairy",
    "eggs",
@@ -14161,7 +14146,7 @@
     "name": "pan"
    }
   ],
-  "x-bookOrder": 218,
+  "x-bookOrder": 216,
   "x-allergens": [
    "dairy",
    "gluten",
@@ -14198,7 +14183,7 @@
    }
   ],
   "tool": [],
-  "x-bookOrder": 219,
+  "x-bookOrder": 217,
   "x-allergens": [
    "dairy",
    "eggs",
@@ -14247,7 +14232,7 @@
     "name": "pan"
    }
   ],
-  "x-bookOrder": 220
+  "x-bookOrder": 218
  },
  {
   "@context": "https://schema.org",
@@ -14333,7 +14318,7 @@
     "name": "greased cookie sheet"
    }
   ],
-  "x-bookOrder": 221,
+  "x-bookOrder": 219,
   "x-allergens": [
    "dairy",
    "gluten",
@@ -14408,7 +14393,7 @@
     "name": "cookie sheet"
    }
   ],
-  "x-bookOrder": 222,
+  "x-bookOrder": 220,
   "x-allergens": [
    "dairy",
    "eggs",
@@ -14495,7 +14480,7 @@
    }
   ],
   "tool": [],
-  "x-bookOrder": 223,
+  "x-bookOrder": 221,
   "x-allergens": [
    "eggs",
    "gluten",
@@ -14546,7 +14531,7 @@
     "name": "greased cookie sheet"
    }
   ],
-  "x-bookOrder": 224,
+  "x-bookOrder": 222,
   "x-allergens": [
    "dairy",
    "gluten",
@@ -14641,7 +14626,7 @@
     "name": "microwave"
    }
   ],
-  "x-bookOrder": 225,
+  "x-bookOrder": 223,
   "x-allergens": [
    "dairy",
    "gluten",
@@ -14734,7 +14719,7 @@
     "name": "wire rack"
    }
   ],
-  "x-bookOrder": 226,
+  "x-bookOrder": 224,
   "x-allergens": [
    "dairy",
    "eggs",
@@ -14863,7 +14848,7 @@
     "name": "rolling pin"
    }
   ],
-  "x-bookOrder": 227,
+  "x-bookOrder": 225,
   "x-allergens": [
    "dairy",
    "eggs",
@@ -14937,7 +14922,7 @@
     "name": "cookie sheet"
    }
   ],
-  "x-bookOrder": 228,
+  "x-bookOrder": 226,
   "x-allergens": [
    "dairy",
    "eggs",
@@ -14973,7 +14958,7 @@
    }
   ],
   "tool": [],
-  "x-bookOrder": 229,
+  "x-bookOrder": 227,
   "x-allergens": [
    "dairy",
    "tree nuts"
@@ -15018,7 +15003,7 @@
    }
   ],
   "tool": [],
-  "x-bookOrder": 230,
+  "x-bookOrder": 228,
   "x-allergens": [
    "dairy",
    "gluten",
@@ -15079,7 +15064,7 @@
     "name": "bowl"
    }
   ],
-  "x-bookOrder": 231,
+  "x-bookOrder": 229,
   "x-allergens": [
    "dairy",
    "eggs",
@@ -15125,7 +15110,7 @@
     "name": "bowl"
    }
   ],
-  "x-bookOrder": 232,
+  "x-bookOrder": 230,
   "x-allergens": [
    "dairy",
    "eggs",
@@ -15179,7 +15164,7 @@
     "name": "cookie sheet"
    }
   ],
-  "x-bookOrder": 233,
+  "x-bookOrder": 231,
   "x-allergens": [
    "dairy",
    "eggs",
@@ -15275,7 +15260,7 @@
     "name": "greased cookie sheet"
    }
   ],
-  "x-bookOrder": 234,
+  "x-bookOrder": 232,
   "x-allergens": [
    "dairy",
    "eggs",
@@ -15362,7 +15347,7 @@
    }
   ],
   "totalTime": "PT10M",
-  "x-bookOrder": 235,
+  "x-bookOrder": 233,
   "x-allergens": [
    "dairy",
    "eggs",
@@ -15421,7 +15406,7 @@
     "name": "cookie sheet"
    }
   ],
-  "x-bookOrder": 236,
+  "x-bookOrder": 234,
   "x-allergens": [
    "eggs",
    "gluten"
@@ -15491,7 +15476,7 @@
     "name": "cookie sheet"
    }
   ],
-  "x-bookOrder": 237,
+  "x-bookOrder": 235,
   "x-allergens": [
    "eggs",
    "gluten"
@@ -15524,7 +15509,7 @@
     "name": "pan"
    }
   ],
-  "x-bookOrder": 238,
+  "x-bookOrder": 236,
   "x-allergens": [
    "peanuts"
   ]
@@ -15587,7 +15572,7 @@
     "name": "wire rack"
    }
   ],
-  "x-bookOrder": 239,
+  "x-bookOrder": 237,
   "x-allergens": [
    "dairy",
    "eggs",
@@ -15638,7 +15623,7 @@
     "name": "cake pan"
    }
   ],
-  "x-bookOrder": 240,
+  "x-bookOrder": 238,
   "x-allergens": [
    "dairy",
    "gluten",
@@ -15684,7 +15669,7 @@
     "name": "bowl"
    }
   ],
-  "x-bookOrder": 241,
+  "x-bookOrder": 239,
   "x-allergens": [
    "dairy",
    "eggs",
@@ -15750,7 +15735,7 @@
     "name": "cookie sheet"
    }
   ],
-  "x-bookOrder": 242,
+  "x-bookOrder": 240,
   "x-allergens": [
    "dairy",
    "eggs",
@@ -15801,7 +15786,7 @@
    }
   ],
   "tool": [],
-  "x-bookOrder": 243,
+  "x-bookOrder": 241,
   "x-allergens": [
    "eggs",
    "gluten"
@@ -15847,7 +15832,7 @@
     "name": "cookie sheet"
    }
   ],
-  "x-bookOrder": 244,
+  "x-bookOrder": 242,
   "x-allergens": [
    "dairy",
    "eggs",
@@ -15937,7 +15922,7 @@
     "name": "mixer"
    }
   ],
-  "x-bookOrder": 245,
+  "x-bookOrder": 243,
   "x-allergens": [
    "dairy",
    "eggs",
@@ -16026,7 +16011,7 @@
     "name": "wire rack"
    }
   ],
-  "x-bookOrder": 246,
+  "x-bookOrder": 244,
   "x-allergens": [
    "dairy",
    "eggs",
@@ -16120,7 +16105,7 @@
     "name": "baking sheet"
    }
   ],
-  "x-bookOrder": 247,
+  "x-bookOrder": 245,
   "x-allergens": [
    "dairy",
    "eggs",
@@ -16170,7 +16155,7 @@
    }
   ],
   "tool": [],
-  "x-bookOrder": 248,
+  "x-bookOrder": 246,
   "x-allergens": [
    "dairy",
    "eggs",
@@ -16244,7 +16229,7 @@
     "name": "pan"
    }
   ],
-  "x-bookOrder": 249,
+  "x-bookOrder": 247,
   "x-allergens": [
    "dairy",
    "eggs",
@@ -16259,7 +16244,7 @@
   "recipeCategory": "Cookies and Brownies",
   "keywords": "cookies, dessert",
   "recipeIngredient": [
-   "2 oz (1/2 stick) unsalted butter, room temp",
+   "2 oz unsalted butter, room temp",
    "1/4 cup vegetable shortening",
    "2 teaspoon vanilla extract",
    "2 cups confectioner's",
@@ -16297,7 +16282,7 @@
     "name": "mixer"
    }
   ],
-  "x-bookOrder": 250,
+  "x-bookOrder": 248,
   "x-allergens": [
    "dairy"
   ]
@@ -16327,7 +16312,7 @@
    }
   ],
   "tool": [],
-  "x-bookOrder": 251,
+  "x-bookOrder": 249,
   "x-allergens": [
    "dairy",
    "peanuts"
@@ -16343,8 +16328,7 @@
   "recipeIngredient": [
    "2 cup firmly packed brown sugar",
    "1/2 cup water",
-   "1 &",
-   "1/3 cup condensed milk",
+   "1 & 1/3 cup condensed milk",
    "1 tablespoon butter",
    "1/2 teaspoon vanilla",
    "1 cup nuts"
@@ -16385,7 +16369,7 @@
     "name": "pan"
    }
   ],
-  "x-bookOrder": 252,
+  "x-bookOrder": 250,
   "x-allergens": [
    "dairy",
    "tree nuts"
@@ -16445,7 +16429,7 @@
    }
   ],
   "tool": [],
-  "x-bookOrder": 253,
+  "x-bookOrder": 251,
   "x-allergens": [
    "tree nuts"
   ]
@@ -16500,7 +16484,7 @@
    }
   ],
   "tool": [],
-  "x-bookOrder": 254,
+  "x-bookOrder": 252,
   "x-allergens": [
    "dairy"
   ]
@@ -16576,7 +16560,7 @@
     "name": "greased cookie sheet"
    }
   ],
-  "x-bookOrder": 255,
+  "x-bookOrder": 253,
   "x-allergens": [
    "dairy",
    "peanuts"
@@ -16628,7 +16612,7 @@
     "name": "greased baking sheet"
    }
   ],
-  "x-bookOrder": 256,
+  "x-bookOrder": 254,
   "x-allergens": [
    "peanuts"
   ]
@@ -16648,7 +16632,7 @@
   ],
   "recipeInstructions": [],
   "tool": [],
-  "x-bookOrder": 257
+  "x-bookOrder": 255
  },
  {
   "@context": "https://schema.org",
@@ -16667,7 +16651,7 @@
   ],
   "recipeInstructions": [],
   "tool": [],
-  "x-bookOrder": 258
+  "x-bookOrder": 256
  },
  {
   "@context": "https://schema.org",
@@ -16684,7 +16668,7 @@
   ],
   "recipeInstructions": [],
   "tool": [],
-  "x-bookOrder": 259
+  "x-bookOrder": 257
  },
  {
   "@context": "https://schema.org",
@@ -16700,12 +16684,11 @@
    "2 bottles champagne",
    "2/3 cup lime juice",
    "2 cups brandy",
-   "1 &",
-   "1/3 cup lemon juice"
+   "1 & 1/3 cup lemon juice"
   ],
   "recipeInstructions": [],
   "tool": [],
-  "x-bookOrder": 260
+  "x-bookOrder": 258
  },
  {
   "@context": "https://schema.org",
@@ -16725,7 +16708,7 @@
   ],
   "recipeInstructions": [],
   "tool": [],
-  "x-bookOrder": 261
+  "x-bookOrder": 259
  },
  {
   "@context": "https://schema.org",
@@ -16748,7 +16731,7 @@
    }
   ],
   "tool": [],
-  "x-bookOrder": 262,
+  "x-bookOrder": 260,
   "x-allergens": [
    "dairy"
   ]
@@ -16786,6 +16769,6 @@
    }
   ],
   "tool": [],
-  "x-bookOrder": 263
+  "x-bookOrder": 261
  }
 ]

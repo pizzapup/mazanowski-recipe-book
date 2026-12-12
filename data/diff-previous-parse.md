@@ -1,11 +1,12 @@
-# Diff against the previous parse (245 recipes) -> now 263
+# Diff against the previous parse (245 recipes) -> now 261
 
-- Same id in both: 224
-- New: 39
-- Gone (title/id changed or removed): 21
+- Same id in both: 220
+- New: 41
+- Gone (title/id changed or removed): 25
 
 ## Gone
 
+- Bacon - Waterchestnuts (Appetizers and Dips) - probably now "Bacon - Water chestnuts"
 - Shrimp Cocktail Sauce ketchup (Appetizers and Dips) - probably now "Shrimp Cocktail Sauce"
 - BBQ Sauce (Appetizers and Dips) - probably now "Shrimp Cocktail Sauce"
 - Pretzel Salad (Salads, Dressings & Condiments) - probably now "Pretzel Salad - Whaley's"
@@ -14,6 +15,9 @@
 - Chicken-sauté 1 sm. onion, chopped (Poultry)
 - Stew meat (Poultry)
 - Pork Tenderloin (Pork & Ham) - probably now "Pork Tenderloin - Winter's Warmest"
+- Orange Roughy w/Spinach Stuffing (Fish) - probably now "Orange Roughy with Spinach Stuffing"
+- Beer Batter (Fish) - probably now "Beer-cheese Pie"
+- Linguine w/ Zucchini Sauce (Pasta and Sauces) - probably now "Linguine with Zucchini Sauce"
 - Bear-cheese Pie (Vegetarian) - probably now "Beer-cheese Pie"
 - Chocolate Sauce for Hot Fudge Cake (Desserts (Cakes, Pies, Etc.)) - probably now "Pesto Sauce"
 - Red Cake (Desserts (Cakes, Pies, Etc.)) - probably now "Red Cake - Waldorf Astoria Cake"
@@ -30,6 +34,7 @@
 
 ## New
 
+- Bacon - Water chestnuts (Appetizers and Dips)
 - Spinach Dip (Appetizers and Dips)
 - Liver Pate (1 cup) (Appetizers and Dips)
 - Shrimp Cocktail Sauce (Appetizers and Dips)
@@ -41,8 +46,9 @@
 - Goulash (Beef)
 - Crock Pot Stroganoff (Beef)
 - Pork Tenderloin - Winter's Warmest (Pork & Ham)
+- Orange Roughy with Spinach Stuffing (Fish)
 - Pesto Sauce (Pasta and Sauces)
-- White Sauce - Alfredo (Pasta and Sauces)
+- Linguine with Zucchini Sauce (Pasta and Sauces)
 - Beer-cheese Pie (Vegetarian)
 - Corn and Oysters (Vegetables and Side Dishes)
 - Crepes (Breakfast Foods)

@@ -1,4 +1,12 @@
 {
+ "? cans tomato": {
+  "family": "? cans tomato",
+  "form": "",
+  "storage": "produce",
+  "category": "produce",
+  "tags": [],
+  "auto": true
+ },
  "?half-and-half": {
   "family": "?half-and-half",
   "form": "",
@@ -7,6 +15,22 @@
   "tags": [
    "dairy"
   ],
+  "auto": true
+ },
+ "?lbs. ground beef onion (medium)": {
+  "family": "?lbs. ground beef onion (medium)",
+  "form": "",
+  "storage": "fridge",
+  "category": "meat & seafood",
+  "tags": [],
+  "auto": true
+ },
+ "?oz cans tomato paste": {
+  "family": "?oz cans tomato",
+  "form": "paste",
+  "storage": "pantry",
+  "category": "canned & jarred",
+  "tags": [],
   "auto": true
  },
  "\"raman noodles\"": {
@@ -19,30 +43,6 @@
   ],
   "auto": true
  },
- "(1 can) artichoke heart": {
-  "family": "(1 can) artichoke heart",
-  "form": "",
-  "storage": "pantry",
-  "category": "other",
-  "tags": [],
-  "auto": true
- },
- "(1 can) chopped mild green chill": {
-  "family": "(1 can) chopped mild green chill",
-  "form": "",
-  "storage": "pantry",
-  "category": "other",
-  "tags": [],
-  "auto": true
- },
- "(1 large can) artichoke heart": {
-  "family": "(1 large can) artichoke heart",
-  "form": "",
-  "storage": "pantry",
-  "category": "other",
-  "tags": [],
-  "auto": true
- },
  "(1 lb) shredded sharp cheddar": {
   "family": "(1 lb) shredded sharp cheddar",
   "form": "",
@@ -53,62 +53,8 @@
   ],
   "auto": true
  },
- "(1 package) frozen chicken liver": {
-  "family": "(1 package) frozen chicken liver",
-  "form": "",
-  "storage": "freezer",
-  "category": "meat & seafood",
-  "tags": [],
-  "auto": true
- },
- "(1 package) frozen spinach": {
-  "family": "(1 package) frozen spinach",
-  "form": "",
-  "storage": "freezer",
-  "category": "frozen",
-  "tags": [],
-  "auto": true
- },
- "(1 package) softened cream cheese": {
-  "family": "(1 package) softened cream cheese",
-  "form": "",
-  "storage": "fridge",
-  "category": "dairy & eggs",
-  "tags": [
-   "dairy"
-  ],
-  "auto": true
- },
- "(1 tablespoon olive oil": {
-  "family": "(1 tablespoon olive",
-  "form": "oil",
-  "storage": "pantry",
-  "category": "oils & condiments",
-  "tags": [],
-  "auto": true
- },
  "(1.25 sticks) unsalted butter": {
   "family": "(1.25 sticks) unsalted butter",
-  "form": "",
-  "storage": "fridge",
-  "category": "dairy & eggs",
-  "tags": [
-   "dairy"
-  ],
-  "auto": true
- },
- "(1/2 stick) margarine or butter": {
-  "family": "(1/2 stick) margarine or butter",
-  "form": "",
-  "storage": "fridge",
-  "category": "dairy & eggs",
-  "tags": [
-   "dairy"
-  ],
-  "auto": true
- },
- "(1/2 stick) unsalted butter": {
-  "family": "(1/2 stick) unsalted butter",
   "form": "",
   "storage": "fridge",
   "category": "dairy & eggs",
@@ -253,19 +199,19 @@
   ],
   "auto": true
  },
- "&": {
-  "family": "&",
+ "^": {
+  "family": "^",
   "form": "",
   "storage": "pantry",
   "category": "other",
   "tags": [],
   "auto": true
  },
- "^": {
-  "family": "^",
+ "^ clove garlic": {
+  "family": "^ clove garlic",
   "form": "",
-  "storage": "pantry",
-  "category": "other",
+  "storage": "produce",
+  "category": "produce",
   "tags": [],
   "auto": true
  },
@@ -347,14 +293,6 @@
   "tags": [
    "peanuts"
   ],
-  "auto": true
- },
- "5 lbs. ground beef onion (medium)": {
-  "family": "5 lbs. ground beef onion (medium)",
-  "form": "",
-  "storage": "fridge",
-  "category": "meat & seafood",
-  "tags": [],
   "auto": true
  },
  "7-up": {
@@ -473,14 +411,6 @@
   "tags": [
    "fish"
   ],
-  "auto": true
- },
- "and 1/3 cup salad oil": {
-  "family": "and 1/3 cup salad",
-  "form": "oil",
-  "storage": "pantry",
-  "category": "oils & condiments",
-  "tags": [],
   "auto": true
  },
  "and diced butternut squash": {
@@ -659,14 +589,6 @@
   ],
   "auto": true
  },
- "bag)": {
-  "family": "bag)",
-  "form": "",
-  "storage": "pantry",
-  "category": "other",
-  "tags": [],
-  "auto": true
- },
  "baking cocoa": {
   "family": "baking cocoa",
   "form": "",
@@ -747,50 +669,8 @@
   "tags": [],
   "auto": true
  },
- "basil cayenne pepper freshly grated parmesan": {
-  "family": "basil cayenne pepper freshly grated parmesan",
-  "form": "",
-  "storage": "spice cabinet",
-  "category": "spices & seasonings",
-  "tags": [
-   "dairy"
-  ],
-  "auto": true
- },
- "basil leaves ^ clove garlic": {
-  "family": "basil leaves ^ clove garlic",
-  "form": "",
-  "storage": "spice cabinet",
-  "category": "spices & seasonings",
-  "tags": [],
-  "auto": true
- },
- "basil leaves ^ clove garlic (fresh)": {
-  "family": "basil leaves ^ clove garlic",
-  "form": "fresh",
-  "storage": "produce",
-  "category": "spices & seasonings",
-  "tags": [],
-  "auto": true
- },
- "bav leave": {
-  "family": "bav leave",
-  "form": "",
-  "storage": "pantry",
-  "category": "other",
-  "tags": [],
-  "auto": true
- },
  "bay leaf": {
   "family": "bay leaf",
-  "form": "",
-  "storage": "spice cabinet",
-  "category": "spices & seasonings",
-  "tags": [],
-  "auto": true
- },
- "bay leaf salt/pepper": {
-  "family": "bay leaf salt/pepper",
   "form": "",
   "storage": "spice cabinet",
   "category": "spices & seasonings",
@@ -802,14 +682,6 @@
   "form": "",
   "storage": "pantry",
   "category": "other",
-  "tags": [],
-  "auto": true
- },
- "bay leaves 2 teaspoon salt fresh ground pepper": {
-  "family": "bay leaves 2 teaspoon salt fresh ground pepper",
-  "form": "",
-  "storage": "produce",
-  "category": "spices & seasonings",
   "tags": [],
   "auto": true
  },
@@ -913,36 +785,8 @@
   ],
   "auto": true
  },
- "beer (1x": {
-  "family": "beer (1x",
-  "form": "",
-  "storage": "pantry",
-  "category": "beverages & alcohol",
-  "tags": [
-   "gluten"
-  ],
-  "auto": true
- },
- "beer (x1": {
-  "family": "beer (x1",
-  "form": "",
-  "storage": "pantry",
-  "category": "beverages & alcohol",
-  "tags": [
-   "gluten"
-  ],
-  "auto": true
- },
  "bell pepper": {
   "family": "bell pepper",
-  "form": "",
-  "storage": "produce",
-  "category": "produce",
-  "tags": [],
-  "auto": true
- },
- "big cloves garlic": {
-  "family": "big cloves garlic",
   "form": "",
   "storage": "produce",
   "category": "produce",
@@ -1034,14 +878,6 @@
   "form": "",
   "storage": "pantry",
   "category": "beverages & alcohol",
-  "tags": [],
-  "auto": true
- },
- "bottle)": {
-  "family": "bottle)",
-  "form": "",
-  "storage": "pantry",
-  "category": "other",
   "tags": [],
   "auto": true
  },
@@ -1165,8 +1001,8 @@
   "tags": [],
   "auto": true
  },
- "broccoli pieces (x1": {
-  "family": "broccoli pieces (x1",
+ "broccoli piece": {
+  "family": "broccoli piece",
   "form": "",
   "storage": "produce",
   "category": "produce",
@@ -1311,6 +1147,16 @@
   "tags": [],
   "auto": true
  },
+ "can refrigerated roll": {
+  "family": "can refrigerated roll",
+  "form": "",
+  "storage": "pantry",
+  "category": "grains & baking",
+  "tags": [
+   "gluten"
+  ],
+  "auto": true
+ },
  "can sliced black olives": {
   "family": "can sliced black olives",
   "form": "",
@@ -1327,9 +1173,25 @@
   "tags": [],
   "auto": true
  },
+ "can tomato paste": {
+  "family": "can tomato",
+  "form": "paste",
+  "storage": "pantry",
+  "category": "canned & jarred",
+  "tags": [],
+  "auto": true
+ },
  "can tomato sauce": {
   "family": "can tomato",
   "form": "sauce",
+  "storage": "pantry",
+  "category": "canned & jarred",
+  "tags": [],
+  "auto": true
+ },
+ "can tomato sauce w/onion": {
+  "family": "can tomato sauce w/onion",
+  "form": "",
   "storage": "pantry",
   "category": "canned & jarred",
   "tags": [],
@@ -1340,14 +1202,6 @@
   "form": "",
   "storage": "pantry",
   "category": "canned & jarred",
-  "tags": [],
-  "auto": true
- },
- "can)": {
-  "family": "can)",
-  "form": "",
-  "storage": "pantry",
-  "category": "other",
   "tags": [],
   "auto": true
  },
@@ -1421,14 +1275,6 @@
   "tags": [],
   "auto": true
  },
- "cans)": {
-  "family": "cans)",
-  "form": "",
-  "storage": "pantry",
-  "category": "other",
-  "tags": [],
-  "auto": true
- },
  "caper": {
   "family": "caper",
   "form": "",
@@ -1477,6 +1323,14 @@
   "tags": [],
   "auto": true
  },
+ "carrots (medium)": {
+  "family": "carrots (medium)",
+  "form": "",
+  "storage": "pantry",
+  "category": "other",
+  "tags": [],
+  "auto": true
+ },
  "catsup": {
   "family": "catsup",
   "form": "",
@@ -1498,6 +1352,14 @@
   "form": "",
   "storage": "produce",
   "category": "produce",
+  "tags": [],
+  "auto": true
+ },
+ "cayenne pepper": {
+  "family": "cayenne pepper",
+  "form": "",
+  "storage": "spice cabinet",
+  "category": "spices & seasonings",
   "tags": [],
   "auto": true
  },
@@ -1551,16 +1413,6 @@
  },
  "cheddar": {
   "family": "cheddar",
-  "form": "",
-  "storage": "fridge",
-  "category": "dairy & eggs",
-  "tags": [
-   "dairy"
-  ],
-  "auto": true
- },
- "cheddar (or 1/2 cheddar": {
-  "family": "cheddar (or 1/2 cheddar",
   "form": "",
   "storage": "fridge",
   "category": "dairy & eggs",
@@ -1650,6 +1502,22 @@
   "form": "",
   "storage": "pantry",
   "category": "canned & jarred",
+  "tags": [],
+  "auto": true
+ },
+ "chicken liver": {
+  "family": "chicken liver",
+  "form": "",
+  "storage": "fridge",
+  "category": "meat & seafood",
+  "tags": [],
+  "auto": true
+ },
+ "chicken liver (frozen)": {
+  "family": "chicken liver",
+  "form": "frozen",
+  "storage": "freezer",
+  "category": "meat & seafood",
   "tags": [],
   "auto": true
  },
@@ -2177,16 +2045,8 @@
   "tags": [],
   "auto": true
  },
- "corn (x1": {
-  "family": "corn (x1",
-  "form": "",
-  "storage": "produce",
-  "category": "produce",
-  "tags": [],
-  "auto": true
- },
- "corn (x1 (frozen)": {
-  "family": "corn (x1",
+ "corn (frozen)": {
+  "family": "corn",
   "form": "frozen",
   "storage": "freezer",
   "category": "frozen",
@@ -2331,16 +2191,6 @@
   ],
   "auto": true
  },
- "cream cheese (x2": {
-  "family": "cream cheese (x2",
-  "form": "",
-  "storage": "fridge",
-  "category": "dairy & eggs",
-  "tags": [
-   "dairy"
-  ],
-  "auto": true
- },
  "cream cheese pudding": {
   "family": "cream cheese pudding",
   "form": "",
@@ -2361,8 +2211,8 @@
   ],
   "auto": true
  },
- "cream of chicken (x1": {
-  "family": "cream of chicken (x1",
+ "cream of chicken": {
+  "family": "cream of chicken",
   "form": "",
   "storage": "fridge",
   "category": "meat & seafood",
@@ -2429,8 +2279,8 @@
   ],
   "auto": true
  },
- "creamed corn (x1": {
-  "family": "creamed corn (x1",
+ "creamed corn": {
+  "family": "creamed corn",
   "form": "",
   "storage": "produce",
   "category": "produce",
@@ -2483,16 +2333,6 @@
   "storage": "pantry",
   "category": "canned & jarred",
   "tags": [],
-  "auto": true
- },
- "cup-1 cup cream": {
-  "family": "cup-1 cup cream",
-  "form": "",
-  "storage": "fridge",
-  "category": "dairy & eggs",
-  "tags": [
-   "dairy"
-  ],
   "auto": true
  },
  "cups water": {
@@ -2722,8 +2562,8 @@
   ],
   "auto": true
  },
- "evaporated milk ((x2": {
-  "family": "evaporated milk ((x2",
+ "evaporated milk (": {
+  "family": "evaporated milk (",
   "form": "",
   "storage": "fridge",
   "category": "dairy & eggs",
@@ -2983,9 +2823,9 @@
   "tags": [],
   "auto": true
  },
- "fritos corn chips – crumbled (x1": {
-  "family": "fritos corn chips – crumbled (x1",
-  "form": "",
+ "fritos corn chips": {
+  "family": "fritos corn",
+  "form": "chips",
   "storage": "pantry",
   "category": "grains & baking",
   "tags": [],
@@ -3022,6 +2862,14 @@
   "form": "",
   "storage": "produce",
   "category": "produce",
+  "tags": [],
+  "auto": true
+ },
+ "garlic clove (large)": {
+  "family": "garlic clove (large)",
+  "form": "",
+  "storage": "spice cabinet",
+  "category": "spices & seasonings",
   "tags": [],
   "auto": true
  },
@@ -3167,6 +3015,14 @@
   "tags": [],
   "auto": true
  },
+ "green chile": {
+  "family": "green chile",
+  "form": "",
+  "storage": "pantry",
+  "category": "other",
+  "tags": [],
+  "auto": true
+ },
  "green chiles": {
   "family": "green chiles",
   "form": "",
@@ -3177,6 +3033,14 @@
  },
  "green onion": {
   "family": "green onion",
+  "form": "",
+  "storage": "produce",
+  "category": "produce",
+  "tags": [],
+  "auto": true
+ },
+ "green or red pepper": {
+  "family": "green or red pepper",
   "form": "",
   "storage": "produce",
   "category": "produce",
@@ -3501,22 +3365,6 @@
   "tags": [],
   "auto": true
  },
- "ketchup (1": {
-  "family": "ketchup (1",
-  "form": "",
-  "storage": "pantry",
-  "category": "canned & jarred",
-  "tags": [],
-  "auto": true
- },
- "ketchup (x1": {
-  "family": "ketchup (x1",
-  "form": "",
-  "storage": "pantry",
-  "category": "canned & jarred",
-  "tags": [],
-  "auto": true
- },
  "kidney": {
   "family": "kidney",
   "form": "",
@@ -3530,14 +3378,6 @@
   "form": "",
   "storage": "pantry",
   "category": "canned & jarred",
-  "tags": [],
-  "auto": true
- },
- "lady fingers (x3": {
-  "family": "lady fingers (x3",
-  "form": "",
-  "storage": "pantry",
-  "category": "other",
   "tags": [],
   "auto": true
  },
@@ -3612,6 +3452,14 @@
   "form": "",
   "storage": "spice cabinet",
   "category": "spices & seasonings",
+  "tags": [],
+  "auto": true
+ },
+ "lemon slice": {
+  "family": "lemon slice",
+  "form": "",
+  "storage": "produce",
+  "category": "produce",
   "tags": [],
   "auto": true
  },
@@ -3873,8 +3721,8 @@
   ],
   "auto": true
  },
- "mild green chiles (x2": {
-  "family": "mild green chiles (x2",
+ "mild green chill": {
+  "family": "mild green chill",
   "form": "",
   "storage": "pantry",
   "category": "other",
@@ -3921,16 +3769,6 @@
   ],
   "auto": true
  },
- "milk salt and pepper": {
-  "family": "milk salt and pepper",
-  "form": "",
-  "storage": "spice cabinet",
-  "category": "spices & seasonings",
-  "tags": [
-   "dairy"
-  ],
-  "auto": true
- },
  "minced basil": {
   "family": "basil",
   "form": "minced",
@@ -3971,16 +3809,16 @@
   "tags": [],
   "auto": true
  },
- "mixed vegetables (x1": {
-  "family": "mixed vegetables (x1",
+ "mixed vegetables": {
+  "family": "mixed vegetables",
   "form": "",
   "storage": "pantry",
   "category": "other",
   "tags": [],
   "auto": true
  },
- "mixed vegetables (x1 (frozen)": {
-  "family": "mixed vegetables (x1",
+ "mixed vegetables (frozen)": {
+  "family": "mixed vegetables",
   "form": "frozen",
   "storage": "freezer",
   "category": "frozen",
@@ -4233,6 +4071,16 @@
   "tags": [],
   "auto": true
  },
+ "or greek yogurt": {
+  "family": "or greek yogurt",
+  "form": "",
+  "storage": "fridge",
+  "category": "dairy & eggs",
+  "tags": [
+   "dairy"
+  ],
+  "auto": true
+ },
  "orange": {
   "family": "orange",
   "form": "",
@@ -4380,22 +4228,6 @@
   "tags": [],
   "auto": true
  },
- "package)": {
-  "family": "package)",
-  "form": "",
-  "storage": "pantry",
-  "category": "other",
-  "tags": [],
-  "auto": true
- },
- "packages)": {
-  "family": "packages)",
-  "form": "",
-  "storage": "pantry",
-  "category": "other",
-  "tags": [],
-  "auto": true
- },
  "paprika": {
   "family": "paprika",
   "form": "",
@@ -4421,16 +4253,6 @@
   "category": "dairy & eggs",
   "tags": [
    "dairy"
-  ],
-  "auto": true
- },
- "parmesan2 well beaten eggs 1 teaspoon sugar": {
-  "family": "parmesan2 well beaten eggs 1 teaspoon sugar",
-  "form": "",
-  "storage": "fridge",
-  "category": "dairy & eggs",
-  "tags": [
-   "eggs"
   ],
   "auto": true
  },
@@ -4812,14 +4634,6 @@
   "tags": [],
   "auto": true
  },
- "pumpkin (x1": {
-  "family": "pumpkin (x1",
-  "form": "",
-  "storage": "produce",
-  "category": "produce",
-  "tags": [],
-  "auto": true
- },
  "ranch dressing": {
   "family": "ranch dressing",
   "form": "",
@@ -4878,6 +4692,14 @@
   "tags": [],
   "auto": true
  },
+ "red pepper (medium)": {
+  "family": "red pepper (medium)",
+  "form": "",
+  "storage": "produce",
+  "category": "produce",
+  "tags": [],
+  "auto": true
+ },
  "red pepper flakes": {
   "family": "red pepper",
   "form": "flakes",
@@ -4908,16 +4730,6 @@
   "storage": "pantry",
   "category": "other",
   "tags": [],
-  "auto": true
- },
- "refrigerated roll": {
-  "family": "refrigerated roll",
-  "form": "",
-  "storage": "pantry",
-  "category": "grains & baking",
-  "tags": [
-   "gluten"
-  ],
   "auto": true
  },
  "refrigerator roll dough": {
@@ -5387,6 +5199,14 @@
   "tags": [],
   "auto": true
  },
+ "sweet onion": {
+  "family": "sweet onion",
+  "form": "",
+  "storage": "produce",
+  "category": "produce",
+  "tags": [],
+  "auto": true
+ },
  "sweetened condensed milk": {
   "family": "sweetened condensed milk",
   "form": "",
@@ -5521,6 +5341,16 @@
   "tags": [],
   "auto": true
  },
+ "to 1 cup cream": {
+  "family": "to 1 cup cream",
+  "form": "",
+  "storage": "fridge",
+  "category": "dairy & eggs",
+  "tags": [
+   "dairy"
+  ],
+  "auto": true
+ },
  "to 1/3 cup vinegar": {
   "family": "to 1/3 cup vinegar",
   "form": "",
@@ -5632,6 +5462,14 @@
   "form": "",
   "storage": "pantry",
   "category": "other",
+  "tags": [],
+  "auto": true
+ },
+ "tomatoes in juice": {
+  "family": "tomatoes in",
+  "form": "juice",
+  "storage": "pantry",
+  "category": "beverages & alcohol",
   "tags": [],
   "auto": true
  },
@@ -5776,14 +5614,6 @@
   "form": "",
   "storage": "pantry",
   "category": "canned & jarred",
-  "tags": [],
-  "auto": true
- },
- "vellow pepper": {
-  "family": "vellow pepper",
-  "form": "",
-  "storage": "produce",
-  "category": "produce",
   "tags": [],
   "auto": true
  },
@@ -5933,16 +5763,6 @@
   "tags": [],
   "auto": true
  },
- "white wine freshly ground pepper lemon slices butter": {
-  "family": "white wine freshly ground pepper lemon slices butter",
-  "form": "",
-  "storage": "spice cabinet",
-  "category": "spices & seasonings",
-  "tags": [
-   "dairy"
-  ],
-  "auto": true
- },
  "whole peeled tomato": {
   "family": "peeled tomato",
   "form": "whole",
@@ -5990,6 +5810,14 @@
   "form": "",
   "storage": "pantry",
   "category": "grains & baking",
+  "tags": [],
+  "auto": true
+ },
+ "yellow pepper (medium)": {
+  "family": "yellow pepper (medium)",
+  "form": "",
+  "storage": "produce",
+  "category": "produce",
   "tags": [],
   "auto": true
  },

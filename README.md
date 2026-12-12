@@ -197,3 +197,13 @@ The previous version of this repo tracked a `.env` containing an API key (`REACT
 ## Planned later
 
 Allergens/dietary filters, nutrition, servings/unit conversion, substitutions, search by available ingredients, and comments/remixes linked to the original recipe (by `id`).
+
+## Book check (questions for someone with the physical book)
+
+`npm run parse` also writes `data/book-check.json`: plain-language questions about everything the parser could not settle (the owner's 36 Word comments verbatim, odd amounts/units, missing amounts, missing directions, package sizes to look up, suspect titles, misplaced or repeated lines, untagged recipes). Nothing is changed silently; each question shows the printed line, what we have, our guess and a confidence level.
+
+- `npm run book-check` writes `data/book-check.docx` (printable, book order, one table per recipe, answer boxes), `data/book-check.xlsx` and `data/book-check.csv`. Every question has a stable id (`BK-XXXXXX`, a hash of recipe + kind + original line) so ids survive re-parsing. Files are also copied to the session `files/` folder if it exists (override with `BOOK_CHECK_COPY_DIR`).
+- Answers: `node scripts/import-book-answers.mjs <filled .docx|.xlsx|.csv>` is a dry run; add `--apply` to save `data/book-answers.json` and update `data/corrections.json` (`lineAnswers` replace the text of one line while the original is kept; `packageSizes` hold looked-up sizes). Then run `npm run parse && npm run package-sizes && npm run book-check`; answered questions are marked and no longer open.
+- Earlier hand corrections that no longer match the text stay archived; where the same original line still exists, only unsure fields (quantity, unit, size) are restored and marked `restored` in the row's fixes.
+- Inferred values (e.g. a yield stated in the directions) go to `recipe.inferred` with source text and confidence; they are not applied.
+- `data/diff-previous-parse-263.md` compares with the previous 263-recipe parse (now 261).
