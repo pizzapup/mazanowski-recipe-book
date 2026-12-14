@@ -1,167 +1,109 @@
-# Diff vs previous (Word comment-era) parse parse
+# Diff against the previous parse (245 recipes) -> now 261
 
-261 -> 261 recipes
+- Same id in both: 212
+- New: 49
+- Gone (title/id changed or removed): 33
 
-## Removed (19)
-- Ryebread Cheese Thins [Appetizers and Dips]
-- Liver Pate (1 cup) [Appetizers and Dips]
-- Nappa Cabbage Salad [Salads, Dressings & Condiments]
-- Vegetable Corn Chowder [Soups]
-- Chicken Portuquese [Poultry]
-- Sweet and Sour Sauce **(move to correct category) [Poultry]
-- Chuck's Bracoile-Italian Beef Roll [Beef]
-- Pasta Fajioli [Pasta and Sauces]
-- Tortellini w/Tomato Cream Sauce [Pasta and Sauces]
-- Broiled Tomato slices w/ Provencal [Vegetables and Side Dishes]
-- Crepes [Breakfast Foods]
-- Variations [Breakfast Foods]
-- Ladyfinger Coffee Mouse Cake [Desserts (Cakes, Pies, Etc.)]
-- Dave Maz's Creme Brulé [Desserts (Cakes, Pies, Etc.)]
-- Ribbon Cookies-Grandma Kemer [Cookies and Brownies]
-- Ginger Snaps cream together. [Cookies and Brownies]
-- Delicious Ginger Snaps Variation [Cookies and Brownies]
-- Nieman Marcus Cookies [Cookies and Brownies]
-- Vanilla Creme Filling [Cookies and Brownies]
+## Gone
 
-## Added (19)
-- Rye Bread Cheese Thins [Appetizers and Dips]
-- Liver Pâté [Appetizers and Dips]
-- BBQ Sauce [Appetizers and Dips]
-- Napa Cabbage Salad [Salads, Dressings & Condiments]
-- Sweet and Sour Sauce [Salads, Dressings & Condiments]
-- Mom's Chili [Soups]
-- Vegetable Corn Chowder - Beckah's [Soups]
-- Chicken Portuguese [Poultry]
-- Chuck's Braciole - Italian Beef Roll [Beef]
-- Beer Batter [Fish]
-- Pasta Fagioli [Pasta and Sauces]
-- Tortellini with Tomato Cream Sauce [Pasta and Sauces]
-- Broiled Tomato Slices Provençal [Vegetables and Side Dishes]
-- Crepes - Mom's [Breakfast Foods]
-- Ladyfinger Coffee Mousse Cake [Desserts (Cakes, Pies, Etc.)]
-- Dave Maz's Crème Brûlée [Desserts (Cakes, Pies, Etc.)]
-- Ribbon Cookies - Grandma Kerner [Cookies and Brownies]
-- Ginger Snaps [Cookies and Brownies]
-- Neiman Marcus Cookies [Cookies and Brownies]
+- Bacon - Waterchestnuts (Appetizers and Dips) - probably now "Bacon Water Chestnuts"
+- Ryebread Cheese Thins (Appetizers and Dips) - probably now "Rye Bread Cheese Thins"
+- Shrimp Cocktail Sauce ketchup (Appetizers and Dips) - probably now "Shrimp Cocktail Sauce"
+- Pretzel Salad (Salads, Dressings & Condiments) - probably now "Pretzel Salad - Whaley's"
+- Nappa Cabbage Salad (Salads, Dressings & Condiments) - probably now "Napa Cabbage Salad"
+- Lisa's dressing for Nappa (Salads, Dressings & Condiments)
+- Vegetable Corn Chowder (Soups) - probably now "Vegetable Corn Chowder - Beckah's"
+- Chicken-sauté 1 sm. onion, chopped (Poultry) - probably now "Chicken Portuguese"
+- Chicken Portuquese (Poultry) - probably now "Chicken Broccoli Casserole"
+- Chuck's Bracoile-Italian Beef Roll (Poultry) - probably now "Chuck's Braciole - Italian Beef Roll"
+- Stew meat (Poultry)
+- Pork Tenderloin (Pork & Ham) - probably now "Pork Tenderloin - Winter's Warmest"
+- Orange Roughy w/Spinach Stuffing (Fish) - probably now "Orange Roughy with Spinach Stuffing"
+- Linguine w/ Zucchini Sauce (Pasta and Sauces) - probably now "Linguine with Zucchini Sauce"
+- Pasta Fajioli (Pasta and Sauces) - probably now "Pasta Fagioli"
+- Tortellini w/Tomato Cream Sauce (Pasta and Sauces) - probably now "Tortellini with Tomato Cream Sauce"
+- Bear-cheese Pie (Vegetarian) - probably now "Beer-Cheese Pie"
+- Broiled Tomato slices w/ Provencal (Vegetables and Side Dishes) - probably now "Broiled Tomato Slices Provençal"
+- Chocolate Sauce for Hot Fudge Cake (Desserts (Cakes, Pies, Etc.)) - probably now "Pesto Sauce"
+- Red Cake (Desserts (Cakes, Pies, Etc.)) - probably now "Red Cake - Waldorf Astoria Cake"
+- Chocolate Velvet Frosting (Desserts (Cakes, Pies, Etc.)) - probably now "Chocolate Profiteroles"
+- Butter Crunch Frosting (Desserts (Cakes, Pies, Etc.))
+- Ladyfinger Coffee Mouse Cake (Desserts (Cakes, Pies, Etc.)) - probably now "Ladyfinger Coffee Mousse Cake"
+- Cheese Cake (Desserts (Cakes, Pies, Etc.)) - probably now "Rye Bread Cheese Thins"
+- Dave Maz's Creme Brulee (Desserts (Cakes, Pies, Etc.)) - probably now "Dave Maz's Crème Brûlée"
+- Hard, Glossy, Candy-like Glaze 2/3 cup sugar (Desserts (Cakes, Pies, Etc.))
+- Delicate, Brittle Glaze (Desserts (Cakes, Pies, Etc.))
+- Delicate, Hard Glaze (Desserts (Cakes, Pies, Etc.))
+- Almond Buttersticks (Cookies and Brownies) - probably now "Almond Butter Sticks"
+- Sandtarts (Cookies and Brownies)
+- Santa Claus Cookies - 1 1/ (Cookies and Brownies) - probably now "Santa Claus Cookies"
+- Ribbon Cookies-Grandma Kemer (Cookies and Brownies) - probably now "Ribbon Cookies - Grandma Kerner"
+- Nieman Marcus Cookies (Cookies and Brownies) - probably now "Neiman Marcus Cookies"
 
-## Category changed
+## New
 
-## Ingredient count changed
-- Shrimp Cocktail Sauce: 7 -> 2
-- Refrigerator Roll Dough: 21 -> 10
-- Oriental Dressing: 7 -> 8
-- 5 Bean Soup: 20 -> 21
-- Shrimp Butternut Bisque: 10 -> 9
-- Scallop Tomato Chowder: 16 -> 17
-- White Bean Chicken Chili: 17 -> 18
-- Taco Soup: 14 -> 7
-- Hearty Vegetable Chowder: 18 -> 19
-- Black Beans and Chicken: 12 -> 13
-- Chicken Marsala: 8 -> 9
-- Egg Rolls: 8 -> 9
-- Cornish Game Hens: 16 -> 17
-- Peppered Beef: 11 -> 12
-- Taco Casserole: 8 -> 7
-- Mom's Meat Loaf: 13 -> 15
-- Greek Pita: 16 -> 17
-- Boston Lamb Chops: 11 -> 12
-- Ham and Cheese Croissants: 8 -> 11
-- Orange Roughy with Spinach Stuffing: 18 -> 11
-- Beer, Bacon and Onion Spaghetti Sauce: 17 -> 18
-- Marinated Chicken in Pepper Cream Sauce over Fettuccine: 18 -> 16
-- Spaghetti Casserole: 13 -> 14
-- Fettuccine Gorgonzola: 5 -> 6
-- Lasagna Torte: 13 -> 14
-- Mom's Noodle Stir-fry: 8 -> 10
-- Greek Yogurt Topping with pasta: 10 -> 11
-- Pizza Sauce - Jenny Pintozzi: 6 -> 8
-- Calzone: 8 -> 9
-- Eggplant Parmigiana: 13 -> 14
-- Basic Crepes: 4 -> 10
-- Souffled Spinach Crepes: 15 -> 16
-- Banana Bread: 11 -> 12
-- Apple Cake: 17 -> 18
-- Caramel Pecan Sticky Rolls: 16 -> 15
-- Cinnamon Rolls: 5 -> 3
-- Wacky Cake: 11 -> 10
-- Chocolate Velvet Cake: 13 -> 14
-- Chocolate Soufflé: 10 -> 15
-- Tiramisu: 16 -> 17
-- Cheesecake: 8 -> 9
-- German Chocolate Cheesecake: 10 -> 11
-- Pumpkin Cheesecake: 7 -> 9
-- Old Fashioned Cream Pie: 5 -> 6
-- Zucchini Cream Pie: 7 -> 8
-- Sue Hughes Rich Chocolate Dessert: 7 -> 8
-- Lazarus White Chocolate Mousse: 7 -> 8
-- Chocolate Profiteroles: 7 -> 6
-- Chocolate Scotcheroos: 5 -> 6
-- Chinese Almond Cookies: 8 -> 10
-- Santa Claus Cookies: 12 -> 11
-- Mocha Rounds: 10 -> 9
-- Delicious Ginger Snaps: 10 -> 12
-- Peanut Butter Chocolate Chip Cookies: 6 -> 7
-- Just Like Oreos: 9 -> 13
-- Buckeyes: 5 -> 6
-- Microwave Caramel Corn: 6 -> 7
-- White Zinfandel Punch: 6 -> 5
+- Bacon Water Chestnuts (Appetizers and Dips)
+- Rye Bread Cheese Thins (Appetizers and Dips)
+- Spinach Dip (Appetizers and Dips)
+- Liver Pâté (Appetizers and Dips)
+- Shrimp Cocktail Sauce (Appetizers and Dips)
+- Broccoli Salad (Salads, Dressings & Condiments)
+- Pretzel Salad - Whaley's (Salads, Dressings & Condiments)
+- Napa Cabbage Salad (Salads, Dressings & Condiments)
+- Sweet and Sour Sauce (Salads, Dressings & Condiments)
+- Vegetable Corn Chowder - Beckah's (Soups)
+- Chicken Broccoli Casserole (Poultry)
+- Chicken Portuguese (Poultry)
+- Tenderloin with Bacon (Beef)
+- Chuck's Braciole - Italian Beef Roll (Beef)
+- Goulash (Beef)
+- Crock Pot Stroganoff (Beef)
+- Pork Tenderloin - Winter's Warmest (Pork & Ham)
+- Orange Roughy with Spinach Stuffing (Fish)
+- Pesto Sauce (Pasta and Sauces)
+- Linguine with Zucchini Sauce (Pasta and Sauces)
+- Pasta Fagioli (Pasta and Sauces)
+- Tortellini with Tomato Cream Sauce (Pasta and Sauces)
+- Beer-Cheese Pie (Vegetarian)
+- Broiled Tomato Slices Provençal (Vegetables and Side Dishes)
+- Corn and Oysters (Vegetables and Side Dishes)
+- Crepes - Mom's (Breakfast Foods)
+- Apple Cake (Coffee Cakes, Morning Rolls and Buns)
+- Drop Biscuits (Coffee Cakes, Morning Rolls and Buns)
+- Cinnamon Rolls (Coffee Cakes, Morning Rolls and Buns)
+- Red Cake - Waldorf Astoria Cake (Desserts (Cakes, Pies, Etc.))
+- Hungarian Nut Torte (Desserts (Cakes, Pies, Etc.))
+- Ladyfinger Coffee Mousse Cake (Desserts (Cakes, Pies, Etc.))
+- Cheesecake (Desserts (Cakes, Pies, Etc.))
+- Dave Maz's Crème Brûlée (Desserts (Cakes, Pies, Etc.))
+- Zucchini Cream Pie (Desserts (Cakes, Pies, Etc.))
+- A Good and Easy Pie Shell (Desserts (Cakes, Pies, Etc.))
+- Cream Puffs (Desserts (Cakes, Pies, Etc.))
+- Chocolate Profiteroles (Desserts (Cakes, Pies, Etc.))
+- Marshmallow Brownies (Cookies and Brownies)
+- Almond Butter Sticks (Cookies and Brownies)
+- Sand Tarts (Cookies and Brownies)
+- Brown Sugar Shortbread (Cookies and Brownies)
+- Santa Claus Cookies (Cookies and Brownies)
+- Ribbon Cookies - Grandma Kerner (Cookies and Brownies)
+- Ginger Snaps (Cookies and Brownies)
+- Neiman Marcus Cookies (Cookies and Brownies)
+- Microwave Caramel Corn (Candy)
+- Microwave Peanut Brittle (Candy)
+- Sherbet Punch (Beverages)
 
-## Step count changed
-- Refrigerator Roll Dough: 39 -> 38
-- Beer Bread: 5 -> 6
-- Pretzel Salad - Whaley's: 9 -> 11
-- Scallop Tomato Chowder: 12 -> 13
-- Taco Soup: 10 -> 2
-- Creole Chicken: 7 -> 6
-- Chicken Dried Beef: 7 -> 6
-- Oven Fried Chicken Parmesan: 6 -> 7
-- Mexican Casserole: 8 -> 9
-- Taco Bake: 13 -> 14
-- Mom's Meat Loaf: 4 -> 5
-- Orange Roughy with Spinach Stuffing: 18 -> 16
-- Marinated Chicken in Pepper Cream Sauce over Fettuccine: 20 -> 18
-- Spaghetti Casserole: 10 -> 9
-- Golden Baked Elbow Mac & Cheese: 11 -> 12
-- Roasted Garlic Mashed Potatoes: 14 -> 15
-- John Walker's (not our John Walker) Hash Brown Quiche: 14 -> 12
-- Basic Crepes: 11 -> 17
-- Eggnog Poppy Seed Bread: 7 -> 8
-- Double Cornbread: 6 -> 7
-- Banana Bread: 8 -> 7
-- Zucchini Bread: 6 -> 5
-- Apple Cake: 8 -> 7
-- Coffee Crumb Cake: 12 -> 11
-- Red, White, and Blueberry Squares: 19 -> 20
-- Red Cake - Waldorf Astoria Cake: 13 -> 11
-- Chocolate Soufflé: 35 -> 33
-- Sour Cream Torte (7-layer): 12 -> 11
-- Cheesecake: 8 -> 7
-- Pumpkin Cheesecake: 11 -> 10
-- Pumpkin Flan: 12 -> 11
-- Old Fashioned Cream Pie: 6 -> 5
-- Apple Pie: 8 -> 7
-- A Good and Easy Pie Shell: 5 -> 4
-- Kentucky Derby Pie: 7 -> 6
-- Chocolate Pecan Tart: 16 -> 14
-- Chocolate Chip Pecan Pie: 10 -> 9
-- Chocolate Peanut Butter Ice Cream Pie: 19 -> 17
-- Sue Hughes Rich Chocolate Dessert: 10 -> 8
-- Lazarus White Chocolate Mousse: 9 -> 8
-- Chocolate Malt Brownies: 14 -> 13
-- Chocolate Chip Picnic Bars: 7 -> 4
-- Butter Pecan Turtle Bars: 10 -> 11
-- Almond Butter Sticks: 14 -> 13
-- Chinese Almond Cookies: 15 -> 13
-- Christmas Cookie Canes: 5 -> 4
-- Brown Sugar Shortbread: 13 -> 12
-- Mocha Rounds: 10 -> 9
-- Monster Cookies: 5 -> 4
-- Neapolitans - Grandma Kerner: 7 -> 9
-- Delicious Ginger Snaps: 9 -> 11
-- Sugar Cookies: 7 -> 8
-- Peanut Butter Chocolate Chip Cookies: 4 -> 5
-- Chocolate Bittersweet Cookies: 11 -> 12
-- Double Chocolate Peanut Butter Chunks: 12 -> 13
-- Just Like Oreos: 8 -> 15
-- Microwave Caramel Corn: 8 -> 7
-- White Zinfandel Punch: 0 -> 1
+## Category changed (previous category names were OCR damaged, so many differ only in spelling)
+
+- Peppered Beef: Poultry -> Beef
+- Mexican Casserole: Poultry -> Beef
+- Taco Casserole: Poultry -> Beef
+- Taco Bake: Poultry -> Beef
+- Calico Beans: Poultry -> Beef
+- Beef Rolls - Dutch: Poultry -> Beef
+- Barbecued Brisket: Poultry -> Beef
+- Sloppy Joes: Poultry -> Beef
+- Mom's Meat Loaf: Poultry -> Beef
+- Mushroom Meatloaf: Poultry -> Beef
+- Stroganoff Meatballs: Poultry -> Beef
+- Beef Stroganoff: Poultry -> Beef
+- Greek Pita: Poultry -> Beef

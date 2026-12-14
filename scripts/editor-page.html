@@ -5,84 +5,122 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Recipe editor</title>
 <style>
+  :root { color-scheme: light dark;
+    --bg: #f6f7f8; --panel: #fff; --line: #e1e4e8; --line2: #eef0f2; --text: #1f2328; --mute: #656d76; --faint: #8b949e;
+    --accent: #2f6f8f; --accentbg: #e6f0f5; --hover: #eef0f2; --sel: #e6f0f5; --field: #fff; --warn: #9a6700; --warnbg: #fff8e5; --err: #b42318;
+    --font: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+  @media (prefers-color-scheme: dark) { :root { --bg: #16181b; --panel: #1e2125; --line: #31363c; --line2: #272b30; --text: #d9dde1; --mute: #99a1ab; --faint: #6f7882;
+    --accent: #6ab0d1; --accentbg: #20323c; --hover: #292d33; --sel: #20323c; --field: #181a1d; --warn: #d9a441; --warnbg: #2b2519; --err: #f07b70; } }
   * { box-sizing: border-box; }
-  body { font: 16px/1.45 system-ui, sans-serif; margin: 0; background: #f4f1ea; color: #222; }
-  button { font: inherit; cursor: pointer; }
-  input, select, textarea { font: inherit; padding: .3rem .4rem; border: 1px solid #bbb; border-radius: 6px; background: #fff; max-width: 100%; }
-  #top { position: sticky; top: 0; z-index: 10; background: #b2452c; color: #fff; padding: .5rem 1rem; display: flex; flex-wrap: wrap; gap: .5rem; align-items: center; }
-  #top button { background: #fff; color: #8a2f1b; border: 0; border-radius: 6px; padding: .4rem .8rem; font-weight: 600; }
-  #top button.primary { background: #ffd34d; color: #3a2a00; }
-  #top button:disabled { opacity: .5; cursor: default; }
-  #top .stat { font-size: .9rem; margin-left: auto; }
-  #layout { display: grid; grid-template-columns: 320px minmax(0, 1fr); min-height: calc(100vh - 3rem); }
-  #side { background: #fff; border-right: 1px solid #ddd; padding: .6rem; overflow: auto; max-height: calc(100vh - 3rem); position: sticky; top: 3rem; align-self: start; }
-  #side input[type=search], #side select { width: 100%; margin-bottom: .4rem; }
-  #side h4 { margin: .8rem 0 .2rem; font-size: .8rem; text-transform: uppercase; color: #777; }
-  .ri { display: block; width: 100%; text-align: left; background: none; border: 0; border-radius: 6px; padding: .3rem .4rem; }
-  .ri:hover { background: #f4f1ea; } .ri.on { background: #ffe6b0; font-weight: 600; }
-  .pill { font-size: .72rem; border-radius: 99px; padding: 0 .4rem; margin-left: .2rem; background: #eee; white-space: nowrap; }
-  .pill.flag { background: #f9d6cb; color: #8a2f1b; } .pill.cmt { background: #fff0b0; } .pill.q { background: #fde4c8; } .pill.ed { background: #d7efd7; } .pill.done { background: #d7efd7; }
-  #main { padding: 1rem; min-width: 0; }
-  .card { background: #fff; border: 1px solid #ddd; border-radius: 10px; padding: .8rem 1rem; margin-bottom: 1rem; }
-  .card h3 { margin: 0 0 .5rem; font-size: 1.05rem; }
-  .head { display: grid; grid-template-columns: 1fr 16rem; gap: .6rem; }
-  .head input.title { font-size: 1.3rem; font-weight: 700; width: 100%; }
-  .head label { font-size: .8rem; color: #666; display: block; }
-  .head select { width: 100%; }
-  .todo { background: #fff8dc; border-color: #e6cf6e; }
-  .todo li { margin: .25rem 0; }
-  .todo .orig { font: 13px ui-monospace, Menlo, monospace; background: #fff; padding: 0 .3rem; border-radius: 4px; }
-  .two { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); gap: 1rem; }
-  @media (max-width: 1100px) { .two { grid-template-columns: 1fr; } #layout { grid-template-columns: 1fr; } #side { position: static; max-height: 18rem; } }
-  .orig-col { background: #faf7f0; border: 1px dashed #cdbf9d; border-radius: 8px; padding: .5rem .7rem; font-size: .88rem; align-self: start; }
-  .orig-col h4 { margin: .1rem 0 .3rem; } .orig-col ul { margin: 0; padding-left: 1.1rem; } .orig-col li { margin: .1rem 0; }
-  .orig-col pre { white-space: pre-wrap; font: 12px ui-monospace, Menlo, monospace; margin: 0; max-height: 18rem; overflow: auto; }
-  .row { border-top: 1px solid #eee; padding: .4rem 0; }
-  .row .line { display: grid; grid-template-columns: auto 4.2rem 6.2rem minmax(8rem, 1fr) minmax(8rem, 1fr) auto; gap: .3rem; align-items: center; }
-  .row.low { background: #fff3ee; } .row.alt { background: #eef5ff; }
-  .row .meta { font-size: .8rem; color: #666; margin: .15rem 0 0 2.4rem; }
-  .row .meta .reads { color: #2d6a4f; }
-  .mv { display: inline-flex; flex-direction: column; } .mv button, .ib { border: 1px solid #ccc; background: #f6f6f6; border-radius: 5px; padding: 0 .4rem; line-height: 1.2; }
-  .ib.del { color: #a00; } .ib.on { background: #ffe6b0; }
-  .more { margin: .3rem 0 0 2.4rem; display: grid; grid-template-columns: repeat(auto-fill, minmax(11rem, 1fr)); gap: .3rem; }
-  .more label { font-size: .75rem; color: #666; display: block; }
-  .grp { margin: .6rem 0 0; font-weight: 700; color: #4a5b3f; }
-  .step { border-top: 1px solid #eee; padding: .5rem 0; }
-  .step .top { display: flex; gap: .4rem; align-items: center; margin-bottom: .2rem; }
-  .step textarea { width: 100%; min-height: 3.2rem; resize: vertical; }
-  .step .opts { display: flex; flex-wrap: wrap; gap: .4rem .8rem; font-size: .85rem; margin-top: .3rem; align-items: center; }
-  .step .opts label { color: #555; } .step .opts input { width: 9rem; }
-  .chip { display: inline-block; background: #e2eefc; border-radius: 99px; padding: 0 .5rem; margin: 1px; font-size: .8rem; }
-  .chip.auto { background: #eee; } .chip button { border: 0; background: none; color: #555; }
-  .sechead { display: flex; gap: .4rem; align-items: center; border-top: 2px solid #b8c8ac; padding-top: .5rem; margin-top: .4rem; } .sechead input { flex: 1; font-weight: 700; background: #eef4ea; }
-  .hint { background: #fff0c2; border: 1px solid #e0c36a; border-radius: 99px; padding: 0 .5rem; font-size: .8rem; margin-right: .3rem; }
-  .btn { background: #f6efe3; border: 1px solid #d7c9ab; border-radius: 6px; padding: .3rem .7rem; margin: .4rem .3rem 0 0; }
-  .cmt { background: #fff3c4; border: 1px solid #e6cf6e; border-radius: 6px; padding: .1rem .4rem; margin: .2rem 0; font-size: .85rem; }
-  .pk { font-size: .75rem; background: #e3eefc; border-radius: 99px; padding: 0 .4rem; }
-  .pk.LOOKUP { background: #fde4c8; }
-  .warn { color: #b00; font-size: .85rem; }
-  #toast { position: fixed; bottom: 1rem; left: 50%; transform: translateX(-50%); background: #333; color: #fff; padding: .5rem 1rem; border-radius: 8px; display: none; z-index: 20; }
-  dialog { border: 1px solid #999; border-radius: 10px; padding: 1rem 1.2rem; max-width: 32rem; } dialog label { display: block; margin: .5rem 0 .1rem; font-size: .85rem; }
-  dialog input, dialog select { width: 100%; }
-  .help { font-size: .9rem; }
+  html { font-size: 13px; } html.comfy { font-size: 15px; }
+  body { font: 1rem/1.3 var(--font); margin: 0; background: var(--bg); color: var(--text); overflow: hidden; }
+  html.comfy body { line-height: 1.45; }
+  button { font: inherit; color: inherit; cursor: pointer; }
+  input, select, textarea { font: inherit; color: inherit; padding: .1rem .3rem; border: 1px solid transparent; border-radius: 3px; background: transparent; max-width: 100%; min-width: 0; }
+  select { appearance: none; background-image: linear-gradient(45deg, transparent 50%, var(--faint) 50%), linear-gradient(135deg, var(--faint) 50%, transparent 50%); background-position: calc(100% - 9px) 55%, calc(100% - 5px) 55%; background-size: 4px 4px; background-repeat: no-repeat; padding-right: 1.1rem; }
+  select option { background: var(--panel); color: var(--text); }
+  .grid input:hover, .grid select:hover, .grid textarea:hover, .head input:hover, .head select:hover { border-color: var(--line); }
+  input:focus, select:focus, textarea:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent); background: var(--field); }
+  button:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+  html.comfy input, html.comfy select, html.comfy textarea { padding: .25rem .4rem; }
+  #top { position: sticky; top: 0; z-index: 10; background: var(--panel); border-bottom: 1px solid var(--line); height: 2.3rem; padding: 0 .5rem; display: flex; gap: .1rem; align-items: center; overflow: hidden; white-space: nowrap; }
+  #top strong { font-weight: 600; margin: 0 .5rem 0 .2rem; }
+  #top button, .tb { background: none; border: 0; border-radius: 4px; padding: .15rem .5rem; color: var(--mute); }
+  #top button:hover:not(:disabled), .tb:hover { background: var(--hover); color: var(--text); }
+  #top button.primary { color: #fff; background: var(--accent); margin-left: .3rem; } #top button.primary:hover { background: var(--accent); filter: brightness(1.1); color: #fff; }
+  @media (prefers-color-scheme: dark) { #top button.primary { color: #0d1418; } #top button.primary:hover { color: #0d1418; } }
+  #top button:disabled { opacity: .4; cursor: default; }
+  #top .stat { font-size: .88rem; margin-left: auto; color: var(--mute); overflow: hidden; text-overflow: ellipsis; padding-left: .5rem; }
+  #layout { display: grid; grid-template-columns: 210px minmax(0, 1fr); height: calc(100vh - 2.3rem); }
+  #layout.nosb { grid-template-columns: 0 minmax(0, 1fr); } #layout.nosb #side { display: none; }
+  #side { background: var(--panel); border-right: 1px solid var(--line); padding: .35rem; overflow: auto; }
+  #side input[type=search] { width: 100%; border-color: var(--line); background: var(--field); margin-bottom: .25rem; }
+  #side select { width: 100%; border-color: var(--line); background-color: var(--field); margin-bottom: .2rem; }
+  #side h4 { margin: .6rem 0 .1rem .3rem; font-size: .7rem; letter-spacing: .04em; text-transform: uppercase; color: var(--faint); font-weight: 600; }
+  .ri { display: block; width: 100%; text-align: left; background: none; border: 0; border-radius: 4px; padding: .1rem .3rem; line-height: 1.3; }
+  .ri:hover { background: var(--hover); } .ri.on { background: var(--sel); color: var(--accent); font-weight: 600; }
+  .pill { font-size: .68rem; border-radius: 3px; padding: 0 .25rem; margin-left: .2rem; background: var(--hover); color: var(--mute); white-space: nowrap; font-weight: 400; }
+  .pill.flag { color: var(--warn); background: var(--warnbg); } .pill.cmt, .pill.q { color: var(--mute); } .pill.ed { color: var(--accent); background: var(--accentbg); } .pill.done { color: var(--accent); background: none; }
+  #main { padding: .4rem .6rem; min-width: 0; height: 100%; display: flex; flex-direction: column; gap: .35rem; overflow: hidden; }
+  .card { background: var(--panel); border: 1px solid var(--line); border-radius: 6px; padding: .3rem .5rem; }
+  .card h3 { margin: 0 0 .15rem; font-size: .72rem; letter-spacing: .04em; text-transform: uppercase; color: var(--mute); font-weight: 600; display: flex; align-items: center; gap: .4rem; }
+  .head { display: flex; gap: .4rem; align-items: center; flex-wrap: wrap; }
+  .head input.title { font-size: 1.15rem; font-weight: 600; flex: 1 1 14rem; min-width: 10rem; }
+  .head select { max-width: 13rem; }
+  .head label { font-size: .88rem; color: var(--mute); white-space: nowrap; }
+  .head label input { vertical-align: -2px; accent-color: var(--accent); }
+  .head .sp { flex: 1; }
+  .head .nav { border: 0; background: none; color: var(--mute); border-radius: 4px; padding: .1rem .4rem; } .head .nav:hover { background: var(--hover); color: var(--text); }
+  .todo { background: var(--panel); border-color: var(--line); border-left: 3px solid var(--warn); font-size: .9rem; padding: .15rem .5rem; flex: none; }
+  .todo summary { cursor: pointer; color: var(--warn); font-weight: 600; } .todo ul { margin: .1rem 0; padding-left: 1.1rem; max-height: 6rem; overflow: auto; color: var(--text); }
+  .todo li { margin: .1rem 0; }
+  .todo .orig { font: .85em var(--mono); background: var(--panel); padding: 0 .3rem; border-radius: 3px; }
+  .cols { flex: 1; min-height: 0; display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: .5rem; }
+  .cols.withorig { grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr) minmax(0, .6fr); }
+  .col { overflow: auto; min-height: 0; }
+  .col > .card { min-height: 100%; }
+  @media (max-width: 1000px) {
+    body { overflow: auto; } #layout { height: auto; grid-template-columns: 1fr; } #side { max-height: 12rem; }
+    #main { height: auto; overflow: visible; } .cols, .cols.withorig { display: block; } .col { overflow: visible; margin-bottom: .5rem; }
+  }
+  .orig-col { background: var(--bg); border: 1px dashed var(--line); border-radius: 6px; padding: .3rem .5rem; font-size: .85rem; color: var(--mute); }
+  .orig-col h4 { margin: 0 0 .2rem; color: var(--text); font-weight: 600; } .orig-col ul, .orig-col ol { margin: 0; padding-left: 1.1rem; } .orig-col li { margin: 0; }
+  .orig-col pre { white-space: pre-wrap; font: .85em var(--mono); margin: 0; max-height: 14rem; overflow: auto; }
+  .row { border-top: 1px solid var(--line2); padding: .05rem 0; }
+  .row .line { display: grid; grid-template-columns: 1rem 3.6rem 5.4rem minmax(6rem, 1.3fr) minmax(5rem, 1fr) minmax(4rem, .9fr) 4.6rem; gap: .15rem; align-items: center; }
+  .row.low { box-shadow: inset 2px 0 var(--warn); } .row.alt { box-shadow: inset 2px 0 var(--accent); }
+  .row .o { font-size: .76rem; color: var(--faint); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .row .meta { font-size: .76rem; color: var(--mute); margin: 0 0 .1rem 1.15rem; }
+  .row .meta:empty { display: none; }
+  .row .line > span:last-child { white-space: nowrap; display: flex; }
+  ::placeholder { color: var(--faint); opacity: .8; }
+  .mv { display: inline-flex; flex-direction: column; } .mv button { border: 0; background: none; color: var(--faint); padding: 0; line-height: .9; font-size: .6rem; } .mv button:hover { color: var(--text); }
+  .ib { border: 0; background: none; color: var(--faint); border-radius: 4px; padding: 0 .25rem; line-height: 1.3; } .ib:hover { background: var(--hover); color: var(--text); }
+  .ib.del:hover { color: var(--err); } .ib.on { color: var(--accent); background: var(--accentbg); }
+  .more { margin: .1rem 0 .2rem 1.15rem; display: grid; grid-template-columns: repeat(auto-fill, minmax(8.5rem, 1fr)); gap: .2rem; }
+  .more label { font-size: .68rem; color: var(--mute); display: block; } .more input, .more select { border-color: var(--line); width: 100%; }
+  .grp { margin: .3rem 0 0; font-weight: 600; color: var(--accent); font-size: .85rem; }
+  .step { border-top: 1px solid var(--line2); padding: .2rem 0; display: grid; grid-template-columns: 1rem 1.4rem minmax(0, 1fr) auto; gap: .15rem; align-items: start; }
+  .step .num { font-weight: 500; color: var(--faint); text-align: right; padding-top: .15rem; font-size: .85rem; }
+  .step textarea { width: 100%; min-height: 2.2rem; resize: none; overflow: hidden; line-height: 1.3; }
+  .step .opts { grid-column: 3; display: flex; flex-wrap: wrap; gap: .1rem .3rem; font-size: .78rem; align-items: center; color: var(--mute); white-space: nowrap; }
+  .step .opts input { width: 3.9rem; font-size: .78rem; padding: .05rem .25rem; border-color: var(--line2); } .step .opts select { font-size: .78rem; max-width: 8rem; padding: .05rem 1rem .05rem .2rem; color: var(--mute); }
+  html.comfy .step .opts input { width: 7.5rem; }
+  .chip { display: inline-block; background: var(--accentbg); color: var(--accent); border-radius: 3px; padding: 0 .3rem; margin: 1px; font-size: .75rem; }
+  .chip.auto { background: var(--hover); color: var(--mute); } .chip button { border: 0; background: none; color: inherit; padding: 0; }
+  .sechead { display: grid; grid-template-columns: 1rem 1fr auto; gap: .15rem; align-items: center; border-top: 1px solid var(--line); padding-top: .2rem; margin-top: .2rem; } .sechead input { font-weight: 600; color: var(--accent); }
+  .hint { background: none; border: 1px solid var(--line); color: var(--mute); border-radius: 3px; padding: 0 .3rem; font-size: .74rem; margin-right: .2rem; } .hint:hover { color: var(--text); background: var(--hover); }
+  .btn { background: none; border: 0; color: var(--accent); border-radius: 4px; padding: .1rem .35rem; margin: .2rem .1rem 0 0; } .btn:hover { background: var(--accentbg); }
+  .cmt { background: var(--warnbg); color: var(--warn); border-radius: 3px; padding: 0 .3rem; margin: .1rem 0; font-size: .76rem; }
+  .pk { font-size: .72rem; background: var(--hover); color: var(--mute); border-radius: 3px; padding: 0 .3rem; }
+  .pk.LOOKUP { color: var(--warn); background: var(--warnbg); }
+  .warn { grid-column: 3; color: var(--err); font-size: .78rem; }
+  #toast { position: fixed; bottom: 1rem; left: 50%; transform: translateX(-50%); background: var(--text); color: var(--panel); padding: .35rem .8rem; border-radius: 6px; display: none; z-index: 20; }
+  dialog { border: 1px solid var(--line); border-radius: 8px; padding: .8rem 1rem; max-width: 32rem; background: var(--panel); color: var(--text); } dialog h3 { margin-top: 0; } dialog label { display: block; margin: .5rem 0 .1rem; font-size: .85rem; color: var(--mute); }
+  dialog input, dialog select { width: 100%; border-color: var(--line); background-color: var(--field); }
+  dialog::backdrop { background: rgba(0,0,0,.35); }
+  .help { font-size: .92rem; } .kbd { font: .85em var(--mono); background: var(--hover); border: 1px solid var(--line); border-radius: 3px; padding: 0 .25rem; }
+  .welcome { overflow: auto; }
 </style>
 </head>
 <body>
 <div id="top">
-  <strong>Recipe editor</strong>
+  <button id="bSb" title="Show or hide the recipe list">☰</button><strong>Recipe editor</strong>
   <button id="bNew">+ New recipe</button>
   <button id="bUndo" disabled>↶ Undo</button>
   <button id="bDiscard">Discard my changes</button>
   <button id="bLoad">Open saved changes…</button><input type="file" id="file" accept=".json" hidden>
-  <button id="bSave" class="primary">⬇ Save my changes</button>
+  <button id="bSave" class="primary" title="Ctrl/⌘ + S">⬇ Save my changes</button>
+  <button id="bDens" title="Switch between compact and comfortable spacing">Compact</button>
+  <button id="bKeys" title="Keyboard shortcuts">⌨</button>
   <span class="stat" id="stat"></span>
 </div>
 <div id="layout">
   <nav id="side">
-    <input type="search" id="q" placeholder="Search recipes or ingredients…" aria-label="Search recipes">
+    <div class="srch"><input type="search" id="q" placeholder="Search…  ( / )" aria-label="Search recipes"></div>
     <select id="filter" aria-label="Show">
-      <option value="all">Show all recipes</option>
-      <option value="flag">Needs a look (flagged)</option>
+      <option value="all">All recipes</option>
+      <option value="flag">Needs a look</option>
       <option value="book">Has a book question</option>
       <option value="edited">I changed these</option>
       <option value="new">New recipes</option>
@@ -93,6 +131,14 @@
   <main id="main"></main>
 </div>
 <div id="toast"></div>
+<dialog id="keysDlg"><h3>Keyboard shortcuts</h3><ul class="help">
+<li><span class="kbd">Tab</span> moves across amount, unit, ingredient, notes</li>
+<li><span class="kbd">Enter</span> in an ingredient box adds a new ingredient below</li>
+<li><span class="kbd">Enter</span> in a step adds a new step below (<span class="kbd">Shift</span>+<span class="kbd">Enter</span> for a line break is not used)</li>
+<li><span class="kbd">Ctrl/⌘ Z</span> undo · <span class="kbd">Ctrl/⌘ S</span> save my changes</li>
+<li><span class="kbd">Alt ,</span> previous recipe · <span class="kbd">Alt .</span> next recipe (in the list as filtered)</li>
+<li><span class="kbd">/</span> jump to search</li></ul>
+<p style="text-align:right"><button class="btn" onclick="this.closest('dialog').close()">Close</button></p></dialog>
 <dialog id="newDlg"><form method="dialog" id="newForm">
   <h3>New recipe</h3>
   <label for="nTitle">Title</label><input id="nTitle" required>
@@ -245,7 +291,7 @@ function todoHtml(r) {
   for (const c of (r.comments || [])) items.push(`<li>💬 <b>Your Word comment</b>${c.kind === 'title' ? '' : ` on <span class="orig">${esc(c.line)}</span>`}: ${esc(c.text)}</li>`);
   for (const f of (r.reviewFlags || [])) items.push(`<li>⚑ ${esc(f)}</li>`);
   for (const q of bookQs(r.id)) if (q.kind !== 'comment') items.push(`<li>❓ <b>Book question:</b> ${esc(q.question)}${q.original ? ` <span class="orig">${esc(q.original)}</span>` : ''}</li>`);
-  return items.length ? `<div class="card todo"><h3>Things to check in the book</h3><ul>${items.join('')}</ul><div class="help">When you know the answer, fix it below. These notes stay until you tick “This recipe looks right”.</div></div>` : '';
+  return items.length ? `<details class="card todo" open><summary>${items.length} thing${items.length > 1 ? 's' : ''} to check in the book</summary><ul>${items.join('')}</ul></details>` : '';
 }
 function originalHtml(r) {
   if (r.isNew) return '<div class="orig-col"><h4>Original</h4>This recipe was added by hand — there is no original.</div>';
@@ -262,20 +308,18 @@ function rowHtml(r, rows, n) {
   const hints = rowHints(i);
   const inp = (f, v, extra = '') => `data-rf="${f}" value="${esc(v ?? '')}" ${extra}`;
   const alt = (i.alternativeTo || []).length;
+  const reset = i.original && i.original !== '(added by hand)';
   return (i.group && i.group !== prevG ? `<div class="grp">${esc(i.group)}</div>` : '') + `<div class="row ${low ? 'low' : ''} ${alt ? 'alt' : ''}" data-n="${n}">
     <div class="line">
-      <span class="mv"><button data-up="${n}" title="Move up" aria-label="Move ingredient up">▲</button><button data-down="${n}" title="Move down" aria-label="Move ingredient down">▼</button></span>
-      <input ${inp('quantity', fmtQty(i.quantity), 'placeholder="Amount" aria-label="Amount" inputmode="text"')}>
-      <select data-rf="unit" aria-label="Unit">${OPTIONS(UNITS, i.unit, '(no unit)')}</select>
+      <span class="mv"><button data-up="${n}" title="Move up" aria-label="Move ingredient up" tabindex="-1">▲</button><button data-down="${n}" title="Move down" aria-label="Move ingredient down" tabindex="-1">▼</button></span>
+      <input ${inp('quantity', fmtQty(i.quantity), 'placeholder="Amt" aria-label="Amount" inputmode="text"')}>
+      <select data-rf="unit" aria-label="Unit">${OPTIONS(UNITS, i.unit, '')}</select>
       <input ${inp('name', i.name, 'placeholder="Ingredient" aria-label="Ingredient"')}>
-      <input ${inp('prep', i.prep, 'placeholder="Notes (e.g. chopped)" aria-label="Notes"')}>
-      <span><button class="ib" data-more="${n}" title="More details">⋯</button> <button class="ib del" data-del="${n}" title="Delete this ingredient" aria-label="Delete ingredient">🗑</button></span>
+      <input ${inp('prep', i.prep, 'placeholder="Notes" aria-label="Notes"')}>
+      <span class="o" title="${esc(rowOrigTitle(i))}">${reset ? esc(i.original) : '<i>added</i>'}</span>
+      <span><button class="ib" data-more="${n}" title="More details" tabindex="-1">⋯</button>${reset ? `<button class="ib" data-reset="${n}" title="Go back to the imported text" tabindex="-1">↺</button>` : ''}<button class="ib del" data-del="${n}" title="Delete this ingredient" aria-label="Delete ingredient" tabindex="-1">✕</button></span>
     </div>
-    <div class="meta">${alt ? 'Alternative (“or”) · ' : ''}<span class="reads">Reads as: ${esc(rowText(i) || '(empty)')}</span>
-      ${i.original && i.original !== '(added by hand)' ? ` · Word file: <i>${esc(i.original)}</i> <button class="ib" data-reset="${n}" title="Go back to the imported text">reset</button>` : ' · added by you'}
-      ${hints.map((h, k) => ` <button class="hint" data-hint="${n}:${k}" title="${esc(h.why)}">Did you mean ${esc(h.label)}?</button>`).join('')}
-      ${orig?.pkg && !C(r.id).ingredients ? ` <span class="pk ${orig.pkg.basis}">${orig.pkg.size ? esc(orig.pkg.size + ' ' + orig.pkg.container) : 'package size to look up'}</span>` : ''}
-      ${(orig?.comments || []).map((c) => `<div class="cmt">💬 ${esc(c.text)}</div>`).join('')}</div>
+    <div class="meta">${hints.map((h, k) => `<button class="hint" data-hint="${n}:${k}" title="${esc(h.why)}">${esc(h.label)}?</button>`).join('')}${orig?.pkg && !C(r.id).ingredients ? ` <span class="pk ${orig.pkg.basis}">${orig.pkg.size ? esc(orig.pkg.size + ' ' + orig.pkg.container) : 'package size to look up'}</span>` : ''}${(orig?.comments || []).map((c) => `<div class="cmt">💬 ${esc(c.text)}</div>`).join('')}</div>
     ${more.has(r.id + ':' + n) ? `<div class="more">
       <div><label>Kind / variety</label><input ${inp('variant', i.variant)}></div><div><label>Brand</label><input ${inp('brand', i.brand)}></div>
       <div><label>Package size (e.g. 10.5 oz)</label><input ${inp('size', i.size)}></div><div><label>Up to (for “2 to 3”)</label><input ${inp('quantityMax', fmtQty(i.quantityMax))}></div>
@@ -283,23 +327,27 @@ function rowHtml(r, rows, n) {
       <div><label>Extra note</label><input ${inp('note', i.note)}></div></div>` : ''}
   </div>`;
 }
+const rowOrigTitle = (i) => (i.original && i.original !== '(added by hand)' ? 'Word file: ' + i.original + '\n' : 'Added by you\n') + 'Reads as: ' + (rowText(i) || '(empty)') + ((i.alternativeTo || []).length ? '\n(an “or” alternative)' : '');
+const updReads = (rowEl, row) => { const o = rowEl.querySelector('.o'); if (o) o.title = rowOrigTitle(row); };
 const more = new Set();
 function stepHtml(r, steps, n, rows, an) {
   const s = steps[n];
-  if (isHeader(s)) return `<div class="sechead"><span class="mv"><button data-supn="${n}" aria-label="Move up">▲</button><button data-sdown="${n}" aria-label="Move down">▼</button></span><input data-hd="${n}" value="${esc(headerTitle(s))}" aria-label="Section heading" placeholder="Section heading"><button class="ib del" data-sdel="${n}" title="Delete heading">🗑</button></div>`;
+  if (isHeader(s)) return `<div class="sechead"><span class="mv"><button data-supn="${n}" aria-label="Move up" tabindex="-1">▲</button><button data-sdown="${n}" aria-label="Move down" tabindex="-1">▼</button></span><input data-hd="${n}" value="${esc(headerTitle(s))}" aria-label="Section heading" placeholder="Section heading"><button class="ib del" data-sdel="${n}" title="Delete heading" tabindex="-1">✕</button></div>`;
   const f = splitStep(s, rows);
   const k = steps.slice(0, n).filter((x) => !isHeader(x)).length;
   const c = compileStep(s, rows);
   return `<div class="step" data-sn="${n}">
-    <div class="top"><span class="mv"><button data-sup="${n}" title="Move up" aria-label="Move step up">▲</button><button data-sdown="${n}" title="Move down" aria-label="Move step down">▼</button></span><b>Step ${k + 1}</b><button class="ib del" data-sdel="${n}" title="Delete this step" aria-label="Delete step">🗑</button></div>
-    <textarea data-st="${n}" aria-label="Step ${k + 1}">${esc(f.text)}</textarea>
+    <span class="mv"><button data-sup="${n}" title="Move up" aria-label="Move step up" tabindex="-1">▲</button><button data-sdown="${n}" title="Move down" aria-label="Move step down" tabindex="-1">▼</button></span>
+    <span class="num">${k + 1}</span>
+    <textarea data-st="${n}" rows="1" aria-label="Step ${k + 1}">${esc(f.text)}</textarea>
+    <button class="ib del" data-sdel="${n}" title="Delete this step" aria-label="Delete step" tabindex="-1">✕</button>
     <div class="opts">
-      <span>Ingredients in this step: <span data-chips>${chipsHtml(n, c)}</span>
-        <select data-addtag="${n}" aria-label="Mark an ingredient"><option value="">+ mark an ingredient…</option>${rows.filter((x) => x.name && !x.alternativeTo?.length).map((x) => `<option>${esc(x.name)}</option>`).join('')}</select></span>
-      <label>⏱ Time <input data-sf="d" data-n="${n}" value="${esc(f.d.join(', '))}" placeholder="e.g. 20 min"></label>
-      <label>🍳 Dish / tool <input data-sf="u" data-n="${n}" value="${esc(f.u.join(', '))}" placeholder="e.g. skillet"></label>
-      <label>🔥 Preheat oven to <input data-sf="p" data-n="${n}" value="${esc(f.p.join(', '))}" placeholder="e.g. 350°F"></label>
-      <label>🌡 Cook at <input data-sf="t" data-n="${n}" value="${esc(f.t.join(', '))}" placeholder="e.g. 400°F"></label>
+      <span data-chips>${chipsHtml(n, c)}</span>
+      <select data-addtag="${n}" aria-label="Mark an ingredient" title="Mark an ingredient used in this step"><option value="">+ ingredient</option>${rows.filter((x) => x.name && !x.alternativeTo?.length).map((x) => `<option>${esc(x.name)}</option>`).join('')}</select>
+      <span title="Time"><input data-sf="d" data-n="${n}" value="${esc(f.d.join(', '))}" placeholder="time" aria-label="Time"></span>
+      <span title="Dish or tool"><input data-sf="u" data-n="${n}" value="${esc(f.u.join(', '))}" placeholder="dish / tool" aria-label="Dish or tool"></span>
+      <span title="Preheat oven to"><input data-sf="p" data-n="${n}" value="${esc(f.p.join(', '))}" placeholder="preheat" aria-label="Preheat oven to"></span>
+      <span title="Cook at"><input data-sf="t" data-n="${n}" value="${esc(f.t.join(', '))}" placeholder="cook at" aria-label="Cook at"></span>
     </div>${c.warnings.map((w) => `<div class="warn">${esc(w)}</div>`).join('')}</div>`;
 }
 // refresh only the ingredient chips of one step so typing / tabbing never loses focus
@@ -308,31 +356,39 @@ function refreshChips(n) {
   const rows = rowsOf(r), s = stepsOf(r)[n], c = compileStep(s, rows);
   box.innerHTML = chipsHtml(n, c);
 }
-const chipsHtml = (n, c) => c.refs.map((x) => `<span class="chip ${x.auto ? 'auto' : ''}" title="${x.auto ? 'found automatically' : 'marked by you'}">${esc(x.label)}${x.auto ? '' : ` <button data-untag="${n}:${esc(x.label)}" aria-label="Remove">✕</button>`}</span>`).join('') || '<i>none found</i>';
+const chipsHtml = (n, c) => c.refs.map((x) => `<span class="chip ${x.auto ? 'auto' : ''}" title="${x.auto ? 'found automatically' : 'marked by you'}">${esc(x.label)}${x.auto ? '' : ` <button data-untag="${n}:${esc(x.label)}" aria-label="Remove">✕</button>`}</span>`).join('') || '';
+const origOn = () => { const v = localStorage.getItem('editorOrig'); return v == null ? innerWidth >= 1700 : v === '1'; };
 function renderMain() {
   const r = findRec(selected);
-  if (!r) { $('#main').innerHTML = '<div class="card help"><h3>Welcome</h3><p>Pick a recipe on the left. Everything you change is kept in this browser automatically; click <b>Save my changes</b> to download a small file you can give back to whoever updates the site. No login needed.</p><ul><li><b>Needs a look</b> in the drop-down lists recipes that were flagged.</li><li>Each ingredient has an Amount, Unit, Ingredient and Notes box. The ⋯ button shows more boxes.</li><li>Use ▲▼ to reorder and 🗑 to delete. <b>Undo</b> brings back the last change.</li><li>The left column of each recipe shows what was imported, so you can compare.</li></ul></div>'; return; }
-  const c = C(r.id), rows = rowsOf(r), steps = stepsOf(r);
+  const keep = renderMain.last === selected ? [...document.querySelectorAll('#main .col')].map((c) => c.scrollTop) : [];
+  renderMain.last = selected;
+  if (!r) { $('#main').innerHTML = '<div class="card help welcome"><h3>Welcome</h3><p>Pick a recipe on the left. Everything you change is kept in this browser automatically; click <b>Save my changes</b> to download a small file you can give back to whoever updates the site. No login needed.</p><ul><li><b>Needs a look</b> in the filter lists recipes that were flagged.</li><li>Each ingredient is one row: Amount, Unit, Ingredient, Notes. Hover the grey text to see the imported original. <b>⋯</b> shows more boxes, <b>↺</b> goes back to the original.</li><li>Press <span class="kbd">Enter</span> in an ingredient or step to add another below it. Press the ⌨ button for all shortcuts.</li></ul></div>'; return; }
+  const c = C(r.id), rows = rowsOf(r), steps = stepsOf(r), wo = origOn() && !r.isNew;
   const an = analyzeSteps(steps, rows);
   $('#main').innerHTML = `
-  <div class="card"><div class="head"><div><label for="t">Title</label><input id="t" class="title" value="${esc(titleOf(r))}"></div>
-    <div><label for="cat">Chapter</label><select id="cat">${[...new Set([...CATS, catOf(r)])].map((x) => `<option ${x === catOf(r) ? 'selected' : ''}>${esc(x)}</option>`).join('')}</select></div></div>
-    <p style="margin:.5rem 0 0"><label><input type="checkbox" id="rev" ${c.reviewed ? 'checked' : ''}> This recipe looks right</label> &nbsp; <label><input type="checkbox" id="del" ${c.delete ? 'checked' : ''}> Remove this recipe (not a real recipe / duplicate)</label>
-    ${r.yield ? ` &nbsp; <small>${esc(r.yield)}</small>` : ''}</p></div>
+  <div class="card"><div class="head"><button class="nav" data-nav="-1" title="Previous recipe (Alt + ,)">◀</button><input id="t" class="title" value="${esc(titleOf(r))}" aria-label="Title"><select id="cat" aria-label="Chapter">${[...new Set([...CATS, catOf(r)])].map((x) => `<option ${x === catOf(r) ? 'selected' : ''}>${esc(x)}</option>`).join('')}</select>
+    <button class="nav" data-nav="1" title="Next recipe (Alt + .)">▶</button>
+    <label><input type="checkbox" id="rev" ${c.reviewed ? 'checked' : ''}> Looks right</label><label title="Not a real recipe, or a duplicate"><input type="checkbox" id="del" ${c.delete ? 'checked' : ''}> Remove</label>
+    ${r.isNew ? '' : `<label><input type="checkbox" id="cmp" ${wo ? 'checked' : ''}> Original</label>`}
+    ${r.yield ? `<small>${esc(r.yield)}</small>` : ''}</div></div>
   ${todoHtml(r)}
-  <div class="two">${originalHtml(r)}
-    <div>
-      <div class="card"><h3>Ingredients</h3>${rows.map((_, n) => rowHtml(r, rows, n)).join('') || '<p><i>No ingredients yet.</i></p>'}<button class="btn" data-addrow="1">+ Add ingredient</button></div>
-      <div class="card"><h3>Steps</h3>${steps.map((_, n) => stepHtml(r, steps, n, rows, an)).join('') || '<p><i>No steps yet.</i></p>'}<button class="btn" data-addstep="1">+ Add step</button><button class="btn" data-addhead="1">+ Add section heading</button></div>
-    </div></div>`;
+  <div class="cols ${wo ? 'withorig' : ''}">
+    <div class="col"><div class="card grid"><h3>Ingredients <small style="text-transform:none;letter-spacing:0;font-weight:400">${rows.length}</small></h3>${rows.map((_, n) => rowHtml(r, rows, n)).join('') || '<p><i>No ingredients yet.</i></p>'}<button class="btn" data-addrow="1">+ Add ingredient</button></div></div>
+    <div class="col"><div class="card grid"><h3>Steps <small style="text-transform:none;letter-spacing:0;font-weight:400">${steps.filter((x) => !isHeader(x)).length}</small></h3>${steps.map((_, n) => stepHtml(r, steps, n, rows, an)).join('') || '<p><i>No steps yet.</i></p>'}<button class="btn" data-addstep="1">+ Add step</button><button class="btn" data-addhead="1">+ Section heading</button></div></div>
+    ${wo ? `<div class="col">${originalHtml(r)}</div>` : ''}
+  </div>`;
+  document.querySelectorAll('#main textarea[data-st]').forEach(autosize);
+  document.querySelectorAll('#main .col').forEach((el, k) => { if (keep[k]) el.scrollTop = keep[k]; });
 }
-function select(id, scroll) { selected = id; renderList(); renderMain(); if (scroll !== false) scrollTo(0, 0); }
+function autosize(t) { t.style.height = 'auto'; t.style.height = t.scrollHeight + 2 + 'px'; }
+function select(id) { selected = id; renderList(); renderMain(); }
 
 // ----- editing -----
 document.addEventListener('click', (e) => {
   const t = e.target.closest('button'); if (!t) return;
   const d = t.dataset, id = selected;
   if (d.open) return select(d.open);
+  if (d.nav) return navRecipe(+d.nav);
   if (!id) return;
   const rows = () => editRows(id), steps = () => editSteps(id);
   const redo = () => { persist(); renderList(); renderMain(); };
@@ -348,7 +404,7 @@ document.addEventListener('click', (e) => {
     redo(); return toast('Ingredient deleted. Undo brings it back.');
   }
   if (d.sdel != null) { snap(true); steps().splice(+d.sdel, 1); redo(); return toast('Step deleted. Undo brings it back.'); }
-  if (d.addrow) { snap(true); const rs = rows(); rs.push({ id: nextId(rs), name: '', original: '(added by hand)' }); redo(); const last = $('.row:last-of-type [data-rf=quantity]'); return last?.focus(); }
+  if (d.addrow) { snap(true); const rs = rows(); rs.push({ id: nextId(rs), name: '', original: '(added by hand)' }); redo(); const l = [...document.querySelectorAll('.row [data-rf=quantity]')].pop(); return l?.focus(); }
   if (d.addstep) { snap(true); steps().push(''); redo(); return $$last('textarea[data-st]'); }
   if (d.addhead) { snap(true); steps().push('## New section'); return redo(); }
   if (d.more != null) { const k = id + ':' + d.more; more.has(k) ? more.delete(k) : more.add(k); return renderMain(); }
@@ -377,9 +433,9 @@ document.addEventListener('input', (e) => {
     } else v = f === 'unit' || f === 'amountMode' ? v || null : v.trim();
     row[f] = v === '' ? null : v;
     if ((f === 'name' || f === 'variant') && row[f]) row[f] = row[f].toLowerCase();
-    persist(); t.closest('.row').querySelector('.reads').textContent = 'Reads as: ' + (rowText(row) || '(empty)'); return;
+    persist(); updReads(t.closest('.row'), row); return;
   }
-  if (t.dataset.st != null) { snap(); const n = +t.dataset.st, f = stepForm(id, n); f.text = t.value; setStep(id, n, f); persist(); return; }
+  if (t.dataset.st != null) { autosize(t); snap(); const n = +t.dataset.st, f = stepForm(id, n); f.text = t.value; setStep(id, n, f); persist(); return; }
   if (t.dataset.hd != null) { snap(); editSteps(id)[+t.dataset.hd] = '## ' + t.value; persist(); return; }
   if (t.dataset.sf) {
     snap(); const n = +t.dataset.n, f = stepForm(id, n);
@@ -389,6 +445,7 @@ document.addEventListener('input', (e) => {
 document.addEventListener('change', (e) => {
   const t = e.target, id = selected;
   if (t.id === 'cat') { snap(true); (state.recipes[id] ||= {}).category = t.value; persist(); return renderList(); }
+  if (t.id === 'cmp') { localStorage.setItem('editorOrig', t.checked ? '1' : '0'); return renderMain(); }
   if (t.id === 'rev' || t.id === 'del') {
     snap(true); const c = (state.recipes[id] ||= {});
     if (t.id === 'rev') c.reviewed = t.checked; else c.delete = t.checked;
@@ -396,7 +453,7 @@ document.addEventListener('change', (e) => {
   }
   if (t.dataset.rf === 'unit' || t.dataset.rf === 'amountMode') {
     snap(true); const row = editRows(id)[+t.closest('.row').dataset.n]; row[t.dataset.rf] = t.value || null; persist();
-    t.closest('.row').querySelector('.reads').textContent = 'Reads as: ' + (rowText(row) || '(empty)'); return;
+    updReads(t.closest('.row'), row); return;
   }
   if (t.dataset.st != null) return refreshChips(+t.dataset.st);
   if (t.dataset.sf) return;
@@ -460,6 +517,35 @@ $('#newForm').onsubmit = (e) => {
   persist(); select(nid);
 };
 window.addEventListener('beforeunload', (e) => { if (dirtySinceSave && Object.keys(state.recipes).length) { e.preventDefault(); e.returnValue = ''; } });
+
+// ----- navigation, density, shortcuts -----
+function navRecipe(dir) {
+  const ids = [...document.querySelectorAll('#rlist .ri')].map((b) => b.dataset.open), k = ids.indexOf(selected);
+  const to = ids[k < 0 ? 0 : Math.min(ids.length - 1, Math.max(0, k + dir))]; if (to) { select(to); document.querySelector('#rlist .ri.on')?.scrollIntoView({ block: 'nearest' }); }
+}
+function setDensity(comfy) { document.documentElement.classList.toggle('comfy', comfy); $('#bDens').textContent = comfy ? 'Comfortable' : 'Compact'; localStorage.setItem('editorDensity', comfy ? 'comfy' : 'compact'); document.querySelectorAll('#main textarea[data-st]').forEach(autosize); }
+setDensity(localStorage.getItem('editorDensity') === 'comfy');
+$('#bDens').onclick = () => setDensity(!document.documentElement.classList.contains('comfy'));
+const setSb = (hide) => { $('#layout').classList.toggle('nosb', hide); localStorage.setItem('editorSb', hide ? '0' : '1'); };
+setSb(localStorage.getItem('editorSb') === '0');
+$('#bSb').onclick = () => setSb(!$('#layout').classList.contains('nosb'));
+$('#bKeys').onclick = () => $('#keysDlg').showModal();
+document.addEventListener('keydown', (e) => {
+  const t = e.target, mod = e.metaKey || e.ctrlKey, id = selected;
+  if (mod && !e.shiftKey && e.key.toLowerCase() === 'z' && undo.length) { e.preventDefault(); return $('#bUndo').click(); }
+  if (mod && e.key.toLowerCase() === 's') { e.preventDefault(); return $('#bSave').click(); }
+  if (e.altKey && (e.code === 'Comma' || e.code === 'Period')) { e.preventDefault(); return navRecipe(e.code === 'Comma' ? -1 : 1); }
+  if (e.key === '/' && !mod && !/^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName)) { e.preventDefault(); return $('#q').focus(); }
+  if (e.key !== 'Enter' || e.isComposing || e.shiftKey || mod || !id) return;
+  if (t.dataset.rf && t.tagName === 'INPUT') {
+    e.preventDefault(); const n = +t.closest('.row').dataset.n; snap(true);
+    const rs = editRows(id); rs.splice(n + 1, 0, { id: nextId(rs), name: '', original: '(added by hand)', ...(rs[n].group ? { group: rs[n].group } : {}) });
+    persist(); renderList(); renderMain(); document.querySelector(`.row[data-n="${n + 1}"] [data-rf=quantity]`)?.focus();
+  } else if (t.dataset.st != null) {
+    e.preventDefault(); const n = +t.dataset.st; snap(true); editSteps(id).splice(n + 1, 0, '');
+    persist(); renderList(); renderMain(); document.querySelector(`textarea[data-st="${n + 1}"]`)?.focus();
+  }
+});
 stat(); renderList(); renderMain();
 </script>
 </body>
