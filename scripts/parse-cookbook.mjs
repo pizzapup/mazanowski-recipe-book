@@ -43,6 +43,26 @@ const xml = execFileSync('unzip', ['-p', DOCX, 'word/document.xml'], {
 // A document that uses the Word styles Recipe / Ingredients / Category is segmented by those styles (STYLED);
 // otherwise the older heuristics below decide everything.
 const styled = await readStyled(DOCX);
+// Style scheme 2 (CookbookSection / RecipeTitle / Ingredient / Step / Component / Variation / RecipeNote / RecipeInfo and the "-Q" question variants)
+// is mapped onto the same internal labels, so one parser serves both schemes. Per-paragraph extras live in paraMeta.
+const SCHEME2 = styled.paragraphs.some((p) => p.style === 'RecipeTitle');
+const paraMeta = {};
+if (SCHEME2) {
+  const MAP = { CookbookSection: 'Category', RecipeTitle: 'Recipe', Ingredient: 'Ingredients', 'Ingredient-Q': 'Ingredients', 'Ingredient-QS': 'Ingredients', IngredientAlt: 'Ingredients', Component: 'RecipeSubsection', Step: 'Recipe-Instructions', 'Other-Q': 'Question', Variation: 'Variation', RecipeNote: 'RecipeNote', RecipeInfo: 'RecipeInfo' };
+  for (const p of styled.paragraphs) {
+    const was = p.style;
+    p.style = MAP[was] || p.style;
+    const meta = {};
+    if (was === 'Ingredient-Q' || was === 'Ingredient-QS') meta.q = was;
+    if (was === 'IngredientAlt') meta.alt = true;
+    if (p.style === 'Recipe-Instructions' || was === 'Other-Q') {
+      const num = p.text.match(/^\d{1,2}[.)]\s*(?=\D|$)/);
+      if (num) { p.text = p.text.slice(num[0].length); meta.whole = true; if (was === 'Other-Q') { p.style = 'Recipe-Instructions'; meta.q = was; } }
+      else if (was === 'Recipe-Instructions') meta.whole = true;
+    }
+    if (Object.keys(meta).length) paraMeta[p.i] = meta;
+  }
+}
 const STYLED = styled.paragraphs.some((p) => p.style === 'Recipe');
 const decode = (s) =>
   s
@@ -162,7 +182,7 @@ const pushCur = () => {
 let afterBlank = true;
 const pendingComments = [];
 const newRec = (titleRaw, titleIdx) => ({ titleRaw, titleIdx, lines: [], idx: [], forced: {}, kinds: [], comments: [], untagged: false });
-const STYLE_LABEL = { Category: 'section', Recipe: 'title', Ingredients: 'ingredient', Frosting: 'group', RecipeSubsection: 'group', 'Recipe-Instructions': 'step', Normal: 'step', ListParagraph: 'step' };
+const STYLE_LABEL = { Category: 'section', Recipe: 'title', Ingredients: 'ingredient', Frosting: 'group', RecipeSubsection: 'group', 'Recipe-Instructions': 'step', Variation: 'variation', RecipeNote: 'note', RecipeInfo: 'info', Question: 'question', Normal: 'step', ListParagraph: 'step' };
 const orphanComments = [];
 const seenComments = new Set();
 const catOf = (name) => canonCategory(name) || SECTION_FIXES[name] || (/[a-z]/.test(name) ? name : titleCase(name));
@@ -215,7 +235,7 @@ for (let i = 0; i < work.length; i++) {
     afterBlank = false;
     continue;
   }
-  if (['ingredient', 'step', 'note', 'group'].includes(lab)) {
+  if (['ingredient', 'step', 'note', 'group', 'variation', 'info', 'question'].includes(lab)) {
     if (!cur) cur = newRec('(untitled)', null);
     cur.lines.push(l);
     cur.idx.push(key);
@@ -409,13 +429,34 @@ for (const sec of sections) {
     let ingAfterSteps = false;
     const subsections = r.lines.filter((_, k) => r.forced[k] === 'group').length;
     let stepGroup = null;
+    let varGroup = null;
+    const variations = [], styleQuestions = [], stepQuestions = [], info = [];
     for (let k = 0; k < r.lines.length; k++) {
       const rawLine = r.lines[k];
       let line = rawLine;
       r.kinds[k] = 'ingredient';
-      if (r.forced[k] === 'group') {
+      const meta = (SCHEME2 && paraMeta[r.idx[k]]) || {};
+      const fl = r.forced[k];
+      if (fl === 'variation') {
+        group = varGroup = line.replace(/[:\s]+$/, '');
+        variations.push(group);
+        inSteps = false;
+        r.kinds[k] = 'group';
+        continue;
+      }
+      if (fl === 'question') { r.kinds[k] = 'note'; styleQuestions.push(line); continue; }
+      if (fl === 'info') {
+        r.kinds[k] = 'note';
+        const om = line.match(/^oven\s+(\d{3})\s*°?\s*F?$/i);
+        if (om) info.push({ oven: `${om[1]}°F`, text: line });
+        else if (/^(makes?|yields?|serves)\b/i.test(line)) info.push({ yield: line });
+        else notes.push(line);
+        continue;
+      }
+      if (fl === 'note' && SCHEME2 && /^\(?\s*(makes?|yields?|serves)\b/i.test(line)) { r.kinds[k] = 'note'; info.push({ yield: line.replace(/^\(\s*|\s*\)$/g, '').replace(/\.$/, '') }); continue; }
+      if (fl === 'group') {
         // RecipeSubsection: "Cheesecake | Crust", "Cannelloni - cream sauce:", "Filling:" -> group name
-        const g = subsectionName(line, title);
+        const g = SCHEME2 ? line.replace(/[:\s]+$/, '') : subsectionName(line, title);
         group = g ? g[0].toUpperCase() + g.slice(1) : null;
         inSteps = false;
         r.kinds[k] = 'group';
@@ -438,11 +479,27 @@ for (const sec of sections) {
       if (fk === 'step') {
         r.kinds[k] = 'step';
         inSteps = true;
+        if (SCHEME2) {
+          if (varGroup && varGroup !== stepGroup) { steps.push('## ' + varGroup); stepGroup = varGroup; }
+          if (meta.q) stepQuestions.push(clean);
+          // one Word paragraph is one step in this scheme
+          steps.push(meta.whole ? clean.charAt(0).toUpperCase() + clean.slice(1) : clean);
+          if (!meta.whole) { steps.pop(); splitSteps(clean).forEach((x) => steps.push(x)); }
+          continue;
+        }
         if (subsections > 1 && group && group !== stepGroup) { steps.push('## ' + group); stepGroup = group; }
         splitSteps(clean).forEach((s) => steps.push(s));
         continue;
       }
-      if (fk === 'ingredient') { ingredients.push(...parseIngredientLine(clean, group, line)); continue; }
+      if (fk === 'ingredient') {
+        const rows = parseIngredientLine(meta.alt ? clean.replace(/^or\s+/i, '') : clean, group, line);
+        for (const row of rows) {
+          if (meta.alt && !row.altKind) { row.altKind = 'or'; row._altPrev = true; }
+          if (meta.q) { row.confidence = 'low'; row.notes.push('Marked as a question in the Word file (' + meta.q + ')'); }
+        }
+        ingredients.push(...rows);
+        continue;
+      }
       if (!inSteps && isStepLike(clean)) inSteps = true;
       const looksIngredient =
         QTY_START.test(clean) && clean.length < 70 && !/^\d+\s*(-\s*\d+\s*)?(minutes?|hrs?|hours?|degrees)\b/i.test(clean);
@@ -456,7 +513,7 @@ for (const sec of sections) {
         ingredients.push(...parseIngredientLine(clean, group, line));
       }
     }
-    let yieldText = null;
+    let yieldText = info.find((x) => x.yield)?.yield || null;
     for (let i = steps.length - 1; i >= 0; i--) {
       if (/^(makes?|yields?|serves)\b/i.test(steps[i])) {
         yieldText = steps[i];
@@ -518,6 +575,10 @@ for (const sec of sections) {
       orderInCategory: secOrder,
       source,
       yield: yieldText,
+      oven: info.find((x) => x.oven)?.oven || undefined,
+      variations: variations.length ? variations : undefined,
+      styleQuestions: styleQuestions.length ? styleQuestions : undefined,
+      stepQuestions: stepQuestions.length ? stepQuestions : undefined,
       notes,
       tags: [...tags].sort(),
       ingredients,

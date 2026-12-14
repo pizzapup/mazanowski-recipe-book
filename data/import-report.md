@@ -4,64 +4,42 @@ Source: src/assets/cookbook.docx. Segmentation follows the Word paragraph styles
 
 - Recipes identified: **261**
 - Categories: 20
-- Word comments attached: 37 of 37
-- Recipes with no Ingredients-styled paragraph (heuristic fallback): 4
-- Earlier corrections archived (not applied, not lost): 213; still applied: 4
+- Word comments attached: 8 of 8
+- Recipes with no Ingredients-styled paragraph (heuristic fallback): 0
+- Earlier corrections archived (not applied, not lost): 215; still applied: 2
 
 ## Recipes per category
 
-- Appetizers and Dips: 28
+- Appetizers and Dips: 29
 - Bread: 4
-- Salads, Dressings & Condiments: 16
-- Soups: 12
-- Poultry: 20
+- Salads, Dressings & Condiments: 17
+- Soups: 13
+- Poultry: 19
 - Beef: 17
 - Lamb: 1
 - Pork & Ham: 4
-- Fish: 1
+- Fish: 2
 - Pasta and Sauces: 23
 - Pizza, Etc.: 3
 - Vegetarian: 3
 - Vegetables and Side Dishes: 9
-- Breakfast Foods: 9
+- Breakfast Foods: 8
 - Sweet Breads: 6
 - Coffee Cakes, Morning Rolls and Buns: 10
 - Desserts (Cakes, Pies, Etc.): 45
-- Cookies and Brownies: 37
+- Cookies and Brownies: 35
 - Candy: 6
 - Beverages: 7
 
 ## Category names repaired
 
-- "APPETIZERS AND DIPS" -> "Appetizers and Dips"
-- "BREAD" -> "Bread"
-- "SALADS, DRESSINGS & CONDIMEN IS" -> "Salads, Dressings & Condiments"
-- "SOUPS" -> "Soups"
-- "POULTRY" -> "Poultry"
-- "ВЕЕF" -> "Beef"
-- "LAMB" -> "Lamb"
-- "PORK/HAM" -> "Pork & Ham"
-- "FISH" -> "Fish"
-- "PASTA AND SAUCES" -> "Pasta and Sauces"
-- "PIZZA, ETC." -> "Pizza, Etc."
-- "VEGETARIAN" -> "Vegetarian"
-- "VEGETABLES AND SIDE DISHES" -> "Vegetables and Side Dishes"
-- "BREAKFAST FOODS" -> "Breakfast Foods"
-- "SWEET BREADS" -> "Sweet Breads"
-- "COFFEE CAKES, MORNING ROLLS AND BUNS" -> "Coffee Cakes, Morning Rolls and Buns"
-- "DESSERTS (CAKES, PIES, ETC.)" -> "Desserts (Cakes, Pies, Etc.)"
-- "COOKIES AND BROWNIES" -> "Cookies and Brownies"
-- "CANDY" -> "Candy"
-- "BEVERAGES" -> "Beverages"
+- "Pizza, etc." -> "Pizza, Etc."
+- "Desserts (Cakes, Pies, etc.)" -> "Desserts (Cakes, Pies, Etc.)"
 
-## Recipes without Ingredients-styled paragraphs (4)
+## Recipes without Ingredients-styled paragraphs (0)
 
 Ingredients here were found by the older heuristics and need a glance.
 
-- Apple Cake (Coffee Cakes, Morning Rolls and Buns): 17 ingredients, 8 steps
-- Red, White, and Blueberry Squares (Desserts (Cakes, Pies, Etc.)): 14 ingredients, 19 steps
-- Chocolate Scotcheroos (Cookies and Brownies): 5 ingredients, 5 steps
-- Buckeye's (Candy): 5 ingredients, 2 steps
 
 ## Unmapped / failed
 
@@ -160,11 +138,11 @@ Ingredients here were found by the older heuristics and need a glance.
 - Spaghetti Sauce (spaghetti-sauce): Word source text changed since this edit was made
 - White Sauce (white-sauce): Word source text changed since this edit was made
 - Linguine w/ Zucchini Sauce (linguine-w-zucchini-sauce): Word source text changed since this edit was made
-- Marinated Chicken in Pepper Cream Sauce-over Fettuccine (marinated-chicken-in-pepper-cream-sauce-over-fettuccine): Word source text changed since this edit was made
+- Marinated Chicken in Pepper Cream Sauce over Fettuccine (marinated-chicken-in-pepper-cream-sauce-over-fettuccine): Word source text changed since this edit was made
 - Spaghetti Pie (spaghetti-pie): Word source text changed since this edit was made
 - Chicken Pecan Fettuccine (chicken-pecan-fettuccine): Word source text changed since this edit was made
 - Spaghetti Casserole (spaghetti-casserole): Word source text changed since this edit was made
-- Fusilli with bacon (fusilli-with-bacon): Word source text changed since this edit was made
+- Fusilli with Bacon (fusilli-with-bacon): Word source text changed since this edit was made
 - Pasta Fajioli (pasta-fajioli): Word source text changed since this edit was made
 - Fettuccine Gorgonzola (fettuccine-gorgonzola): Word source text changed since this edit was made
 - Tortellini w/Tomato Cream Sauce (tortellini-w-tomato-cream-sauce): Word source text changed since this edit was made
@@ -174,7 +152,7 @@ Ingredients here were found by the older heuristics and need a glance.
 - Chinese Chicken Pasta Salad (chinese-chicken-pasta-salad): Word source text changed since this edit was made
 - Greek Yogurt Topping with pasta (greek-yogurt-topping-with-pasta): Word source text changed since this edit was made
 - Mediterranean Pasta Salad (mediterranean-pasta-salad): Word source text changed since this edit was made
-- Pizza Sauce- Jenny Pintozzi (pizza-sauce-jenny-pintozzi): Word source text changed since this edit was made
+- Pizza Sauce - Jenny Pintozzi (pizza-sauce-jenny-pintozzi): Word source text changed since this edit was made
 - Pizza Dough (pizza-dough): Word source text changed since this edit was made
 - Calzone (calzone): Word source text changed since this edit was made
 - Eggplant Casserole (eggplant-casserole): Word source text changed since this edit was made
@@ -251,7 +229,7 @@ Ingredients here were found by the older heuristics and need a glance.
 - Oatmeal Chocolate Chip Cookies (oatmeal-chocolate-chip-cookies): Word source text changed since this edit was made
 - Monster Cookies (monster-cookies): Word source text changed since this edit was made
 - Ribbon Cookies-Grandma Kemer (ribbon-cookies-grandma-kemer): Word source text changed since this edit was made
-- Neapolitans-Grandma Kerner (neapolitans-grandma-kerner): Word source text changed since this edit was made
+- Neapolitans - Grandma Kerner (neapolitans-grandma-kerner): Word source text changed since this edit was made
 - Delicious Ginger Snaps (delicious-ginger-snaps): Word source text changed since this edit was made
 - Seven-Layer Cookie (seven-layer-cookie): Word source text changed since this edit was made
 - Peanut Butter Chocolate Chip Cookies (peanut-butter-chocolate-chip-cookies): Word source text changed since this edit was made
@@ -284,12 +262,14 @@ Ingredients here were found by the older heuristics and need a glance.
 - Delicate, Brittle Glaze (delicate-brittle-glaze): no recipe with this title in the cleaned Word file
 - Sandtarts (sandtarts): no recipe with this title in the cleaned Word file
 - Santa Claus Cookies - 1 1/ (santa-claus-cookies-1-1): no recipe with this title in the cleaned Word file
+- Shrimp Butternut Bisque (shrimp-butternut-bisque): Word source text changed since this edit was made
+- Cornbread Casserole (cornbread-casserole): Word source text changed since this edit was made
 
 ## Instructions and notes (styles-driven)
 
-- Recipes with Recipe-Instructions paragraphs: 55
-- Recipes whose steps are only Normal paragraphs (heuristics + flags): 190
-- Recipes with no steps: 8
-- Step texts normalised (temperatures, spacing): 166
-- Ingredient lines with inline notes read (prep:/preference:/...): 170
+- Recipes with Recipe-Instructions paragraphs: 254
+- Recipes whose steps are only Normal paragraphs (heuristics + flags): 0
+- Recipes with no steps: 7
+- Step texts normalised (temperatures, spacing): 1
+- Ingredient lines with inline notes read (prep:/preference:/...): 0
 - Unknown note keywords (kept as a note): none

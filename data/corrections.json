@@ -287,138 +287,6 @@
         "Bake at 350° for about 30 minutes. [d: 30 min]",
         "Top with {i29}."
       ]
-    },
-    "shrimp-butternut-bisque": {
-      "ingredients": [
-        {
-          "id": "i1",
-          "quantity": 0.5,
-          "unit": "cup",
-          "name": "butter",
-          "variant": "unsalted",
-          "prep": "1 stick",
-          "original": "1/2 cup unsalted butter (1 stick) 1 cup dry white wine"
-        },
-        {
-          "id": "i2",
-          "quantity": 1,
-          "unit": "cup",
-          "name": "dry white wine",
-          "original": "1/2 cup unsalted butter (1 stick) 1 cup dry white wine"
-        },
-        {
-          "id": "i3",
-          "quantity": 1,
-          "unit": "cup",
-          "name": "onion",
-          "prep": "chopped",
-          "original": "1 cup chopped onion"
-        },
-        {
-          "id": "i4",
-          "quantity": 3,
-          "name": "bay leave",
-          "original": "3 bay leaves"
-        },
-        {
-          "id": "i5",
-          "quantity": 0.5,
-          "unit": "cup",
-          "name": "all-purpose flour",
-          "original": "1/2 cup all-purpose flour"
-        },
-        {
-          "id": "i6",
-          "quantity": 1,
-          "unit": "cup",
-          "name": "whipping cream",
-          "original": "1 cup whipping cream"
-        },
-        {
-          "id": "i7",
-          "quantity": 5.5,
-          "unit": "cup",
-          "name": "chicken stock",
-          "original": "5 1/2 cups chicken stock"
-        },
-        {
-          "id": "i8",
-          "quantity": 1,
-          "unit": "lb",
-          "size": "small",
-          "name": "shrimp",
-          "variant": "small",
-          "prep": "uncooked, peeled",
-          "original": "1 lb. small uncooked shrimp, peeled and"
-        },
-        {
-          "id": "i9",
-          "name": "deveined",
-          "original": "deveined"
-        },
-        {
-          "id": "i10",
-          "quantity": 5,
-          "unit": "cup",
-          "name": "and diced butternut squash",
-          "prep": "peeled",
-          "original": "5 cups peeled and diced butternut squash"
-        }
-      ]
-    },
-    "cornbread-casserole": {
-      "ingredients": [
-        {
-          "id": "i1",
-          "quantity": 1,
-          "unit": "stick",
-          "name": "butter",
-          "prep": "melted",
-          "original": "1 stick butter, melted"
-        },
-        {
-          "id": "i2",
-          "quantity": 1,
-          "name": "cornbread",
-          "brand": "Jiffy",
-          "original": "1 jiffy cornbread"
-        },
-        {
-          "id": "i3",
-          "quantity": 2,
-          "name": "egg",
-          "prep": "beaten",
-          "original": "2 eggs, beaten"
-        },
-        {
-          "id": "i4",
-          "quantity": 8,
-          "unit": "oz",
-          "name": "corn",
-          "original": "8 oz regular corn"
-        },
-        {
-          "id": "i5",
-          "quantity": 0.25,
-          "unit": "cup",
-          "name": "sugar",
-          "original": "1/4 cup sugar"
-        },
-        {
-          "id": "i6",
-          "quantity": 8,
-          "unit": "oz",
-          "name": "sour cream",
-          "original": "8 oz sour cream"
-        },
-        {
-          "id": "i7",
-          "quantity": 8,
-          "unit": "oz",
-          "name": "cream corn",
-          "original": "8 oz cream corn"
-        }
-      ]
     }
   },
   "archived": {
@@ -16881,6 +16749,140 @@
         }
       ],
       "reason": "no recipe with this title in the cleaned Word file"
+    },
+    "shrimp-butternut-bisque": {
+      "reason": "Word source text changed since this edit was made",
+      "ingredients": [
+        {
+          "id": "i1",
+          "quantity": 0.5,
+          "unit": "cup",
+          "name": "butter",
+          "variant": "unsalted",
+          "prep": "1 stick",
+          "original": "1/2 cup unsalted butter (1 stick) 1 cup dry white wine"
+        },
+        {
+          "id": "i2",
+          "quantity": 1,
+          "unit": "cup",
+          "name": "dry white wine",
+          "original": "1/2 cup unsalted butter (1 stick) 1 cup dry white wine"
+        },
+        {
+          "id": "i3",
+          "quantity": 1,
+          "unit": "cup",
+          "name": "onion",
+          "prep": "chopped",
+          "original": "1 cup chopped onion"
+        },
+        {
+          "id": "i4",
+          "quantity": 3,
+          "name": "bay leave",
+          "original": "3 bay leaves"
+        },
+        {
+          "id": "i5",
+          "quantity": 0.5,
+          "unit": "cup",
+          "name": "all-purpose flour",
+          "original": "1/2 cup all-purpose flour"
+        },
+        {
+          "id": "i6",
+          "quantity": 1,
+          "unit": "cup",
+          "name": "whipping cream",
+          "original": "1 cup whipping cream"
+        },
+        {
+          "id": "i7",
+          "quantity": 5.5,
+          "unit": "cup",
+          "name": "chicken stock",
+          "original": "5 1/2 cups chicken stock"
+        },
+        {
+          "id": "i8",
+          "quantity": 1,
+          "unit": "lb",
+          "size": "small",
+          "name": "shrimp",
+          "variant": "small",
+          "prep": "uncooked, peeled",
+          "original": "1 lb. small uncooked shrimp, peeled and"
+        },
+        {
+          "id": "i9",
+          "name": "deveined",
+          "original": "deveined"
+        },
+        {
+          "id": "i10",
+          "quantity": 5,
+          "unit": "cup",
+          "name": "and diced butternut squash",
+          "prep": "peeled",
+          "original": "5 cups peeled and diced butternut squash"
+        }
+      ]
+    },
+    "cornbread-casserole": {
+      "reason": "Word source text changed since this edit was made",
+      "ingredients": [
+        {
+          "id": "i1",
+          "quantity": 1,
+          "unit": "stick",
+          "name": "butter",
+          "prep": "melted",
+          "original": "1 stick butter, melted"
+        },
+        {
+          "id": "i2",
+          "quantity": 1,
+          "name": "cornbread",
+          "brand": "Jiffy",
+          "original": "1 jiffy cornbread"
+        },
+        {
+          "id": "i3",
+          "quantity": 2,
+          "name": "egg",
+          "prep": "beaten",
+          "original": "2 eggs, beaten"
+        },
+        {
+          "id": "i4",
+          "quantity": 8,
+          "unit": "oz",
+          "name": "corn",
+          "original": "8 oz regular corn"
+        },
+        {
+          "id": "i5",
+          "quantity": 0.25,
+          "unit": "cup",
+          "name": "sugar",
+          "original": "1/4 cup sugar"
+        },
+        {
+          "id": "i6",
+          "quantity": 8,
+          "unit": "oz",
+          "name": "sour cream",
+          "original": "8 oz sour cream"
+        },
+        {
+          "id": "i7",
+          "quantity": 8,
+          "unit": "oz",
+          "name": "cream corn",
+          "original": "8 oz cream corn"
+        }
+      ]
     }
   }
 }

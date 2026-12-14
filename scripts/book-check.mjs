@@ -34,6 +34,9 @@ export function buildBookCheck({ recipes, packageLines, answers = {} }) {
         question: `Your Word comment: "${c.text}"`, source: 'Word comment',
       });
     }
+    // 1b. questions the owner wrote into the Word file itself (free-text question paragraphs, flagged steps)
+    for (const t of r.styleQuestions || []) add(r, 'comment', 'sq' + t, 1, { original: t, question: `Your note in the Word file: "${t}"`, source: 'Word question paragraph' });
+    if (r.stepQuestions?.length) add(r, 'comment', 'steps-q', 2, { original: r.stepQuestions.join(' '), question: 'You marked these directions as a question in the Word file. Do they match the book (order and wording)?', source: 'Word question style' });
     // 2. recipe-level gaps
     if (!r.ingredients.length)
       add(r, 'missing-ingredients', 'none', 1, { original: r.title, question: 'No ingredient list was found for this recipe. What are the ingredients (with amounts)?' });
@@ -59,6 +62,10 @@ export function buildBookCheck({ recipes, packageLines, answers = {} }) {
       const hintTxt = hints.map((h) => h.label).join('  or  ');
       seen.set(norm(o), (seen.get(norm(o)) || 0) + 1);
       if (row.altKind) continue;
+      if (row.notes.some((n) => /^Marked as a question in the Word file/.test(n))) {
+        if (!commented) add(r, 'flagged', o, 1, { original: o, current: cur, question: `You marked this line as a question in the Word file. Does it match the book exactly (amount, unit, ingredient)? If not, how is it printed?`, source: 'Word question style' });
+        continue;
+      }
       const odd = !(row.fixes || []).length && /[«^_*]|\b\d{3,}\b/.test(o.replace(/\b\d+(\.\d+)?\s*(oz|g|ml|°)/gi, '').replace(/\d+°/g, ''));
       const unknownUnit = row.notes.find((n) => /^unknown unit/.test(n));
       const badQty = row.notes.find((n) => /probably an OCR error|range looks wrong/.test(n));
