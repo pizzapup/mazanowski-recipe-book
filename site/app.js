@@ -209,6 +209,9 @@ function renderRecipe(id) {
         ${r.notes.map(esc).join(' &middot; ')}
       </div>
       <div class="chips tag-list" style="margin-top:.5rem">${r.tags.map((t) => `<span class="chip">${esc(t)}</span>`).join('')}</div>
+      ${r.variantOf && data.byId.get(r.variantOf) ? `<p class="meta">A variation of <a href="#/recipe/${esc(r.variantOf)}">${esc(data.byId.get(r.variantOf).title)}</a></p>` : ''}
+      ${r.variations?.length ? `<p class="meta"><strong>Variations:</strong> ${r.variations.map((v) => `<a href="#/recipe/${esc(v.id)}">${esc(v.title)}</a>`).join(' &middot; ')}</p>` : ''}
+      ${r.diets?.length ? `<p class="meta">Looks like it is: ${r.diets.map(esc).join(', ')} <span title="Guessed from the ingredient names; always check labels">(guessed)</span></p>` : ''}
       ${r.allergens?.length ? `<p class="meta">Looks like it contains: ${r.allergens.map(esc).join(', ')} <span title="Guessed from the ingredient names; always check labels">(guessed)</span></p>` : ''}
       <div class="actions no-print"><button class="btn" onclick="window.print()">Print</button>
         <button class="linkbtn" id="jsonld">Download as schema.org JSON-LD</button></div>
@@ -220,6 +223,8 @@ function renderRecipe(id) {
       </div>
       ${view === 'section' ? bySectionHtml(r) : (ingBlock || '<p class="meta">No ingredients were detected.</p>') + prepAheadHtml(r) + combinedHtml(r)}
       ${view === 'section' ? prepAheadHtml(r) + combinedHtml(r) : `<h2>Steps</h2>${stepsBlock}`}
+      ${r.inferredSteps ? `<p class="meta">These steps were filled in automatically because the book gave none (low confidence).</p>` : ''}
+      ${r.nutrition && r.nutrition.coverage.pct >= 60 ? `<details class="raw"><summary>Nutrition estimate</summary><p class="meta">Whole recipe, estimate only (${r.nutrition.coverage.pct}% of ingredient lines could be counted; USDA data): about ${r.nutrition.total.calories} calories, ${r.nutrition.total.protein} g protein, ${r.nutrition.total.fat} g fat, ${r.nutrition.total.carbs} g carbohydrate, ${r.nutrition.total.sodium} mg sodium.${r.nutrition.perServing ? ` Per serving (${r.nutrition.perServing.n}): about ${r.nutrition.perServing.calories} calories.` : ''}</p></details>` : ''}
       <details class="raw"><summary>Original text from the book</summary><pre>${esc(r.rawText)}</pre></details>
     </article>
     <nav class="pager no-print">

@@ -14,6 +14,7 @@ import { suggestFromName } from './notes.mjs';
 import { toJsonLd } from '../site/jsonld.js';
 import { readStyled } from './docx-styled.mjs';
 import { applyPackages, lookupList } from './package-sizes.mjs';
+import { mergeEnrichment, recipeNutrition, recipeDiets } from './nutrition.mjs';
 import { buildBookCheck } from './book-check.mjs';
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
@@ -49,16 +50,15 @@ const styled = await readStyled(DOCX);
 const SCHEME2 = styled.paragraphs.some((p) => p.style === 'RecipeTitle');
 const paraMeta = {};
 if (SCHEME2) {
-  const MAP = { CookbookSection: 'Category', RecipeTitle: 'Recipe', Ingredient: 'Ingredients', 'Ingredient-Q': 'Ingredients', 'Ingredient-QS': 'Ingredients', IngredientAlt: 'Ingredients', Component: 'RecipeSubsection', Step: 'Recipe-Instructions', 'Other-Q': 'Question', Variation: 'Variation', RecipeNote: 'RecipeNote', RecipeInfo: 'RecipeInfo' };
+  const MAP = { CookbookSection: 'Category', RecipeTitle: 'Recipe', Ingredient: 'Ingredients', 'Ingredient-Q': 'Ingredients', 'Ingredient-QS': 'Ingredients', IngredientAlt: 'Ingredients', Component: 'RecipeSubsection', Step: 'Recipe-Instructions', 'Other-Q': 'Ignored', Variation: 'Variation', RecipeNote: 'RecipeNote', RecipeInfo: 'RecipeInfo' };
   for (const p of styled.paragraphs) {
     const was = p.style;
     p.style = MAP[was] || p.style;
     const meta = {};
-    if (was === 'Ingredient-Q' || was === 'Ingredient-QS') meta.q = was;
     if (was === 'IngredientAlt') meta.alt = true;
     if (p.style === 'Recipe-Instructions' || was === 'Other-Q') {
       const num = p.text.match(/^\d{1,2}[.)]\s*(?=\D|$)/);
-      if (num) { p.text = p.text.slice(num[0].length); meta.whole = true; if (was === 'Other-Q') { p.style = 'Recipe-Instructions'; meta.q = was; } }
+      if (num) { p.text = p.text.slice(num[0].length); meta.whole = true; if (was === 'Other-Q') p.style = 'Recipe-Instructions'; }
       else if (was === 'Recipe-Instructions') meta.whole = true;
     }
     if (Object.keys(meta).length) paraMeta[p.i] = meta;
@@ -183,7 +183,7 @@ const pushCur = () => {
 let afterBlank = true;
 const pendingComments = [];
 const newRec = (titleRaw, titleIdx) => ({ titleRaw, titleIdx, lines: [], idx: [], forced: {}, kinds: [], comments: [], untagged: false });
-const STYLE_LABEL = { Category: 'section', Recipe: 'title', Ingredients: 'ingredient', Frosting: 'group', RecipeSubsection: 'group', 'Recipe-Instructions': 'step', Variation: 'variation', RecipeNote: 'note', RecipeInfo: 'info', Question: 'question', Normal: 'step', ListParagraph: 'step' };
+const STYLE_LABEL = { Category: 'section', Recipe: 'title', Ingredients: 'ingredient', Frosting: 'group', RecipeSubsection: 'group', 'Recipe-Instructions': 'step', Variation: 'variation', RecipeNote: 'note', RecipeInfo: 'info', Ignored: 'ignore', Normal: 'step', ListParagraph: 'step' };
 const orphanComments = [];
 const seenComments = new Set();
 const catOf = (name) => canonCategory(name) || SECTION_FIXES[name] || (/[a-z]/.test(name) ? name : titleCase(name));
@@ -214,6 +214,16 @@ for (let i = 0; i < work.length; i++) {
     continue;
   }
   if (lab === 'ignore' || (!lab && /^\d{4,}$/.test(l))) { lineLabel[key] = 'ignore'; continue; } // e.g. stray OCR number "38995"
+  if (lab === 'variation' && SCHEME2 && cur) {
+    // a Variation is its own recipe (own page), linked to the recipe it follows
+    const parent = cur.variantOf || cur;
+    pushCur();
+    cur = newRec(l, key);
+    cur.variantOf = parent;
+    lineLabel[key] = 'title';
+    afterBlank = false;
+    continue;
+  }
   if (lab === 'cont' && cur) {
     if (cur.lines.length) cur.lines[cur.lines.length - 1] += ' ' + l;
     else cur.titleRaw += ' ' + l;
@@ -383,6 +393,19 @@ const subsectionName = (text, title) => {
 };
 const GROUP_LABEL = /^(?!add\b|optional\b|note\b)([A-Za-z][A-Za-z ]{1,25}?)\s*:\s*(.*)$/i;
 
+// Recipes with no directions at all: a plain step or two from the ingredient list and the kind of recipe (always marked low confidence).
+function inferSteps(title, section, ings) {
+  const names = ings.map((i) => `${i.name} ${i.unit || ''}`).join(' ').toLowerCase();
+  const t = `${title} ${section}`.toLowerCase();
+  let steps, kind;
+  if (/marinade/.test(t)) { kind = 'marinade'; steps = ['Combine all ingredients and mix well.', 'Pour over the meat, cover, and refrigerate to marinate before cooking.']; }
+  else if (/batter/.test(t)) { kind = 'batter'; steps = ['Combine all ingredients and stir until smooth.', 'Use to coat food before frying.']; }
+  else if (/daiquiri|frozen/.test(t) && /\b(rum|ice)\b/.test(names + t)) { kind = 'frozen drink'; steps = ['Blend all ingredients with ice until smooth.', 'Serve right away.']; }
+  else if (section === 'Beverages') { kind = 'drink'; steps = ['Combine all ingredients and chill.', 'Serve cold.']; }
+  else { kind = 'mixture'; steps = ['Combine all ingredients and mix well.']; }
+  return { steps, reason: `The Word file has no directions for this ${kind}; these steps are a guess from the ingredient list and recipe type. Replace them with the book's directions if it has any.` };
+}
+
 const recipes = [];
 const usedIds = new Set();
 let order = 0;
@@ -431,7 +454,7 @@ for (const sec of sections) {
     const subsections = r.lines.filter((_, k) => r.forced[k] === 'group').length;
     let stepGroup = null;
     let varGroup = null;
-    const variations = [], styleQuestions = [], stepQuestions = [], info = [];
+    const variations = [], info = [];
     for (let k = 0; k < r.lines.length; k++) {
       const rawLine = r.lines[k];
       let line = rawLine;
@@ -445,7 +468,6 @@ for (const sec of sections) {
         r.kinds[k] = 'group';
         continue;
       }
-      if (fl === 'question') { r.kinds[k] = 'note'; styleQuestions.push(line); continue; }
       if (fl === 'info') {
         r.kinds[k] = 'note';
         const om = line.match(/^oven\s+(\d{3})\s*°?\s*F?$/i);
@@ -482,7 +504,6 @@ for (const sec of sections) {
         inSteps = true;
         if (SCHEME2) {
           if (varGroup && varGroup !== stepGroup) { steps.push('## ' + varGroup); stepGroup = varGroup; }
-          if (meta.q) stepQuestions.push(clean);
           // one Word paragraph is one step in this scheme
           steps.push(meta.whole ? clean.charAt(0).toUpperCase() + clean.slice(1) : clean);
           if (!meta.whole) { steps.pop(); splitSteps(clean).forEach((x) => steps.push(x)); }
@@ -496,7 +517,6 @@ for (const sec of sections) {
         const rows = parseIngredientLine(meta.alt ? clean.replace(/^or\s+/i, '') : clean, group, line);
         for (const row of rows) {
           if (meta.alt && !row.altKind) { row.altKind = 'or'; row._altPrev = true; }
-          if (meta.q) { row.confidence = 'low'; row.notes.push('Marked as a question in the Word file (' + meta.q + ')'); }
         }
         ingredients.push(...rows);
         continue;
@@ -523,8 +543,13 @@ for (const sec of sections) {
     }
 
     if (r.untagged) flags.push('Ingredients are not tagged in the Word file: split into ingredients and steps by guesswork');
-    if (ingredients.length === 0) flags.push('No ingredients detected');
-    if (steps.length === 0) flags.push('No steps detected');
+    if (ingredients.length === 0 && !r.variantOf) flags.push('No ingredients detected');
+    let inferredSteps = null;
+    if (steps.length === 0 && ingredients.length && !r.variantOf) {
+      inferredSteps = inferSteps(title, sec.name, ingredients);
+      steps.push(...inferredSteps.steps);
+      flags.push('No steps in the Word file: simple steps were inferred (low confidence)');
+    } else if (steps.length === 0 && !r.variantOf) flags.push('No steps detected');
     if (ingAfterSteps) flags.push('Ingredient lines appear after steps; check order/grouping');
     if (/^(top|add|serve|cook|mix|bake)\b/i.test(title)) flags.push('Title looks like an instruction; recipe boundary may be wrong');
     for (const ing of ingredients) {
@@ -562,9 +587,10 @@ for (const sec of sections) {
     if (/\b(freeze|frozen|freezer)\b/i.test(steps.join(' '))) tags.add('freezable');
     if (/\b(bake|baked|oven|@\s*\d{3})/i.test(rawText)) tags.add('baked');
 
-    let id = slugify(title) || `recipe-${order}`;
+    let id = slugify(r.variantOf ? `${r.variantOf._title} ${title}` : title) || `recipe-${order}`;
     for (let n = 2; usedIds.has(id); n++) id = `${slugify(title)}-${n}`;
     usedIds.add(id);
+    r._id = id; r._title = title;
 
     const flagList = [...new Set(flags)];
     recipes.push({
@@ -577,9 +603,9 @@ for (const sec of sections) {
       source,
       yield: yieldText,
       oven: info.find((x) => x.oven)?.oven || undefined,
-      variations: variations.length ? variations : undefined,
-      styleQuestions: styleQuestions.length ? styleQuestions : undefined,
-      stepQuestions: stepQuestions.length ? stepQuestions : undefined,
+      variantOf: r.variantOf ? r.variantOf._id : undefined,
+      variantTitle: r.variantOf ? title : undefined,
+      inferredSteps: inferredSteps ? { confidence: 'low', reason: inferredSteps.reason } : undefined,
       notes,
       tags: [...tags].sort(),
       ingredients,
@@ -600,6 +626,12 @@ for (const sec of sections) {
       _src: { titleIdx: r.titleIdx ?? null, idx: r.idx, kinds: r.kinds },
     });
   }
+}
+
+for (const v of recipes.filter((x) => x.variantOf)) {
+  const par = recipes.find((x) => x.id === v.variantOf);
+  if (par) (par.variations ||= []).push({ id: v.id, title: v.variantTitle });
+  v.title = v.variantTitle;
 }
 
 // ---------- 5. corrections, scoring, outputs ----------
@@ -879,6 +911,8 @@ for (const r of recipes) {
 }
 // Ingredient catalog: one standard entry per base ingredient; edits saved from the editor (corrections.ingredients) win
 const catalog = buildCatalog(recipes, corrections.ingredients || {});
+const ENRICH_FILE = resolve(root, 'data/ingredient-enrichment.json');
+mergeEnrichment(catalog, existsSync(ENRICH_FILE) ? JSON.parse(readFileSync(ENRICH_FILE, 'utf8')) : null, corrections.ingredients || {});
 const catById = new Map(catalog.map((e) => [e.id, e]));
 for (const r of recipes) {
   const al = new Set();
@@ -888,6 +922,8 @@ for (const r of recipes) {
     if (!row.altKind) (row.allergens || []).forEach((x) => al.add(x));
   }
   r.allergens = [...al].sort();
+  const dd = recipeDiets(r, catById);
+  r.diets = dd.diets; r.labelCheck = dd.labelCheck;
 }
 for (const r of recipes) for (const row of r.ingredients) if (row.catalogIssue && !r.reviewed) r.reviewFlags.push(`Ingredient check: ${row.catalogIssue} (“${row.original}”)`);
 writeFileSync(resolve(root, 'data/ingredient-catalog.json'), JSON.stringify({ basis: NUTRITION_BASIS, nutrients: NUTRIENTS, ingredients: catalog }, null, 1) + '\n');
@@ -912,6 +948,7 @@ recipes.forEach((r, i) => {
 });
 // Package sizes are computed after all corrections so they see the final rows; original text is never touched
 const packageLines = applyPackages(recipes, corrections.packageSizes || {});
+for (const r of recipes) r.nutrition = recipeNutrition(r, catById);
 const unknownCorrections = Object.keys(corrections.recipes || {}).filter((id) => !recipes.some((r) => r.id === id) && !applied.includes(id));
 
 const catOrder = [];
@@ -1056,7 +1093,7 @@ const bc = buildBookCheck({ recipes, packageLines, answers: bookAnswers });
 for (const inf of bc.inferred) { const rr = recipes.find((x) => x.id === inf.recipeId); if (rr) rr.inferred = { ...(rr.inferred || {}), [inf.field]: { value: inf.value, from: inf.from, confidence: inf.confidence } }; }
 writeFileSync(resolve(root, 'data/book-check.json'), JSON.stringify({ generatedFrom: 'src/assets/cookbook.docx', recipeCount: recipes.length, questions: bc.questions, inferred: bc.inferred }, null, 1) + '\n');
 // Friendly editor page (no login): same corrections store as review.html
-const slim = ({ id, title, category, bookOrder, rawText, ingredients, steps, stepMarkup, base, reviewFlags, reviewScore, comments, yield: y }) => ({ id, title, category, bookOrder, rawText, ingredients, steps, stepMarkup, base, reviewFlags, reviewScore, comments, yield: y });
+const slim = ({ id, title, category, bookOrder, rawText, ingredients, steps, stepMarkup, base, reviewFlags, reviewScore, comments, yield: y, nutrition, diets, labelCheck, variantOf, variations, inferredSteps }) => ({ nutrition, diets, labelCheck, variantOf, variations, inferredSteps, id, title, category, bookOrder, rawText, ingredients, steps, stepMarkup, base, reviewFlags, reviewScore, comments, yield: y });
 writeFileSync(
   resolve(root, 'data/editor.html'),
   readFileSync(resolve(root, 'scripts/editor-page.html'), 'utf8')

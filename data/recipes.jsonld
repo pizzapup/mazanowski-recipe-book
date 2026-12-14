@@ -44,7 +44,10 @@
   "tool": [],
   "x-bookOrder": 1,
   "x-allergens": [
-   "gluten"
+   "dairy",
+   "fish",
+   "gluten",
+   "wheat"
   ]
  },
  {
@@ -122,7 +125,8 @@
   "x-bookOrder": 3,
   "x-allergens": [
    "dairy",
-   "gluten"
+   "gluten",
+   "wheat"
   ]
  },
  {
@@ -157,7 +161,8 @@
   "x-bookOrder": 4,
   "x-allergens": [
    "dairy",
-   "gluten"
+   "gluten",
+   "wheat"
   ]
  },
  {
@@ -200,6 +205,7 @@
   "tool": [],
   "x-bookOrder": 5,
   "x-allergens": [
+   "fish",
    "gluten"
   ]
  },
@@ -233,7 +239,9 @@
   "x-allergens": [
    "dairy",
    "eggs",
-   "gluten"
+   "fish",
+   "gluten",
+   "wheat"
   ]
  },
  {
@@ -301,7 +309,8 @@
   "x-allergens": [
    "dairy",
    "gluten",
-   "tree nuts"
+   "tree nuts",
+   "wheat"
   ]
  },
  {
@@ -359,7 +368,8 @@
   "x-bookOrder": 8,
   "x-allergens": [
    "dairy",
-   "gluten"
+   "gluten",
+   "wheat"
   ]
  },
  {
@@ -402,7 +412,9 @@
   "tool": [],
   "x-bookOrder": 9,
   "x-allergens": [
-   "shellfish"
+   "gluten",
+   "shellfish",
+   "wheat"
   ]
  },
  {
@@ -841,10 +853,7 @@
     "name": "bowl"
    }
   ],
-  "x-bookOrder": 20,
-  "x-allergens": [
-   "dairy"
-  ]
+  "x-bookOrder": 20
  },
  {
   "@context": "https://schema.org",
@@ -974,7 +983,10 @@
     "name": "bowl"
    }
   ],
-  "x-bookOrder": 23
+  "x-bookOrder": 23,
+  "x-allergens": [
+   "dairy"
+  ]
  },
  {
   "@context": "https://schema.org",
@@ -1146,6 +1158,7 @@
   "tool": [],
   "x-bookOrder": 29,
   "x-allergens": [
+   "fish",
    "gluten"
   ]
  },
@@ -1155,7 +1168,7 @@
   "@id": "refrigerator-roll-dough",
   "name": "Refrigerator Roll Dough",
   "recipeCategory": "Bread",
-  "keywords": "baked, bread, eggs, freezable, potato",
+  "keywords": "bread, eggs, potato",
   "recipeIngredient": [
    "1 package regular active dry yeast",
    "1 1/2 cups water, warmed to 105° -115°",
@@ -1164,192 +1177,48 @@
    "2/3 cup shortening",
    "1 1/2 tsp salt",
    "2 eggs",
-   "6 to 7 cups all-purpose flour",
-   "3 to 4 cups all-purpose flour",
-   "3 to 4 cups whole wheat flour"
+   "6 to 7 cups all-purpose flour"
   ],
   "recipeInstructions": [
    {
-    "@type": "HowToSection",
-    "name": "Steps",
-    "itemListElement": [
-     {
-      "@type": "HowToStep",
-      "text": "Dissolve yeast in warm water in large bowl."
-     },
-     {
-      "@type": "HowToStep",
-      "text": "Stir in potatoes, sugar shortening salt, eggs and 3 cups flour."
-     },
-     {
-      "@type": "HowToStep",
-      "text": "Beat until smooth."
-     },
-     {
-      "@type": "HowToStep",
-      "text": "Mix in enough remaining flour to make dough easy to handle."
-     },
-     {
-      "@type": "HowToStep",
-      "text": "Turn dough onto lightly floured surface."
-     },
-     {
-      "@type": "HowToStep",
-      "text": "Gently roll in flour to coat."
-     },
-     {
-      "@type": "HowToStep",
-      "text": "Knead about 5 minutes or until smooth and elastic."
-     },
-     {
-      "@type": "HowToStep",
-      "text": "Place in greased bowl, turn greased side up."
-     },
-     {
-      "@type": "HowToStep",
-      "text": "Cover bowl tightly."
-     },
-     {
-      "@type": "HowToStep",
-      "text": "Refrigerate at least 8 hours, but no longer than five days."
-     }
-    ]
+    "@type": "HowToStep",
+    "text": "Dissolve yeast in warm water in large bowl."
    },
    {
-    "@type": "HowToSection",
-    "name": "Whole Wheat Rolls",
-    "itemListElement": [
-     {
-      "@type": "HowToStep",
-      "text": "[same steps as refrigerator roll dough but substitute 3-4 cups whole wheat flour for the 2nd addition of all-purpose flour.]"
-     }
-    ]
+    "@type": "HowToStep",
+    "text": "Stir in potatoes, sugar shortening salt, eggs and 3 cups flour."
    },
    {
-    "@type": "HowToSection",
-    "name": "Brown and Serve Dinner Rolls",
-    "itemListElement": [
-     {
-      "@type": "HowToStep",
-      "text": "Shape refrigerator roll dough as directed in any roll recipe (below)."
-     },
-     {
-      "@type": "HowToStep",
-      "text": "Cover and let rise in warm place for 1 hour."
-     },
-     {
-      "@type": "HowToStep",
-      "text": "Heat oven to 275°F."
-     },
-     {
-      "@type": "HowToStep",
-      "text": "Bake 20 minutes (do not allow to brown)."
-     },
-     {
-      "@type": "HowToStep",
-      "text": "Remove from pans; cool to room temp. wrap in aluminum foil."
-     },
-     {
-      "@type": "HowToStep",
-      "text": "Store in refrigerator up to 8 days or in freezer up to 2 months."
-     },
-     {
-      "@type": "HowToStep",
-      "text": "At serving time, heat oven to 400°F."
-     },
-     {
-      "@type": "HowToStep",
-      "text": "Bake 15-20 minutes."
-     }
-    ]
+    "@type": "HowToStep",
+    "text": "Beat until smooth."
    },
    {
-    "@type": "HowToSection",
-    "name": "Four Leaf Clovers",
-    "itemListElement": [
-     {
-      "@type": "HowToStep",
-      "text": "Grease 8 to 10 medium muffin cups. 2.5 x1.25 inches."
-     },
-     {
-      "@type": "HowToStep",
-      "text": "Shape 1/4 of refrigerator dough into 2-inch balls."
-     },
-     {
-      "@type": "HowToStep",
-      "text": "Place 1 ball in each muffin cup."
-     },
-     {
-      "@type": "HowToStep",
-      "text": "Snip each ball completely in half then into fourths, using scissors."
-     },
-     {
-      "@type": "HowToStep",
-      "text": "Brush with margarine."
-     },
-     {
-      "@type": "HowToStep",
-      "text": "Cover and let rise in warm place for 1 hour."
-     },
-     {
-      "@type": "HowToStep",
-      "text": "Heat oven to 400°F."
-     },
-     {
-      "@type": "HowToStep",
-      "text": "Bake for 15-20 minutes."
-     }
-    ]
+    "@type": "HowToStep",
+    "text": "Mix in enough remaining flour to make dough easy to handle."
    },
    {
-    "@type": "HowToSection",
-    "name": "Crescent Rolls",
-    "itemListElement": [
-     {
-      "@type": "HowToStep",
-      "text": "Grease cookie sheet."
-     },
-     {
-      "@type": "HowToStep",
-      "text": "Roll 1/4 of refrigerator dough into 12in. circle about 1/4in thick on well-floured surface."
-     },
-     {
-      "@type": "HowToStep",
-      "text": "Spread with margarine."
-     },
-     {
-      "@type": "HowToStep",
-      "text": "Cut into 16 wedged."
-     },
-     {
-      "@type": "HowToStep",
-      "text": "Roll wedges up tightly, beginning at rounded edge, stretch dough as it's rolled."
-     },
-     {
-      "@type": "HowToStep",
-      "text": "Place rolls with points underneath on cookie sheet."
-     },
-     {
-      "@type": "HowToStep",
-      "text": "Curve slightly."
-     },
-     {
-      "@type": "HowToStep",
-      "text": "Brush with margarine."
-     },
-     {
-      "@type": "HowToStep",
-      "text": "Cover and let rise 1 hour."
-     },
-     {
-      "@type": "HowToStep",
-      "text": "Heat oven to 400°F."
-     },
-     {
-      "@type": "HowToStep",
-      "text": "Bake 15 minutes."
-     }
-    ]
+    "@type": "HowToStep",
+    "text": "Turn dough onto lightly floured surface."
+   },
+   {
+    "@type": "HowToStep",
+    "text": "Gently roll in flour to coat."
+   },
+   {
+    "@type": "HowToStep",
+    "text": "Knead about 5 minutes or until smooth and elastic."
+   },
+   {
+    "@type": "HowToStep",
+    "text": "Place in greased bowl, turn greased side up."
+   },
+   {
+    "@type": "HowToStep",
+    "text": "Cover bowl tightly."
+   },
+   {
+    "@type": "HowToStep",
+    "text": "Refrigerate at least 8 hours, but no longer than five days."
    }
   ],
   "tool": [
@@ -1360,22 +1229,195 @@
    {
     "@type": "HowToTool",
     "name": "greased bowl"
+   }
+  ],
+  "x-bookOrder": 30,
+  "x-allergens": [
+   "eggs",
+   "gluten",
+   "wheat"
+  ]
+ },
+ {
+  "@context": "https://schema.org",
+  "@type": "Recipe",
+  "@id": "refrigerator-roll-dough-whole-wheat-rolls",
+  "name": "Whole Wheat Rolls",
+  "recipeCategory": "Bread",
+  "keywords": "bread",
+  "recipeIngredient": [
+   "3 to 4 cups all-purpose flour",
+   "3 to 4 cups whole wheat flour"
+  ],
+  "recipeInstructions": [
+   {
+    "@type": "HowToStep",
+    "text": "[same steps as refrigerator roll dough but substitute 3-4 cups whole wheat flour for the 2nd addition of all-purpose flour.]"
+   }
+  ],
+  "tool": [],
+  "x-bookOrder": 31,
+  "x-allergens": [
+   "gluten",
+   "wheat"
+  ]
+ },
+ {
+  "@context": "https://schema.org",
+  "@type": "Recipe",
+  "@id": "refrigerator-roll-dough-brown-and-serve-dinner-rolls",
+  "name": "Brown and Serve Dinner Rolls",
+  "recipeCategory": "Bread",
+  "keywords": "baked, bread, freezable",
+  "recipeIngredient": [],
+  "recipeInstructions": [
+   {
+    "@type": "HowToStep",
+    "text": "Shape refrigerator roll dough as directed in any roll recipe (below)."
    },
+   {
+    "@type": "HowToStep",
+    "text": "Cover and let rise in warm place for 1 hour."
+   },
+   {
+    "@type": "HowToStep",
+    "text": "Heat oven to 275°F."
+   },
+   {
+    "@type": "HowToStep",
+    "text": "Bake 20 minutes (do not allow to brown)."
+   },
+   {
+    "@type": "HowToStep",
+    "text": "Remove from pans; cool to room temp. wrap in aluminum foil."
+   },
+   {
+    "@type": "HowToStep",
+    "text": "Store in refrigerator up to 8 days or in freezer up to 2 months."
+   },
+   {
+    "@type": "HowToStep",
+    "text": "At serving time, heat oven to 400°F."
+   },
+   {
+    "@type": "HowToStep",
+    "text": "Bake 15-20 minutes."
+   }
+  ],
+  "tool": [
    {
     "@type": "HowToTool",
     "name": "foil"
+   }
+  ],
+  "x-bookOrder": 32
+ },
+ {
+  "@context": "https://schema.org",
+  "@type": "Recipe",
+  "@id": "refrigerator-roll-dough-four-leaf-clovers",
+  "name": "Four Leaf Clovers",
+  "recipeCategory": "Bread",
+  "keywords": "baked, bread",
+  "recipeIngredient": [],
+  "recipeInstructions": [
+   {
+    "@type": "HowToStep",
+    "text": "Grease 8 to 10 medium muffin cups. 2.5 x1.25 inches."
    },
+   {
+    "@type": "HowToStep",
+    "text": "Shape 1/4 of refrigerator dough into 2-inch balls."
+   },
+   {
+    "@type": "HowToStep",
+    "text": "Place 1 ball in each muffin cup."
+   },
+   {
+    "@type": "HowToStep",
+    "text": "Snip each ball completely in half then into fourths, using scissors."
+   },
+   {
+    "@type": "HowToStep",
+    "text": "Brush with margarine."
+   },
+   {
+    "@type": "HowToStep",
+    "text": "Cover and let rise in warm place for 1 hour."
+   },
+   {
+    "@type": "HowToStep",
+    "text": "Heat oven to 400°F."
+   },
+   {
+    "@type": "HowToStep",
+    "text": "Bake for 15-20 minutes."
+   }
+  ],
+  "tool": [],
+  "x-bookOrder": 33
+ },
+ {
+  "@context": "https://schema.org",
+  "@type": "Recipe",
+  "@id": "refrigerator-roll-dough-crescent-rolls",
+  "name": "Crescent Rolls",
+  "recipeCategory": "Bread",
+  "keywords": "baked, bread",
+  "recipeIngredient": [],
+  "recipeInstructions": [
+   {
+    "@type": "HowToStep",
+    "text": "Grease cookie sheet."
+   },
+   {
+    "@type": "HowToStep",
+    "text": "Roll 1/4 of refrigerator dough into 12in. circle about 1/4in thick on well-floured surface."
+   },
+   {
+    "@type": "HowToStep",
+    "text": "Spread with margarine."
+   },
+   {
+    "@type": "HowToStep",
+    "text": "Cut into 16 wedged."
+   },
+   {
+    "@type": "HowToStep",
+    "text": "Roll wedges up tightly, beginning at rounded edge, stretch dough as it's rolled."
+   },
+   {
+    "@type": "HowToStep",
+    "text": "Place rolls with points underneath on cookie sheet."
+   },
+   {
+    "@type": "HowToStep",
+    "text": "Curve slightly."
+   },
+   {
+    "@type": "HowToStep",
+    "text": "Brush with margarine."
+   },
+   {
+    "@type": "HowToStep",
+    "text": "Cover and let rise 1 hour."
+   },
+   {
+    "@type": "HowToStep",
+    "text": "Heat oven to 400°F."
+   },
+   {
+    "@type": "HowToStep",
+    "text": "Bake 15 minutes."
+   }
+  ],
+  "tool": [
    {
     "@type": "HowToTool",
     "name": "cookie sheet"
    }
   ],
-  "totalTime": "PT12H20M",
-  "x-bookOrder": 30,
-  "x-allergens": [
-   "eggs",
-   "gluten"
-  ]
+  "x-bookOrder": 34
  },
  {
   "@context": "https://schema.org",
@@ -1459,11 +1501,12 @@
     "name": "greased cookie sheet"
    }
   ],
-  "x-bookOrder": 31,
+  "x-bookOrder": 35,
   "x-allergens": [
    "dairy",
    "eggs",
-   "gluten"
+   "gluten",
+   "wheat"
   ]
  },
  {
@@ -1512,10 +1555,11 @@
     "name": "loaf pan"
    }
   ],
-  "x-bookOrder": 32,
+  "x-bookOrder": 36,
   "x-allergens": [
    "dairy",
-   "gluten"
+   "gluten",
+   "wheat"
   ]
  },
  {
@@ -1656,11 +1700,12 @@
     "name": "greased cookie sheet"
    }
   ],
-  "x-bookOrder": 33,
+  "x-bookOrder": 37,
   "x-allergens": [
    "dairy",
    "eggs",
-   "gluten"
+   "gluten",
+   "wheat"
   ]
  },
  {
@@ -1727,7 +1772,7 @@
    }
   ],
   "tool": [],
-  "x-bookOrder": 34
+  "x-bookOrder": 38
  },
  {
   "@context": "https://schema.org",
@@ -1758,7 +1803,7 @@
    }
   ],
   "tool": [],
-  "x-bookOrder": 35,
+  "x-bookOrder": 39,
   "x-allergens": [
    "dairy"
   ]
@@ -1803,11 +1848,12 @@
     "name": "blender"
    }
   ],
-  "x-bookOrder": 36,
+  "x-bookOrder": 40,
   "x-allergens": [
    "dairy",
    "eggs",
-   "gluten"
+   "gluten",
+   "wheat"
   ]
  },
  {
@@ -1851,9 +1897,8 @@
    }
   ],
   "tool": [],
-  "x-bookOrder": 37,
+  "x-bookOrder": 41,
   "x-allergens": [
-   "dairy",
    "eggs"
   ]
  },
@@ -1883,7 +1928,7 @@
    }
   ],
   "tool": [],
-  "x-bookOrder": 38
+  "x-bookOrder": 42
  },
  {
   "@context": "https://schema.org",
@@ -1937,11 +1982,12 @@
     "name": "bowl"
    }
   ],
-  "x-bookOrder": 39,
+  "x-bookOrder": 43,
   "x-allergens": [
    "dairy",
    "fish",
-   "gluten"
+   "gluten",
+   "wheat"
   ]
  },
  {
@@ -1962,7 +2008,7 @@
    }
   ],
   "tool": [],
-  "x-bookOrder": 40,
+  "x-bookOrder": 44,
   "x-allergens": [
    "eggs"
   ]
@@ -1992,9 +2038,10 @@
    }
   ],
   "tool": [],
-  "x-bookOrder": 41,
+  "x-bookOrder": 45,
   "x-allergens": [
-   "dairy"
+   "dairy",
+   "eggs"
   ]
  },
  {
@@ -2067,9 +2114,11 @@
     "name": "dish"
    }
   ],
-  "x-bookOrder": 42,
+  "x-bookOrder": 46,
   "x-allergens": [
-   "dairy"
+   "dairy",
+   "gluten",
+   "wheat"
   ]
  },
  {
@@ -2129,13 +2178,13 @@
     "name": "blender"
    }
   ],
-  "x-bookOrder": 43,
+  "x-bookOrder": 47,
   "x-allergens": [
-   "dairy",
    "gluten",
    "sesame",
    "soy",
-   "tree nuts"
+   "tree nuts",
+   "wheat"
   ]
  },
  {
@@ -2168,7 +2217,7 @@
    }
   ],
   "tool": [],
-  "x-bookOrder": 44,
+  "x-bookOrder": 48,
   "x-allergens": [
    "dairy"
   ]
@@ -2221,7 +2270,7 @@
     "name": "pan"
    }
   ],
-  "x-bookOrder": 45,
+  "x-bookOrder": 49,
   "x-allergens": [
    "tree nuts"
   ]
@@ -2249,7 +2298,7 @@
    }
   ],
   "tool": [],
-  "x-bookOrder": 46,
+  "x-bookOrder": 50,
   "x-allergens": [
    "gluten",
    "sesame",
@@ -2279,7 +2328,7 @@
    }
   ],
   "tool": [],
-  "x-bookOrder": 47,
+  "x-bookOrder": 51,
   "x-allergens": [
    "gluten",
    "sesame",
@@ -2313,7 +2362,7 @@
    }
   ],
   "tool": [],
-  "x-bookOrder": 48
+  "x-bookOrder": 52
  },
  {
   "@context": "https://schema.org",
@@ -2354,7 +2403,7 @@
     "name": "blender"
    }
   ],
-  "x-bookOrder": 49
+  "x-bookOrder": 53
  },
  {
   "@context": "https://schema.org",
@@ -2376,7 +2425,7 @@
    }
   ],
   "tool": [],
-  "x-bookOrder": 50,
+  "x-bookOrder": 54,
   "x-allergens": [
    "gluten",
    "soy"
@@ -2444,7 +2493,7 @@
    }
   ],
   "tool": [],
-  "x-bookOrder": 51,
+  "x-bookOrder": 55,
   "x-allergens": [
    "dairy"
   ]
@@ -2496,10 +2545,11 @@
     "name": "large pot"
    }
   ],
-  "x-bookOrder": 52,
+  "x-bookOrder": 56,
   "x-allergens": [
    "eggs",
-   "gluten"
+   "gluten",
+   "wheat"
   ]
  },
  {
@@ -2616,7 +2666,7 @@
     "name": "heavy skillet"
    }
   ],
-  "x-bookOrder": 53,
+  "x-bookOrder": 57,
   "x-allergens": [
    "dairy"
   ]
@@ -2676,7 +2726,7 @@
    }
   ],
   "tool": [],
-  "x-bookOrder": 54,
+  "x-bookOrder": 58,
   "x-allergens": [
    "dairy"
   ]
@@ -2755,11 +2805,12 @@
     "name": "large heavy saucepan"
    }
   ],
-  "x-bookOrder": 55,
+  "x-bookOrder": 59,
   "x-allergens": [
    "dairy",
    "gluten",
-   "shellfish"
+   "shellfish",
+   "wheat"
   ]
  },
  {
@@ -2847,7 +2898,7 @@
     "name": "medium saucepan"
    }
   ],
-  "x-bookOrder": 56,
+  "x-bookOrder": 60,
   "x-allergens": [
    "shellfish"
   ]
@@ -2885,7 +2936,7 @@
    }
   ],
   "tool": [],
-  "x-bookOrder": 57,
+  "x-bookOrder": 61,
   "x-allergens": [
    "dairy",
    "shellfish"
@@ -2997,7 +3048,7 @@
     "name": "large saucepan"
    }
   ],
-  "x-bookOrder": 58,
+  "x-bookOrder": 62,
   "x-allergens": [
    "dairy"
   ]
@@ -3098,10 +3149,11 @@
     "name": "pot"
    }
   ],
-  "x-bookOrder": 59,
+  "x-bookOrder": 63,
   "x-allergens": [
    "dairy",
-   "gluten"
+   "gluten",
+   "wheat"
   ]
  },
  {
@@ -3136,7 +3188,7 @@
     "name": "crock pot"
    }
   ],
-  "x-bookOrder": 60
+  "x-bookOrder": 64
  },
  {
   "@context": "https://schema.org",
@@ -3187,7 +3239,7 @@
    }
   ],
   "tool": [],
-  "x-bookOrder": 61
+  "x-bookOrder": 65
  },
  {
   "@context": "https://schema.org",
@@ -3240,7 +3292,7 @@
    }
   ],
   "tool": [],
-  "x-bookOrder": 62,
+  "x-bookOrder": 66,
   "x-allergens": [
    "dairy"
   ]
@@ -3288,10 +3340,11 @@
    }
   ],
   "tool": [],
-  "x-bookOrder": 63,
+  "x-bookOrder": 67,
   "x-allergens": [
    "dairy",
-   "gluten"
+   "gluten",
+   "wheat"
   ]
  },
  {
@@ -3338,11 +3391,12 @@
    }
   ],
   "tool": [],
-  "x-bookOrder": 64,
+  "x-bookOrder": 68,
   "x-allergens": [
    "dairy",
    "eggs",
-   "gluten"
+   "gluten",
+   "wheat"
   ]
  },
  {
@@ -3391,10 +3445,7 @@
    }
   ],
   "tool": [],
-  "x-bookOrder": 65,
-  "x-allergens": [
-   "dairy"
-  ]
+  "x-bookOrder": 69
  },
  {
   "@context": "https://schema.org",
@@ -3464,10 +3515,11 @@
     "name": "casserole dish"
    }
   ],
-  "x-bookOrder": 66,
+  "x-bookOrder": 70,
   "x-allergens": [
    "gluten",
-   "tree nuts"
+   "tree nuts",
+   "wheat"
   ]
  },
  {
@@ -3503,7 +3555,7 @@
    }
   ],
   "tool": [],
-  "x-bookOrder": 67,
+  "x-bookOrder": 71,
   "x-allergens": [
    "dairy",
    "eggs"
@@ -3566,7 +3618,7 @@
    }
   ],
   "tool": [],
-  "x-bookOrder": 68,
+  "x-bookOrder": 72,
   "x-allergens": [
    "dairy"
   ]
@@ -3634,9 +3686,10 @@
     "name": "pan"
    }
   ],
-  "x-bookOrder": 69,
+  "x-bookOrder": 73,
   "x-allergens": [
-   "gluten"
+   "gluten",
+   "wheat"
   ]
  },
  {
@@ -3701,7 +3754,7 @@
     "name": "pan"
    }
   ],
-  "x-bookOrder": 70,
+  "x-bookOrder": 74,
   "x-allergens": [
    "dairy"
   ]
@@ -3756,7 +3809,7 @@
     "name": "pan"
    }
   ],
-  "x-bookOrder": 71,
+  "x-bookOrder": 75,
   "x-allergens": [
    "dairy"
   ]
@@ -3801,7 +3854,7 @@
    }
   ],
   "tool": [],
-  "x-bookOrder": 72,
+  "x-bookOrder": 76,
   "x-allergens": [
    "dairy"
   ]
@@ -3822,9 +3875,18 @@
    "1/2 tsp salt",
    "1/4 tsp pepper"
   ],
-  "recipeInstructions": [],
+  "recipeInstructions": [
+   {
+    "@type": "HowToStep",
+    "text": "Combine all ingredients and mix well."
+   },
+   {
+    "@type": "HowToStep",
+    "text": "Pour over the meat, cover, and refrigerate to marinate before cooking."
+   }
+  ],
   "tool": [],
-  "x-bookOrder": 73
+  "x-bookOrder": 77
  },
  {
   "@context": "https://schema.org",
@@ -3843,9 +3905,18 @@
    "2 tbsp oil",
    "1 tsp ginger"
   ],
-  "recipeInstructions": [],
+  "recipeInstructions": [
+   {
+    "@type": "HowToStep",
+    "text": "Combine all ingredients and mix well."
+   },
+   {
+    "@type": "HowToStep",
+    "text": "Pour over the meat, cover, and refrigerate to marinate before cooking."
+   }
+  ],
   "tool": [],
-  "x-bookOrder": 74,
+  "x-bookOrder": 78,
   "x-allergens": [
    "gluten",
    "soy"
@@ -3890,10 +3961,7 @@
     "name": "baking dish"
    }
   ],
-  "x-bookOrder": 75,
-  "x-allergens": [
-   "dairy"
-  ]
+  "x-bookOrder": 79
  },
  {
   "@context": "https://schema.org",
@@ -3943,10 +4011,11 @@
     "name": "baking dish"
    }
   ],
-  "x-bookOrder": 76,
+  "x-bookOrder": 80,
   "x-allergens": [
    "dairy",
-   "gluten"
+   "gluten",
+   "wheat"
   ]
  },
  {
@@ -3988,10 +4057,12 @@
     "name": "pan"
    }
   ],
-  "x-bookOrder": 77,
+  "x-bookOrder": 81,
   "x-allergens": [
    "dairy",
-   "eggs"
+   "eggs",
+   "gluten",
+   "wheat"
   ]
  },
  {
@@ -4045,10 +4116,9 @@
     "name": "baking pan"
    }
   ],
-  "x-bookOrder": 78,
+  "x-bookOrder": 82,
   "x-allergens": [
-   "dairy",
-   "gluten"
+   "dairy"
   ]
  },
  {
@@ -4124,12 +4194,13 @@
     "name": "saucepan"
    }
   ],
-  "x-bookOrder": 79,
+  "x-bookOrder": 83,
   "x-allergens": [
    "gluten",
    "peanuts",
    "sesame",
-   "soy"
+   "soy",
+   "wheat"
   ]
  },
  {
@@ -4189,10 +4260,11 @@
     "name": "greased baking pan"
    }
   ],
-  "x-bookOrder": 80,
+  "x-bookOrder": 84,
   "x-allergens": [
    "dairy",
-   "gluten"
+   "gluten",
+   "wheat"
   ]
  },
  {
@@ -4244,11 +4316,12 @@
    }
   ],
   "tool": [],
-  "x-bookOrder": 81,
+  "x-bookOrder": 85,
   "x-allergens": [
    "eggs",
    "gluten",
-   "soy"
+   "soy",
+   "wheat"
   ]
  },
  {
@@ -4404,7 +4477,7 @@
     "name": "blender"
    }
   ],
-  "x-bookOrder": 82,
+  "x-bookOrder": 86,
   "x-allergens": [
    "gluten",
    "soy"
@@ -4450,7 +4523,7 @@
    }
   ],
   "tool": [],
-  "x-bookOrder": 83,
+  "x-bookOrder": 87,
   "x-allergens": [
    "dairy",
    "eggs"
@@ -4489,7 +4562,7 @@
    }
   ],
   "tool": [],
-  "x-bookOrder": 84
+  "x-bookOrder": 88
  },
  {
   "@context": "https://schema.org",
@@ -4562,7 +4635,7 @@
    }
   ],
   "tool": [],
-  "x-bookOrder": 85,
+  "x-bookOrder": 89,
   "x-allergens": [
    "dairy",
    "eggs"
@@ -4612,8 +4685,9 @@
    }
   ],
   "tool": [],
-  "x-bookOrder": 86,
+  "x-bookOrder": 90,
   "x-allergens": [
+   "fish",
    "gluten"
   ]
  },
@@ -4683,10 +4757,12 @@
     "name": "foil"
    }
   ],
-  "x-bookOrder": 87,
+  "x-bookOrder": 91,
   "x-allergens": [
    "dairy",
-   "eggs"
+   "eggs",
+   "gluten",
+   "wheat"
   ]
  },
  {
@@ -4720,7 +4796,7 @@
    }
   ],
   "tool": [],
-  "x-bookOrder": 88,
+  "x-bookOrder": 92,
   "x-allergens": [
    "dairy"
   ]
@@ -4806,10 +4882,11 @@
     "name": "pan"
    }
   ],
-  "x-bookOrder": 89,
+  "x-bookOrder": 93,
   "x-allergens": [
    "dairy",
-   "gluten"
+   "gluten",
+   "wheat"
   ]
  },
  {
@@ -4864,7 +4941,7 @@
    }
   ],
   "tool": [],
-  "x-bookOrder": 90
+  "x-bookOrder": 94
  },
  {
   "@context": "https://schema.org",
@@ -4908,11 +4985,12 @@
    }
   ],
   "tool": [],
-  "x-bookOrder": 91,
+  "x-bookOrder": 95,
   "x-allergens": [
    "dairy",
    "eggs",
-   "gluten"
+   "gluten",
+   "wheat"
   ]
  },
  {
@@ -4976,7 +5054,7 @@
     "name": "pan"
    }
   ],
-  "x-bookOrder": 92
+  "x-bookOrder": 96
  },
  {
   "@context": "https://schema.org",
@@ -5026,7 +5104,7 @@
    }
   ],
   "tool": [],
-  "x-bookOrder": 93
+  "x-bookOrder": 97
  },
  {
   "@context": "https://schema.org",
@@ -5078,11 +5156,13 @@
     "name": "loaf pan"
    }
   ],
-  "x-bookOrder": 94,
+  "x-bookOrder": 98,
   "x-allergens": [
    "dairy",
    "eggs",
-   "gluten"
+   "fish",
+   "gluten",
+   "wheat"
   ]
  },
  {
@@ -5138,10 +5218,11 @@
     "name": "loaf pan"
    }
   ],
-  "x-bookOrder": 95,
+  "x-bookOrder": 99,
   "x-allergens": [
    "eggs",
-   "gluten"
+   "gluten",
+   "wheat"
   ]
  },
  {
@@ -5226,11 +5307,12 @@
     "name": "pan"
    }
   ],
-  "x-bookOrder": 96,
+  "x-bookOrder": 100,
   "x-allergens": [
    "dairy",
    "eggs",
-   "gluten"
+   "gluten",
+   "wheat"
   ]
  },
  {
@@ -5263,7 +5345,7 @@
    }
   ],
   "tool": [],
-  "x-bookOrder": 97,
+  "x-bookOrder": 101,
   "x-allergens": [
    "dairy"
   ]
@@ -5329,7 +5411,7 @@
     "name": "frying pan"
    }
   ],
-  "x-bookOrder": 98,
+  "x-bookOrder": 102,
   "x-allergens": [
    "dairy"
   ]
@@ -5379,11 +5461,12 @@
    }
   ],
   "tool": [],
-  "x-bookOrder": 99,
+  "x-bookOrder": 103,
   "x-allergens": [
    "dairy",
    "eggs",
-   "gluten"
+   "gluten",
+   "wheat"
   ]
  },
  {
@@ -5445,9 +5528,10 @@
    }
   ],
   "tool": [],
-  "x-bookOrder": 100,
+  "x-bookOrder": 104,
   "x-allergens": [
-   "gluten"
+   "gluten",
+   "wheat"
   ]
  },
  {
@@ -5497,7 +5581,7 @@
    }
   ],
   "tool": [],
-  "x-bookOrder": 101
+  "x-bookOrder": 105
  },
  {
   "@context": "https://schema.org",
@@ -5562,7 +5646,7 @@
     "name": "baking dish"
    }
   ],
-  "x-bookOrder": 102,
+  "x-bookOrder": 106,
   "x-allergens": [
    "dairy"
   ]
@@ -5603,7 +5687,7 @@
    }
   ],
   "tool": [],
-  "x-bookOrder": 103
+  "x-bookOrder": 107
  },
  {
   "@context": "https://schema.org",
@@ -5669,10 +5753,11 @@
    }
   ],
   "tool": [],
-  "x-bookOrder": 104,
+  "x-bookOrder": 108,
   "x-allergens": [
    "dairy",
-   "gluten"
+   "gluten",
+   "wheat"
   ]
  },
  {
@@ -5775,10 +5860,11 @@
     "name": "foil"
    }
   ],
-  "x-bookOrder": 105,
+  "x-bookOrder": 109,
   "x-allergens": [
    "dairy",
-   "gluten"
+   "gluten",
+   "wheat"
   ]
  },
  {
@@ -5797,12 +5883,22 @@
    "1 tsp salt",
    "1 tsp baking powder"
   ],
-  "recipeInstructions": [],
+  "recipeInstructions": [
+   {
+    "@type": "HowToStep",
+    "text": "Combine all ingredients and stir until smooth."
+   },
+   {
+    "@type": "HowToStep",
+    "text": "Use to coat food before frying."
+   }
+  ],
   "tool": [],
-  "x-bookOrder": 106,
+  "x-bookOrder": 110,
   "x-allergens": [
    "eggs",
-   "gluten"
+   "gluten",
+   "wheat"
   ]
  },
  {
@@ -5849,7 +5945,7 @@
    }
   ],
   "tool": [],
-  "x-bookOrder": 107,
+  "x-bookOrder": 111,
   "x-allergens": [
    "dairy"
   ]
@@ -5902,7 +5998,7 @@
     "name": "large pot"
    }
   ],
-  "x-bookOrder": 108
+  "x-bookOrder": 112
  },
  {
   "@context": "https://schema.org",
@@ -5996,7 +6092,7 @@
    }
   ],
   "tool": [],
-  "x-bookOrder": 109,
+  "x-bookOrder": 113,
   "x-allergens": [
    "gluten"
   ]
@@ -6041,7 +6137,7 @@
     "name": "food processor"
    }
   ],
-  "x-bookOrder": 110,
+  "x-bookOrder": 114,
   "x-allergens": [
    "dairy",
    "tree nuts"
@@ -6082,7 +6178,7 @@
    }
   ],
   "tool": [],
-  "x-bookOrder": 111
+  "x-bookOrder": 115
  },
  {
   "@context": "https://schema.org",
@@ -6155,10 +6251,11 @@
     "name": "pan"
    }
   ],
-  "x-bookOrder": 112,
+  "x-bookOrder": 116,
   "x-allergens": [
    "dairy",
-   "gluten"
+   "gluten",
+   "wheat"
   ]
  },
  {
@@ -6167,7 +6264,7 @@
   "@id": "white-sauce",
   "name": "White Sauce",
   "recipeCategory": "Pasta and Sauces",
-  "keywords": "cheese, mushroom, pasta",
+  "keywords": "pasta",
   "recipeIngredient": [
    "3 tbsp butter",
    "1/3 cup flour",
@@ -6177,67 +6274,75 @@
   ],
   "recipeInstructions": [
    {
-    "@type": "HowToSection",
-    "name": "Steps",
-    "itemListElement": [
-     {
-      "@type": "HowToStep",
-      "text": "Melt butter."
-     },
-     {
-      "@type": "HowToStep",
-      "text": "Stir in flour, then reduce heat a little and slowly pour in milk, stirring constantly."
-     },
-     {
-      "@type": "HowToStep",
-      "text": "Continue stirring until the sauce boils."
-     },
-     {
-      "@type": "HowToStep",
-      "text": "Reduce the heat and simmer for 3 minutes, stirring occasionally."
-     },
-     {
-      "@type": "HowToStep",
-      "text": "Add salt and pepper to taste."
-     }
-    ]
+    "@type": "HowToStep",
+    "text": "Melt butter."
    },
    {
-    "@type": "HowToSection",
-    "name": "Alfredo",
-    "itemListElement": [
-     {
-      "@type": "HowToStep",
-      "text": "[same as white sauce but…] add 1 cup parmesan at the end of cooking time."
-     },
-     {
-      "@type": "HowToStep",
-      "text": "Stir until incorporated into sauce."
-     }
-    ]
+    "@type": "HowToStep",
+    "text": "Stir in flour, then reduce heat a little and slowly pour in milk, stirring constantly."
    },
    {
-    "@type": "HowToSection",
-    "name": "Mushroom Sauce",
-    "itemListElement": [
-     {
-      "@type": "HowToStep",
-      "text": "[same as white sauce but…] cook 2 cups thickly sliced button mushrooms in butter before adding the flour."
-     },
-     {
-      "@type": "HowToStep",
-      "text": "Cook until mushroom liquid has evaporated before stirring in flour and finishing sauce."
-     }
-    ]
+    "@type": "HowToStep",
+    "text": "Continue stirring until the sauce boils."
+   },
+   {
+    "@type": "HowToStep",
+    "text": "Reduce the heat and simmer for 3 minutes, stirring occasionally."
+   },
+   {
+    "@type": "HowToStep",
+    "text": "Add salt and pepper to taste."
    }
   ],
   "tool": [],
-  "totalTime": "PT3M",
-  "x-bookOrder": 113,
+  "x-bookOrder": 117,
   "x-allergens": [
    "dairy",
-   "gluten"
+   "gluten",
+   "wheat"
   ]
+ },
+ {
+  "@context": "https://schema.org",
+  "@type": "Recipe",
+  "@id": "white-sauce-alfredo",
+  "name": "Alfredo",
+  "recipeCategory": "Pasta and Sauces",
+  "keywords": "cheese, pasta",
+  "recipeIngredient": [],
+  "recipeInstructions": [
+   {
+    "@type": "HowToStep",
+    "text": "[same as white sauce but…] add 1 cup parmesan at the end of cooking time."
+   },
+   {
+    "@type": "HowToStep",
+    "text": "Stir until incorporated into sauce."
+   }
+  ],
+  "tool": [],
+  "x-bookOrder": 118
+ },
+ {
+  "@context": "https://schema.org",
+  "@type": "Recipe",
+  "@id": "white-sauce-mushroom-sauce",
+  "name": "Mushroom Sauce",
+  "recipeCategory": "Pasta and Sauces",
+  "keywords": "mushroom, pasta",
+  "recipeIngredient": [],
+  "recipeInstructions": [
+   {
+    "@type": "HowToStep",
+    "text": "[same as white sauce but…] cook 2 cups thickly sliced button mushrooms in butter before adding the flour."
+   },
+   {
+    "@type": "HowToStep",
+    "text": "Cook until mushroom liquid has evaporated before stirring in flour and finishing sauce."
+   }
+  ],
+  "tool": [],
+  "x-bookOrder": 119
  },
  {
   "@context": "https://schema.org",
@@ -6300,10 +6405,11 @@
     "name": "large skillet"
    }
   ],
-  "x-bookOrder": 114,
+  "x-bookOrder": 120,
   "x-allergens": [
    "dairy",
-   "gluten"
+   "gluten",
+   "wheat"
   ]
  },
  {
@@ -6419,7 +6525,7 @@
     "name": "2nd large skillet"
    }
   ],
-  "x-bookOrder": 115,
+  "x-bookOrder": 121,
   "x-allergens": [
    "dairy"
   ]
@@ -6570,11 +6676,12 @@
    }
   ],
   "totalTime": "PT1H17M",
-  "x-bookOrder": 116,
+  "x-bookOrder": 122,
   "x-allergens": [
    "dairy",
    "eggs",
-   "gluten"
+   "gluten",
+   "wheat"
   ]
  },
  {
@@ -6652,11 +6759,12 @@
     "name": "skillet"
    }
   ],
-  "x-bookOrder": 117,
+  "x-bookOrder": 123,
   "x-allergens": [
    "dairy",
    "eggs",
-   "gluten"
+   "gluten",
+   "wheat"
   ]
  },
  {
@@ -6757,11 +6865,12 @@
     "name": "pan"
    }
   ],
-  "x-bookOrder": 118,
+  "x-bookOrder": 124,
   "x-allergens": [
    "dairy",
    "gluten",
-   "tree nuts"
+   "tree nuts",
+   "wheat"
   ]
  },
  {
@@ -6835,10 +6944,12 @@
     "name": "greased casserole dish"
    }
   ],
-  "x-bookOrder": 119,
+  "x-bookOrder": 125,
   "x-allergens": [
    "dairy",
-   "gluten"
+   "fish",
+   "gluten",
+   "wheat"
   ]
  },
  {
@@ -6903,10 +7014,11 @@
     "name": "bowl"
    }
   ],
-  "x-bookOrder": 120,
+  "x-bookOrder": 126,
   "x-allergens": [
    "dairy",
-   "gluten"
+   "gluten",
+   "wheat"
   ]
  },
  {
@@ -6956,10 +7068,11 @@
    }
   ],
   "tool": [],
-  "x-bookOrder": 121,
+  "x-bookOrder": 127,
   "x-allergens": [
    "dairy",
-   "gluten"
+   "gluten",
+   "wheat"
   ]
  },
  {
@@ -7009,10 +7122,11 @@
     "name": "large saucepan"
    }
   ],
-  "x-bookOrder": 122,
+  "x-bookOrder": 128,
   "x-allergens": [
    "dairy",
-   "gluten"
+   "gluten",
+   "wheat"
   ]
  },
  {
@@ -7107,7 +7221,7 @@
     "name": "saucepan"
    }
   ],
-  "x-bookOrder": 123,
+  "x-bookOrder": 129,
   "x-allergens": [
    "dairy"
   ]
@@ -7270,10 +7384,11 @@
     "name": "foil"
    }
   ],
-  "x-bookOrder": 124,
+  "x-bookOrder": 130,
   "x-allergens": [
    "dairy",
-   "gluten"
+   "gluten",
+   "wheat"
   ]
  },
  {
@@ -7363,9 +7478,11 @@
     "name": "pan"
    }
   ],
-  "x-bookOrder": 125,
+  "x-bookOrder": 131,
   "x-allergens": [
-   "gluten"
+   "gluten",
+   "soy",
+   "wheat"
   ]
  },
  {
@@ -7448,10 +7565,11 @@
     "name": "dish"
    }
   ],
-  "x-bookOrder": 126,
+  "x-bookOrder": 132,
   "x-allergens": [
    "dairy",
-   "gluten"
+   "gluten",
+   "wheat"
   ]
  },
  {
@@ -7492,10 +7610,12 @@
     "name": "large bowl"
    }
   ],
-  "x-bookOrder": 127,
+  "x-bookOrder": 133,
   "x-allergens": [
+   "eggs",
    "gluten",
-   "soy"
+   "soy",
+   "wheat"
   ]
  },
  {
@@ -7557,7 +7677,7 @@
     "name": "bowl"
    }
   ],
-  "x-bookOrder": 128,
+  "x-bookOrder": 134,
   "x-allergens": [
    "dairy"
   ]
@@ -7618,12 +7738,13 @@
     "name": "large bowl"
    }
   ],
-  "x-bookOrder": 129,
+  "x-bookOrder": 135,
   "x-allergens": [
    "dairy",
    "eggs",
    "gluten",
-   "tree nuts"
+   "tree nuts",
+   "wheat"
   ]
  },
  {
@@ -7670,7 +7791,7 @@
    }
   ],
   "tool": [],
-  "x-bookOrder": 130
+  "x-bookOrder": 136
  },
  {
   "@context": "https://schema.org",
@@ -7713,9 +7834,10 @@
    }
   ],
   "tool": [],
-  "x-bookOrder": 131,
+  "x-bookOrder": 137,
   "x-allergens": [
-   "gluten"
+   "gluten",
+   "wheat"
   ]
  },
  {
@@ -7792,10 +7914,11 @@
     "name": "greased cookie sheet"
    }
   ],
-  "x-bookOrder": 132,
+  "x-bookOrder": 138,
   "x-allergens": [
    "dairy",
-   "gluten"
+   "gluten",
+   "wheat"
   ]
  },
  {
@@ -7853,11 +7976,12 @@
     "name": "pie plate"
    }
   ],
-  "x-bookOrder": 133,
+  "x-bookOrder": 139,
   "x-allergens": [
    "dairy",
    "eggs",
-   "gluten"
+   "gluten",
+   "wheat"
   ]
  },
  {
@@ -7902,7 +8026,7 @@
    }
   ],
   "tool": [],
-  "x-bookOrder": 134,
+  "x-bookOrder": 140,
   "x-allergens": [
    "dairy"
   ]
@@ -7985,11 +8109,12 @@
     "name": "baking dish"
    }
   ],
-  "x-bookOrder": 135,
+  "x-bookOrder": 141,
   "x-allergens": [
    "dairy",
    "eggs",
-   "gluten"
+   "gluten",
+   "wheat"
   ]
  },
  {
@@ -8047,7 +8172,7 @@
     "name": "small bowl"
    }
   ],
-  "x-bookOrder": 136,
+  "x-bookOrder": 142,
   "x-allergens": [
    "sesame"
   ]
@@ -8126,11 +8251,12 @@
     "name": "large skillet"
    }
   ],
-  "x-bookOrder": 137,
+  "x-bookOrder": 143,
   "x-allergens": [
    "dairy",
    "fish",
-   "gluten"
+   "gluten",
+   "wheat"
   ]
  },
  {
@@ -8229,7 +8355,7 @@
     "name": "mixing bowl"
    }
   ],
-  "x-bookOrder": 138,
+  "x-bookOrder": 144,
   "x-allergens": [
    "dairy"
   ]
@@ -8297,7 +8423,7 @@
    }
   ],
   "tool": [],
-  "x-bookOrder": 139,
+  "x-bookOrder": 145,
   "x-allergens": [
    "dairy"
   ]
@@ -8339,11 +8465,11 @@
     "name": "casserole"
    }
   ],
-  "x-bookOrder": 140,
+  "x-bookOrder": 146,
   "x-allergens": [
-   "dairy",
    "gluten",
-   "shellfish"
+   "shellfish",
+   "wheat"
   ]
  },
  {
@@ -8378,7 +8504,7 @@
    }
   ],
   "tool": [],
-  "x-bookOrder": 141
+  "x-bookOrder": 147
  },
  {
   "@context": "https://schema.org",
@@ -8443,7 +8569,7 @@
     "name": "skillet"
    }
   ],
-  "x-bookOrder": 142
+  "x-bookOrder": 148
  },
  {
   "@context": "https://schema.org",
@@ -8488,7 +8614,7 @@
     "name": "casserole dish"
    }
   ],
-  "x-bookOrder": 143,
+  "x-bookOrder": 149,
   "x-allergens": [
    "dairy",
    "gluten",
@@ -8546,7 +8672,7 @@
     "name": "casserole dish"
    }
   ],
-  "x-bookOrder": 144,
+  "x-bookOrder": 150,
   "x-allergens": [
    "dairy"
   ]
@@ -8584,7 +8710,7 @@
     "name": "greased pan"
    }
   ],
-  "x-bookOrder": 145,
+  "x-bookOrder": 151,
   "x-allergens": [
    "dairy",
    "eggs"
@@ -8633,11 +8759,12 @@
    }
   ],
   "tool": [],
-  "x-bookOrder": 146,
+  "x-bookOrder": 152,
   "x-allergens": [
    "dairy",
    "eggs",
-   "gluten"
+   "gluten",
+   "wheat"
   ]
  },
  {
@@ -8671,11 +8798,12 @@
    }
   ],
   "tool": [],
-  "x-bookOrder": 147,
+  "x-bookOrder": 153,
   "x-allergens": [
    "dairy",
    "eggs",
-   "gluten"
+   "gluten",
+   "wheat"
   ]
  },
  {
@@ -8756,7 +8884,7 @@
     "name": "bowl"
    }
   ],
-  "x-bookOrder": 148,
+  "x-bookOrder": 154,
   "x-allergens": [
    "dairy",
    "eggs"
@@ -8801,11 +8929,12 @@
     "name": "skillet"
    }
   ],
-  "x-bookOrder": 149,
+  "x-bookOrder": 155,
   "x-allergens": [
    "dairy",
    "eggs",
-   "gluten"
+   "gluten",
+   "wheat"
   ]
  },
  {
@@ -8814,124 +8943,58 @@
   "@id": "basic-crepes",
   "name": "Basic Crepes",
   "recipeCategory": "Breakfast Foods",
-  "keywords": "breakfast, cheese, eggs",
+  "keywords": "breakfast, eggs",
   "recipeYield": "Makes 12",
   "recipeIngredient": [
    "1 1/4 cups all purpose flour",
    "1 1/2 cups skim milk",
    "1 tbsp margarine, melted",
-   "1 egg",
-   "fresh parsley, minced",
-   "fresh oregano, minced",
-   "fresh basil, minced",
-   "1/4 cup parmesan",
-   "2 tbsp melted butter",
-   "1 tbsp sugar"
+   "1 egg"
   ],
   "recipeInstructions": [
    {
-    "@type": "HowToSection",
-    "name": "Steps",
-    "itemListElement": [
-     {
-      "@type": "HowToStep",
-      "text": "Place flour in a medium bowl."
-     },
-     {
-      "@type": "HowToStep",
-      "text": "Combine milk, margarine and egg and add mixture to flour, stirring with wire whisk until almost smooth."
-     },
-     {
-      "@type": "HowToStep",
-      "text": "Cover batter and chill for an hour."
-     },
-     {
-      "@type": "HowToStep",
-      "text": "Coat non-stick 8 inch skillet with spray and place over med.-high heat until hot."
-     },
-     {
-      "@type": "HowToStep",
-      "text": "Remove from heat and pour 1/4 cup batter into pan, tilt in all directions to cover pan with thin film."
-     },
-     {
-      "@type": "HowToStep",
-      "text": "Cook 1 minute."
-     },
-     {
-      "@type": "HowToStep",
-      "text": "Lift edges with spatula to test for doneness."
-     },
-     {
-      "@type": "HowToStep",
-      "text": "The crepe is ready to turn when it can be shaken loose from pan and the underside is lightly browned."
-     },
-     {
-      "@type": "HowToStep",
-      "text": "Turn crepe over and cook 30 seconds on other side."
-     },
-     {
-      "@type": "HowToStep",
-      "text": "Place crepe on a towel and allow it to cool."
-     },
-     {
-      "@type": "HowToStep",
-      "text": "Stack crepes between layers of wax paper or paper towels."
-     }
-    ]
+    "@type": "HowToStep",
+    "text": "Place flour in a medium bowl."
    },
    {
-    "@type": "HowToSection",
-    "name": "Herb Crepes",
-    "itemListElement": [
-     {
-      "@type": "HowToStep",
-      "text": "[same instructions as Basic Crepes …] add 1 tablespoon each: minced fresh parsley - prep: minced fresh oregano minced fresh basil to milk mixture."
-     }
-    ]
+    "@type": "HowToStep",
+    "text": "Combine milk, margarine and egg and add mixture to flour, stirring with wire whisk until almost smooth."
    },
    {
-    "@type": "HowToSection",
-    "name": "Parmesan",
-    "itemListElement": [
-     {
-      "@type": "HowToStep",
-      "text": "[same instructions as Basic Crepes …] add 1/4 cup parmesan to flour"
-     }
-    ]
+    "@type": "HowToStep",
+    "text": "Cover batter and chill for an hour."
    },
    {
-    "@type": "HowToSection",
-    "name": "Cornmeal",
-    "itemListElement": [
-     {
-      "@type": "HowToStep",
-      "text": "[same instructions as Basic Crepes …]"
-     }
-    ]
+    "@type": "HowToStep",
+    "text": "Coat non-stick 8 inch skillet with spray and place over med.-high heat until hot."
    },
    {
-    "@type": "HowToSection",
-    "name": "Whole-wheat",
-    "itemListElement": [
-     {
-      "@type": "HowToStep",
-      "text": "[same instructions as Basic Crepes …] replace 1/2 cup flour w/ 1/2 cup whole-wheat flour."
-     },
-     {
-      "@type": "HowToStep",
-      "text": "Use 2 tablespoon melted butter."
-     }
-    ]
+    "@type": "HowToStep",
+    "text": "Remove from heat and pour 1/4 cup batter into pan, tilt in all directions to cover pan with thin film."
    },
    {
-    "@type": "HowToSection",
-    "name": "Dessert Crepe",
-    "itemListElement": [
-     {
-      "@type": "HowToStep",
-      "text": "[same instructions as Basic Crepes …] add 1 tablespoon sugar to flour"
-     }
-    ]
+    "@type": "HowToStep",
+    "text": "Cook 1 minute."
+   },
+   {
+    "@type": "HowToStep",
+    "text": "Lift edges with spatula to test for doneness."
+   },
+   {
+    "@type": "HowToStep",
+    "text": "The crepe is ready to turn when it can be shaken loose from pan and the underside is lightly browned."
+   },
+   {
+    "@type": "HowToStep",
+    "text": "Turn crepe over and cook 30 seconds on other side."
+   },
+   {
+    "@type": "HowToStep",
+    "text": "Place crepe on a towel and allow it to cool."
+   },
+   {
+    "@type": "HowToStep",
+    "text": "Stack crepes between layers of wax paper or paper towels."
    }
   ],
   "tool": [
@@ -8948,13 +9011,118 @@
     "name": "pan"
    }
   ],
-  "totalTime": "PT2M",
-  "x-bookOrder": 150,
+  "x-bookOrder": 156,
   "x-allergens": [
    "dairy",
    "eggs",
-   "gluten"
+   "gluten",
+   "wheat"
   ]
+ },
+ {
+  "@context": "https://schema.org",
+  "@type": "Recipe",
+  "@id": "basic-crepes-herb-crepes",
+  "name": "Herb Crepes",
+  "recipeCategory": "Breakfast Foods",
+  "keywords": "breakfast",
+  "recipeIngredient": [
+   "fresh parsley, minced",
+   "fresh oregano, minced",
+   "fresh basil, minced"
+  ],
+  "recipeInstructions": [
+   {
+    "@type": "HowToStep",
+    "text": "[same instructions as Basic Crepes …] add 1 tablespoon each: minced fresh parsley - prep: minced fresh oregano minced fresh basil to milk mixture."
+   }
+  ],
+  "tool": [],
+  "x-bookOrder": 157
+ },
+ {
+  "@context": "https://schema.org",
+  "@type": "Recipe",
+  "@id": "basic-crepes-parmesan",
+  "name": "Parmesan",
+  "recipeCategory": "Breakfast Foods",
+  "keywords": "breakfast, cheese",
+  "recipeIngredient": [
+   "1/4 cup parmesan"
+  ],
+  "recipeInstructions": [
+   {
+    "@type": "HowToStep",
+    "text": "[same instructions as Basic Crepes …] add 1/4 cup parmesan to flour"
+   }
+  ],
+  "tool": [],
+  "x-bookOrder": 158,
+  "x-allergens": [
+   "dairy"
+  ]
+ },
+ {
+  "@context": "https://schema.org",
+  "@type": "Recipe",
+  "@id": "basic-crepes-cornmeal",
+  "name": "Cornmeal",
+  "recipeCategory": "Breakfast Foods",
+  "keywords": "breakfast",
+  "recipeIngredient": [],
+  "recipeInstructions": [
+   {
+    "@type": "HowToStep",
+    "text": "[same instructions as Basic Crepes …]"
+   }
+  ],
+  "tool": [],
+  "x-bookOrder": 159
+ },
+ {
+  "@context": "https://schema.org",
+  "@type": "Recipe",
+  "@id": "basic-crepes-whole-wheat",
+  "name": "Whole-wheat",
+  "recipeCategory": "Breakfast Foods",
+  "keywords": "breakfast",
+  "recipeIngredient": [
+   "2 tbsp melted butter"
+  ],
+  "recipeInstructions": [
+   {
+    "@type": "HowToStep",
+    "text": "[same instructions as Basic Crepes …] replace 1/2 cup flour w/ 1/2 cup whole-wheat flour."
+   },
+   {
+    "@type": "HowToStep",
+    "text": "Use 2 tablespoon melted butter."
+   }
+  ],
+  "tool": [],
+  "x-bookOrder": 160,
+  "x-allergens": [
+   "dairy"
+  ]
+ },
+ {
+  "@context": "https://schema.org",
+  "@type": "Recipe",
+  "@id": "basic-crepes-dessert-crepe",
+  "name": "Dessert Crepe",
+  "recipeCategory": "Breakfast Foods",
+  "keywords": "breakfast",
+  "recipeIngredient": [
+   "1 tbsp sugar"
+  ],
+  "recipeInstructions": [
+   {
+    "@type": "HowToStep",
+    "text": "[same instructions as Basic Crepes …] add 1 tablespoon sugar to flour"
+   }
+  ],
+  "tool": [],
+  "x-bookOrder": 161
  },
  {
   "@context": "https://schema.org",
@@ -9032,7 +9200,7 @@
     "name": "small bowl"
    }
   ],
-  "x-bookOrder": 151,
+  "x-bookOrder": 162,
   "x-allergens": [
    "dairy",
    "gluten"
@@ -9150,11 +9318,12 @@
     "name": "mixer"
    }
   ],
-  "x-bookOrder": 152,
+  "x-bookOrder": 163,
   "x-allergens": [
    "dairy",
    "eggs",
-   "gluten"
+   "gluten",
+   "wheat"
   ]
  },
  {
@@ -9220,10 +9389,12 @@
     "name": "wire rack"
    }
   ],
-  "x-bookOrder": 153,
+  "x-bookOrder": 164,
   "x-allergens": [
+   "dairy",
    "eggs",
-   "gluten"
+   "gluten",
+   "wheat"
   ]
  },
  {
@@ -9275,11 +9446,12 @@
    }
   ],
   "tool": [],
-  "x-bookOrder": 154,
+  "x-bookOrder": 165,
   "x-allergens": [
    "dairy",
    "eggs",
-   "gluten"
+   "gluten",
+   "wheat"
   ]
  },
  {
@@ -9305,7 +9477,7 @@
    }
   ],
   "tool": [],
-  "x-bookOrder": 155,
+  "x-bookOrder": 166,
   "x-allergens": [
    "dairy",
    "eggs"
@@ -9368,12 +9540,13 @@
     "name": "bowl"
    }
   ],
-  "x-bookOrder": 156,
+  "x-bookOrder": 167,
   "x-allergens": [
    "dairy",
    "eggs",
    "gluten",
-   "tree nuts"
+   "tree nuts",
+   "wheat"
   ]
  },
  {
@@ -9423,12 +9596,13 @@
    }
   ],
   "tool": [],
-  "x-bookOrder": 157,
+  "x-bookOrder": 168,
   "x-allergens": [
    "dairy",
    "eggs",
    "gluten",
-   "tree nuts"
+   "tree nuts",
+   "wheat"
   ]
  },
  {
@@ -9474,10 +9648,11 @@
    }
   ],
   "tool": [],
-  "x-bookOrder": 158,
+  "x-bookOrder": 169,
   "x-allergens": [
    "eggs",
-   "gluten"
+   "gluten",
+   "wheat"
   ]
  },
  {
@@ -9540,12 +9715,13 @@
     "name": "pan"
    }
   ],
-  "x-bookOrder": 159,
+  "x-bookOrder": 170,
   "x-allergens": [
    "dairy",
    "eggs",
    "gluten",
-   "tree nuts"
+   "tree nuts",
+   "wheat"
   ]
  },
  {
@@ -9618,12 +9794,13 @@
     "name": "pan"
    }
   ],
-  "x-bookOrder": 160,
+  "x-bookOrder": 171,
   "x-allergens": [
    "dairy",
    "eggs",
    "gluten",
-   "tree nuts"
+   "tree nuts",
+   "wheat"
   ]
  },
  {
@@ -9676,10 +9853,12 @@
     "name": "pan"
    }
   ],
-  "x-bookOrder": 161,
+  "x-bookOrder": 172,
   "x-allergens": [
    "dairy",
-   "tree nuts"
+   "gluten",
+   "tree nuts",
+   "wheat"
   ]
  },
  {
@@ -9739,11 +9918,12 @@
     "name": "pan"
    }
   ],
-  "x-bookOrder": 162,
+  "x-bookOrder": 173,
   "x-allergens": [
    "dairy",
    "eggs",
-   "gluten"
+   "gluten",
+   "wheat"
   ]
  },
  {
@@ -9804,12 +9984,13 @@
    }
   ],
   "tool": [],
-  "x-bookOrder": 163,
+  "x-bookOrder": 174,
   "x-allergens": [
    "dairy",
    "eggs",
    "gluten",
-   "tree nuts"
+   "tree nuts",
+   "wheat"
   ]
  },
  {
@@ -9884,12 +10065,12 @@
     "name": "greased pie plate"
    }
   ],
-  "x-bookOrder": 164,
+  "x-bookOrder": 175,
   "x-allergens": [
    "eggs",
    "gluten",
-   "soy",
-   "tree nuts"
+   "tree nuts",
+   "wheat"
   ]
  },
  {
@@ -9948,11 +10129,12 @@
     "name": "pan"
    }
   ],
-  "x-bookOrder": 165,
+  "x-bookOrder": 176,
   "x-allergens": [
    "dairy",
    "gluten",
-   "tree nuts"
+   "tree nuts",
+   "wheat"
   ]
  },
  {
@@ -10002,10 +10184,11 @@
     "name": "greased baking sheet"
    }
   ],
-  "x-bookOrder": 166,
+  "x-bookOrder": 177,
   "x-allergens": [
    "dairy",
-   "gluten"
+   "gluten",
+   "wheat"
   ]
  },
  {
@@ -10172,12 +10355,13 @@
     "name": "rolling pin"
    }
   ],
-  "x-bookOrder": 167,
+  "x-bookOrder": 178,
   "x-allergens": [
    "dairy",
    "eggs",
    "gluten",
-   "tree nuts"
+   "tree nuts",
+   "wheat"
   ]
  },
  {
@@ -10256,7 +10440,7 @@
     "name": "wire rack"
    }
   ],
-  "x-bookOrder": 168,
+  "x-bookOrder": 179,
   "x-allergens": [
    "dairy"
   ]
@@ -10320,12 +10504,13 @@
     "name": "loaf pan"
    }
   ],
-  "x-bookOrder": 169,
+  "x-bookOrder": 180,
   "x-allergens": [
    "dairy",
    "eggs",
    "gluten",
-   "tree nuts"
+   "tree nuts",
+   "wheat"
   ]
  },
  {
@@ -10379,11 +10564,12 @@
     "name": "pan"
    }
   ],
-  "x-bookOrder": 170,
+  "x-bookOrder": 181,
   "x-allergens": [
    "dairy",
    "eggs",
-   "gluten"
+   "gluten",
+   "wheat"
   ]
  },
  {
@@ -10412,9 +10598,10 @@
    }
   ],
   "tool": [],
-  "x-bookOrder": 171,
+  "x-bookOrder": 182,
   "x-allergens": [
-   "gluten"
+   "gluten",
+   "wheat"
   ]
  },
  {
@@ -10482,10 +10669,11 @@
     "name": "pan"
    }
   ],
-  "x-bookOrder": 172,
+  "x-bookOrder": 183,
   "x-allergens": [
    "dairy",
-   "gluten"
+   "gluten",
+   "wheat"
   ]
  },
  {
@@ -10611,11 +10799,13 @@
     "name": "medium saucepan"
    }
   ],
-  "x-bookOrder": 173,
+  "x-bookOrder": 184,
   "x-allergens": [
    "dairy",
+   "eggs",
    "gluten",
-   "tree nuts"
+   "tree nuts",
+   "wheat"
   ]
  },
  {
@@ -10691,11 +10881,12 @@
    }
   ],
   "tool": [],
-  "x-bookOrder": 174,
+  "x-bookOrder": 185,
   "x-allergens": [
    "dairy",
    "eggs",
-   "gluten"
+   "gluten",
+   "wheat"
   ]
  },
  {
@@ -10797,11 +10988,12 @@
     "name": "saucepan"
    }
   ],
-  "x-bookOrder": 175,
+  "x-bookOrder": 186,
   "x-allergens": [
    "dairy",
    "eggs",
-   "gluten"
+   "gluten",
+   "wheat"
   ]
  },
  {
@@ -10984,11 +11176,12 @@
     "name": "pan"
    }
   ],
-  "x-bookOrder": 176,
+  "x-bookOrder": 187,
   "x-allergens": [
    "dairy",
    "eggs",
-   "gluten"
+   "gluten",
+   "wheat"
   ]
  },
  {
@@ -11062,12 +11255,13 @@
     "name": "cookie sheet"
    }
   ],
-  "x-bookOrder": 177,
+  "x-bookOrder": 188,
   "x-allergens": [
    "dairy",
    "eggs",
    "gluten",
-   "tree nuts"
+   "tree nuts",
+   "wheat"
   ]
  },
  {
@@ -11153,12 +11347,13 @@
    }
   ],
   "tool": [],
-  "x-bookOrder": 178,
+  "x-bookOrder": 189,
   "x-allergens": [
    "dairy",
    "eggs",
    "gluten",
-   "tree nuts"
+   "tree nuts",
+   "wheat"
   ]
  },
  {
@@ -11213,9 +11408,12 @@
     "name": "pan"
    }
   ],
-  "x-bookOrder": 179,
+  "x-bookOrder": 190,
   "x-allergens": [
-   "dairy"
+   "dairy",
+   "eggs",
+   "gluten",
+   "wheat"
   ]
  },
  {
@@ -11278,9 +11476,11 @@
    }
   ],
   "tool": [],
-  "x-bookOrder": 180,
+  "x-bookOrder": 191,
   "x-allergens": [
-   "dairy"
+   "dairy",
+   "gluten",
+   "wheat"
   ]
  },
  {
@@ -11337,11 +11537,12 @@
     "name": "pan"
    }
   ],
-  "x-bookOrder": 181,
+  "x-bookOrder": 192,
   "x-allergens": [
    "dairy",
    "eggs",
-   "gluten"
+   "gluten",
+   "wheat"
   ]
  },
  {
@@ -11446,11 +11647,12 @@
     "name": "mixing bowl"
    }
   ],
-  "x-bookOrder": 182,
+  "x-bookOrder": 193,
   "x-allergens": [
    "dairy",
    "eggs",
-   "gluten"
+   "gluten",
+   "wheat"
   ]
  },
  {
@@ -11512,11 +11714,12 @@
     "name": "pan"
    }
   ],
-  "x-bookOrder": 183,
+  "x-bookOrder": 194,
   "x-allergens": [
    "dairy",
    "eggs",
-   "gluten"
+   "gluten",
+   "wheat"
   ]
  },
  {
@@ -11579,7 +11782,7 @@
    }
   ],
   "tool": [],
-  "x-bookOrder": 184,
+  "x-bookOrder": 195,
   "x-allergens": [
    "dairy",
    "eggs"
@@ -11653,10 +11856,11 @@
     "name": "large bowl"
    }
   ],
-  "x-bookOrder": 185,
+  "x-bookOrder": 196,
   "x-allergens": [
    "dairy",
-   "gluten"
+   "gluten",
+   "wheat"
   ]
  },
  {
@@ -11717,11 +11921,12 @@
    }
   ],
   "tool": [],
-  "x-bookOrder": 186,
+  "x-bookOrder": 197,
   "x-allergens": [
    "dairy",
    "eggs",
-   "gluten"
+   "gluten",
+   "wheat"
   ]
  },
  {
@@ -11780,12 +11985,13 @@
    }
   ],
   "tool": [],
-  "x-bookOrder": 187,
+  "x-bookOrder": 198,
   "x-allergens": [
    "dairy",
    "eggs",
    "gluten",
-   "tree nuts"
+   "tree nuts",
+   "wheat"
   ]
  },
  {
@@ -11860,11 +12066,12 @@
     "name": "pan"
    }
   ],
-  "x-bookOrder": 188,
+  "x-bookOrder": 199,
   "x-allergens": [
    "dairy",
    "eggs",
-   "gluten"
+   "gluten",
+   "wheat"
   ]
  },
  {
@@ -11951,7 +12158,7 @@
     "name": "pie plate"
    }
   ],
-  "x-bookOrder": 189,
+  "x-bookOrder": 200,
   "x-allergens": [
    "dairy",
    "eggs"
@@ -12004,7 +12211,7 @@
     "name": "pan"
    }
   ],
-  "x-bookOrder": 190,
+  "x-bookOrder": 201,
   "x-allergens": [
    "dairy",
    "eggs"
@@ -12121,12 +12328,13 @@
     "name": "wire rack"
    }
   ],
-  "x-bookOrder": 191,
+  "x-bookOrder": 202,
   "x-allergens": [
    "dairy",
    "eggs",
    "gluten",
-   "tree nuts"
+   "tree nuts",
+   "wheat"
   ]
  },
  {
@@ -12322,7 +12530,7 @@
     "name": "broiler"
    }
   ],
-  "x-bookOrder": 192,
+  "x-bookOrder": 203,
   "x-allergens": [
    "dairy",
    "eggs"
@@ -12366,10 +12574,11 @@
    }
   ],
   "tool": [],
-  "x-bookOrder": 193,
+  "x-bookOrder": 204,
   "x-allergens": [
    "dairy",
-   "gluten"
+   "gluten",
+   "wheat"
   ]
  },
  {
@@ -12392,10 +12601,12 @@
    }
   ],
   "tool": [],
-  "x-bookOrder": 194,
+  "x-bookOrder": 205,
   "x-allergens": [
    "dairy",
-   "eggs"
+   "eggs",
+   "gluten",
+   "wheat"
   ]
  },
  {
@@ -12442,10 +12653,11 @@
     "name": "pan"
    }
   ],
-  "x-bookOrder": 195,
+  "x-bookOrder": 206,
   "x-allergens": [
    "dairy",
-   "gluten"
+   "gluten",
+   "wheat"
   ]
  },
  {
@@ -12496,10 +12708,11 @@
    }
   ],
   "tool": [],
-  "x-bookOrder": 196,
+  "x-bookOrder": 207,
   "x-allergens": [
    "dairy",
-   "gluten"
+   "gluten",
+   "wheat"
   ]
  },
  {
@@ -12551,11 +12764,12 @@
     "name": "blender"
    }
   ],
-  "x-bookOrder": 197,
+  "x-bookOrder": 208,
   "x-allergens": [
    "dairy",
    "eggs",
-   "gluten"
+   "gluten",
+   "wheat"
   ]
  },
  {
@@ -12596,10 +12810,11 @@
     "name": "pie plate"
    }
   ],
-  "x-bookOrder": 198,
+  "x-bookOrder": 209,
   "x-allergens": [
    "dairy",
-   "gluten"
+   "gluten",
+   "wheat"
   ]
  },
  {
@@ -12647,12 +12862,13 @@
    }
   ],
   "tool": [],
-  "x-bookOrder": 199,
+  "x-bookOrder": 210,
   "x-allergens": [
    "dairy",
    "eggs",
    "gluten",
-   "tree nuts"
+   "tree nuts",
+   "wheat"
   ]
  },
  {
@@ -12700,12 +12916,13 @@
     "name": "wire rack"
    }
   ],
-  "x-bookOrder": 200,
+  "x-bookOrder": 211,
   "x-allergens": [
    "dairy",
    "eggs",
    "gluten",
-   "tree nuts"
+   "tree nuts",
+   "wheat"
   ]
  },
  {
@@ -12806,9 +13023,8 @@
     "name": "wire rack"
    }
   ],
-  "x-bookOrder": 201,
+  "x-bookOrder": 212,
   "x-allergens": [
-   "dairy",
    "eggs",
    "tree nuts"
   ]
@@ -12884,7 +13100,7 @@
     "name": "wire rack"
    }
   ],
-  "x-bookOrder": 202,
+  "x-bookOrder": 213,
   "x-allergens": [
    "dairy",
    "eggs",
@@ -12934,10 +13150,11 @@
    }
   ],
   "tool": [],
-  "x-bookOrder": 203,
+  "x-bookOrder": 214,
   "x-allergens": [
    "dairy",
-   "gluten"
+   "gluten",
+   "wheat"
   ]
  },
  {
@@ -13036,7 +13253,7 @@
     "name": "wire rack"
    }
   ],
-  "x-bookOrder": 204,
+  "x-bookOrder": 215,
   "x-allergens": [
    "dairy",
    "peanuts"
@@ -13097,11 +13314,12 @@
     "name": "cookie sheet"
    }
   ],
-  "x-bookOrder": 205,
+  "x-bookOrder": 216,
   "x-allergens": [
    "dairy",
    "eggs",
-   "gluten"
+   "gluten",
+   "wheat"
   ]
  },
  {
@@ -13165,11 +13383,12 @@
     "name": "foil"
    }
   ],
-  "x-bookOrder": 206,
+  "x-bookOrder": 217,
   "x-allergens": [
    "dairy",
    "eggs",
-   "gluten"
+   "gluten",
+   "wheat"
   ]
  },
  {
@@ -13236,9 +13455,11 @@
     "name": "dish"
    }
   ],
-  "x-bookOrder": 207,
+  "x-bookOrder": 218,
   "x-allergens": [
-   "dairy"
+   "dairy",
+   "gluten",
+   "wheat"
   ]
  },
  {
@@ -13335,7 +13556,7 @@
     "name": "mixer"
    }
   ],
-  "x-bookOrder": 208,
+  "x-bookOrder": 219,
   "x-allergens": [
    "dairy"
   ]
@@ -13397,7 +13618,7 @@
     "name": "mixer"
    }
   ],
-  "x-bookOrder": 209,
+  "x-bookOrder": 220,
   "x-allergens": [
    "dairy",
    "eggs"
@@ -13474,7 +13695,7 @@
     "name": "saucepan"
    }
   ],
-  "x-bookOrder": 210,
+  "x-bookOrder": 221,
   "x-allergens": [
    "dairy",
    "eggs"
@@ -13533,7 +13754,7 @@
     "name": "heavy skillet"
    }
   ],
-  "x-bookOrder": 211,
+  "x-bookOrder": 222,
   "x-allergens": [
    "dairy"
   ]
@@ -13621,11 +13842,12 @@
     "name": "baking sheet"
    }
   ],
-  "x-bookOrder": 212,
+  "x-bookOrder": 223,
   "x-allergens": [
    "dairy",
    "eggs",
-   "gluten"
+   "gluten",
+   "wheat"
   ]
  },
  {
@@ -13653,7 +13875,7 @@
    }
   ],
   "tool": [],
-  "x-bookOrder": 213,
+  "x-bookOrder": 224,
   "x-allergens": [
    "dairy"
   ]
@@ -13759,12 +13981,13 @@
     "name": "foil"
    }
   ],
-  "x-bookOrder": 214,
+  "x-bookOrder": 225,
   "x-allergens": [
    "dairy",
    "eggs",
    "gluten",
-   "tree nuts"
+   "tree nuts",
+   "wheat"
   ]
  },
  {
@@ -13850,12 +14073,13 @@
     "name": "pan"
    }
   ],
-  "x-bookOrder": 215,
+  "x-bookOrder": 226,
   "x-allergens": [
    "dairy",
    "eggs",
    "gluten",
-   "tree nuts"
+   "tree nuts",
+   "wheat"
   ]
  },
  {
@@ -13925,11 +14149,12 @@
     "name": "pan"
    }
   ],
-  "x-bookOrder": 216,
+  "x-bookOrder": 227,
   "x-allergens": [
    "dairy",
    "eggs",
-   "gluten"
+   "gluten",
+   "wheat"
   ]
  },
  {
@@ -13971,12 +14196,12 @@
    }
   ],
   "tool": [],
-  "x-bookOrder": 217,
+  "x-bookOrder": 228,
   "x-allergens": [
-   "dairy",
    "eggs",
    "gluten",
-   "tree nuts"
+   "tree nuts",
+   "wheat"
   ]
  },
  {
@@ -14047,11 +14272,12 @@
     "name": "pan"
    }
   ],
-  "x-bookOrder": 218,
+  "x-bookOrder": 229,
   "x-allergens": [
    "dairy",
    "gluten",
-   "tree nuts"
+   "tree nuts",
+   "wheat"
   ]
  },
  {
@@ -14084,11 +14310,12 @@
    }
   ],
   "tool": [],
-  "x-bookOrder": 219,
+  "x-bookOrder": 230,
   "x-allergens": [
    "dairy",
    "eggs",
-   "gluten"
+   "gluten",
+   "wheat"
   ]
  },
  {
@@ -14134,8 +14361,9 @@
     "name": "pan"
    }
   ],
-  "x-bookOrder": 220,
+  "x-bookOrder": 231,
   "x-allergens": [
+   "dairy",
    "peanuts"
   ]
  },
@@ -14219,11 +14447,12 @@
     "name": "greased cookie sheet"
    }
   ],
-  "x-bookOrder": 221,
+  "x-bookOrder": 232,
   "x-allergens": [
    "dairy",
    "gluten",
-   "tree nuts"
+   "tree nuts",
+   "wheat"
   ]
  },
  {
@@ -14294,11 +14523,12 @@
     "name": "cookie sheet"
    }
   ],
-  "x-bookOrder": 222,
+  "x-bookOrder": 233,
   "x-allergens": [
    "dairy",
    "eggs",
-   "gluten"
+   "gluten",
+   "wheat"
   ]
  },
  {
@@ -14375,11 +14605,12 @@
    }
   ],
   "tool": [],
-  "x-bookOrder": 223,
+  "x-bookOrder": 234,
   "x-allergens": [
    "eggs",
    "gluten",
-   "tree nuts"
+   "tree nuts",
+   "wheat"
   ]
  },
  {
@@ -14422,11 +14653,12 @@
     "name": "greased cookie sheet"
    }
   ],
-  "x-bookOrder": 224,
+  "x-bookOrder": 235,
   "x-allergens": [
    "dairy",
    "gluten",
-   "tree nuts"
+   "tree nuts",
+   "wheat"
   ]
  },
  {
@@ -14513,11 +14745,12 @@
     "name": "microwave"
    }
   ],
-  "x-bookOrder": 225,
+  "x-bookOrder": 236,
   "x-allergens": [
    "dairy",
    "gluten",
-   "tree nuts"
+   "tree nuts",
+   "wheat"
   ]
  },
  {
@@ -14605,11 +14838,12 @@
     "name": "wire rack"
    }
   ],
-  "x-bookOrder": 226,
+  "x-bookOrder": 237,
   "x-allergens": [
    "dairy",
    "eggs",
-   "gluten"
+   "gluten",
+   "wheat"
   ]
  },
  {
@@ -14738,11 +14972,12 @@
     "name": "rolling pin"
    }
   ],
-  "x-bookOrder": 227,
+  "x-bookOrder": 238,
   "x-allergens": [
    "dairy",
    "eggs",
-   "gluten"
+   "gluten",
+   "wheat"
   ]
  },
  {
@@ -14807,11 +15042,12 @@
     "name": "cookie sheet"
    }
   ],
-  "x-bookOrder": 228,
+  "x-bookOrder": 239,
   "x-allergens": [
    "dairy",
    "eggs",
-   "gluten"
+   "gluten",
+   "wheat"
   ]
  },
  {
@@ -14843,7 +15079,7 @@
    }
   ],
   "tool": [],
-  "x-bookOrder": 229,
+  "x-bookOrder": 240,
   "x-allergens": [
    "dairy",
    "tree nuts"
@@ -14888,7 +15124,7 @@
    }
   ],
   "tool": [],
-  "x-bookOrder": 230,
+  "x-bookOrder": 241,
   "x-allergens": [
    "dairy",
    "gluten",
@@ -14949,12 +15185,13 @@
     "name": "bowl"
    }
   ],
-  "x-bookOrder": 231,
+  "x-bookOrder": 242,
   "x-allergens": [
    "dairy",
    "eggs",
    "gluten",
-   "peanuts"
+   "peanuts",
+   "wheat"
   ]
  },
  {
@@ -14995,11 +15232,12 @@
     "name": "bowl"
    }
   ],
-  "x-bookOrder": 232,
+  "x-bookOrder": 243,
   "x-allergens": [
    "dairy",
    "eggs",
-   "gluten"
+   "gluten",
+   "wheat"
   ]
  },
  {
@@ -15045,9 +15283,8 @@
     "name": "cookie sheet"
    }
   ],
-  "x-bookOrder": 233,
+  "x-bookOrder": 244,
   "x-allergens": [
-   "dairy",
    "eggs",
    "gluten",
    "peanuts"
@@ -15141,12 +15378,13 @@
     "name": "greased cookie sheet"
    }
   ],
-  "x-bookOrder": 234,
+  "x-bookOrder": 245,
   "x-allergens": [
    "dairy",
    "eggs",
    "gluten",
-   "tree nuts"
+   "tree nuts",
+   "wheat"
   ]
  },
  {
@@ -15223,12 +15461,13 @@
     "name": "pan"
    }
   ],
-  "x-bookOrder": 235,
+  "x-bookOrder": 246,
   "x-allergens": [
    "dairy",
    "eggs",
    "gluten",
-   "tree nuts"
+   "tree nuts",
+   "wheat"
   ]
  },
  {
@@ -15283,10 +15522,11 @@
     "name": "cookie sheet"
    }
   ],
-  "x-bookOrder": 236,
+  "x-bookOrder": 247,
   "x-allergens": [
    "eggs",
-   "gluten"
+   "gluten",
+   "wheat"
   ]
  },
  {
@@ -15295,7 +15535,7 @@
   "@id": "delicious-ginger-snaps",
   "name": "Delicious Ginger Snaps",
   "recipeCategory": "Cookies and Brownies",
-  "keywords": "baked, cookies, dessert, eggs, freezable, nuts",
+  "keywords": "baked, cookies, dessert, eggs",
   "recipeYield": "Makes about 8 dozen",
   "recipeIngredient": [
    "1 cup sugar",
@@ -15307,83 +15547,88 @@
    "1 tsp ginger",
    "1 tsp cinnamon",
    "1/2 tsp cloves",
-   "1/2 tsp salt",
-   "vanilla",
-   "peanuts"
+   "1/2 tsp salt"
   ],
   "recipeInstructions": [
    {
-    "@type": "HowToSection",
-    "name": "Steps",
-    "itemListElement": [
-     {
-      "@type": "HowToStep",
-      "text": "Cream together sugar and shortening."
-     },
-     {
-      "@type": "HowToStep",
-      "text": "Beat egg and Grandma’s molasses well."
-     },
-     {
-      "@type": "HowToStep",
-      "text": "Sift together all-purpose flour, baking soda, ginger, cinnamon, cloves, salt."
-     },
-     {
-      "@type": "HowToStep",
-      "text": "Chill the dough then roll in small balls."
-     },
-     {
-      "@type": "HowToStep",
-      "text": "Bake at 375°F about 8 minutes."
-     },
-     {
-      "@type": "HowToStep",
-      "text": "Do not over bake."
-     },
-     {
-      "@type": "HowToStep",
-      "text": "These will flatten out nice and round while baking."
-     },
-     {
-      "@type": "HowToStep",
-      "text": "After taking from oven, let stand 2-3 minutes until they settle and crinkle on top before removing from cookie sheet."
-     },
-     {
-      "@type": "HowToStep",
-      "text": "Pieces of candied ginger placed on top of cookies before baking is delicious."
-     }
-    ]
+    "@type": "HowToStep",
+    "text": "Cream together sugar and shortening."
    },
    {
-    "@type": "HowToSection",
-    "name": "Vanilla and Peanut Variation",
-    "itemListElement": [
-     {
-      "@type": "HowToStep",
-      "text": "[same as Delicious Ginger Snaps but omit spices and salt add vanilla extract and peanuts]"
-     },
-     {
-      "@type": "HowToStep",
-      "text": "These may be made into balls placed in a bread pan in layers-wrapped for freezing and stored in freezer indefinitely."
-     }
-    ]
+    "@type": "HowToStep",
+    "text": "Beat egg and Grandma’s molasses well."
+   },
+   {
+    "@type": "HowToStep",
+    "text": "Sift together all-purpose flour, baking soda, ginger, cinnamon, cloves, salt."
+   },
+   {
+    "@type": "HowToStep",
+    "text": "Chill the dough then roll in small balls."
+   },
+   {
+    "@type": "HowToStep",
+    "text": "Bake at 375°F about 8 minutes."
+   },
+   {
+    "@type": "HowToStep",
+    "text": "Do not over bake."
+   },
+   {
+    "@type": "HowToStep",
+    "text": "These will flatten out nice and round while baking."
+   },
+   {
+    "@type": "HowToStep",
+    "text": "After taking from oven, let stand 2-3 minutes until they settle and crinkle on top before removing from cookie sheet."
+   },
+   {
+    "@type": "HowToStep",
+    "text": "Pieces of candied ginger placed on top of cookies before baking is delicious."
    }
   ],
   "tool": [
    {
     "@type": "HowToTool",
     "name": "cookie sheet"
+   }
+  ],
+  "x-bookOrder": 248,
+  "x-allergens": [
+   "eggs",
+   "gluten",
+   "wheat"
+  ]
+ },
+ {
+  "@context": "https://schema.org",
+  "@type": "Recipe",
+  "@id": "delicious-ginger-snaps-vanilla-and-peanut-variation",
+  "name": "Vanilla and Peanut Variation",
+  "recipeCategory": "Cookies and Brownies",
+  "keywords": "cookies, dessert, freezable, nuts",
+  "recipeIngredient": [
+   "vanilla",
+   "peanuts"
+  ],
+  "recipeInstructions": [
+   {
+    "@type": "HowToStep",
+    "text": "[same as Delicious Ginger Snaps but omit spices and salt add vanilla extract and peanuts]"
    },
+   {
+    "@type": "HowToStep",
+    "text": "These may be made into balls placed in a bread pan in layers-wrapped for freezing and stored in freezer indefinitely."
+   }
+  ],
+  "tool": [
    {
     "@type": "HowToTool",
     "name": "pan"
    }
   ],
-  "totalTime": "PT11M",
-  "x-bookOrder": 237,
+  "x-bookOrder": 249,
   "x-allergens": [
-   "eggs",
-   "gluten",
    "peanuts"
   ]
  },
@@ -15449,12 +15694,13 @@
     "name": "wire rack"
    }
   ],
-  "x-bookOrder": 238,
+  "x-bookOrder": 250,
   "x-allergens": [
    "dairy",
    "eggs",
    "gluten",
-   "tree nuts"
+   "tree nuts",
+   "wheat"
   ]
  },
  {
@@ -15500,11 +15746,12 @@
     "name": "cake pan"
    }
   ],
-  "x-bookOrder": 239,
+  "x-bookOrder": 251,
   "x-allergens": [
    "dairy",
    "gluten",
-   "tree nuts"
+   "tree nuts",
+   "wheat"
   ]
  },
  {
@@ -15551,12 +15798,13 @@
     "name": "bowl"
    }
   ],
-  "x-bookOrder": 240,
+  "x-bookOrder": 252,
   "x-allergens": [
    "dairy",
    "eggs",
    "gluten",
-   "peanuts"
+   "peanuts",
+   "wheat"
   ]
  },
  {
@@ -15617,12 +15865,13 @@
     "name": "cookie sheet"
    }
   ],
-  "x-bookOrder": 241,
+  "x-bookOrder": 253,
   "x-allergens": [
    "dairy",
    "eggs",
    "gluten",
-   "tree nuts"
+   "tree nuts",
+   "wheat"
   ]
  },
  {
@@ -15668,10 +15917,11 @@
    }
   ],
   "tool": [],
-  "x-bookOrder": 242,
+  "x-bookOrder": 254,
   "x-allergens": [
    "eggs",
-   "gluten"
+   "gluten",
+   "wheat"
   ]
  },
  {
@@ -15714,11 +15964,12 @@
     "name": "cookie sheet"
    }
   ],
-  "x-bookOrder": 243,
+  "x-bookOrder": 255,
   "x-allergens": [
    "dairy",
    "eggs",
-   "gluten"
+   "gluten",
+   "wheat"
   ]
  },
  {
@@ -15804,12 +16055,13 @@
     "name": "mixer"
    }
   ],
-  "x-bookOrder": 244,
+  "x-bookOrder": 256,
   "x-allergens": [
    "dairy",
    "eggs",
    "gluten",
-   "tree nuts"
+   "tree nuts",
+   "wheat"
   ]
  },
  {
@@ -15897,12 +16149,13 @@
     "name": "wire rack"
    }
   ],
-  "x-bookOrder": 245,
+  "x-bookOrder": 257,
   "x-allergens": [
    "dairy",
    "eggs",
    "gluten",
-   "tree nuts"
+   "tree nuts",
+   "wheat"
   ]
  },
  {
@@ -15995,12 +16248,13 @@
     "name": "baking sheet"
    }
   ],
-  "x-bookOrder": 246,
+  "x-bookOrder": 258,
   "x-allergens": [
    "dairy",
    "eggs",
    "gluten",
-   "peanuts"
+   "peanuts",
+   "wheat"
   ]
  },
  {
@@ -16045,12 +16299,13 @@
    }
   ],
   "tool": [],
-  "x-bookOrder": 247,
+  "x-bookOrder": 259,
   "x-allergens": [
    "dairy",
    "eggs",
    "gluten",
-   "tree nuts"
+   "tree nuts",
+   "wheat"
   ]
  },
  {
@@ -16151,11 +16406,12 @@
     "name": "pan"
    }
   ],
-  "x-bookOrder": 248,
+  "x-bookOrder": 260,
   "x-allergens": [
    "dairy",
    "eggs",
-   "gluten"
+   "gluten",
+   "wheat"
   ]
  },
  {
@@ -16184,9 +16440,8 @@
    }
   ],
   "tool": [],
-  "x-bookOrder": 249,
+  "x-bookOrder": 261,
   "x-allergens": [
-   "dairy",
    "peanuts"
   ]
  },
@@ -16241,7 +16496,7 @@
     "name": "pan"
    }
   ],
-  "x-bookOrder": 250,
+  "x-bookOrder": 262,
   "x-allergens": [
    "dairy",
    "tree nuts"
@@ -16301,7 +16556,7 @@
    }
   ],
   "tool": [],
-  "x-bookOrder": 251,
+  "x-bookOrder": 263,
   "x-allergens": [
    "tree nuts"
   ]
@@ -16353,10 +16608,7 @@
    }
   ],
   "tool": [],
-  "x-bookOrder": 252,
-  "x-allergens": [
-   "dairy"
-  ]
+  "x-bookOrder": 264
  },
  {
   "@context": "https://schema.org",
@@ -16429,7 +16681,7 @@
     "name": "greased cookie sheet"
    }
   ],
-  "x-bookOrder": 253,
+  "x-bookOrder": 265,
   "x-allergens": [
    "dairy",
    "peanuts"
@@ -16481,7 +16733,7 @@
     "name": "greased baking sheet"
    }
   ],
-  "x-bookOrder": 254,
+  "x-bookOrder": 266,
   "x-allergens": [
    "peanuts"
   ]
@@ -16499,9 +16751,18 @@
    "6 liters 7-Up (3 bottles, 2 liters each)",
    "1/2 pt white rum"
   ],
-  "recipeInstructions": [],
+  "recipeInstructions": [
+   {
+    "@type": "HowToStep",
+    "text": "Blend all ingredients with ice until smooth."
+   },
+   {
+    "@type": "HowToStep",
+    "text": "Serve right away."
+   }
+  ],
   "tool": [],
-  "x-bookOrder": 255
+  "x-bookOrder": 267
  },
  {
   "@context": "https://schema.org",
@@ -16524,7 +16785,7 @@
    }
   ],
   "tool": [],
-  "x-bookOrder": 256
+  "x-bookOrder": 268
  },
  {
   "@context": "https://schema.org",
@@ -16539,9 +16800,22 @@
    "7 up",
    "Hawaiian punch"
   ],
-  "recipeInstructions": [],
+  "recipeInstructions": [
+   {
+    "@type": "HowToStep",
+    "text": "Combine all ingredients and chill."
+   },
+   {
+    "@type": "HowToStep",
+    "text": "Serve cold."
+   }
+  ],
   "tool": [],
-  "x-bookOrder": 257
+  "x-bookOrder": 269,
+  "x-allergens": [
+   "dairy",
+   "gluten"
+  ]
  },
  {
   "@context": "https://schema.org",
@@ -16559,9 +16833,18 @@
    "2 cups brandy",
    "1 1/3 cups lemon juice"
   ],
-  "recipeInstructions": [],
+  "recipeInstructions": [
+   {
+    "@type": "HowToStep",
+    "text": "Combine all ingredients and chill."
+   },
+   {
+    "@type": "HowToStep",
+    "text": "Serve cold."
+   }
+  ],
   "tool": [],
-  "x-bookOrder": 258
+  "x-bookOrder": 270
  },
  {
   "@context": "https://schema.org",
@@ -16579,9 +16862,18 @@
    "1 bottle burgundy",
    "2 tbsp lemon juice"
   ],
-  "recipeInstructions": [],
+  "recipeInstructions": [
+   {
+    "@type": "HowToStep",
+    "text": "Combine all ingredients and chill."
+   },
+   {
+    "@type": "HowToStep",
+    "text": "Serve cold."
+   }
+  ],
   "tool": [],
-  "x-bookOrder": 259
+  "x-bookOrder": 271
  },
  {
   "@context": "https://schema.org",
@@ -16604,7 +16896,7 @@
    }
   ],
   "tool": [],
-  "x-bookOrder": 260,
+  "x-bookOrder": 272,
   "x-allergens": [
    "dairy"
   ]
@@ -16642,6 +16934,9 @@
    }
   ],
   "tool": [],
-  "x-bookOrder": 261
+  "x-bookOrder": 273,
+  "x-allergens": [
+   "gluten"
+  ]
  }
 ]

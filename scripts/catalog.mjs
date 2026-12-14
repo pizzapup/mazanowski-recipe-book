@@ -217,9 +217,10 @@ export function buildCatalog(recipes, saved = {}) {
 export function applyCatalog(row, entry) {
   if (!entry) return;
   row.ingredientId = entry.id;
+  if (entry.allergenMeta) row.allergens = [...(entry.allergens || [])].sort();
   if (entry.status !== 'auto') {
     row.category = entry.category || row.category;
     row.storage = entry.storage || row.storage;
-    if (entry.allergensChecked || entry.status === 'custom') row.allergens = [...(entry.allergens || [])].sort();
+    if (entry.allergensChecked || entry.status === 'custom' || entry.allergenMeta) row.allergens = [...(entry.allergens || [])].sort();
   }
 }

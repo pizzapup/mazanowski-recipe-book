@@ -369,7 +369,7 @@ Applied by the parser and re-applied on every run. Edit the row in the review pa
 | Sherbet Punch | 2 large bottles ginger ale | 2 bottles ginger ale (large) | “bottle” was the unit, not part of the name |
 | Champagne Punch | 2 large bottles club soda | 2 bottles club soda (large) | “bottle” was the unit, not part of the name |
 
-## Lines the parser was not confident about (68)
+## Lines the parser was not confident about (46)
 
 | Recipe | Original line | Read as | Why |
 |---|---|---|---|
@@ -378,12 +378,10 @@ Applied by the parser and re-applied on every run. Edit the row in the review pa
 | Taco Dip | ? black olives, sliced (for topping) | black olives (sliced, for topping) | the line starts with "?": the owner was unsure about it |
 | Taco Dip | ? green onion, chopped (for topping) | green onion (chopped, for topping) | the line starts with "?": the owner was unsure about it |
 | Shrimp Cocktail Sauce | ? ketchup | ketchup | the line starts with "?": the owner was unsure about it |
-| Shrimp Cocktail Sauce | ? horseradish (not creamy) | horseradish (not creamy) | the line starts with "?": the owner was unsure about it; Marked as a question in the Word file (Ingredient-Q) |
+| Shrimp Cocktail Sauce | ? horseradish (not creamy) | horseradish (not creamy) | the line starts with "?": the owner was unsure about it |
 | Basil, Cucumber, Garlic and Mozzarella | 1/4 cup + 1 tbsp olive oil | 0.25 cup olive oil | digits left in ingredient name |
 | Napa Cabbage Salad | 1/4 to 1/2 to 1/3 cup vinegar | 0.25 cup vinegar | digits left in ingredient name |
 | White Bean Chicken Chili | 8 oz chopped mild green chiles (2 cans, 4 oz each) | 8 oz mild green chiles (chopped) | digits left in ingredient name; split from a line holding two ingredients; check both |
-| Mom's Chili | Green pepper | green pepper | Marked as a question in the Word file (Ingredient-Q) |
-| Mom's Chili | Kidney beans | kidney beans | Marked as a question in the Word file (Ingredient-Q) |
 | Chicken Almond Casserole | ? almond slivers, roasted | almond sliver (roasted) | the line starts with "?": the owner was unsure about it |
 | Chicken Broccoli Casserole | ? chicken | chicken | the line starts with "?": the owner was unsure about it |
 | Chicken Portuguese | ? flour | flour | the line starts with "?": the owner was unsure about it |
@@ -391,7 +389,6 @@ Applied by the parser and re-applied on every run. Edit the row in the review pa
 | Chicken Marsala | 2 tbsp beef bouillon, with 1/2 cup water | 2 tbsp beef bouillon (with) | split from a line holding two ingredients; check both |
 | Chicken Marsala | 2 tbsp beef bouillon, with 1/2 cup water | 0.5 cup water | split from a line holding two ingredients; check both |
 | Peanut Chicken and Noodles | 1 tbsp plus 1 tsp sesame oil, divided | 1 tbsp sesame oil (divided) | digits left in ingredient name |
-| Peppered Beef | Beef | beef | Marked as a question in the Word file (Ingredient-Q) |
 | Stroganoff Meatballs | 1 tbsp margarine or 1 tbsp butter | 1 tbsp margarine | digits left in ingredient name |
 | Ham Sauce | 1/2 ib. sliced ham (prosciutto) | 0.5 lb ham (sliced, prosciutto) | unknown unit "ib." |
 | Mom's Spaghetti Meat Sauce | ?oz cans tomato paste | oz cans tomato paste | the line starts with "?": the owner was unsure about it |
@@ -400,44 +397,25 @@ Applied by the parser and re-applied on every run. Edit the row in the review pa
 | Beer, Bacon and Onion Spaghetti Sauce | 18 oz tomato paste (3 cans, 6 oz each) | 18 oz tomato paste | digits left in ingredient name; split from a line holding two ingredients; check both |
 | Pesto Sauce | ? clove garlic | clove garlic | the line starts with "?": the owner was unsure about it |
 | Karen's Chicken Sauce | 1/2 cup to 1 cup cream | 0.5 cup cream | digits left in ingredient name |
-| Marinated Chicken in Pepper Cream Sauce over Fettuccine | 3 tbsp lemon juice | 3 tbsp lemon juice | Marked as a question in the Word file (Ingredient-QS) |
-| Marinated Chicken in Pepper Cream Sauce over Fettuccine | 3 tsp red pepper flakes, crushed | 3 tsp red pepper flakes (crushed) | Marked as a question in the Word file (Ingredient-QS) |
 | Spaghetti Casserole | ? lb.ground beef | lb ground beef | the line starts with "?": the owner was unsure about it |
 | Spaghetti Casserole | 1 tbsp fresh oregano or 1 tsp dry oregano | 1 tbsp oregano | digits left in ingredient name |
-| Mom's Noodle Stir-fry | Long noodles | long noodles | Marked as a question in the Word file (Ingredient-Q) |
 | Pizza Dough | 5 + 1 cups flour | 5 cup flour | digits left in ingredient name |
 | Eggplant Parmigiana | 24 oz tomato sauce (3 cans, 8 oz each) | 24 oz tomato sauce | digits left in ingredient name; split from a line holding two ingredients; check both |
-| Broiled Tomato Slices Provençal | Garlic | garlic | Marked as a question in the Word file (Ingredient-Q) |
-| Zucchini Casserole | 1 can cheddar (optional) | 1 can cheddar | Marked as a question in the Word file (Ingredient-Q) |
 | Cheesy Ham and Mushroom Crepes | 3/4 cup plus 2 tbsp evaporated skimmed milk, divided | 0.75 cup evaporated skimmed milk (divided) | digits left in ingredient name |
 | Souffled Spinach Crepes | 1/4 cup plus 1 tbsp grated parmesan, divided | 0.25 cup grated parmesan (divided) | digits left in ingredient name |
 | Souffled Spinach Crepes | 5 oz frozen spinach, thawed, drained (1/2 of a 10 oz package) | 5 oz spinach (thawed, drained (1/2 of a) | split from a line holding two ingredients; check both |
 | Eggnog Poppy Seed Bread | 1 tbsp plus 1 tsp grated orange peel | 1 tbsp grated orange peel | digits left in ingredient name |
-| Apple Cake | ? Cinnamon | cinnamon | the line starts with "?": the owner was unsure about it; Marked as a question in the Word file (Ingredient-Q) |
-| Red Cake - Waldorf Astoria Cake | 2 1/4 cups flour | 2.25 cup flour | Marked as a question in the Word file (Ingredient-Q) |
-| Red Cake - Waldorf Astoria Cake | 1 cup butter milk | 1 cup butter milk | Marked as a question in the Word file (Ingredient-Q) |
+| Apple Cake | ? Cinnamon | cinnamon | the line starts with "?": the owner was unsure about it |
 | Chocolate Soufflé | 2 tbsp plus 1/2 cup sugar | 2 tbsp sugar | digits left in ingredient name |
-| Chocolate Soufflé | flour | flour | Marked as a question in the Word file (Ingredient-Q) |
-| Sour Cream Torte (7-layer) | 1 egg | 1 egg | Marked as a question in the Word file (Ingredient-Q) |
 | Tiramisu | 9 oz ladyfingers (3 packages, 3 oz each) | 9 oz ladyfingers | digits left in ingredient name; split from a line holding two ingredients; check both |
 | German Chocolate Cheesecake | 16 oz cream cheese (2 packages, 8 oz each) | 16 oz cream cheese | digits left in ingredient name; split from a line holding two ingredients; check both |
 | Pumpkin Cheesecake | 16 oz cream cheese, softened (2 packages, 8 oz each) | 16 oz cream cheese (softened (2 packages) | split from a line holding two ingredients; check both |
 | Pumpkin Pie | 2 pastry shells (9 in.), unbaked | 2 pastry shells (unbaked) | digits left in ingredient name |
 | Pumpkin Spice Bars | 1/4 cup + 2 tbsp margarine, soft | 0.25 cup margarine (soft) | digits left in ingredient name |
 | Dave Maz's Crème Brûlée | 1/3 cup granulated light brown sugar or 1/2 cup packed regular brown sugar | 0.333 cup light brown sugar | very long ingredient name; may be several ingredients or a step; digits left in ingredient name |
-| Old Fashioned Cream Pie | Nutmeg, for topping | nutmeg (for topping) | Marked as a question in the Word file (Ingredient-QS) |
 | Shortcake (Bisquick recipe revised) | 1 egg plus enough milk to equal 2/3 cup | 1 egg plus enough milk to equal 2/3 cup | very long ingredient name; may be several ingredients or a step; digits left in ingredient name |
-| Zucchini Cream Pie | Pie Shell? | pie shell | Marked as a question in the Word file (Ingredient-Q) |
 | Kentucky Pie | 1 unbaked 9-inch pie shell | 1 pie shell | digits left in ingredient name |
-| Chocolate Profiteroles | 1/2 cup all-purpose flour | 0.5 cup all-purpose flour | Marked as a question in the Word file (Ingredient-Q) |
 | Chocolate Profiteroles | 1/4 cup plus 2 tbsp water | 0.25 cup water | digits left in ingredient name |
 | Caramel Brownies | 1 cup plus 1 tbsp shortening, melted | 1 cup shortening (melted) | digits left in ingredient name |
-| Chinese Almond Cookies | Need to check whole recipe | need to check whole recipe | Marked as a question in the Word file (Ingredient-Q) |
-| Chinese Almond Cookies | 1 beaten egg? Yolk? | 1 egg yolk (beaten) | Marked as a question in the Word file (Ingredient-Q) |
-| Chinese Almond Cookies | Almonds | almonds | Marked as a question in the Word file (Ingredient-Q) |
-| Ginger Snaps | Need to check whole recipe. | need to check whole recipe | Marked as a question in the Word file (Ingredient-Q) |
-| Peanut Butter Chocolate Chip Cookies | Chocolate chips | chocolate chips | Marked as a question in the Word file (Ingredient-Q) |
-| Buckeyes | Need to check whole recipe. | need to check whole recipe | Marked as a question in the Word file (Ingredient-Q) |
-| Buckeyes | 1 lb. powdered sugar | 1 lb powdered sugar | Marked as a question in the Word file (Ingredient-Q) |
 | Buckeyes | 1 cup + 2 tbsp peanut butter | 1 cup peanut butter | digits left in ingredient name |
 | Frozen Daiquiris | 6 liters 7-Up (3 bottles, 2 liters each) | 6 l 7-up (3 bottles, 2 liters each) | digits left in ingredient name |

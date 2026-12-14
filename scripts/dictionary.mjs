@@ -7,7 +7,7 @@ export const CATEGORIES = [
   'produce', 'meat & seafood', 'dairy & eggs', 'grains & baking', 'canned & jarred', 'oils & condiments',
   'spices & seasonings', 'nuts & seeds', 'sweeteners', 'beverages & alcohol', 'frozen', 'other',
 ];
-export const ALLERGEN_TAGS = ['dairy', 'eggs', 'gluten', 'peanuts', 'tree nuts', 'soy', 'fish', 'shellfish', 'sesame'];
+export const ALLERGEN_TAGS = ['dairy', 'eggs', 'gluten', 'wheat', 'peanuts', 'tree nuts', 'soy', 'fish', 'shellfish', 'sesame'];
 
 // Forms: the part after/before the core ingredient ("lemon juice" -> family lemon, form juice).
 const SUFFIX_FORMS = [

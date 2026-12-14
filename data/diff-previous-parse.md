@@ -1,7 +1,7 @@
-# Diff against the previous parse (245 recipes) -> now 261
+# Diff against the previous parse (245 recipes) -> now 273
 
 - Same id in both: 212
-- New: 49
+- New: 61
 - Gone (title/id changed or removed): 33
 
 ## Gone
@@ -47,6 +47,10 @@
 - Spinach Dip (Appetizers and Dips)
 - Liver Pâté (Appetizers and Dips)
 - Shrimp Cocktail Sauce (Appetizers and Dips)
+- Whole Wheat Rolls (Bread)
+- Brown and Serve Dinner Rolls (Bread)
+- Four Leaf Clovers (Bread)
+- Crescent Rolls (Bread)
 - Broccoli Salad (Salads, Dressings & Condiments)
 - Pretzel Salad - Whaley's (Salads, Dressings & Condiments)
 - Napa Cabbage Salad (Salads, Dressings & Condiments)
@@ -61,6 +65,8 @@
 - Pork Tenderloin - Winter's Warmest (Pork & Ham)
 - Orange Roughy with Spinach Stuffing (Fish)
 - Pesto Sauce (Pasta and Sauces)
+- Alfredo (Pasta and Sauces)
+- Mushroom Sauce (Pasta and Sauces)
 - Linguine with Zucchini Sauce (Pasta and Sauces)
 - Pasta Fagioli (Pasta and Sauces)
 - Tortellini with Tomato Cream Sauce (Pasta and Sauces)
@@ -68,6 +74,11 @@
 - Broiled Tomato Slices Provençal (Vegetables and Side Dishes)
 - Corn and Oysters (Vegetables and Side Dishes)
 - Crepes - Mom's (Breakfast Foods)
+- Herb Crepes (Breakfast Foods)
+- Parmesan (Breakfast Foods)
+- Cornmeal (Breakfast Foods)
+- Whole-wheat (Breakfast Foods)
+- Dessert Crepe (Breakfast Foods)
 - Apple Cake (Coffee Cakes, Morning Rolls and Buns)
 - Drop Biscuits (Coffee Cakes, Morning Rolls and Buns)
 - Cinnamon Rolls (Coffee Cakes, Morning Rolls and Buns)
@@ -87,6 +98,7 @@
 - Santa Claus Cookies (Cookies and Brownies)
 - Ribbon Cookies - Grandma Kerner (Cookies and Brownies)
 - Ginger Snaps (Cookies and Brownies)
+- Vanilla and Peanut Variation (Cookies and Brownies)
 - Neiman Marcus Cookies (Cookies and Brownies)
 - Microwave Caramel Corn (Candy)
 - Microwave Peanut Brittle (Candy)

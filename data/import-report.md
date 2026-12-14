@@ -2,7 +2,7 @@
 
 Source: src/assets/cookbook.docx. Segmentation follows the Word paragraph styles.
 
-- Recipes identified: **261**
+- Recipes identified: **273**
 - Categories: 20
 - Word comments attached: 8 of 8
 - Recipes with no Ingredients-styled paragraph (heuristic fallback): 0
@@ -11,7 +11,7 @@ Source: src/assets/cookbook.docx. Segmentation follows the Word paragraph styles
 ## Recipes per category
 
 - Appetizers and Dips: 29
-- Bread: 4
+- Bread: 8
 - Salads, Dressings & Condiments: 17
 - Soups: 13
 - Poultry: 19
@@ -19,15 +19,15 @@ Source: src/assets/cookbook.docx. Segmentation follows the Word paragraph styles
 - Lamb: 1
 - Pork & Ham: 4
 - Fish: 2
-- Pasta and Sauces: 23
+- Pasta and Sauces: 25
 - Pizza, Etc.: 3
 - Vegetarian: 3
 - Vegetables and Side Dishes: 9
-- Breakfast Foods: 8
+- Breakfast Foods: 13
 - Sweet Breads: 6
 - Coffee Cakes, Morning Rolls and Buns: 10
 - Desserts (Cakes, Pies, Etc.): 45
-- Cookies and Brownies: 35
+- Cookies and Brownies: 36
 - Candy: 6
 - Beverages: 7
 
@@ -44,7 +44,7 @@ Ingredients here were found by the older heuristics and need a glance.
 ## Unmapped / failed
 
 - Comments not attached to a recipe: 0
-- Recipes without any ingredients: none
+- Recipes without any ingredients: Brown and Serve Dinner Rolls, Four Leaf Clovers, Crescent Rolls, Alfredo, Mushroom Sauce, Cornmeal
 - Corrections ids matching no recipe: none
 
 ## Archived corrections (kept in corrections.json > archived)
@@ -269,7 +269,7 @@ Ingredients here were found by the older heuristics and need a glance.
 
 - Recipes with Recipe-Instructions paragraphs: 254
 - Recipes whose steps are only Normal paragraphs (heuristics + flags): 0
-- Recipes with no steps: 7
+- Recipes with no steps: 0
 - Step texts normalised (temperatures, spacing): 1
 - Ingredient lines with inline notes read (prep:/preference:/...): 0
 - Unknown note keywords (kept as a note): none

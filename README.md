@@ -274,3 +274,14 @@ Each step in `data/editor.html` is a plain text box showing the step markup; the
 - Auto-apply: detected ingredients, times, tools and temperatures are written into the text as real markup on load and ~1 s after typing stops. To remove one, delete the token; the editor appends `[x: g:sausage]` / `[x: d:20 min]` so it is not re-added. The "Detect again" action clears these.
 - The old chips/fields remain behind the **Details** toggle and stay in sync with the text. Exports store the markup text, and the parser reads it back (round trip tested).
 - Exports stamp each edited recipe with `src` (fingerprint of its Word text) so edits are archived only when the Word text changes after they were made.
+
+## Variations, inferred steps, ingredient enrichment (one-time build)
+
+- **Variations** are separate recipes (`variantOf` on the child, `variations[{id,title}]` on the parent), linked both ways in the site and the editor.
+- **Q styles** (`Ingredient-Q`, `Ingredient-QS`, `Other-Q`) are ignored: Q-ingredients are ordinary ingredients, Other-Q free text is dropped.
+- **Recipes with no steps** get simple inferred steps (`inferredSteps`, low confidence), shown with a badge.
+- **Enrichment** (one-time, offline): `node scripts/enrich.mjs --usda <FoodData_Central_sr_legacy_food_csv dir>` matches each catalog ingredient to a USDA SR Legacy food (`scripts/enrich-overrides.mjs` holds manual picks) and writes `data/ingredient-enrichment.json`, which `npm run parse` bakes into the catalog. No runtime API calls. Each match has a confidence and reason.
+- **Allergens / diets** come from keyword rules in `scripts/allergens.mjs` (FDA big 9 + gluten; vegan, vegetarian, gluten-free, dairy-free, nut-free) with "read the label" notes. Recipe `allergens`, `diets`, `labelCheck` are derived from ingredients.
+- **Nutrition** (`scripts/nutrition.mjs`): per-recipe *estimate* of whole-recipe totals (per serving only when yield states a count), with `coverage.pct` of ingredient lines converted to grams (oz/lb, cups/spoons via USDA portions, package sizes, each). Lines that cannot be converted are listed in `missing`.
+- **Substitutions** (`scripts/substitutions.mjs`) add typed swaps (`availability`, `preference`, `dietary:*`) with ratio and note, marked "suggested, unreviewed" until saved in the editor.
+- `npm run review-list` writes `data/enrichment-review.csv` (low-confidence matches, label checks, low-coverage recipes). Editor: Ingredients manager shows nutrition/diet columns and filters.

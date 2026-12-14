@@ -19,7 +19,8 @@
     "export-structure": "node scripts/export-structure.mjs",
     "import-structure": "node scripts/import-structure.mjs",
     "export-doc": "node scripts/export-recipes-doc.mjs",
-    "import-doc": "node scripts/import-sheet.mjs data/recipes-detail.docx"
+    "import-doc": "node scripts/import-sheet.mjs data/recipes-detail.docx",
+    "review-list": "node scripts/enrichment-review.mjs"
   },
   "devDependencies": {
     "exceljs": "^4.4.0"

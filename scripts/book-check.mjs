@@ -35,8 +35,6 @@ export function buildBookCheck({ recipes, packageLines, answers = {} }) {
       });
     }
     // 1b. questions the owner wrote into the Word file itself (free-text question paragraphs, flagged steps)
-    for (const t of r.styleQuestions || []) add(r, 'comment', 'sq' + t, 1, { original: t, question: `Your note in the Word file: "${t}"`, source: 'Word question paragraph' });
-    if (r.stepQuestions?.length) add(r, 'comment', 'steps-q', 2, { original: r.stepQuestions.join(' '), question: 'You marked these directions as a question in the Word file. Do they match the book (order and wording)?', source: 'Word question style' });
     // 2. recipe-level gaps
     if (!r.ingredients.length)
       add(r, 'missing-ingredients', 'none', 1, { original: r.title, question: 'No ingredient list was found for this recipe. What are the ingredients (with amounts)?' });

@@ -106,7 +106,7 @@
   .nut { display: grid; grid-template-columns: repeat(7, 1fr); gap: .3rem; } .nut small { display: block; color: var(--mute); font-size: .7rem; }
   .ingtool { display: flex; gap: .4rem; margin-bottom: .4rem; } .ingtool input { flex: 1; } .ingtool select { width: auto; }
   .inglist { max-height: 60vh; overflow: auto; border: 1px solid var(--line); border-radius: 6px; }
-  .ingrow { display: grid; grid-template-columns: 2fr 1.3fr 1.6fr .5fr .8fr; gap: .5rem; width: 100%; text-align: left; border: 0; border-bottom: 1px solid var(--line); background: none; color: var(--text); padding: .15rem .5rem; font: inherit; } .ingrow:hover { background: var(--hover); } .ingrow span { color: var(--mute); }
+  .ingrow { display: grid; grid-template-columns: 2fr 1.2fr 1.5fr .8fr .9fr .4fr .7fr; gap: .5rem; width: 100%; text-align: left; border: 0; border-bottom: 1px solid var(--line); background: none; color: var(--text); padding: .15rem .5rem; font: inherit; } .ingrow:hover { background: var(--hover); } .ingrow span { color: var(--mute); }
   .ingbtn { text-align: right; margin-top: .6rem; }
   .mk { position: relative; } .mk .hl, .mk textarea { font: inherit; font-size: .9rem; line-height: 1.4; padding: .2rem .35rem; border: 1px solid transparent; white-space: pre-wrap; overflow-wrap: break-word; word-break: normal; letter-spacing: normal; margin: 0; box-sizing: border-box; }
   .mk .hl { position: absolute; inset: 0; pointer-events: none; color: var(--text); overflow: hidden; }
@@ -200,9 +200,11 @@ function normRows(arr) {
   return rows.map((r) => compactRow(r));
 }
 // ----- ingredient catalog: standard list shared by every recipe; edits live in state.ingredients -----
-const ING_ALLERGENS = ['dairy', 'eggs', 'gluten', 'peanuts', 'tree nuts', 'soy', 'fish', 'shellfish', 'sesame'];
+const ING_ALLERGENS = ['dairy', 'eggs', 'gluten', 'wheat', 'peanuts', 'tree nuts', 'soy', 'fish', 'shellfish', 'sesame'];
 const ING_CATS = ['produce', 'meat & seafood', 'dairy & eggs', 'grains & baking', 'canned & jarred', 'oils & condiments', 'spices & seasonings', 'nuts & seeds', 'sweeteners', 'beverages & alcohol', 'frozen', 'other'];
 const ING_STORE = ['', 'spice cabinet', 'pantry', 'fridge', 'freezer', 'produce', 'counter'];
+const ING_DIETS = [['vegan', 'Vegan'], ['vegetarian', 'Vegetarian'], ['glutenFree', 'Gluten-free'], ['dairyFree', 'Dairy-free'], ['nutFree', 'Nut-free']];
+const SUB_TYPES = ['availability', 'preference', 'dietary:gluten-free', 'dietary:vegan', 'dietary:vegetarian', 'dietary:dairy-free', 'dietary:nut-free'];
 const NUTR = [['calories', 'Calories (kcal)'], ['protein', 'Protein (g)'], ['fat', 'Fat (g)'], ['carbs', 'Carbs (g)'], ['fiber', 'Fiber (g)'], ['sugar', 'Sugar (g)'], ['sodium', 'Sodium (mg)']];
 function ingEntries() {
   const m = new Map(CATALOG.map((e) => [e.id, { ...e }]));
@@ -242,19 +244,20 @@ function renderIng() {
       <div><label>Category</label><select name="category">${ING_CATS.map((c) => `<option ${c === e.category ? 'selected' : ''}>${c}</option>`).join('')}</select></div>
       <div><label>Kept in</label><select name="storage">${ING_STORE.map((c) => `<option ${c === (e.storage || '') ? 'selected' : ''}>${c}</option>`).join('')}</select></div>
       <div class="full"><label>Contains (allergens)</label><div class="chk">${ING_ALLERGENS.map((a) => `<label><input type="checkbox" name="al" value="${a}" ${(e.allergens || []).includes(a) ? 'checked' : ''}> ${a}</label>`).join('')}</div></div>
+      <div class="full"><label>Diet (derived from the allergens and name; untick if wrong)</label><div class="chk">${ING_DIETS.map(([k, l]) => `<label><input type="checkbox" name="diet" value="${k}" ${(e.diet || {})[k] !== false ? 'checked' : ''}> ${l}</label>`).join('')}</div>${(e.allergenMeta && e.allergenMeta.check || []).length ? `<small class="hint">Check the label: ${esc(e.allergenMeta.check.join('; '))}</small>` : ''}${e.allergenMeta ? `<small class="muted">Allergens and diet are suggested by keyword rules (${esc(e.allergenMeta.confidence)} confidence); saving confirms them.</small>` : ''}</div>
       <div class="full"><label>Other names, comma separated (e.g. catsup, ketchup)</label><input name="aliases" value="${esc((e.aliases || []).join(', '))}"></div>
-      <div class="full"><label>Can be swapped for (comma separated, optional ratio in brackets, e.g. margarine (1:1))</label><input name="subs" value="${esc((e.substitutes || []).map((s) => s.name + (s.ratio ? ' (' + s.ratio + ')' : '')).join(', '))}"></div>
-      <div class="full"><label>Nutrition per 100 g (optional)</label><div class="nut">${NUTR.map(([k, l]) => `<span><small>${l}</small><input name="n_${k}" inputmode="decimal" value="${esc(nu[k] ?? '')}"></span>`).join('')}</div></div>
+      <div class="full"><label>Can be swapped for: one per line as  name (ratio) [type]  — type is availability, preference or dietary:gluten-free / vegan / vegetarian / dairy-free / nut-free</label><textarea name="subs" rows="${Math.min(8, Math.max(2, (e.substitutes || []).length))}">${esc((e.substitutes || []).map((s) => s.name + (s.ratio ? ' (' + s.ratio + ')' : '') + ' [' + (s.type || 'availability') + ']' + (s.note ? ' — ' + s.note : '')).join('\n'))}</textarea>${(e.substitutes || []).some((s) => !s.reviewed) ? '<small class="muted">Suggested, unreviewed until you save this ingredient.</small>' : ''}</div>
+      <div class="full"><label>Nutrition per 100 g (estimate)${e.nutritionMeta && e.nutritionMeta.description ? ` <small class="muted">USDA: ${esc(e.nutritionMeta.description.slice(0, 80))} · ${esc(e.nutritionMeta.confidence)} match${e.nutritionMeta.confidence === 'low' ? ' — please check' : ''}</small>` : ''}</label><div class="nut">${NUTR.map(([k, l]) => `<span><small>${l}</small><input name="n_${k}" inputmode="decimal" value="${esc(nu[k] ?? '')}"></span>`).join('')}</div></div>
       <div class="full"><label>Notes</label><input name="notes" value="${esc(e.notes || '')}"></div>
     </div>
     <p class="ingbtn"><button type="button" class="btn" data-ingback="1">← All ingredients</button><button class="btn primary" value="ok">${e.isNew ? 'Add ingredient' : 'Save (marks as confirmed)'}</button></p></form>`;
     return;
   }
   const q = ingFilter.q.toLowerCase(), f = ingFilter.f;
-  const list = all.filter((e) => (!q || e.name.toLowerCase().includes(q) || (e.aliases || []).some((a) => a.toLowerCase().includes(q))) && (!f || (f === 'other' ? e.category === 'other' : f === 'unconfirmed' ? e.status === 'auto' : f === 'nonutrition' ? !e.nutrition : f === 'custom' ? e.status === 'custom' : true)));
+  const list = all.filter((e) => (!q || e.name.toLowerCase().includes(q) || (e.aliases || []).some((a) => a.toLowerCase().includes(q))) && (!f || (f === 'other' ? e.category === 'other' : f === 'unconfirmed' ? e.status === 'auto' : f === 'nonutrition' ? !e.nutrition : f === 'lowmatch' ? !!(e.nutritionMeta && e.nutritionMeta.confidence === 'low') : f === 'subs' ? (e.substitutes || []).some((x) => !x.reviewed) : f === 'label' ? !!(e.allergenMeta && e.allergenMeta.check && e.allergenMeta.check.length) : f === 'custom' ? e.status === 'custom' : true)));
   box.innerHTML = `<h3>Ingredients <small>${all.length} in the standard list · ${all.filter((e) => e.status !== 'auto').length} confirmed</small></h3>
-  <div class="ingtool"><input id="ingQ" type="search" placeholder="Search…" value="${esc(ingFilter.q)}"><select id="ingF"><option value="">All</option><option value="other" ${f === 'other' ? 'selected' : ''}>No category yet</option><option value="unconfirmed" ${f === 'unconfirmed' ? 'selected' : ''}>Not confirmed</option><option value="nonutrition" ${f === 'nonutrition' ? 'selected' : ''}>No nutrition</option><option value="custom" ${f === 'custom' ? 'selected' : ''}>Added by me</option></select><button class="btn" data-ingnew="1">+ New ingredient</button><button class="btn" onclick="this.closest('dialog').close()">Close</button></div>
-  <div class="inglist">${list.slice(0, 400).map((e) => `<button class="ingrow" data-ingopen="${esc(e.id)}"><b>${esc(e.name)}</b><span>${esc(e.category)}</span><span>${(e.allergens || []).join(', ') || '–'}</span><span>${e.uses ? e.uses + '×' : 'new'}</span><span>${e.status}</span></button>`).join('') || '<p><i>Nothing matches.</i></p>'}${list.length > 400 ? `<p><i>${list.length - 400} more: narrow the search.</i></p>` : ''}</div>`;
+  <div class="ingtool"><input id="ingQ" type="search" placeholder="Search…" value="${esc(ingFilter.q)}"><select id="ingF"><option value="">All</option><option value="other" ${f === 'other' ? 'selected' : ''}>No category yet</option><option value="unconfirmed" ${f === 'unconfirmed' ? 'selected' : ''}>Not confirmed</option><option value="nonutrition" ${f === 'nonutrition' ? 'selected' : ''}>No nutrition</option><option value="lowmatch" ${f === 'lowmatch' ? 'selected' : ''}>Low-confidence nutrition match</option><option value="label" ${f === 'label' ? 'selected' : ''}>Check the label (allergens)</option><option value="subs" ${f === 'subs' ? 'selected' : ''}>Unreviewed substitutions</option><option value="custom" ${f === 'custom' ? 'selected' : ''}>Added by me</option></select><button class="btn" data-ingnew="1">+ New ingredient</button><button class="btn" onclick="this.closest('dialog').close()">Close</button></div>
+  <div class="inglist">${list.slice(0, 400).map((e) => `<button class="ingrow" data-ingopen="${esc(e.id)}"><b>${esc(e.name)}</b><span>${esc(e.category)}</span><span>${(e.allergens || []).join(', ') || '–'}</span><span>${e.nutrition && e.nutrition.calories != null ? Math.round(e.nutrition.calories) + ' kcal' + (e.nutritionMeta && e.nutritionMeta.confidence === 'low' ? ' ?' : '') : '–'}</span><span>${ING_DIETS.filter(([k]) => (e.diet || {})[k]).map(([, l]) => l.toLowerCase().replace('-free', '-f').slice(0, 5)).join(' ') || '–'}</span><span>${e.uses ? e.uses + '×' : 'new'}</span><span>${e.status}</span></button>`).join('') || '<p><i>Nothing matches.</i></p>'}${list.length > 400 ? `<p><i>${list.length - 400} more: narrow the search.</i></p>` : ''}</div>`;
 }
 function saveIng(form) {
   const fd = new FormData(form), name = String(fd.get('name') || '').trim().toLowerCase(); if (!name) return;
@@ -265,7 +268,8 @@ function saveIng(form) {
   state.ingredients[id] = {
     name, category: fd.get('category'), storage: fd.get('storage'), allergens: fd.getAll('al').sort(), allergensChecked: true,
     aliases: list(fd.get('aliases')).map((a) => a.toLowerCase()),
-    substitutes: list(fd.get('subs')).map((x) => { const m = x.match(/^(.*?)\s*\((.*)\)$/); return { name: (m ? m[1] : x).toLowerCase(), ratio: m ? m[2] : '', note: '', source: 'you', confidence: 'high' }; }),
+    diet: Object.fromEntries(ING_DIETS.map(([k]) => [k, fd.getAll('diet').includes(k)])),
+    substitutes: String(fd.get('subs') || '').split('\n').map((x) => x.trim()).filter(Boolean).map((x) => { const m = x.match(/^(.*?)\s*(?:\(([^)]*)\))?\s*(?:\[([^\]]*)\])?\s*(?:[—-]\s*(.*))?$/); return { name: (m[1] || x).toLowerCase(), ratio: m[2] || '', type: m[3] || 'availability', note: m[4] || '', source: 'you', confidence: 'high', reviewed: true, status: 'reviewed' }; }),
     nutrition: Object.keys(nutrition).length ? nutrition : null, notes: String(fd.get('notes') || ''),
     status: CATALOG.some((e) => e.id === id) ? 'confirmed' : 'custom',
   };
@@ -396,6 +400,17 @@ function renderList() { const s = $('#side').scrollTop; $('#rlist').innerHTML = 
 function stat() {
   const n = Object.keys(state.recipes).filter((id) => isEdited(id) || state.recipes[id]?.reviewed).length + Object.keys(state.packageSizes || {}).length;
   $('#stat').textContent = n ? `${n} change${n > 1 ? 's' : ''} kept in this browser${dirtySinceSave ? ' — remember to “Save my changes”' : ''}` : 'No changes yet';
+}
+function infoHtml(r) {
+  const parts = [];
+  const byId = (id) => RECIPES.find((x) => x.id === id);
+  if (r.variantOf) { const p = byId(r.variantOf); if (p) parts.push(`Variation of <button class="hint" data-open="${esc(p.id)}">← ${esc(titleOf(p))}</button>`); }
+  if ((r.variations || []).length) parts.push('Variations: ' + r.variations.map((v) => `<button class="hint" data-open="${esc(v.id)}">${esc(v.title)}</button>`).join(' '));
+  if (r.inferredSteps) parts.push(`<span class="pill" title="${esc(r.inferredSteps.reason)}">steps inferred (low confidence)</span> there were no steps in the Word file; check or replace them`);
+  const n = r.nutrition;
+  if (n) parts.push(`<span title="Estimate from USDA data. ${n.coverage.converted} of ${n.coverage.counted} ingredient lines could be converted to grams.">Nutrition (estimate, ${n.coverage.pct}% of lines counted): ${n.total.calories} kcal total · ${n.total.protein} g protein · ${n.total.fat} g fat · ${n.total.carbs} g carbs${n.perServing ? ` · per ${n.perServing.unit === 'servings' ? 'serving' : 'piece'} (${n.perServing.n}): ${n.perServing.calories} kcal` : ''}</span>`);
+  if ((r.diets || []).length) parts.push('Fits: ' + r.diets.join(', ') + (r.labelCheck && r.labelCheck.length ? ' <small class="muted">(read labels: ' + esc(r.labelCheck.slice(0, 4).join(', ')) + ')</small>' : ''));
+  return parts.length ? `<div class="card help" style="padding:.25rem .5rem;font-size:.85em">${parts.map((x) => `<div>${x}</div>`).join('')}</div>` : '';
 }
 function todoHtml(r) {
   const items = [];
@@ -631,7 +646,7 @@ function renderMain() {
     <label><input type="checkbox" id="rev" ${c.reviewed ? 'checked' : ''}> Looks right</label><label title="Not a real recipe, or a duplicate"><input type="checkbox" id="del" ${c.delete ? 'checked' : ''}> Remove</label>
     ${r.isNew ? '' : `<label><input type="checkbox" id="cmp" ${wo ? 'checked' : ''}> Original</label>`}
     ${r.yield ? `<small>${esc(r.yield)}</small>` : ''}${containsOf(r).length ? `<small title="From the standard ingredient list">Contains: ${containsOf(r).join(', ')}</small>` : ''}</div></div>
-  ${todoHtml(r)}
+  ${infoHtml(r)}${todoHtml(r)}
   <div class="cols ${wo ? 'withorig' : ''} ${localStorage.getItem('editorDetails') === '1' ? 'showdet' : ''}">
     <div class="col"><div class="card grid"><h3>Ingredients <small style="text-transform:none;letter-spacing:0;font-weight:400">${rows.length}</small></h3>${rows.map((_, n) => rowHtml(r, rows, n)).join('') || '<p><i>No ingredients yet.</i></p>'}<button class="btn" data-addrow="1">+ Add ingredient</button></div></div>
     <div class="col"><div class="card grid"><h3>Steps <small style="text-transform:none;letter-spacing:0;font-weight:400">${steps.filter((x) => !isHeader(x)).length}</small></h3>${steps.map((_, n) => stepHtml(r, steps, n, rows, an)).join('') || '<p><i>No steps yet.</i></p>'}<button class="btn" data-addstep="1">+ Add step</button> <button class="btn" data-detall="1" title="Show or hide the small boxes (time, tool, temperature) under each step">Details</button><button class="btn" data-redetect="1" title="Put back every automatic detection you removed in these steps">Detect again</button><button class="btn" data-addhead="1">+ Section heading</button></div></div>
