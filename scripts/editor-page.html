@@ -108,6 +108,20 @@
   .inglist { max-height: 60vh; overflow: auto; border: 1px solid var(--line); border-radius: 6px; }
   .ingrow { display: grid; grid-template-columns: 2fr 1.3fr 1.6fr .5fr .8fr; gap: .5rem; width: 100%; text-align: left; border: 0; border-bottom: 1px solid var(--line); background: none; color: var(--text); padding: .15rem .5rem; font: inherit; } .ingrow:hover { background: var(--hover); } .ingrow span { color: var(--mute); }
   .ingbtn { text-align: right; margin-top: .6rem; }
+  .mk { position: relative; } .mk .hl, .mk textarea { font: inherit; font-size: .9rem; line-height: 1.4; padding: .2rem .35rem; border: 1px solid transparent; white-space: pre-wrap; overflow-wrap: break-word; word-break: normal; letter-spacing: normal; margin: 0; box-sizing: border-box; }
+  .mk .hl { position: absolute; inset: 0; pointer-events: none; color: var(--text); overflow: hidden; }
+  .mk textarea { position: relative; width: 100%; background: transparent !important; color: transparent !important; caret-color: var(--text); border-color: var(--line); display: block; }
+  .mk textarea::selection { background: rgba(80,140,220,.35); color: transparent; }
+  .hl .ti { color: #1f6fb2; background: rgba(31,111,178,.10); border-radius: 3px; } .hl .tc { color: #7a4fb3; background: rgba(122,79,179,.10); border-radius: 3px; }
+  .hl .td { color: #2f7d5b; background: rgba(47,125,91,.10); border-radius: 3px; } .hl .tu { color: #8a6a1f; background: rgba(138,106,31,.10); border-radius: 3px; }
+  .hl .tt { color: #b0432f; background: rgba(176,67,47,.09); border-radius: 3px; } .hl .tx { color: var(--faint); text-decoration: line-through; }
+  @media (prefers-color-scheme: dark) { .hl .ti { color: #6cb0f0; } .hl .tc { color: #b995e8; } .hl .td { color: #6fcf9f; } .hl .tu { color: #d8b45f; } .hl .tt { color: #ee8a77; } }
+  .pv { grid-column: 3; font-size: .8rem; color: var(--mute); line-height: 1.5; } .pv .pi { color: #1f6fb2; border-bottom: 1px dotted currentColor; } .pv .pc { color: #7a4fb3; border-bottom: 1px dotted currentColor; }
+  .pv .pb { display: inline-block; border: 1px solid var(--line); border-radius: 9px; padding: 0 .4rem; margin-left: .25rem; font-size: .72rem; color: var(--mute); } .pv .w { color: var(--err); font-size: .75rem; margin-left: .3rem; }
+  @media (prefers-color-scheme: dark) { .pv .pi { color: #6cb0f0; } .pv .pc { color: #b995e8; } }
+  .step .opts { display: none; } .showdet .step .opts { display: flex; }
+  #ac { position: fixed; z-index: 50; background: var(--panel); border: 1px solid var(--line); border-radius: 6px; box-shadow: 0 4px 14px rgba(0,0,0,.18); min-width: 14rem; max-width: 26rem; padding: .15rem; display: none; font-size: .82rem; }
+  #ac button { display: flex; gap: .6rem; justify-content: space-between; width: 100%; text-align: left; border: 0; background: none; color: var(--text); padding: .15rem .4rem; border-radius: 4px; font: inherit; } #ac button span { color: var(--mute); font-size: .74rem; } #ac button.on { background: var(--accentbg); }
 </style>
 </head>
 <body>
@@ -155,6 +169,7 @@
 </form></dialog>
 <dialog id="ingDlg"><div id="ingBox"></div></dialog>
 <datalist id="ingList"></datalist>
+<div id="ac" role="listbox"></div>
 <script>/*LIB*/</script>
 <script>
 const RECIPES = /*DATA*/null;
@@ -437,17 +452,130 @@ const updReads = (rowEl, row) => {
   const h = unknownIng(row); if (h) meta.insertAdjacentHTML('afterbegin', h);
 };
 const more = new Set();
+// ----- markup-first step text: highlighting, preview, auto-markup, autocomplete -----
+const lastTok = new Map();
+function tokClass(t) {
+  if (/^\{\{/.test(t)) return 'tc';
+  const m = /^[\[{]\s*([A-Za-z]+)\s*:/.exec(t);
+  if (m) { const k = m[1].toLowerCase(); return k === 'x' ? 'tx' : k === 'd' || k === 'duration' || k === 'time' ? 'td' : k === 'u' || k === 'utensil' ? 'tu' : 'tt'; }
+  return 'ti';
+}
+function hlHtml(text) {
+  let out = '', last = 0;
+  for (const m of text.matchAll(MK_TOK)) { out += esc(text.slice(last, m.index)) + `<span class="${tokClass(m[0])}">${esc(m[0])}</span>`; last = m.index + m[0].length; }
+  return out + esc(text.slice(last)) + '\u200b';
+}
+// the things auto-detection could re-add, as [x:] keys: used to notice when a token was deleted on purpose
+function tokKeys(text) {
+  const keys = [];
+  for (const m of text.matchAll(MK_TOK)) {
+    const t = m[0]; if (/^\{\{/.test(t)) continue;
+    const kv = /^[\[{]\s*([A-Za-z]+)\s*:\s*([^\]}]*)[\]}]$/.exec(t);
+    if (kv && /^(d|u|p|t)$/i.test(kv[1])) { keys.push(dismissKey(kv[1].toLowerCase(), kv[2])); continue; }
+    if (kv && kv[1].toLowerCase() === 'x') continue;
+    const inner = t.slice(1, -1); if (/=/.test(inner)) continue;
+    keys.push('g:' + inner.replace(/\s*:.*$/, '').trim().toLowerCase());
+  }
+  return keys;
+}
+function previewHtml(c) {
+  const bits = c.segments.map((g) => g.t === 'text' ? esc(g.v) : g.t === 'ing' ? `<span class="pi">${esc((g.amount ? g.amount.text + ' ' : '') + g.label)}</span>` : g.t === 'comp' && !g.annotation ? `<span class="pc">${esc(g.uses[0] || g.makes || '')}</span>` : '').join('');
+  const b = (x) => `<span class="pb">${esc(x)}</span>`;
+  const tags = [...(c.makes ? [b('makes ' + c.makes)] : []), ...c.uses.map((u) => b('uses ' + u)), ...c.durations.map((d) => b('time ' + d.text)), ...c.equipment.map((e) => b(e)), ...c.temps.filter((x) => x.value).map((x) => b((x.preheat ? 'preheat ' : 'cook at ') + x.text))];
+  return bits.replace(/\s+/g, ' ') + tags.join('') + c.warnings.map((w) => `<span class="w">${esc(w)}</span>`).join('');
+}
+const balanced = (v) => (v.match(/\{/g) || []).length === (v.match(/\}/g) || []).length && (v.match(/\[/g) || []).length === (v.match(/\]/g) || []).length;
+const mkTimers = new Map();
+function mkSync(t) {
+  autosize(t); const hl = t.parentElement.querySelector('.hl'); if (hl) hl.innerHTML = hlHtml(t.value);
+}
+function commitStep(t) {
+  const id = selected, n = +t.dataset.st; if (!id || !t.isConnected) return;
+  let v = t.value; if (!balanced(v)) return;
+  const rs = rowsOf(findRec(id)), key = id + ':' + n, prev = lastTok.get(key) || [], cur = tokKeys(v);
+  const would = tokKeys(materialize(v, rs)), gone = prev.filter((k) => !cur.includes(k) && would.includes(k));
+  if (gone.length) v = v.trimEnd() + ' ' + [...new Set(gone)].map((k) => `[x: ${k}]`).join(' ');
+  const nv = materialize(v, rs);
+  lastTok.set(key, tokKeys(nv));
+  if (nv === t.value) return;
+  const focus = document.activeElement === t, caret = t.selectionStart;
+  t.value = nv; editSteps(id)[n] = nv; persist(); mkSync(t); refreshChips(n);
+  if (focus) { const p = materialize(nv.slice(0, caret), rs, { tail: false }).length; t.setSelectionRange(p, p); }
+}
+const AC_UTENSILS = ['oven', 'skillet', 'saucepan', 'stockpot', 'Dutch oven', 'slow cooker', 'microwave', 'mixer', 'blender', 'food processor', 'whisk', 'grill', 'baking sheet', '9x13 pan', '9-inch pan', 'casserole dish', 'mixing bowl', 'colander', 'wire rack'];
+const AC = { items: [], at: 0, t: null, from: 0, to: 0 };
+function acContext(t) {
+  const v = t.value, c = t.selectionStart; if (c !== t.selectionEnd) return null;
+  const i = Math.max(v.lastIndexOf('{', c - 1), v.lastIndexOf('[', c - 1)); if (i < 0) return null;
+  const body = v.slice(i + 1, c); if (/[}\]]/.test(body)) return null;
+  return { v, c, i, open: v[i], body };
+}
+function acItems(t, cx) {
+  const id = selected, r = findRec(id), rows = rowsOf(r).filter((x) => x.name && !x.alternativeTo?.length), out = [];
+  const rank = (name, q) => { const n = name.toLowerCase(); return !q ? 1 : n.startsWith(q) ? 0 : n.includes(q) ? 1 : -1; };
+  const tailAfter = (ch) => (cx.v[cx.c] === ch ? 1 : 0);
+  if (cx.open === '{') {
+    const dbl = cx.v[cx.i - 1] === '{', q = cx.body.trim().toLowerCase();
+    if (dbl) {
+      const comps = analyzeSteps(stepsOf(r), rowsOf(r)).components.map((x) => x.name);
+      for (const name of [...new Set(comps)]) if (rank(name, q) >= 0) out.push({ label: name, hint: 'component', text: `{{${name}}}`, from: cx.i - 1, to: cx.c + (cx.v.slice(cx.c, cx.c + 2) === '}}' ? 2 : 0) });
+      return out.slice(0, 8);
+    }
+    if (/[:=]/.test(q)) return [];
+    const seen = new Set();
+    for (const x of rows) { const rk = rank(x.name, q); if (rk >= 0 && !seen.has(x.name)) { seen.add(x.name); out.push({ rk, label: x.name, hint: 'ingredient', text: `{${x.name}}`, from: cx.i, to: cx.c + tailAfter('}') }); } }
+    for (const x of rows) { const e = ingLookup(x.name); for (const a of (e?.aliases || [])) { const rk = rank(a, q); if (rk >= 0 && !seen.has(a)) { seen.add(a); out.push({ rk: rk + 1, label: a, hint: '= ' + x.name, text: `{${x.name}}`, from: cx.i, to: cx.c + tailAfter('}') }); } } }
+    return out.sort((a, b) => a.rk - b.rk).slice(0, 8);
+  }
+  const m = /^\s*([A-Za-z]*)\s*(:\s*(.*))?$/.exec(cx.body); if (!m) return [];
+  const close = tailAfter(']');
+  if (!m[2]) {
+    const kinds = [['d', 'time, e.g. 20 minutes'], ['u', 'dish or tool, e.g. skillet'], ['p', 'preheat, e.g. 350°F'], ['t', 'cook at, e.g. 400°F']];
+    return kinds.filter(([k]) => !m[1] || k.startsWith(m[1].toLowerCase())).map(([k, h]) => ({ label: `[${k}: ]`, hint: h, text: `[${k}: ]`, from: cx.i, to: cx.c + close, caretIn: true }));
+  }
+  const k = m[1].toLowerCase(), q = (m[3] || '').trim().toLowerCase();
+  const eq = analyzeSteps(stepsOf(r), rowsOf(r)).equipment;
+  const pool = k === 'd' ? ['5 minutes', '10 minutes', '15 minutes', '20 minutes', '30 minutes', '45 minutes', '1 hour', 'overnight'] : k === 'u' ? [...new Set([...AC_UTENSILS, ...eq.filter((x) => x.toLowerCase() !== q)])] : k === 'p' || k === 't' ? ['300°F', '325°F', '350°F', '375°F', '400°F', '425°F', '450°F'] : [];
+  return pool.filter((x) => !q || x.toLowerCase().includes(q)).slice(0, 8).map((x) => ({ label: x, hint: k === 'u' ? 'dish / tool' : '', text: `[${k}: ${x}]`, from: cx.i, to: cx.c + close }));
+}
+function acUpdate(t) {
+  const cx = acContext(t), box = $('#ac'); const items = cx ? acItems(t, cx) : [];
+  if (!items.length) return acClose();
+  AC.items = items; AC.t = t; AC.at = Math.min(AC.at, items.length - 1);
+  const rc = t.getBoundingClientRect(); box.style.left = Math.min(rc.left + 20, innerWidth - 300) + 'px'; box.style.top = rc.bottom + 2 + 'px'; box.style.display = 'block';
+  box.innerHTML = items.map((x, k) => `<button data-ac="${k}" class="${k === AC.at ? 'on' : ''}" tabindex="-1">${esc(x.label)}<span>${esc(x.hint)}</span></button>`).join('');
+}
+function acClose() { $('#ac').style.display = 'none'; AC.items = []; AC.at = 0; }
+function acAccept(k) {
+  const it = AC.items[k], t = AC.t; if (!it || !t) return;
+  const v = t.value; t.value = v.slice(0, it.from) + it.text + v.slice(it.to);
+  const p = it.caretIn ? it.from + it.text.length - 1 : it.from + it.text.length; t.setSelectionRange(p, p);
+  acClose(); t.focus(); t.dispatchEvent(new Event('input', { bubbles: true }));
+  if (it.caretIn) acUpdate(t);
+}
+$('#ac').addEventListener('mousedown', (e) => { const b = e.target.closest('[data-ac]'); if (b) { e.preventDefault(); acAccept(+b.dataset.ac); } });
+document.addEventListener('keydown', (e) => {
+  if (!AC.items.length || !e.target.dataset?.st) return;
+  if (e.key === 'ArrowDown' || e.key === 'ArrowUp') { e.preventDefault(); AC.at = (AC.at + (e.key === 'ArrowDown' ? 1 : AC.items.length - 1)) % AC.items.length; acUpdate(e.target); }
+  else if (e.key === 'Enter' || e.key === 'Tab') { e.preventDefault(); e.stopImmediatePropagation(); acAccept(AC.at); }
+  else if (e.key === 'Escape') { e.preventDefault(); acClose(); }
+}, true);
+document.addEventListener('keyup', (e) => { if (e.target.dataset?.st != null && !['ArrowDown', 'ArrowUp', 'Enter', 'Tab', 'Escape'].includes(e.key)) acUpdate(e.target); });
+document.addEventListener('focusout', (e) => { const t = e.target; if (t.dataset?.st != null) { acClose(); clearTimeout(mkTimers.get(t)); commitStep(t); } });
+addEventListener('resize', () => document.querySelectorAll('#main textarea[data-st]').forEach(autosize));
 function stepHtml(r, steps, n, rows, an) {
   const s = steps[n];
   if (isHeader(s)) return `<div class="sechead"><span class="mv"><button data-supn="${n}" aria-label="Move up" tabindex="-1">▲</button><button data-sdown="${n}" aria-label="Move down" tabindex="-1">▼</button></span><input data-hd="${n}" value="${esc(headerTitle(s))}" aria-label="Section heading" placeholder="Section heading"><button class="ib del" data-sdel="${n}" title="Delete heading" tabindex="-1">✕</button></div>`;
   const f = splitStep(s, rows);
   const k = steps.slice(0, n).filter((x) => !isHeader(x)).length;
-  const c = compileStep(s, rows), fv = fieldVals(f, c);
+  const shown = materialize(s, rows); lastTok.set(r.id + ':' + n, tokKeys(shown));
+  const c = compileStep(shown, rows), fv = fieldVals(f, c);
   return `<div class="step" data-sn="${n}">
     <span class="mv"><button data-sup="${n}" title="Move up" aria-label="Move step up" tabindex="-1">▲</button><button data-sdown="${n}" title="Move down" aria-label="Move step down" tabindex="-1">▼</button></span>
     <span class="num">${k + 1}</span>
-    <textarea data-st="${n}" rows="1" aria-label="Step ${k + 1}">${esc(f.text)}</textarea>
+    <div class="mk"><div class="hl" aria-hidden="true">${hlHtml(shown)}</div><textarea data-st="${n}" rows="1" spellcheck="false" aria-label="Step ${k + 1}">${esc(shown)}</textarea></div>
     <button class="ib del" data-sdel="${n}" title="Delete this step" aria-label="Delete step" tabindex="-1">✕</button>
+    <div class="pv" data-pv>${previewHtml(c)}</div>
     <div class="opts">
       <span data-chips>${chipsHtml(n, c, f, rows)}</span>
       <select data-addtag="${n}" aria-label="Mark an ingredient" title="Mark an ingredient used in this step"><option value="">+ ingredient</option>${rows.filter((x) => x.name && !x.alternativeTo?.length).map((x) => `<option>${esc(x.name)}</option>`).join('')}</select>
@@ -474,6 +602,8 @@ function refreshChips(n) {
   const r = findRec(selected), box = document.querySelector(`.step[data-sn="${n}"] [data-chips]`); if (!box) return;
   const rows = rowsOf(r), s = stepsOf(r)[n], c = compileStep(s, rows), f = splitStep(s, rows), fv = fieldVals(f, c);
   box.innerHTML = chipsHtml(n, c, f, rows);
+  const pv = document.querySelector(`.step[data-sn="${n}"] [data-pv]`); if (pv) pv.innerHTML = previewHtml(c);
+  const ta = document.querySelector(`.step[data-sn="${n}"] textarea[data-st]`); const sh = materialize(s, rows); if (ta && ta !== document.activeElement && ta.value !== sh) { ta.value = sh; mkSync(ta); }
   for (const k of ['d', 'u', 'p', 't']) {
     const inp = document.querySelector(`.step[data-sn="${n}"] [data-sf="${k}"]`);
     if (!inp || inp === document.activeElement) continue;
@@ -502,9 +632,9 @@ function renderMain() {
     ${r.isNew ? '' : `<label><input type="checkbox" id="cmp" ${wo ? 'checked' : ''}> Original</label>`}
     ${r.yield ? `<small>${esc(r.yield)}</small>` : ''}${containsOf(r).length ? `<small title="From the standard ingredient list">Contains: ${containsOf(r).join(', ')}</small>` : ''}</div></div>
   ${todoHtml(r)}
-  <div class="cols ${wo ? 'withorig' : ''}">
+  <div class="cols ${wo ? 'withorig' : ''} ${localStorage.getItem('editorDetails') === '1' ? 'showdet' : ''}">
     <div class="col"><div class="card grid"><h3>Ingredients <small style="text-transform:none;letter-spacing:0;font-weight:400">${rows.length}</small></h3>${rows.map((_, n) => rowHtml(r, rows, n)).join('') || '<p><i>No ingredients yet.</i></p>'}<button class="btn" data-addrow="1">+ Add ingredient</button></div></div>
-    <div class="col"><div class="card grid"><h3>Steps <small style="text-transform:none;letter-spacing:0;font-weight:400">${steps.filter((x) => !isHeader(x)).length}</small></h3>${steps.map((_, n) => stepHtml(r, steps, n, rows, an)).join('') || '<p><i>No steps yet.</i></p>'}<button class="btn" data-addstep="1">+ Add step</button><button class="btn" data-redetect="1" title="Put back every automatic detection you removed in these steps">Detect again</button><button class="btn" data-addhead="1">+ Section heading</button></div></div>
+    <div class="col"><div class="card grid"><h3>Steps <small style="text-transform:none;letter-spacing:0;font-weight:400">${steps.filter((x) => !isHeader(x)).length}</small></h3>${steps.map((_, n) => stepHtml(r, steps, n, rows, an)).join('') || '<p><i>No steps yet.</i></p>'}<button class="btn" data-addstep="1">+ Add step</button> <button class="btn" data-detall="1" title="Show or hide the small boxes (time, tool, temperature) under each step">Details</button><button class="btn" data-redetect="1" title="Put back every automatic detection you removed in these steps">Detect again</button><button class="btn" data-addhead="1">+ Section heading</button></div></div>
     ${wo ? `<div class="col">${originalHtml(r)}</div>` : ''}
   </div>`;
   document.querySelectorAll('#main textarea[data-st]').forEach(autosize);
@@ -536,6 +666,7 @@ document.addEventListener('click', (e) => {
   if (d.sdel != null) { snap(true); steps().splice(+d.sdel, 1); redo(); return toast('Step deleted. Undo brings it back.'); }
   if (d.addrow) { snap(true); const rs = rows(); rs.push({ id: nextId(rs), name: '', original: '(added by hand)' }); redo(); const l = [...document.querySelectorAll('.row [data-rf=quantity]')].pop(); return l?.focus(); }
   if (d.addstep) { snap(true); steps().push(''); redo(); return $$last('textarea[data-st]'); }
+  if (d.detall) { const on = localStorage.getItem('editorDetails') !== '1'; localStorage.setItem('editorDetails', on ? '1' : '0'); document.querySelector('#main .cols')?.classList.toggle('showdet', on); return; }
   if (d.addhead) { snap(true); steps().push('## New section'); return redo(); }
   if (d.more != null) { const k = id + ':' + d.more; more.has(k) ? more.delete(k) : more.add(k); return renderMain(); }
   if (d.reset != null) {
@@ -575,7 +706,7 @@ document.addEventListener('input', (e) => {
     if ((f === 'name' || f === 'variant') && row[f]) row[f] = row[f].toLowerCase();
     persist(); updReads(t.closest('.row'), row); return;
   }
-  if (t.dataset.st != null) { autosize(t); snap(); const n = +t.dataset.st, f = stepForm(id, n); f.text = t.value; setStep(id, n, f); persist(); refreshChips(n); return; }
+  if (t.dataset.st != null) { snap(); const n = +t.dataset.st; editSteps(id)[n] = t.value; persist(); mkSync(t); refreshChips(n); acUpdate(t); clearTimeout(mkTimers.get(t)); mkTimers.set(t, setTimeout(() => commitStep(t), 900)); return; }
   if (t.dataset.hd != null) { snap(); editSteps(id)[+t.dataset.hd] = '## ' + t.value; persist(); return; }
   if (t.dataset.sf) {
     snap(); const n = +t.dataset.n, f = stepForm(id, n), k = t.dataset.sf;
@@ -638,6 +769,7 @@ function exportState() {
     if (c.steps && r && (c.new || c.steps.join('\n') !== r.base.steps.join('\n'))) o.steps = c.steps.filter((s) => s.trim());
     if (c.category && r && c.category !== r.category) o.category = c.category;
     for (const k of Object.keys(c)) if (!['title', 'ingredients', 'steps', 'new', 'after', 'category'].includes(k) && c[k] !== false) o[k] = c[k];
+    if ((o.ingredients || o.steps) && r && r.rawText && !c.new) o.src = srcHash(r.rawText);
     if (Object.keys(o).length) out.recipes[id] = o;
   }
   return out;

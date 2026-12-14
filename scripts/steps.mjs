@@ -319,6 +319,57 @@ export function compileStep(markup, rows, opts = {}) {
   };
 }
 
+// ---- markup-first editing helpers ----
+// MK_TOK finds every markup token in a step: {{component}}, {d: ...}, [d: ...] / [u: ...] / [p: ...] / [t: ...] / [x: ...], {ingredient}.
+export const MK_TOK = /\{\{+[^{}]*?\}+\}|\{\s*[dupt]\s*:\s*[^{}]*\}|\[\s*[A-Za-z]+\s*:\s*[^\]]*\]|\{[^{}]*\}/g;
+// The key stored in [x: ...] for something the user removed: g:<label>, d:<duration>, u:<utensil>, p:/t:<temperature>
+export function dismissKey(kind, value) {
+  const v = String(value ?? '').trim();
+  if (kind === 'd') return 'd:' + parseDuration(v).text.toLowerCase();
+  if (kind === 'u') return 'u:' + norm(v);
+  if (kind === 'p' || kind === 't') return kind + ':' + parseTemp(v, kind === 'p').text.toLowerCase();
+  return 'g:' + v.toLowerCase();
+}
+// Writes what auto-detection finds into the step text as real markup: ingredients inline as {word}, time/utensil/temperature as
+// trailing [d:] [u:] [p:] [t:] tokens. Existing tokens and [x:] dismissals are respected; the original wording is untouched.
+// tail:false returns only the inline part (used to place the caret).
+export function materialize(markup, rows, { tail = true } = {}) {
+  const src = String(markup ?? '');
+  if (isHeader(src) || !src.trim()) return src;
+  const c = compileStep(src, rows);
+  const dis = new Set(c.dismissed);
+  const same = (a, b) => a.length === b.length && a.every((x) => b.includes(x));
+  // {word} when the word alone finds the same rows; otherwise {word = row + row} so the link is exactly what was detected
+  const link = (h) => {
+    if (same(findRows(h.text, rows).map((r) => r.id), h.ids)) return `{${h.text}}`;
+    const names = h.ids.map((id) => rows.find((r) => r.id === id)).filter(Boolean).map((r) => (!/[{}\[\]=+]/.test(r.name) && same(findRows(r.name, rows).map((x) => x.id), [r.id]) ? r.name : r.id));
+    return names.length ? `{${h.text} = ${names.join(' + ')}}` : h.text;
+  };
+  const wrap = (t) => {
+    let o = '', p = 0;
+    for (const h of detectMentions(t, rows)) {
+      o += t.slice(p, h.start) + (dis.has('g:' + h.text.toLowerCase()) ? h.text : link(h));
+      p = h.end;
+    }
+    return o + t.slice(p);
+  };
+  let out = '', last = 0;
+  for (const m of src.matchAll(MK_TOK)) { out += wrap(src.slice(last, m.index)) + m[0]; last = m.index + m[0].length; }
+  out += wrap(src.slice(last));
+  if (!tail) return out;
+  const has = (re) => re.test(src);
+  const add = [];
+  if (!has(/[\[{]\s*(?:d|duration|time)\s*:/i)) for (const d of c.durations) if (d.auto) add.push(`[d: ${d.text}]`);
+  if (!has(/[\[{]\s*(?:u|utensil)\s*:/i)) for (const e of c.equipment) add.push(`[u: ${e}]`);
+  if (!has(/[\[{]\s*(?:p|preheat|t|temp)\s*:/i)) for (const t of c.temps) if (t.auto && t.value) add.push(`[${t.preheat ? 'p' : 't'}: ${t.text}]`);
+  if (!add.length) return out;
+  const xs = out.match(/(?:\s*\[x:[^\]]*\])+\s*$/);
+  return xs ? out.slice(0, xs.index) + ' ' + add.join(' ') + xs[0] : out.trimEnd() + ' ' + add.join(' ');
+}
+
+// Fingerprint of a recipe's Word text; exports stamp it so edits are only archived when the Word text really changed after they were made.
+export const srcHash = (t) => { let h = 5381; for (const ch of String(t || '').toLowerCase().replace(/[^a-z0-9]+/g, '')) h = ((h * 33) ^ ch.charCodeAt(0)) >>> 0; return h.toString(36); };
+
 export const isHeader = (m) => /^\s*##\s*\S/.test(String(m ?? ''));
 export const headerTitle = (m) => String(m).replace(/^\s*##\s*/, '').trim();
 

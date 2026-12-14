@@ -75,10 +75,6 @@ Flagged recipes are listed worst first. For side-by-side review, open data/revie
 - Unsure how to read 2 ingredient line(s): "9 oz ladyfingers (3 packages," …
 - Possible second recipe starting at "Mascarpone Cheese Substitute" (not split automatically)
 
-### 235. Neapolitans - Grandma Kerner (Cookies and Brownies) – priority 6
-- Possible second recipe starting at "Light Dough" (not split automatically)
-- Ingredient check: The ingredient name swallowed part of a step; check this line against the book (“3/4 cup chopped raisins”)
-
 ### 99. Greek Pita (Beef) – priority 5
 - Possible second recipe starting at "Tzatziki Sauce" (not split automatically)
 
@@ -96,6 +92,9 @@ Flagged recipes are listed worst first. For side-by-side review, open data/revie
 
 ### 226. Santa Claus Cookies (Cookies and Brownies) – priority 5
 - Possible second recipe starting at "Creamy Frosting" (not split automatically)
+
+### 235. Neapolitans - Grandma Kerner (Cookies and Brownies) – priority 5
+- Possible second recipe starting at "Light Dough" (not split automatically)
 
 ### 237. Delicious Ginger Snaps (Cookies and Brownies) – priority 5
 - Possible second recipe starting at "Vanilla and Peanut Variation" (not split automatically)
@@ -196,10 +195,6 @@ Flagged recipes are listed worst first. For side-by-side review, open data/revie
 - Unsure how to read 2 ingredient line(s): "black olives, sliced (for topping)" …
 - 7 of 11 ingredients are never mentioned in the steps (possibly a merged recipe)
 
-### 37. Broccoli Salad (Salads, Dressings & Condiments) – priority 2
-- Suspicious OCR text in step: "Serve with “Broccoli Salad | Dressing”"
-- Ingredient check: The ingredient name swallowed part of a step; check this line against the book (“1/2 cup raisins”)
-
 ### 48. Basic Vinaigrette (Salads, Dressings & Condiments) – priority 2
 - Book check at "1/4 cup red wine vinegar": Basic Vinaigrette - order of ingredients "1st 3 ingredients"
 
@@ -272,6 +267,9 @@ No amounts for ingredients -- keep as is?
 
 ### 28. Shrimp Cocktail Sauce (Appetizers and Dips) – priority 1
 - Unsure how to read 2 ingredient line(s): "ketchup" …
+
+### 37. Broccoli Salad (Salads, Dressings & Condiments) – priority 1
+- Suspicious OCR text in step: "Serve with “Broccoli Salad | Dressing”"
 
 ### 38. Angie Bowman's Salad Dressing (Salads, Dressings & Condiments) – priority 1
 - 11 of 11 ingredients are never mentioned in the steps (possibly a merged recipe)

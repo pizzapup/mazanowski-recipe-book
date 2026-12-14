@@ -4397,22 +4397,6 @@
   "tags": [],
   "auto": true
  },
- "stuff with {1 piece of apple}": {
-  "family": "stuff with {1 piece of apple}",
-  "form": "",
-  "storage": "pantry",
-  "category": "produce",
-  "tags": [],
-  "auto": true
- },
- "stuff with {1 piece of apple} ({1 tbsp of raisins}, {3 pieces of green onion} and a {cinnamon stick}. tie the legs with a [utensil: string]. place in [utensil: large baking dish])": {
-  "family": "stuff with {1 piece of apple}",
-  "form": "{1 tbsp of raisins}, {3 pieces of green onion} and a {cinnamon stick}. tie the legs with a [utensil: string]. place in [utensil: large baking dish]",
-  "storage": "spice cabinet",
-  "category": "spices & seasonings",
-  "tags": [],
-  "auto": true
- },
  "sugar": {
   "family": "sugar",
   "form": "",

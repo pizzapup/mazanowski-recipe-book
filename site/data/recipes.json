@@ -22774,8 +22774,8 @@
      "unit": "cup",
      "amountMode": null,
      "size": null,
-     "name": "stuff with {1 piece of apple}",
-     "variant": "{1 tbsp of raisins}, {3 pieces of green onion} and a {cinnamon stick}. tie the legs with a [utensil: string]. place in [utensil: large baking dish]",
+     "name": "raisins",
+     "variant": "",
      "prep": "",
      "brand": "",
      "tags": [],
@@ -22786,19 +22786,22 @@
      "original": "1/2 cup raisins",
      "confidence": "ok",
      "notes": [],
-     "fixes": [],
-     "learned": [
-      "name \"raisins\" → \"stuff with {1 piece of apple}\"",
-      "variant: {1 tbsp of raisins}, {3 pieces of green onion} and a {cinnamon stick}. tie the legs with a [utensil: string]. place in [utensil: large baking dish]"
+     "fixes": [
+      {
+       "kind": "name",
+       "from": "stuff with {1 piece of apple}",
+       "to": "raisins",
+       "why": "the name had picked up step text from a wrong learned alias; rebuilt from the original line",
+       "confidence": "high"
+      }
      ],
-     "catalogIssue": "The ingredient name swallowed part of a step; check this line against the book",
+     "family": "raisins",
+     "form": "",
+     "storage": "produce",
+     "category": "produce",
      "usedInSteps": [],
-     "family": "stuff with {1 piece of apple}",
-     "form": "{1 tbsp of raisins}, {3 pieces of green onion} and a {cinnamon stick}. tie the legs with a [utensil: string]. place in [utensil: large baking dish]",
-     "storage": "spice cabinet",
-     "category": "spices & seasonings",
      "allergens": [],
-     "ingredientId": "stuff-with-1-piece-of-apple"
+     "ingredientId": "raisins"
     },
     {
      "id": "i5",
@@ -22977,10 +22980,9 @@
    "remixOf": null,
    "needsReview": true,
    "reviewFlags": [
-    "Suspicious OCR text in step: \"Serve with “Broccoli Salad | Dressing”\"",
-    "Ingredient check: The ingredient name swallowed part of a step; check this line against the book (“1/2 cup raisins”)"
+    "Suspicious OCR text in step: \"Serve with “Broccoli Salad | Dressing”\""
    ],
-   "reviewScore": 2,
+   "reviewScore": 1,
    "autoFixes": [],
    "rawText": "Broccoli Salad\nBroccoli Salad\n1 head broccoli, chopped\n2 slices American cheese, diced\n1 head cauliflower, chopped\n1/2 cup raisins\n1 red onion, diced\n10 to 12 slices bacon, fried and crumbled\nFry and crumble bacon.\nCombine all ingredients and mix well.\nServe with “Broccoli Salad | Dressing”\nDressing\n1 cup mayonnaise\n2 to 2 1/2 tbsp white vinegar\n1/2 cup sugar\nMarinate at least 3-4 hours before serving.\nCombine and pour over salad.",
    "untagged": false,
@@ -23188,9 +23190,9 @@
      "combined": false
     },
     {
-     "name": "stuff with {1 piece of apple}",
-     "variant": "{1 tbsp of raisins}, {3 pieces of green onion} and a {cinnamon stick}. tie the legs with a [utensil: string]. place in [utensil: large baking dish]",
-     "label": "stuff with {1 piece of apple} ({1 tbsp of raisins}, {3 pieces of green onion} and a {cinnamon stick}. tie the legs with a [utensil: string]. place in [utensil: large baking dish])",
+     "name": "raisins",
+     "variant": "",
+     "label": "raisins",
      "amounts": [
       "1/2 cup"
      ],
@@ -60435,8 +60437,8 @@
      "unit": "tbsp",
      "amountMode": null,
      "size": null,
-     "name": "stuff with {1 piece of apple}",
-     "variant": "{1 tbsp of raisins}, {3 pieces of green onion} and a {cinnamon stick}. tie the legs with a [utensil: string]. place in [utensil: large baking dish]",
+     "name": "raisins",
+     "variant": "",
      "prep": "",
      "brand": "",
      "tags": [],
@@ -60447,23 +60449,24 @@
      "original": "6 tbsp raisins",
      "confidence": "ok",
      "notes": [],
-     "fixes": [],
-     "learned": [
-      "name \"raisins\" → \"stuff with {1 piece of apple}\"",
-      "variant: {1 tbsp of raisins}, {3 pieces of green onion} and a {cinnamon stick}. tie the legs with a [utensil: string]. place in [utensil: large baking dish]"
+     "fixes": [
+      {
+       "kind": "name",
+       "from": "stuff with {1 piece of apple}",
+       "to": "raisins",
+       "why": "the name had picked up step text from a wrong learned alias; rebuilt from the original line",
+       "confidence": "high"
+      }
      ],
-     "catalogIssue": "The ingredient name swallowed part of a step; check this line against the book",
+     "family": "raisins",
+     "form": "",
+     "storage": "produce",
+     "category": "produce",
      "usedInSteps": [
-      1,
-      13,
-      19
+      1
      ],
-     "family": "stuff with {1 piece of apple}",
-     "form": "{1 tbsp of raisins}, {3 pieces of green onion} and a {cinnamon stick}. tie the legs with a [utensil: string]. place in [utensil: large baking dish]",
-     "storage": "spice cabinet",
-     "category": "spices & seasonings",
      "allergens": [],
-     "ingredientId": "stuff-with-1-piece-of-apple"
+     "ingredientId": "raisins"
     },
     {
      "id": "i6",
@@ -60527,10 +60530,13 @@
       "variant: frozen"
      ],
      "usedInSteps": [
+      1,
       4,
+      13,
       14,
       15,
       15,
+      19,
       19
      ],
      "family": "apple",
@@ -60888,10 +60894,8 @@
    "substitutions": [],
    "remixOf": null,
    "needsReview": false,
-   "reviewFlags": [
-    "Ingredient check: The ingredient name swallowed part of a step; check this line against the book (“6 tbsp raisins”)"
-   ],
-   "reviewScore": 1,
+   "reviewFlags": [],
+   "reviewScore": 0,
    "autoFixes": [],
    "rawText": "Cornish Game Hens\n2 apples quartered (green tart)\n6 green onions\n6 celery stalks, cut into thirds\n3 small cinnamon sticks halved\n6 tbsp raisins\n6 hens\nStuff each hen with 1 apple piece, 1 tablespoon of raisins, 3 green onion pieces, and a cinnamon stick half.\nTie the legs with a string.\nPlace in large baking dish.\nMarinade\n2 cups frozen apple juice\n1 tbsp soy sauce\n1/4 cup honey\n1/4 cup cider vinegar\npaprika\n1/4 cup Dijon mustard\n1 tbsp tarragon\nor 1 tsp dry tarragon\n1/2 tsp pepper\n3 tbsp vegetable oil\n1 tsp paprika\nHeat honey and juice over low heat until dissolved.\nAdd other marinade ingredients.\nPour over the hens.\nRefrigerate over night, turn occasionally.\nPreheat oven to 350°F.\nGrease 2 large roasting pans.\nSeason hens with salt and pepper.\nPlace hens breast side down.\nPour 1 tablespoon marinade into each pan.\nPlace 1 apple quarter in each pan.\nBake 30 minutes, basting occasionally with pan juices.\nTurn breast side up and bake another 30 minutes or until juices run clear when thickest part of thigh are pierced (basting w/juice).\nTransfer to plates.\nDiscard stuffing.\nTent hens with foil.\nCombine apple quarter from each pan and pan juices in heavy large skillet.\nAdd remaining marinade and boil until liquid is reduced to 2 cups, stirring occasionally about 15 minutes.\nPuree in a blender until smooth.\nReturn to skillet.\nSeason with salt and pepper to taste.\nBring to a simmer, stirring frequently.\nSpoon sauce over hens.\nGarnish with fresh tarragon sprigs",
    "untagged": false,
@@ -60923,6 +60927,19 @@
        "t": "ing",
        "label": "apple",
        "ids": [
+        "i7"
+       ],
+       "amount": null,
+       "auto": true
+      },
+      {
+       "t": "text",
+       "v": " piece, 1 tablespoon of "
+      },
+      {
+       "t": "ing",
+       "label": "raisins",
+       "ids": [
         "i5"
        ],
        "amount": null,
@@ -60930,7 +60947,7 @@
       },
       {
        "t": "text",
-       "v": " piece, 1 tablespoon of raisins, 3 "
+       "v": ", 3 "
       },
       {
        "t": "ing",
@@ -60970,6 +60987,14 @@
       },
       {
        "label": "apple",
+       "ids": [
+        "i7"
+       ],
+       "amount": null,
+       "auto": true
+      },
+      {
+       "label": "raisins",
        "ids": [
         "i5"
        ],
@@ -61353,7 +61378,7 @@
        "t": "ing",
        "label": "apple",
        "ids": [
-        "i5"
+        "i7"
        ],
        "amount": null,
        "auto": true
@@ -61367,7 +61392,7 @@
       {
        "label": "apple",
        "ids": [
-        "i5"
+        "i7"
        ],
        "amount": null,
        "auto": true
@@ -61590,7 +61615,7 @@
        "t": "ing",
        "label": "apple",
        "ids": [
-        "i5"
+        "i7"
        ],
        "amount": null,
        "auto": true
@@ -61617,7 +61642,7 @@
       {
        "label": "apple",
        "ids": [
-        "i5"
+        "i7"
        ],
        "amount": null,
        "auto": true
@@ -61943,9 +61968,9 @@
      "combined": false
     },
     {
-     "name": "stuff with {1 piece of apple}",
-     "variant": "{1 tbsp of raisins}, {3 pieces of green onion} and a {cinnamon stick}. tie the legs with a [utensil: string]. place in [utensil: large baking dish]",
-     "label": "stuff with {1 piece of apple} ({1 tbsp of raisins}, {3 pieces of green onion} and a {cinnamon stick}. tie the legs with a [utensil: string]. place in [utensil: large baking dish])",
+     "name": "raisins",
+     "variant": "",
+     "label": "raisins",
      "amounts": [
       "6 tbsp"
      ],
@@ -61955,9 +61980,7 @@
      ],
      "sections": [],
      "usedInSteps": [
-      1,
-      13,
-      19
+      1
      ],
      "combined": false
     },
@@ -61998,7 +62021,9 @@
       "Marinade"
      ],
      "usedInSteps": [
+      1,
       4,
+      13,
       14,
       15,
       19
@@ -201410,8 +201435,8 @@
      "unit": "cup",
      "amountMode": "optional",
      "size": null,
-     "name": "stuff with {1 piece of apple}",
-     "variant": "{1 tbsp of raisins}, {3 pieces of green onion} and a {cinnamon stick}. tie the legs with a [utensil: string]. place in [utensil: large baking dish]",
+     "name": "raisins",
+     "variant": "",
      "prep": "",
      "brand": "",
      "tags": [],
@@ -201422,19 +201447,26 @@
      "original": "1/2 cup raisins (optional)",
      "confidence": "ok",
      "notes": [],
-     "fixes": [],
-     "learned": [
-      "name \"raisins\" → \"stuff with {1 piece of apple}\"",
-      "variant: {1 tbsp of raisins}, {3 pieces of green onion} and a {cinnamon stick}. tie the legs with a [utensil: string]. place in [utensil: large baking dish]"
+     "fixes": [
+      {
+       "kind": "name",
+       "from": "stuff with {1 piece of apple}",
+       "to": "raisins",
+       "why": "the name had picked up step text from a wrong learned alias; rebuilt from the original line",
+       "confidence": "high"
+      }
      ],
-     "catalogIssue": "The ingredient name swallowed part of a step; check this line against the book",
-     "usedInSteps": [],
-     "family": "stuff with {1 piece of apple}",
-     "form": "{1 tbsp of raisins}, {3 pieces of green onion} and a {cinnamon stick}. tie the legs with a [utensil: string]. place in [utensil: large baking dish]",
-     "storage": "spice cabinet",
-     "category": "spices & seasonings",
+     "family": "raisins",
+     "form": "",
+     "storage": "produce",
+     "category": "produce",
+     "usedInSteps": [
+      14,
+      14,
+      15
+     ],
      "allergens": [],
-     "ingredientId": "stuff-with-1-piece-of-apple"
+     "ingredientId": "raisins"
     },
     {
      "id": "i12",
@@ -201536,10 +201568,8 @@
    "substitutions": [],
    "remixOf": null,
    "needsReview": false,
-   "reviewFlags": [
-    "Ingredient check: The ingredient name swallowed part of a step; check this line against the book (“1/2 cup raisins (optional)”)"
-   ],
-   "reviewScore": 1,
+   "reviewFlags": [],
+   "reviewScore": 0,
    "autoFixes": [],
    "rawText": "Gingerbread Men\n3 1/4 cups all-purpose flour\n1/2 tsp baking soda\n1/4 tsp salt\n1 tsp ground cinnamon\n2 tsp ground ginger\n1/4 tsp cloves\n1 cup salted butter, softened\n3/4 cup dark brown sugar, firmly packed\n1 large egg\n1/2 cup unsulfured molasses\n1/2 cup raisins (optional)\nPreheat 325°F.\nWhisk together flour, soda, salt, cinnamon, ginger and cloves in a medium bowl.\nIn large bowl, cream butter and sugar with electric mixer.\nScrape down sides of bowl.\nAdd eggs and molasses, and beat on medium speed until smooth.\nScrape bowl and add flour mixture.\nBlend on low speed just until combined; do not over mix.\nSeparate dough into 2 balls and flatten into disks.\nWrap each disk in plastic wrap and refrigerate 1 hour or until firm.\nOn floured surface with floured rolling pin, roll dough out to 1/4 inch thickness.\nWith floured cookie cutter, cut into gingerbread men.\nGather scraps and re-roll dough until all dough is used.\nPlace on ungreased cookie sheets 1/2 inch apart.\nIf you want to use raisins to decorate the cookies, plump raisins first by soaking them in warm water for 5 minutes.\nUse raisins as eyes, mouths and buttons.\nBake 9-11 minutes.\nBe careful not to brown.\nTransfer to cool, flat surface\nIcing\n2/3 cup confectioners' sugar\n1 to 2 tsp milk\nWhisk sugar and milk together until smooth but liquid.\nIf too dry, add 1/4 tsp milk spoon icing into pastry bag fitted with small piping tip.\nDecorate.",
    "untagged": false,
@@ -202049,10 +202079,53 @@
      "segments": [
       {
        "t": "text",
-       "v": "If you want to use raisins to decorate the cookies, plump raisins first by soaking them in warm water for 5 minutes."
+       "v": "If you want to use "
+      },
+      {
+       "t": "ing",
+       "label": "raisins",
+       "ids": [
+        "i11"
+       ],
+       "amount": null,
+       "auto": true
+      },
+      {
+       "t": "text",
+       "v": " to decorate the cookies, plump "
+      },
+      {
+       "t": "ing",
+       "label": "raisins",
+       "ids": [
+        "i11"
+       ],
+       "amount": null,
+       "auto": true
+      },
+      {
+       "t": "text",
+       "v": " first by soaking them in warm water for 5 minutes."
       }
      ],
-     "refs": [],
+     "refs": [
+      {
+       "label": "raisins",
+       "ids": [
+        "i11"
+       ],
+       "amount": null,
+       "auto": true
+      },
+      {
+       "label": "raisins",
+       "ids": [
+        "i11"
+       ],
+       "amount": null,
+       "auto": true
+      }
+     ],
      "uses": [],
      "makes": null,
      "durations": [
@@ -202074,10 +202147,32 @@
      "segments": [
       {
        "t": "text",
-       "v": "Use raisins as eyes, mouths and buttons."
+       "v": "Use "
+      },
+      {
+       "t": "ing",
+       "label": "raisins",
+       "ids": [
+        "i11"
+       ],
+       "amount": null,
+       "auto": true
+      },
+      {
+       "t": "text",
+       "v": " as eyes, mouths and buttons."
       }
      ],
-     "refs": [],
+     "refs": [
+      {
+       "label": "raisins",
+       "ids": [
+        "i11"
+       ],
+       "amount": null,
+       "auto": true
+      }
+     ],
      "uses": [],
      "makes": null,
      "durations": [],
@@ -202452,9 +202547,9 @@
      "combined": false
     },
     {
-     "name": "stuff with {1 piece of apple}",
-     "variant": "{1 tbsp of raisins}, {3 pieces of green onion} and a {cinnamon stick}. tie the legs with a [utensil: string]. place in [utensil: large baking dish]",
-     "label": "stuff with {1 piece of apple} ({1 tbsp of raisins}, {3 pieces of green onion} and a {cinnamon stick}. tie the legs with a [utensil: string]. place in [utensil: large baking dish])",
+     "name": "raisins",
+     "variant": "",
+     "label": "raisins",
      "amounts": [
       "1/2 cup"
      ],
@@ -202465,7 +202560,10 @@
       "i11"
      ],
      "sections": [],
-     "usedInSteps": [],
+     "usedInSteps": [
+      14,
+      15
+     ],
      "combined": false
     },
     {
@@ -207982,8 +208080,8 @@
      "unit": "cup",
      "amountMode": null,
      "size": null,
-     "name": "stuff with {1 piece of apple}",
-     "variant": "{1 tbsp of raisins}, {3 pieces of green onion} and a {cinnamon stick}. tie the legs with a [utensil: string]. place in [utensil: large baking dish]",
+     "name": "raisins",
+     "variant": "",
      "prep": "chopped",
      "brand": "",
      "tags": [],
@@ -207994,19 +208092,22 @@
      "original": "3/4 cup chopped raisins",
      "confidence": "ok",
      "notes": [],
-     "fixes": [],
-     "learned": [
-      "name \"raisins\" → \"stuff with {1 piece of apple}\"",
-      "variant: {1 tbsp of raisins}, {3 pieces of green onion} and a {cinnamon stick}. tie the legs with a [utensil: string]. place in [utensil: large baking dish]"
+     "fixes": [
+      {
+       "kind": "name",
+       "from": "stuff with {1 piece of apple}",
+       "to": "raisins",
+       "why": "the name had picked up step text from a wrong learned alias; rebuilt from the original line",
+       "confidence": "high"
+      }
      ],
-     "catalogIssue": "The ingredient name swallowed part of a step; check this line against the book",
+     "family": "raisins",
+     "form": "",
+     "storage": "produce",
+     "category": "produce",
      "usedInSteps": [],
-     "family": "stuff with {1 piece of apple}",
-     "form": "{1 tbsp of raisins}, {3 pieces of green onion} and a {cinnamon stick}. tie the legs with a [utensil: string]. place in [utensil: large baking dish]",
-     "storage": "spice cabinet",
-     "category": "spices & seasonings",
      "allergens": [],
-     "ingredientId": "stuff-with-1-piece-of-apple"
+     "ingredientId": "raisins"
     },
     {
      "id": "i20",
@@ -208090,10 +208191,9 @@
    "remixOf": null,
    "needsReview": true,
    "reviewFlags": [
-    "Possible second recipe starting at \"Light Dough\" (not split automatically)",
-    "Ingredient check: The ingredient name swallowed part of a step; check this line against the book (“3/4 cup chopped raisins”)"
+    "Possible second recipe starting at \"Light Dough\" (not split automatically)"
    ],
-   "reviewScore": 6,
+   "reviewScore": 5,
    "autoFixes": [],
    "rawText": "Neapolitans - Grandma Kerner\nDark Dough\n1 cup soft butter\n1 tsp baking soda\n1 1/2 cups brown sugar\n1/2 tsp cinnamon\n2 eggs\n1/2 tsp cloves\n3 cups flour\n1 cup finely chopped nuts\n1/4 tsp salt\n6 oz semi-sweet chocolate chips\nPreheat 400°F.\nCream butter and mix in all others.\nLight Dough\n1/2 cup butter\n2 tbsp water\n3/4 cup sugar\n1 tsp vanilla\n1 egg\n2 cups flour\n1/2 tsp almond extract\n1/2 tsp salt\n3/4 cup chopped raisins\n1/4 tsp baking soda\n12 chopped candied cherries\nPreheat 400°F.\nCream butter.\nAdd in all other ingredients.\nPut 1/2 dark dough in 9x5×3 bread pan, then light, then rest of dark.\nChill 24 hours.\nCut in 3 strips, 1/4 inch slices.\nBake 400°F for 10 minutes.",
    "untagged": false,
@@ -208610,9 +208710,9 @@
      "combined": false
     },
     {
-     "name": "stuff with {1 piece of apple}",
-     "variant": "{1 tbsp of raisins}, {3 pieces of green onion} and a {cinnamon stick}. tie the legs with a [utensil: string]. place in [utensil: large baking dish]",
-     "label": "stuff with {1 piece of apple} ({1 tbsp of raisins}, {3 pieces of green onion} and a {cinnamon stick}. tie the legs with a [utensil: string]. place in [utensil: large baking dish])",
+     "name": "raisins",
+     "variant": "",
+     "label": "raisins",
      "amounts": [
       "3/4 cup"
      ],

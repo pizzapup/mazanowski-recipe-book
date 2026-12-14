@@ -263,3 +263,14 @@ Every ingredient row points to one standard entry (`ingredientId`): the base ite
 - Editor: the **Ingredients** button opens the manager (search, filters for no category / not confirmed / no nutrition / added by me, edit, add). Ingredient name boxes autocomplete from the list (including aliases); a name not in the list shows "not in ingredient list · + add". New ingredients work immediately in rows and step detection. Recipe headers show "Contains: …" from the list.
 - Edits are saved in `corrections.json` under `ingredients` and applied on the next parse (category, storage and allergens flow to every recipe).
 - Allergens are guesses from the name until an entry is confirmed; nutrition is empty until entered.
+
+## Markup-first step editor
+
+Each step in `data/editor.html` is a plain text box showing the step markup; the original wording is kept. Tokens are colour-highlighted and a rendered preview sits under each step.
+
+- `{olive oil}` ingredient; `{butter: 3 tbsp}` part used in this step; `{peppers = red pepper + yellow pepper}` a label covering several rows; `{{sauce}}` component used; `{{peppers + wine -> sauce}}` this step makes a component.
+- `[d: 5 min]` duration; `[u: skillet]` utensil / dish / appliance; `[p: 350F]` preheat; `[t: 400F]` cooking temperature. Recipe-level equipment and preheat derive from these.
+- Autocomplete: typing `{` offers the recipe's ingredients and catalog aliases (`{{` offers components); typing `[` offers d / u / p / t and common values. Enter, Tab or a click accepts.
+- Auto-apply: detected ingredients, times, tools and temperatures are written into the text as real markup on load and ~1 s after typing stops. To remove one, delete the token; the editor appends `[x: g:sausage]` / `[x: d:20 min]` so it is not re-added. The "Detect again" action clears these.
+- The old chips/fields remain behind the **Details** toggle and stay in sync with the text. Exports store the markup text, and the parser reads it back (round trip tested).
+- Exports stamp each edited recipe with `src` (fingerprint of its Word text) so edits are archived only when the Word text changes after they were made.

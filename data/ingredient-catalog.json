@@ -9304,8 +9304,8 @@
    "allergens": [],
    "aliases": [],
    "forms": [],
-   "uses": 1,
-   "recipes": 1,
+   "uses": 5,
+   "recipes": 5,
    "substitutes": [],
    "nutrition": null,
    "notes": "",
@@ -10718,29 +10718,6 @@
    "forms": [],
    "uses": 3,
    "recipes": 3,
-   "substitutes": [],
-   "nutrition": null,
-   "notes": "",
-   "status": "auto",
-   "allergensChecked": false,
-   "missing": [
-    "allergens not confirmed",
-    "nutrition"
-   ]
-  },
-  {
-   "id": "stuff-with-1-piece-of-apple",
-   "name": "stuff with {1 piece of apple}",
-   "family": "stuff with {1 piece of apple}",
-   "category": "spices & seasonings",
-   "storage": "spice cabinet",
-   "allergens": [],
-   "aliases": [],
-   "forms": [
-    "{1 tbsp of raisins}, {3 pieces of green onion} and a {cinnamon stick}. tie the legs with a [utensil: string]. place in [utensil: large baking dish]"
-   ],
-   "uses": 4,
-   "recipes": 4,
    "substitutes": [],
    "nutrition": null,
    "notes": "",

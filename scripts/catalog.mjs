@@ -3,6 +3,7 @@
 // The row keeps its own variant ("ground", "sharp"), prep ("shredded") and original text; the catalog entry is the
 // base item ("beef", "cheddar"). Entries a person has edited (status "confirmed"/"custom", saved in
 // corrections.json -> ingredients) always win over what the parser guesses.
+import { guessEntry } from './dictionary.mjs';
 import { parseIngredient, canonBase, rowText, toNum } from './ingredients.mjs';
 
 export const NUTRIENTS = ['calories', 'protein', 'fat', 'carbs', 'fiber', 'sugar', 'sodium'];
@@ -37,7 +38,17 @@ export function standardizeRows(rows) {
 
     if (!row.unit && (m = name.match(/^(can|jar|bottle|package|pkg|box|bag)s?\s+(.+)$/i))) { row.unit = m[1].toLowerCase() === 'pkg' ? 'package' : m[1].toLowerCase(); name = m[2]; why.push(`“${m[1]}” was the unit, not part of the name`); }
     if (/^(diced|shredded|shelled|boneless|fine|firm|second|chopped|sliced)$/i.test(name)) row.catalogIssue = `The ingredient name reads just “${name}”; check this line against the book`;
-    if (/stuff with \{|\{\d/.test(name)) { row.catalogIssue = 'The ingredient name swallowed part of a step; check this line against the book'; continue; }
+    if (/stuff with \{|\{\d/.test(name)) {
+      // a bad learned alias put step text into the name; rebuild the name from the original line
+      const p = parseIngredient(row.text || row.original || '');
+      if (p && p.name && !/[{}]/.test(p.name)) {
+        const g = guessEntry(p.name);
+        Object.assign(row, { name: p.name, variant: p.variant || '', family: g.family, form: g.form, storage: g.storage, category: g.category });
+        row.fixes = [...(row.fixes || []), { kind: 'name', from: name, to: p.name, why: 'the name had picked up step text from a wrong learned alias; rebuilt from the original line', confidence: 'high' }];
+        delete row.learned; continue;
+      }
+      row.catalogIssue = 'The ingredient name swallowed part of a step; check this line against the book'; continue;
+    }
     if (cut(/^["“]?\s*\?\s*(.+)$/, (m) => m[1]) || cut(/^(.+?)\s*\?$/, (m) => m[1]) || cut(/^["“](.+)["”]$/, (m) => m[1])) {
       why.push('stray “?” or quote marks removed from the name');
       row.tags = row.tags || [];
