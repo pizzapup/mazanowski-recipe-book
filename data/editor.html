@@ -87,7 +87,7 @@
   .step .opts input { width: 3.9rem; font-size: .78rem; padding: .05rem .25rem; border-color: var(--line2); } .step .opts select { font-size: .78rem; max-width: 8rem; padding: .05rem 1rem .05rem .2rem; color: var(--mute); }
   html.comfy .step .opts input { width: 7.5rem; }
   .chip { display: inline-block; background: var(--accentbg); color: var(--accent); border-radius: 3px; padding: 0 .3rem; margin: 1px; font-size: .75rem; }
-  .chip.auto { background: var(--hover); color: var(--mute); } .chip button { border: 0; background: none; color: inherit; padding: 0; }
+  .chip.auto { background: none; color: var(--mute); border: 1px dashed var(--faint); cursor: pointer; } .chip.auto:hover { background: var(--accentbg); color: var(--accent); border-color: var(--accent); } .chip.acc { background: none; border: 0; color: var(--accent); cursor: pointer; } .chip button { border: 0; background: none; color: inherit; padding: 0; }
   .sechead { display: grid; grid-template-columns: 1rem 1fr auto; gap: .15rem; align-items: center; border-top: 1px solid var(--line); padding-top: .2rem; margin-top: .2rem; } .sechead input { font-weight: 600; color: var(--accent); }
   .hint { background: none; border: 1px solid var(--line); color: var(--mute); border-radius: 3px; padding: 0 .3rem; font-size: .74rem; margin-right: .2rem; } .hint:hover { color: var(--text); background: var(--hover); }
   .btn { background: none; border: 0; color: var(--accent); border-radius: 4px; padding: .1rem .35rem; margin: .2rem .1rem 0 0; } .btn:hover { background: var(--accentbg); }
@@ -1473,7 +1473,23 @@ function refreshChips(n) {
   const rows = rowsOf(r), s = stepsOf(r)[n], c = compileStep(s, rows);
   box.innerHTML = chipsHtml(n, c);
 }
-const chipsHtml = (n, c) => c.refs.map((x) => `<span class="chip ${x.auto ? 'auto' : ''}" title="${x.auto ? 'found automatically' : 'marked by you'}">${esc(x.label)}${x.auto ? '' : ` <button data-untag="${n}:${esc(x.label)}" aria-label="Remove">✕</button>`}</span>`).join('') || '';
+// what the pipeline detected on its own in plain text (not yet written as markup); shown as dashed "auto" chips the user can accept
+function autoItems(n, c) {
+  const rr = findRec(selected), f = splitStep(stepsOf(rr)[n], rowsOf(rr)), has = (a, v) => a.some((x) => x.toLowerCase() === String(v).toLowerCase());
+  const out = [];
+  for (const x of c.refs) if (x.auto && x.ids.length && !f.tags.some((t) => t.label.toLowerCase() === x.label.toLowerCase())) out.push({ k: 'g', v: x.label, icon: '' });
+  for (const d of c.durations) if (d.auto && !has(f.d, d.text)) out.push({ k: 'd', v: d.text, icon: '⏱ ' });
+  for (const u of c.equipment) if (!has(f.u, u)) out.push({ k: 'u', v: u, icon: '🍳 ' });
+  for (const t of c.temps) if (t.auto && t.value && !has(f[t.preheat ? 'p' : 't'], t.text)) out.push({ k: t.preheat ? 'p' : 't', v: t.text, icon: t.preheat ? '♨ ' : '🌡 ' });
+  return out;
+}
+function applyAuto(f, items) { for (const it of items) { if (it.k === 'g') { if (!f.tags.some((t) => t.label.toLowerCase() === it.v.toLowerCase())) f.tags.push({ label: it.v, amount: '' }); } else if (!f[it.k].includes(it.v)) f[it.k].push(it.v); } return f; }
+const chipsHtml = (n, c) => {
+  const manual = c.refs.filter((x) => !x.auto).map((x) => `<span class="chip" title="marked by you">${esc(x.label)} <button data-untag="${n}:${esc(x.label)}" aria-label="Remove">✕</button></span>`).join('');
+  const autos = autoItems(n, c);
+  const ids = c.refs.filter((x) => x.auto && x.ids.length && !autos.some((a) => a.k === 'g' && a.v === x.label));
+  return manual + autos.map((a, k) => `<button class="chip auto" data-acc="${n}:${k}" title="Detected automatically — click to accept it into the step">${a.icon}${esc(a.v)}</button>`).join('') + (autos.length ? `<button class="chip acc" data-accall="${n}" title="Accept everything detected in this step">✓ accept all</button>` : '');
+};
 const origOn = () => { const v = localStorage.getItem('editorOrig'); return v == null ? innerWidth >= 1700 : v === '1'; };
 function renderMain() {
   const r = findRec(selected);
@@ -1491,7 +1507,7 @@ function renderMain() {
   ${todoHtml(r)}
   <div class="cols ${wo ? 'withorig' : ''}">
     <div class="col"><div class="card grid"><h3>Ingredients <small style="text-transform:none;letter-spacing:0;font-weight:400">${rows.length}</small></h3>${rows.map((_, n) => rowHtml(r, rows, n)).join('') || '<p><i>No ingredients yet.</i></p>'}<button class="btn" data-addrow="1">+ Add ingredient</button></div></div>
-    <div class="col"><div class="card grid"><h3>Steps <small style="text-transform:none;letter-spacing:0;font-weight:400">${steps.filter((x) => !isHeader(x)).length}</small></h3>${steps.map((_, n) => stepHtml(r, steps, n, rows, an)).join('') || '<p><i>No steps yet.</i></p>'}<button class="btn" data-addstep="1">+ Add step</button><button class="btn" data-addhead="1">+ Section heading</button></div></div>
+    <div class="col"><div class="card grid"><h3>Steps <small style="text-transform:none;letter-spacing:0;font-weight:400">${steps.filter((x) => !isHeader(x)).length}</small></h3>${steps.map((_, n) => stepHtml(r, steps, n, rows, an)).join('') || '<p><i>No steps yet.</i></p>'}<button class="btn" data-addstep="1">+ Add step</button><button class="btn" data-redetect="1" title="Look through the step text again for ingredients, times, tools and temperatures">Detect again</button><button class="btn" data-acceptall="1" title="Write everything detected into all steps">Accept all detected</button><button class="btn" data-addhead="1">+ Section heading</button></div></div>
     ${wo ? `<div class="col">${originalHtml(r)}</div>` : ''}
   </div>`;
   document.querySelectorAll('#main textarea[data-st]').forEach(autosize);
@@ -1532,6 +1548,17 @@ document.addEventListener('click', (e) => {
     return redo();
   }
   if (d.hint) { snap(true); const [n, k] = d.hint.split(':').map(Number), row = rows()[n]; Object.assign(row, rowHints(row)[k].patch); return redo(); }
+  if (d.acc != null || d.accall != null) {
+    snap(true); const [n, k] = String(d.acc ?? d.accall + ':').split(':').map((x) => (x === '' ? null : +x));
+    const c = compileStep(stepsOf(findRec(id))[n], rowsOf(findRec(id))), items = autoItems(n, c);
+    const f = applyAuto(stepForm(id, n), k == null ? items : [items[k]]); setStep(id, n, f); return redo();
+  }
+  if (d.acceptall) {
+    snap(true); let cnt = 0; const st = editSteps(id), rs = rowsOf(findRec(id));
+    st.forEach((m, n) => { if (isHeader(m)) return; const items = autoItems(n, compileStep(m, rs)); if (items.length) { cnt += items.length; st[n] = joinStep(applyAuto(splitStep(m, rs), items)); } });
+    redo(); return toast(cnt ? `Accepted ${cnt} detected item${cnt > 1 ? 's' : ''}. Undo reverts.` : 'Nothing new detected.');
+  }
+  if (d.redetect) { renderMain(); const k = document.querySelectorAll('.chip.auto').length; return toast(k ? `Detected ${k} item${k > 1 ? 's' : ''} that can be accepted.` : 'Nothing new detected — everything found is already in the steps.'); }
   if (d.untag) {
     const [n, label] = d.untag.split(/:(.*)/s); snap(true);
     const f = stepForm(id, +n); f.tags = f.tags.filter((x) => x.label !== label && x.shown !== label); setStep(id, +n, f); return redo();
@@ -1552,11 +1579,11 @@ document.addEventListener('input', (e) => {
     if ((f === 'name' || f === 'variant') && row[f]) row[f] = row[f].toLowerCase();
     persist(); updReads(t.closest('.row'), row); return;
   }
-  if (t.dataset.st != null) { autosize(t); snap(); const n = +t.dataset.st, f = stepForm(id, n); f.text = t.value; setStep(id, n, f); persist(); return; }
+  if (t.dataset.st != null) { autosize(t); snap(); const n = +t.dataset.st, f = stepForm(id, n); f.text = t.value; setStep(id, n, f); persist(); refreshChips(n); return; }
   if (t.dataset.hd != null) { snap(); editSteps(id)[+t.dataset.hd] = '## ' + t.value; persist(); return; }
   if (t.dataset.sf) {
     snap(); const n = +t.dataset.n, f = stepForm(id, n);
-    f[t.dataset.sf] = t.value.split(/\s*,\s*/).filter(Boolean); setStep(id, n, f); persist();
+    f[t.dataset.sf] = t.value.split(/\s*,\s*/).filter(Boolean); setStep(id, n, f); persist(); refreshChips(n);
   }
 });
 document.addEventListener('change', (e) => {
