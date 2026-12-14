@@ -1,75 +1,9 @@
 {
- "? garlic": {
-  "family": "? garlic",
-  "form": "",
-  "storage": "produce",
-  "category": "produce",
-  "tags": [],
-  "auto": true
- },
- "?half-and-half": {
-  "family": "?half-and-half",
-  "form": "",
-  "storage": "fridge",
-  "category": "dairy & eggs",
-  "tags": [
-   "dairy"
-  ],
-  "auto": true
- },
- "\"ramen noodles\"": {
-  "family": "\"ramen noodles\"",
-  "form": "",
-  "storage": "pantry",
-  "category": "grains & baking",
-  "tags": [
-   "gluten"
-  ],
-  "auto": true
- },
- "1 cups flour": {
-  "family": "1 cups",
-  "form": "flour",
-  "storage": "pantry",
-  "category": "grains & baking",
-  "tags": [
-   "gluten"
-  ],
-  "auto": true
- },
- "1 tbsp olive oil": {
-  "family": "1 tbsp olive",
-  "form": "oil",
-  "storage": "pantry",
-  "category": "oils & condiments",
-  "tags": [],
-  "auto": true
- },
- "2 tbsp margarine": {
-  "family": "2 tbsp margarine",
-  "form": "",
-  "storage": "fridge",
-  "category": "dairy & eggs",
-  "tags": [
-   "dairy"
-  ],
-  "auto": true
- },
- "2 tbsp peanut butter": {
-  "family": "2 tbsp peanut butter",
-  "form": "",
-  "storage": "pantry",
-  "category": "canned & jarred",
-  "tags": [
-   "peanuts"
-  ],
-  "auto": true
- },
  "7-up": {
   "family": "7-up",
   "form": "",
   "storage": "pantry",
-  "category": "other",
+  "category": "beverages & alcohol",
   "tags": [],
   "auto": true
  },
@@ -91,16 +25,6 @@
  },
  "all-purpose flour": {
   "family": "all-purpose",
-  "form": "flour",
-  "storage": "pantry",
-  "category": "grains & baking",
-  "tags": [
-   "gluten"
-  ],
-  "auto": true
- },
- "all-purpose or bread flour": {
-  "family": "all-purpose or bread",
   "form": "flour",
   "storage": "pantry",
   "category": "grains & baking",
@@ -141,7 +65,7 @@
   "family": "almonds",
   "form": "",
   "storage": "pantry",
-  "category": "other",
+  "category": "nuts & seeds",
   "tags": [
    "tree nuts"
   ],
@@ -151,7 +75,7 @@
   "family": "amaretto",
   "form": "",
   "storage": "pantry",
-  "category": "other",
+  "category": "beverages & alcohol",
   "tags": [],
   "auto": true
  },
@@ -178,7 +102,7 @@
  "apple": {
   "family": "apple",
   "form": "",
-  "storage": "produce",
+  "storage": "pantry",
   "category": "produce",
   "tags": [],
   "auto": true
@@ -187,7 +111,7 @@
   "family": "apple",
   "form": "juice",
   "storage": "pantry",
-  "category": "beverages & alcohol",
+  "category": "produce",
   "tags": [],
   "auto": true
  },
@@ -203,7 +127,7 @@
   "family": "apples",
   "form": "",
   "storage": "pantry",
-  "category": "other",
+  "category": "produce",
   "tags": [],
   "auto": true
  },
@@ -258,8 +182,8 @@
  "baby clams": {
   "family": "baby clams",
   "form": "",
-  "storage": "pantry",
-  "category": "other",
+  "storage": "fridge",
+  "category": "meat & seafood",
   "tags": [
    "shellfish"
   ],
@@ -343,7 +267,7 @@
   "family": "bar paraffin",
   "form": "",
   "storage": "pantry",
-  "category": "other",
+  "category": "grains & baking",
   "tags": [],
   "auto": true
  },
@@ -351,7 +275,7 @@
   "family": "basic crepe",
   "form": "",
   "storage": "pantry",
-  "category": "other",
+  "category": "grains & baking",
   "tags": [],
   "auto": true
  },
@@ -390,8 +314,8 @@
  "bay leave": {
   "family": "bay leave",
   "form": "",
-  "storage": "pantry",
-  "category": "other",
+  "storage": "spice cabinet",
+  "category": "spices & seasonings",
   "tags": [],
   "auto": true
  },
@@ -453,6 +377,14 @@
   "tags": [],
   "auto": true
  },
+ "beef stock": {
+  "family": "beef",
+  "form": "stock",
+  "storage": "pantry",
+  "category": "canned & jarred",
+  "tags": [],
+  "auto": true
+ },
  "beer": {
   "family": "beer",
   "form": "",
@@ -475,20 +407,12 @@
   "family": "bisquick",
   "form": "",
   "storage": "pantry",
-  "category": "other",
+  "category": "grains & baking",
   "tags": [],
   "auto": true
  },
  "bittersweet chocolate": {
   "family": "bittersweet chocolate",
-  "form": "",
-  "storage": "pantry",
-  "category": "grains & baking",
-  "tags": [],
-  "auto": true
- },
- "bittersweet or semi-sweet chocolate": {
-  "family": "bittersweet or semi-sweet chocolate",
   "form": "",
   "storage": "pantry",
   "category": "grains & baking",
@@ -562,22 +486,6 @@
  "bottled mild green chile": {
   "family": "bottled mild green chile",
   "form": "",
-  "storage": "pantry",
-  "category": "other",
-  "tags": [],
-  "auto": true
- },
- "bottles club soda": {
-  "family": "bottles club soda",
-  "form": "",
-  "storage": "pantry",
-  "category": "beverages & alcohol",
-  "tags": [],
-  "auto": true
- },
- "bottles ginger ale": {
-  "family": "bottles ginger ale",
-  "form": "",
   "storage": "produce",
   "category": "produce",
   "tags": [],
@@ -586,14 +494,6 @@
  "bourbon": {
   "family": "bourbon",
   "form": "",
-  "storage": "pantry",
-  "category": "beverages & alcohol",
-  "tags": [],
-  "auto": true
- },
- "bourbon or apple juice": {
-  "family": "bourbon or apple",
-  "form": "juice",
   "storage": "pantry",
   "category": "beverages & alcohol",
   "tags": [],
@@ -636,6 +536,16 @@
  "bread": {
   "family": "bread",
   "form": "",
+  "storage": "pantry",
+  "category": "grains & baking",
+  "tags": [
+   "gluten"
+  ],
+  "auto": true
+ },
+ "bread flour": {
+  "family": "bread",
+  "form": "flour",
   "storage": "pantry",
   "category": "grains & baking",
   "tags": [
@@ -691,7 +601,7 @@
   "family": "broken pecans",
   "form": "",
   "storage": "pantry",
-  "category": "other",
+  "category": "nuts & seeds",
   "tags": [
    "tree nuts"
   ],
@@ -701,10 +611,18 @@
   "family": "broken walnuts",
   "form": "",
   "storage": "pantry",
-  "category": "other",
+  "category": "nuts & seeds",
   "tags": [
    "tree nuts"
   ],
+  "auto": true
+ },
+ "broth": {
+  "family": "broth",
+  "form": "",
+  "storage": "pantry",
+  "category": "canned & jarred",
+  "tags": [],
   "auto": true
  },
  "brown sugar": {
@@ -723,11 +641,19 @@
   "tags": [],
   "auto": true
  },
+ "bulk sausage": {
+  "family": "bulk",
+  "form": "sausage",
+  "storage": "fridge",
+  "category": "meat & seafood",
+  "tags": [],
+  "auto": true
+ },
  "burgundy": {
   "family": "burgundy",
   "form": "",
   "storage": "pantry",
-  "category": "other",
+  "category": "beverages & alcohol",
   "tags": [],
   "auto": true
  },
@@ -751,18 +677,8 @@
   ],
   "auto": true
  },
- "butter or 4 tbsp olive oil": {
-  "family": "butter or 4 tbsp olive",
-  "form": "oil",
-  "storage": "fridge",
-  "category": "dairy & eggs",
-  "tags": [
-   "dairy"
-  ],
-  "auto": true
- },
- "butter or margarine": {
-  "family": "butter or margarine",
+ "buttermilk": {
+  "family": "buttermilk",
   "form": "",
   "storage": "fridge",
   "category": "dairy & eggs",
@@ -783,7 +699,7 @@
   "family": "butterscotch morsel",
   "form": "",
   "storage": "pantry",
-  "category": "other",
+  "category": "canned & jarred",
   "tags": [],
   "auto": true
  },
@@ -791,7 +707,7 @@
   "family": "butterscotch piece",
   "form": "",
   "storage": "pantry",
-  "category": "other",
+  "category": "canned & jarred",
   "tags": [],
   "auto": true
  },
@@ -815,22 +731,6 @@
   ],
   "auto": true
  },
- "can mandarin oranges": {
-  "family": "can mandarin oranges",
-  "form": "",
-  "storage": "pantry",
-  "category": "other",
-  "tags": [],
-  "auto": true
- },
- "can tomato": {
-  "family": "can tomato",
-  "form": "",
-  "storage": "produce",
-  "category": "produce",
-  "tags": [],
-  "auto": true
- },
  "candied cherries": {
   "family": "candied cherries",
   "form": "",
@@ -847,57 +747,11 @@
   "tags": [],
   "auto": true
  },
- "cans clam chowder": {
-  "family": "cans clam chowder",
-  "form": "",
-  "storage": "fridge",
-  "category": "meat & seafood",
-  "tags": [
-   "shellfish"
-  ],
-  "auto": true
- },
- "cans cream of mushroom": {
-  "family": "cans cream of mushroom",
-  "form": "",
-  "storage": "fridge",
-  "category": "dairy & eggs",
-  "tags": [
-   "dairy"
-  ],
-  "auto": true
- },
- "cans cream of mushroom soup": {
-  "family": "cans cream of mushroom soup",
-  "form": "",
-  "storage": "fridge",
-  "category": "dairy & eggs",
-  "tags": [
-   "dairy"
-  ],
-  "auto": true
- },
- "cans good tomato sauce": {
-  "family": "cans good tomato",
-  "form": "sauce",
-  "storage": "pantry",
-  "category": "canned & jarred",
-  "tags": [],
-  "auto": true
- },
- "cans tomato": {
-  "family": "cans tomato",
-  "form": "",
-  "storage": "produce",
-  "category": "produce",
-  "tags": [],
-  "auto": true
- },
  "caper": {
   "family": "caper",
   "form": "",
   "storage": "pantry",
-  "category": "other",
+  "category": "canned & jarred",
   "tags": [],
   "auto": true
  },
@@ -905,7 +759,7 @@
   "family": "caramel",
   "form": "",
   "storage": "pantry",
-  "category": "other",
+  "category": "grains & baking",
   "tags": [],
   "auto": true
  },
@@ -939,7 +793,7 @@
   "family": "catsup",
   "form": "",
   "storage": "pantry",
-  "category": "other",
+  "category": "oils & condiments",
   "tags": [],
   "auto": true
  },
@@ -1003,7 +857,7 @@
   "family": "champagne",
   "form": "",
   "storage": "pantry",
-  "category": "other",
+  "category": "beverages & alcohol",
   "tags": [],
   "auto": true
  },
@@ -1135,14 +989,6 @@
   "tags": [],
   "auto": true
  },
- "chicken stock or broth": {
-  "family": "chicken stock or",
-  "form": "broth",
-  "storage": "pantry",
-  "category": "canned & jarred",
-  "tags": [],
-  "auto": true
- },
  "chickpea": {
   "family": "chickpea",
   "form": "",
@@ -1162,16 +1008,16 @@
  "chili beans": {
   "family": "chili beans",
   "form": "",
-  "storage": "pantry",
-  "category": "canned & jarred",
+  "storage": "produce",
+  "category": "produce",
   "tags": [],
   "auto": true
  },
  "chili powder": {
   "family": "chili",
   "form": "powder",
-  "storage": "spice cabinet",
-  "category": "spices & seasonings",
+  "storage": "produce",
+  "category": "produce",
   "tags": [],
   "auto": true
  },
@@ -1186,8 +1032,8 @@
  "chilis": {
   "family": "chilis",
   "form": "",
-  "storage": "pantry",
-  "category": "other",
+  "storage": "produce",
+  "category": "produce",
   "tags": [],
   "auto": true
  },
@@ -1212,6 +1058,14 @@
   "form": "",
   "storage": "produce",
   "category": "produce",
+  "tags": [],
+  "auto": true
+ },
+ "chipped beef": {
+  "family": "chipped beef",
+  "form": "",
+  "storage": "fridge",
+  "category": "meat & seafood",
   "tags": [],
   "auto": true
  },
@@ -1393,6 +1247,16 @@
   ],
   "auto": true
  },
+ "clam chowder": {
+  "family": "clam chowder",
+  "form": "",
+  "storage": "fridge",
+  "category": "meat & seafood",
+  "tags": [
+   "shellfish"
+  ],
+  "auto": true
+ },
  "clam juice": {
   "family": "clam",
   "form": "juice",
@@ -1419,11 +1283,19 @@
   "tags": [],
   "auto": true
  },
+ "club soda": {
+  "family": "club soda",
+  "form": "",
+  "storage": "pantry",
+  "category": "beverages & alcohol",
+  "tags": [],
+  "auto": true
+ },
  "cocktail sauce": {
   "family": "cocktail",
   "form": "sauce",
   "storage": "pantry",
-  "category": "other",
+  "category": "oils & condiments",
   "tags": [],
   "auto": true
  },
@@ -1463,7 +1335,7 @@
   "family": "coke",
   "form": "",
   "storage": "pantry",
-  "category": "other",
+  "category": "beverages & alcohol",
   "tags": [],
   "auto": true
  },
@@ -1477,16 +1349,6 @@
  },
  "cold milk": {
   "family": "cold milk",
-  "form": "",
-  "storage": "fridge",
-  "category": "dairy & eggs",
-  "tags": [
-   "dairy"
-  ],
-  "auto": true
- },
- "cold milk or half-and-half": {
-  "family": "cold milk or half-and-half",
   "form": "",
   "storage": "fridge",
   "category": "dairy & eggs",
@@ -1621,7 +1483,7 @@
   "family": "cornbread",
   "form": "",
   "storage": "pantry",
-  "category": "other",
+  "category": "grains & baking",
   "tags": [],
   "auto": true
  },
@@ -1683,14 +1545,6 @@
   "family": "crackers",
   "form": "",
   "storage": "pantry",
-  "category": "other",
-  "tags": [],
-  "auto": true
- },
- "crackers or potato chips": {
-  "family": "crackers or potato",
-  "form": "chips",
-  "storage": "pantry",
   "category": "grains & baking",
   "tags": [],
   "auto": true
@@ -1711,8 +1565,8 @@
   "tags": [],
   "auto": true
  },
- "cream cheese": {
-  "family": "cream cheese",
+ "cream": {
+  "family": "cream",
   "form": "",
   "storage": "fridge",
   "category": "dairy & eggs",
@@ -1721,8 +1575,8 @@
   ],
   "auto": true
  },
- "cream cheese (2 package": {
-  "family": "cream cheese (2 package",
+ "cream cheese": {
+  "family": "cream cheese",
   "form": "",
   "storage": "fridge",
   "category": "dairy & eggs",
@@ -1811,7 +1665,7 @@
   "family": "crisco",
   "form": "",
   "storage": "pantry",
-  "category": "other",
+  "category": "oils & condiments",
   "tags": [],
   "auto": true
  },
@@ -1819,7 +1673,7 @@
   "family": "croissant",
   "form": "",
   "storage": "pantry",
-  "category": "other",
+  "category": "grains & baking",
   "tags": [],
   "auto": true
  },
@@ -1861,7 +1715,7 @@
   "family": "currant",
   "form": "",
   "storage": "pantry",
-  "category": "other",
+  "category": "produce",
   "tags": [],
   "auto": true
  },
@@ -1967,6 +1821,16 @@
   ],
   "auto": true
  },
+ "dry milk (non-fat, non-fat, dry)": {
+  "family": "dry milk",
+  "form": "non-fat, non-fat, dry",
+  "storage": "pantry",
+  "category": "canned & jarred",
+  "tags": [
+   "dairy"
+  ],
+  "auto": true
+ },
  "dry mustard": {
   "family": "dry mustard",
   "form": "",
@@ -1975,19 +1839,19 @@
   "tags": [],
   "auto": true
  },
+ "dry oregano": {
+  "family": "dry oregano",
+  "form": "",
+  "storage": "spice cabinet",
+  "category": "spices & seasonings",
+  "tags": [],
+  "auto": true
+ },
  "dutch processed cocoa": {
   "family": "dutch processed cocoa",
   "form": "",
   "storage": "pantry",
   "category": "grains & baking",
-  "tags": [],
-  "auto": true
- },
- "each)": {
-  "family": "each)",
-  "form": "",
-  "storage": "pantry",
-  "category": "other",
   "tags": [],
   "auto": true
  },
@@ -2075,21 +1939,11 @@
   ],
   "auto": true
  },
- "egg? yolk?": {
-  "family": "egg? yolk?",
-  "form": "",
-  "storage": "fridge",
-  "category": "dairy & eggs",
-  "tags": [
-   "eggs"
-  ],
-  "auto": true
- },
  "eggnog": {
   "family": "eggnog",
   "form": "",
   "storage": "pantry",
-  "category": "other",
+  "category": "beverages & alcohol",
   "tags": [],
   "auto": true
  },
@@ -2121,6 +1975,16 @@
   ],
   "auto": true
  },
+ "evaporated skimmed milk": {
+  "family": "evaporated skimmed milk",
+  "form": "",
+  "storage": "fridge",
+  "category": "dairy & eggs",
+  "tags": [
+   "dairy"
+  ],
+  "auto": true
+ },
  "extra virgin olive oil": {
   "family": "extra virgin olive",
   "form": "oil",
@@ -2141,15 +2005,15 @@
   "family": "fat",
   "form": "",
   "storage": "pantry",
-  "category": "other",
+  "category": "canned & jarred",
   "tags": [],
   "auto": true
  },
  "feta": {
   "family": "feta",
   "form": "",
-  "storage": "pantry",
-  "category": "other",
+  "storage": "fridge",
+  "category": "dairy & eggs",
   "tags": [],
   "auto": true
  },
@@ -2244,8 +2108,8 @@
  "flank steaks pounded flat": {
   "family": "flank steaks pounded flat",
   "form": "",
-  "storage": "pantry",
-  "category": "other",
+  "storage": "fridge",
+  "category": "meat & seafood",
   "tags": [],
   "auto": true
  },
@@ -2267,16 +2131,6 @@
   "tags": [
    "gluten",
    "soy"
-  ],
-  "auto": true
- },
- "flour or cornstarch": {
-  "family": "flour or cornstarch",
-  "form": "",
-  "storage": "pantry",
-  "category": "grains & baking",
-  "tags": [
-   "gluten"
   ],
   "auto": true
  },
@@ -2343,8 +2197,8 @@
  "fryer": {
   "family": "fryer",
   "form": "",
-  "storage": "pantry",
-  "category": "other",
+  "storage": "fridge",
+  "category": "meat & seafood",
   "tags": [],
   "auto": true
  },
@@ -2448,6 +2302,14 @@
   "tags": [],
   "auto": true
  },
+ "good tomato sauce": {
+  "family": "good tomato",
+  "form": "sauce",
+  "storage": "pantry",
+  "category": "canned & jarred",
+  "tags": [],
+  "auto": true
+ },
  "gorgonzola cheese": {
   "family": "gorgonzola cheese",
   "form": "",
@@ -2458,11 +2320,11 @@
   ],
   "auto": true
  },
- "gouda || swiss": {
-  "family": "gouda || swiss",
+ "gouda": {
+  "family": "gouda",
   "form": "",
-  "storage": "pantry",
-  "category": "other",
+  "storage": "fridge",
+  "category": "dairy & eggs",
   "tags": [],
   "auto": true
  },
@@ -2476,22 +2338,30 @@
   ],
   "auto": true
  },
- "graham crackers": {
-  "family": "graham crackers",
-  "form": "",
-  "storage": "pantry",
-  "category": "grains & baking",
-  "tags": [
-   "gluten"
-  ],
-  "auto": true
- },
  "grand marnier": {
   "family": "grand marnier",
   "form": "",
   "storage": "pantry",
-  "category": "other",
+  "category": "beverages & alcohol",
   "tags": [],
+  "auto": true
+ },
+ "grated orange peel": {
+  "family": "grated orange",
+  "form": "peel",
+  "storage": "fridge",
+  "category": "produce",
+  "tags": [],
+  "auto": true
+ },
+ "grated parmesan": {
+  "family": "parmesan",
+  "form": "grated",
+  "storage": "fridge",
+  "category": "dairy & eggs",
+  "tags": [
+   "dairy"
+  ],
   "auto": true
  },
  "green beans": {
@@ -2505,29 +2375,21 @@
  "green chile salsa": {
   "family": "green chile salsa",
   "form": "",
-  "storage": "pantry",
-  "category": "canned & jarred",
+  "storage": "produce",
+  "category": "produce",
   "tags": [],
   "auto": true
  },
  "green chiles": {
   "family": "green chiles",
   "form": "",
-  "storage": "pantry",
-  "category": "other",
-  "tags": [],
-  "auto": true
- },
- "green onion": {
-  "family": "green onion",
-  "form": "",
   "storage": "produce",
   "category": "produce",
   "tags": [],
   "auto": true
  },
- "green or red pepper": {
-  "family": "green or red pepper",
+ "green onion": {
+  "family": "green onion",
   "form": "",
   "storage": "produce",
   "category": "produce",
@@ -2545,14 +2407,6 @@
  "ground beef": {
   "family": "beef",
   "form": "ground",
-  "storage": "fridge",
-  "category": "meat & seafood",
-  "tags": [],
-  "auto": true
- },
- "ground beef or bulk sausage": {
-  "family": "ground beef or bulk",
-  "form": "sausage",
   "storage": "fridge",
   "category": "meat & seafood",
   "tags": [],
@@ -2590,8 +2444,8 @@
   "tags": [],
   "auto": true
  },
- "ground turkey or lamb": {
-  "family": "turkey or lamb",
+ "ground turkey": {
+  "family": "turkey",
   "form": "ground",
   "storage": "fridge",
   "category": "meat & seafood",
@@ -2627,8 +2481,8 @@
  "hamburger": {
   "family": "hamburger",
   "form": "",
-  "storage": "pantry",
-  "category": "other",
+  "storage": "fridge",
+  "category": "meat & seafood",
   "tags": [],
   "auto": true
  },
@@ -2672,22 +2526,12 @@
   "family": "hawaiin punch",
   "form": "",
   "storage": "pantry",
-  "category": "other",
+  "category": "beverages & alcohol",
   "tags": [],
   "auto": true
  },
  "heavy cream": {
   "family": "heavy cream",
-  "form": "",
-  "storage": "fridge",
-  "category": "dairy & eggs",
-  "tags": [
-   "dairy"
-  ],
-  "auto": true
- },
- "heavy cream || milk": {
-  "family": "heavy cream || milk",
   "form": "",
   "storage": "fridge",
   "category": "dairy & eggs",
@@ -2709,8 +2553,8 @@
  "hen": {
   "family": "hen",
   "form": "",
-  "storage": "pantry",
-  "category": "other",
+  "storage": "fridge",
+  "category": "meat & seafood",
   "tags": [],
   "auto": true
  },
@@ -2718,7 +2562,7 @@
   "family": "hidden valley ranch",
   "form": "",
   "storage": "pantry",
-  "category": "other",
+  "category": "oils & condiments",
   "tags": [],
   "auto": true
  },
@@ -2734,7 +2578,7 @@
   "family": "horseradish",
   "form": "",
   "storage": "pantry",
-  "category": "other",
+  "category": "oils & condiments",
   "tags": [],
   "auto": true
  },
@@ -2813,8 +2657,8 @@
  "irish cream liqueur": {
   "family": "irish cream liqueur",
   "form": "",
-  "storage": "fridge",
-  "category": "dairy & eggs",
+  "storage": "pantry",
+  "category": "beverages & alcohol",
   "tags": [
    "dairy"
   ],
@@ -2828,8 +2672,8 @@
   "tags": [],
   "auto": true
  },
- "italian plum tomatoes (3 can": {
-  "family": "italian plum tomatoes (3 can",
+ "italian plum tomatoes": {
+  "family": "italian plum tomatoes",
   "form": "",
   "storage": "produce",
   "category": "produce",
@@ -2879,16 +2723,8 @@
  "jalapeno": {
   "family": "jalapeno",
   "form": "",
-  "storage": "pantry",
-  "category": "other",
-  "tags": [],
-  "auto": true
- },
- "jar chipped beef": {
-  "family": "jar chipped beef",
-  "form": "",
-  "storage": "fridge",
-  "category": "meat & seafood",
+  "storage": "produce",
+  "category": "produce",
   "tags": [],
   "auto": true
  },
@@ -2906,7 +2742,7 @@
   "family": "kahlua",
   "form": "",
   "storage": "pantry",
-  "category": "other",
+  "category": "beverages & alcohol",
   "tags": [],
   "auto": true
  },
@@ -2922,7 +2758,7 @@
   "family": "kidney",
   "form": "",
   "storage": "pantry",
-  "category": "other",
+  "category": "canned & jarred",
   "tags": [],
   "auto": true
  },
@@ -2938,15 +2774,23 @@
   "family": "ladyfinger",
   "form": "",
   "storage": "pantry",
-  "category": "other",
+  "category": "grains & baking",
   "tags": [],
   "auto": true
  },
- "ladyfingers (3 package": {
-  "family": "ladyfingers (3 package",
+ "ladyfingers": {
+  "family": "ladyfingers",
   "form": "",
   "storage": "pantry",
-  "category": "other",
+  "category": "grains & baking",
+  "tags": [],
+  "auto": true
+ },
+ "lamb": {
+  "family": "lamb",
+  "form": "",
+  "storage": "fridge",
+  "category": "meat & seafood",
   "tags": [],
   "auto": true
  },
@@ -3052,7 +2896,7 @@
   "family": "lentils",
   "form": "",
   "storage": "pantry",
-  "category": "other",
+  "category": "oils & condiments",
   "tags": [],
   "auto": true
  },
@@ -3066,14 +2910,6 @@
  },
  "light brown sugar": {
   "family": "light brown sugar",
-  "form": "",
-  "storage": "pantry",
-  "category": "sweeteners",
-  "tags": [],
-  "auto": true
- },
- "light brown sugar || 1/2 cup packed brown sugar": {
-  "family": "light brown sugar || 1/2 cup packed brown sugar",
   "form": "",
   "storage": "pantry",
   "category": "sweeteners",
@@ -3150,12 +2986,12 @@
   "family": "liquid smoke",
   "form": "",
   "storage": "pantry",
-  "category": "other",
+  "category": "oils & condiments",
   "tags": [],
   "auto": true
  },
- "loin || rib lamb chops": {
-  "family": "loin || rib lamb",
+ "loin lamb chops": {
+  "family": "loin lamb",
   "form": "chops",
   "storage": "fridge",
   "category": "meat & seafood",
@@ -3193,7 +3029,15 @@
  "mandarin orange": {
   "family": "mandarin orange",
   "form": "",
-  "storage": "produce",
+  "storage": "pantry",
+  "category": "produce",
+  "tags": [],
+  "auto": true
+ },
+ "mandarin oranges": {
+  "family": "mandarin oranges",
+  "form": "",
+  "storage": "pantry",
   "category": "produce",
   "tags": [],
   "auto": true
@@ -3210,26 +3054,6 @@
  },
  "margarine": {
   "family": "margarine",
-  "form": "",
-  "storage": "fridge",
-  "category": "dairy & eggs",
-  "tags": [
-   "dairy"
-  ],
-  "auto": true
- },
- "margarine or 1 tbsp butter": {
-  "family": "margarine or 1 tbsp butter",
-  "form": "",
-  "storage": "fridge",
-  "category": "dairy & eggs",
-  "tags": [
-   "dairy"
-  ],
-  "auto": true
- },
- "margarine or butter": {
-  "family": "margarine or butter",
   "form": "",
   "storage": "fridge",
   "category": "dairy & eggs",
@@ -3270,14 +3094,6 @@
   "tags": [],
   "auto": true
  },
- "marshmallows": {
-  "family": "marshmallows",
-  "form": "",
-  "storage": "pantry",
-  "category": "other",
-  "tags": [],
-  "auto": true
- },
  "mascarpone cheese": {
   "family": "mascarpone cheese",
   "form": "",
@@ -3298,19 +3114,19 @@
   ],
   "auto": true
  },
- "mild green chiles (2 can": {
-  "family": "mild green chiles (2 can",
+ "mild green chiles": {
+  "family": "mild green chiles",
   "form": "",
-  "storage": "pantry",
-  "category": "other",
+  "storage": "produce",
+  "category": "produce",
   "tags": [],
   "auto": true
  },
  "mild green chill": {
   "family": "mild green chill",
   "form": "",
-  "storage": "pantry",
-  "category": "other",
+  "storage": "produce",
+  "category": "produce",
   "tags": [],
   "auto": true
  },
@@ -3332,39 +3148,19 @@
   ],
   "auto": true
  },
- "milk || buttermilk": {
-  "family": "milk || buttermilk",
-  "form": "",
-  "storage": "fridge",
-  "category": "dairy & eggs",
-  "tags": [
-   "dairy"
-  ],
-  "auto": true
- },
- "milk or half-and-half": {
-  "family": "milk or half-and-half",
-  "form": "",
-  "storage": "fridge",
-  "category": "dairy & eggs",
-  "tags": [
-   "dairy"
-  ],
-  "auto": true
- },
  "miracle whip": {
   "family": "miracle whip",
   "form": "",
   "storage": "pantry",
-  "category": "other",
+  "category": "oils & condiments",
   "tags": [],
   "auto": true
  },
  "mixed vegetables": {
   "family": "mixed vegetables",
   "form": "",
-  "storage": "pantry",
-  "category": "other",
+  "storage": "produce",
+  "category": "produce",
   "tags": [],
   "auto": true
  },
@@ -3387,8 +3183,8 @@
  "monterey jack": {
   "family": "monterey jack",
   "form": "",
-  "storage": "pantry",
-  "category": "other",
+  "storage": "fridge",
+  "category": "dairy & eggs",
   "tags": [],
   "auto": true
  },
@@ -3453,8 +3249,8 @@
  "no-bean chili": {
   "family": "no-bean chili",
   "form": "",
-  "storage": "pantry",
-  "category": "canned & jarred",
+  "storage": "produce",
+  "category": "produce",
   "tags": [],
   "auto": true
  },
@@ -3462,7 +3258,7 @@
   "family": "non-dairy creamer",
   "form": "",
   "storage": "pantry",
-  "category": "other",
+  "category": "beverages & alcohol",
   "tags": [],
   "auto": true
  },
@@ -3608,19 +3404,11 @@
   "tags": [],
   "auto": true
  },
- "oregano or 1 tsp dry oregano": {
-  "family": "oregano or 1 tsp dry oregano",
+ "oreo": {
+  "family": "oreo",
   "form": "",
-  "storage": "spice cabinet",
-  "category": "spices & seasonings",
-  "tags": [],
-  "auto": true
- },
- "oregano or 1 tsp dry oregano (fresh)": {
-  "family": "oregano or 1 tsp dry oregano",
-  "form": "fresh",
-  "storage": "produce",
-  "category": "spices & seasonings",
+  "storage": "pantry",
+  "category": "grains & baking",
   "tags": [],
   "auto": true
  },
@@ -3628,7 +3416,7 @@
   "family": "oreos",
   "form": "",
   "storage": "pantry",
-  "category": "other",
+  "category": "grains & baking",
   "tags": [],
   "auto": true
  },
@@ -3642,35 +3430,21 @@
   ],
   "auto": true
  },
+ "oyster crackers": {
+  "family": "oyster crackers",
+  "form": "",
+  "storage": "fridge",
+  "category": "meat & seafood",
+  "tags": [
+   "shellfish"
+  ],
+  "auto": true
+ },
  "oz cans tomato paste": {
   "family": "oz cans tomato",
   "form": "paste",
   "storage": "pantry",
   "category": "canned & jarred",
-  "tags": [],
-  "auto": true
- },
- "package chocolate chips": {
-  "family": "package chocolate",
-  "form": "chips",
-  "storage": "pantry",
-  "category": "grains & baking",
-  "tags": [],
-  "auto": true
- },
- "package oreo": {
-  "family": "package oreo",
-  "form": "",
-  "storage": "pantry",
-  "category": "other",
-  "tags": [],
-  "auto": true
- },
- "package)": {
-  "family": "package)",
-  "form": "",
-  "storage": "pantry",
-  "category": "other",
   "tags": [],
   "auto": true
  },
@@ -3728,11 +3502,11 @@
   ],
   "auto": true
  },
- "pastry shells (9 in.)": {
-  "family": "pastry shells (9 in.)",
+ "pastry shells": {
+  "family": "pastry shells",
   "form": "",
   "storage": "pantry",
-  "category": "other",
+  "category": "grains & baking",
   "tags": [],
   "auto": true
  },
@@ -3768,7 +3542,27 @@
   "family": "peanuts",
   "form": "",
   "storage": "pantry",
-  "category": "other",
+  "category": "nuts & seeds",
+  "tags": [
+   "peanuts"
+  ],
+  "auto": true
+ },
+ "peanuts (salted spanish peanuts)": {
+  "family": "peanuts",
+  "form": "salted spanish peanuts",
+  "storage": "pantry",
+  "category": "nuts & seeds",
+  "tags": [
+   "peanuts"
+  ],
+  "auto": true
+ },
+ "peanuts (salted)": {
+  "family": "peanuts",
+  "form": "salted",
+  "storage": "pantry",
+  "category": "nuts & seeds",
   "tags": [
    "peanuts"
   ],
@@ -3786,17 +3580,7 @@
   "family": "pecans",
   "form": "",
   "storage": "pantry",
-  "category": "other",
-  "tags": [
-   "tree nuts"
-  ],
-  "auto": true
- },
- "pecans or raisins": {
-  "family": "pecans or raisins",
-  "form": "",
-  "storage": "pantry",
-  "category": "other",
+  "category": "nuts & seeds",
   "tags": [
    "tree nuts"
   ],
@@ -3824,15 +3608,15 @@
   "family": "pie shell",
   "form": "",
   "storage": "pantry",
-  "category": "other",
+  "category": "grains & baking",
   "tags": [],
   "auto": true
  },
- "pie shell?": {
-  "family": "pie shell?",
-  "form": "",
+ "pie shell (unbaked)": {
+  "family": "pie shell",
+  "form": "unbaked",
   "storage": "pantry",
-  "category": "other",
+  "category": "grains & baking",
   "tags": [],
   "auto": true
  },
@@ -3840,7 +3624,7 @@
   "family": "pimento",
   "form": "",
   "storage": "pantry",
-  "category": "other",
+  "category": "oils & condiments",
   "tags": [],
   "auto": true
  },
@@ -3880,65 +3664,11 @@
   "tags": [],
   "auto": true
  },
- "plus 1 tbsp grated parmesan": {
-  "family": "plus 1 tbsp grated parmesan",
-  "form": "",
-  "storage": "fridge",
-  "category": "dairy & eggs",
-  "tags": [
-   "dairy"
-  ],
-  "auto": true
- },
- "plus 1 tbsp shortening": {
-  "family": "plus 1 tbsp shortening",
-  "form": "",
-  "storage": "pantry",
-  "category": "oils & condiments",
-  "tags": [],
-  "auto": true
- },
- "plus 1 tsp grated orange peel": {
-  "family": "plus 1 tsp grated orange",
-  "form": "peel",
-  "storage": "fridge",
-  "category": "produce",
-  "tags": [],
-  "auto": true
- },
- "plus 1 tsp sesame oil": {
-  "family": "plus 1 tsp sesame",
-  "form": "oil",
-  "storage": "pantry",
-  "category": "oils & condiments",
-  "tags": [
-   "sesame"
-  ],
-  "auto": true
- },
- "plus 2 tbsp evaporated skimmed milk": {
-  "family": "plus 2 tbsp evaporated skimmed milk",
-  "form": "",
-  "storage": "fridge",
-  "category": "dairy & eggs",
-  "tags": [
-   "dairy"
-  ],
-  "auto": true
- },
- "plus 2 tbsp water": {
-  "family": "plus 2 tbsp water",
-  "form": "",
-  "storage": "pantry",
-  "category": "beverages & alcohol",
-  "tags": [],
-  "auto": true
- },
  "popcorn": {
   "family": "popcorn",
   "form": "",
   "storage": "pantry",
-  "category": "other",
+  "category": "grains & baking",
   "tags": [],
   "auto": true
  },
@@ -3998,6 +3728,14 @@
   "tags": [],
   "auto": true
  },
+ "potato chips": {
+  "family": "potato",
+  "form": "chips",
+  "storage": "pantry",
+  "category": "grains & baking",
+  "tags": [],
+  "auto": true
+ },
  "poultry seasoning": {
   "family": "poultry seasoning",
   "form": "",
@@ -4026,7 +3764,7 @@
   "family": "pretzel",
   "form": "",
   "storage": "pantry",
-  "category": "other",
+  "category": "grains & baking",
   "tags": [],
   "auto": true
  },
@@ -4062,6 +3800,32 @@
   "storage": "produce",
   "category": "produce",
   "tags": [],
+  "auto": true
+ },
+ "quick-acting active dry yeast": {
+  "family": "quick-acting active dry yeast",
+  "form": "",
+  "storage": "pantry",
+  "category": "grains & baking",
+  "tags": [],
+  "auto": true
+ },
+ "raisins": {
+  "family": "raisins",
+  "form": "",
+  "storage": "produce",
+  "category": "produce",
+  "tags": [],
+  "auto": true
+ },
+ "ramen noodles": {
+  "family": "ramen",
+  "form": "noodles",
+  "storage": "pantry",
+  "category": "grains & baking",
+  "tags": [
+   "gluten"
+  ],
   "auto": true
  },
  "ranch dressing": {
@@ -4122,8 +3886,8 @@
   ],
   "auto": true
  },
- "red or white onion": {
-  "family": "red or white onion",
+ "red onion": {
+  "family": "red onion",
   "form": "",
   "storage": "produce",
   "category": "produce",
@@ -4190,11 +3954,19 @@
   ],
   "auto": true
  },
- "regular or quick-acting active dry yeast": {
-  "family": "regular or quick-acting active dry yeast",
+ "regular active dry yeast": {
+  "family": "regular active dry yeast",
   "form": "",
   "storage": "pantry",
   "category": "grains & baking",
+  "tags": [],
+  "auto": true
+ },
+ "rib lamb chop": {
+  "family": "rib lamb",
+  "form": "chop",
+  "storage": "fridge",
+  "category": "meat & seafood",
   "tags": [],
   "auto": true
  },
@@ -4232,9 +4004,9 @@
   ],
   "auto": true
  },
- "roast || steak": {
-  "family": "roast ||",
-  "form": "steak",
+ "roast": {
+  "family": "roast",
+  "form": "",
   "storage": "fridge",
   "category": "meat & seafood",
   "tags": [],
@@ -4244,7 +4016,17 @@
   "family": "peanuts",
   "form": "roasted",
   "storage": "pantry",
-  "category": "other",
+  "category": "nuts & seeds",
+  "tags": [
+   "peanuts"
+  ],
+  "auto": true
+ },
+ "roasted peanuts (dry)": {
+  "family": "peanuts",
+  "form": "dry",
+  "storage": "pantry",
+  "category": "nuts & seeds",
   "tags": [
    "peanuts"
   ],
@@ -4271,16 +4053,16 @@
  "romaine": {
   "family": "romaine",
   "form": "",
-  "storage": "pantry",
-  "category": "other",
+  "storage": "produce",
+  "category": "produce",
   "tags": [],
   "auto": true
  },
  "romano": {
   "family": "romano",
   "form": "",
-  "storage": "pantry",
-  "category": "other",
+  "storage": "fridge",
+  "category": "dairy & eggs",
   "tags": [],
   "auto": true
  },
@@ -4306,7 +4088,7 @@
   "family": "rotel",
   "form": "",
   "storage": "pantry",
-  "category": "other",
+  "category": "oils & condiments",
   "tags": [],
   "auto": true
  },
@@ -4314,7 +4096,7 @@
   "family": "rotini",
   "form": "",
   "storage": "pantry",
-  "category": "other",
+  "category": "grains & baking",
   "tags": [],
   "auto": true
  },
@@ -4382,6 +4164,24 @@
   "storage": "pantry",
   "category": "other",
   "tags": [],
+  "auto": true
+ },
+ "semi-sweet chocolate": {
+  "family": "semi-sweet chocolate",
+  "form": "",
+  "storage": "pantry",
+  "category": "grains & baking",
+  "tags": [],
+  "auto": true
+ },
+ "sesame oil": {
+  "family": "sesame",
+  "form": "oil",
+  "storage": "pantry",
+  "category": "oils & condiments",
+  "tags": [
+   "sesame"
+  ],
   "auto": true
  },
  "sesame seeds": {
@@ -4549,11 +4349,19 @@
   "tags": [],
   "auto": true
  },
+ "steak": {
+  "family": "steak",
+  "form": "",
+  "storage": "fridge",
+  "category": "meat & seafood",
+  "tags": [],
+  "auto": true
+ },
  "stew meat": {
   "family": "stew meat",
   "form": "",
-  "storage": "pantry",
-  "category": "other",
+  "storage": "fridge",
+  "category": "meat & seafood",
   "tags": [],
   "auto": true
  },
@@ -4562,6 +4370,14 @@
   "form": "",
   "storage": "fridge",
   "category": "meat & seafood",
+  "tags": [],
+  "auto": true
+ },
+ "stock": {
+  "family": "stock",
+  "form": "",
+  "storage": "pantry",
+  "category": "canned & jarred",
   "tags": [],
   "auto": true
  },
@@ -4584,7 +4400,7 @@
  "stuff with {1 piece of apple}": {
   "family": "stuff with {1 piece of apple}",
   "form": "",
-  "storage": "produce",
+  "storage": "pantry",
   "category": "produce",
   "tags": [],
   "auto": true
@@ -4599,14 +4415,6 @@
  },
  "sugar": {
   "family": "sugar",
-  "form": "",
-  "storage": "pantry",
-  "category": "sweeteners",
-  "tags": [],
-  "auto": true
- },
- "sugar || packed brown sugar": {
-  "family": "sugar || packed brown sugar",
   "form": "",
   "storage": "pantry",
   "category": "sweeteners",
@@ -4639,6 +4447,14 @@
   ],
   "auto": true
  },
+ "swiss": {
+  "family": "swiss",
+  "form": "",
+  "storage": "fridge",
+  "category": "dairy & eggs",
+  "tags": [],
+  "auto": true
+ },
  "swiss cheese": {
   "family": "swiss cheese",
   "form": "",
@@ -4653,7 +4469,7 @@
   "family": "tabasco",
   "form": "",
   "storage": "pantry",
-  "category": "other",
+  "category": "oils & condiments",
   "tags": [],
   "auto": true
  },
@@ -4661,7 +4477,7 @@
   "family": "taco",
   "form": "sauce",
   "storage": "pantry",
-  "category": "other",
+  "category": "oils & condiments",
   "tags": [],
   "auto": true
  },
@@ -4677,7 +4493,7 @@
   "family": "tahini",
   "form": "",
   "storage": "pantry",
-  "category": "other",
+  "category": "oils & condiments",
   "tags": [
    "sesame"
   ],
@@ -4702,16 +4518,16 @@
  "tenderloin": {
   "family": "tenderloin",
   "form": "",
-  "storage": "pantry",
-  "category": "other",
+  "storage": "fridge",
+  "category": "meat & seafood",
   "tags": [],
   "auto": true
  },
  "tenderloin dripping": {
   "family": "tenderloin dripping",
   "form": "",
-  "storage": "pantry",
-  "category": "other",
+  "storage": "fridge",
+  "category": "meat & seafood",
   "tags": [],
   "auto": true
  },
@@ -4719,7 +4535,7 @@
   "family": "teriyaki",
   "form": "sauce",
   "storage": "pantry",
-  "category": "other",
+  "category": "oils & condiments",
   "tags": [],
   "auto": true
  },
@@ -4737,34 +4553,6 @@
   "storage": "produce",
   "category": "spices & seasonings",
   "tags": [],
-  "auto": true
- },
- "to 1 cup cream": {
-  "family": "to 1 cup cream",
-  "form": "",
-  "storage": "fridge",
-  "category": "dairy & eggs",
-  "tags": [
-   "dairy"
-  ],
-  "auto": true
- },
- "to 1/3 cup vinegar": {
-  "family": "to 1/3 cup vinegar",
-  "form": "",
-  "storage": "pantry",
-  "category": "canned & jarred",
-  "tags": [],
-  "auto": true
- },
- "to 16 oz of oyster crackers": {
-  "family": "to 16 oz of oyster crackers",
-  "form": "",
-  "storage": "fridge",
-  "category": "meat & seafood",
-  "tags": [
-   "shellfish"
-  ],
   "auto": true
  },
  "tomato": {
@@ -4815,25 +4603,9 @@
   "tags": [],
   "auto": true
  },
- "tomato paste (3 can": {
-  "family": "tomato paste (3 can",
-  "form": "",
-  "storage": "pantry",
-  "category": "canned & jarred",
-  "tags": [],
-  "auto": true
- },
  "tomato sauce": {
   "family": "tomato",
   "form": "sauce",
-  "storage": "pantry",
-  "category": "canned & jarred",
-  "tags": [],
-  "auto": true
- },
- "tomato sauce (3 can": {
-  "family": "tomato sauce (3 can",
-  "form": "",
   "storage": "pantry",
   "category": "canned & jarred",
   "tags": [],
@@ -4925,14 +4697,6 @@
   ],
   "auto": true
  },
- "unbaked 9-inch pie shell": {
-  "family": "unbaked 9-inch pie shell",
-  "form": "",
-  "storage": "pantry",
-  "category": "other",
-  "tags": [],
-  "auto": true
- },
  "unseasoned mashed potato": {
   "family": "unseasoned mashed potato",
   "form": "",
@@ -5010,8 +4774,8 @@
  "velveeta": {
   "family": "velveeta",
   "form": "",
-  "storage": "pantry",
-  "category": "other",
+  "storage": "fridge",
+  "category": "dairy & eggs",
   "tags": [],
   "auto": true
  },
@@ -5043,11 +4807,19 @@
   "tags": [],
   "auto": true
  },
+ "vinegar (white or apple cider)": {
+  "family": "vinegar",
+  "form": "white or apple cider",
+  "storage": "pantry",
+  "category": "produce",
+  "tags": [],
+  "auto": true
+ },
  "walnuts": {
   "family": "walnuts",
   "form": "",
   "storage": "pantry",
-  "category": "other",
+  "category": "nuts & seeds",
   "tags": [
    "tree nuts"
   ],
@@ -5061,27 +4833,11 @@
   "tags": [],
   "auto": true
  },
- "water || stock": {
-  "family": "water ||",
-  "form": "stock",
-  "storage": "pantry",
-  "category": "canned & jarred",
-  "tags": [],
-  "auto": true
- },
  "water chestnut": {
   "family": "water chestnut",
   "form": "",
   "storage": "pantry",
   "category": "beverages & alcohol",
-  "tags": [],
-  "auto": true
- },
- "water or beef stock": {
-  "family": "water or beef",
-  "form": "stock",
-  "storage": "pantry",
-  "category": "canned & jarred",
   "tags": [],
   "auto": true
  },
@@ -5105,21 +4861,11 @@
   ],
   "auto": true
  },
- "whipping cream or half-and-half": {
-  "family": "whipping cream or half-and-half",
-  "form": "",
-  "storage": "fridge",
-  "category": "dairy & eggs",
-  "tags": [
-   "dairy"
-  ],
-  "auto": true
- },
  "white baking bar": {
   "family": "white baking bar",
   "form": "",
   "storage": "pantry",
-  "category": "other",
+  "category": "grains & baking",
   "tags": [],
   "auto": true
  },
@@ -5151,7 +4897,7 @@
   "family": "white hominy",
   "form": "",
   "storage": "pantry",
-  "category": "other",
+  "category": "oils & condiments",
   "tags": [],
   "auto": true
  },
@@ -5159,7 +4905,15 @@
   "family": "white lima",
   "form": "",
   "storage": "pantry",
-  "category": "other",
+  "category": "canned & jarred",
+  "tags": [],
+  "auto": true
+ },
+ "white onion": {
+  "family": "white onion",
+  "form": "",
+  "storage": "produce",
+  "category": "produce",
   "tags": [],
   "auto": true
  },

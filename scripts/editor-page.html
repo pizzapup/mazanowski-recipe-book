@@ -101,12 +101,20 @@
   dialog::backdrop { background: rgba(0,0,0,.35); }
   .help { font-size: .92rem; } .kbd { font: .85em var(--mono); background: var(--hover); border: 1px solid var(--line); border-radius: 3px; padding: 0 .25rem; }
   .welcome { overflow: auto; }
+  #ingDlg { width: min(46rem, 94vw); max-width: none; } .ingf { display: grid; grid-template-columns: 2fr 1fr 1fr; gap: .2rem .6rem; } .ingf .full { grid-column: 1 / -1; }
+  .chk { display: flex; flex-wrap: wrap; gap: .1rem .8rem; } .chk label { display: inline-flex; gap: .25rem; align-items: center; margin: 0; } .chk input { width: auto; }
+  .nut { display: grid; grid-template-columns: repeat(7, 1fr); gap: .3rem; } .nut small { display: block; color: var(--mute); font-size: .7rem; }
+  .ingtool { display: flex; gap: .4rem; margin-bottom: .4rem; } .ingtool input { flex: 1; } .ingtool select { width: auto; }
+  .inglist { max-height: 60vh; overflow: auto; border: 1px solid var(--line); border-radius: 6px; }
+  .ingrow { display: grid; grid-template-columns: 2fr 1.3fr 1.6fr .5fr .8fr; gap: .5rem; width: 100%; text-align: left; border: 0; border-bottom: 1px solid var(--line); background: none; color: var(--text); padding: .15rem .5rem; font: inherit; } .ingrow:hover { background: var(--hover); } .ingrow span { color: var(--mute); }
+  .ingbtn { text-align: right; margin-top: .6rem; }
 </style>
 </head>
 <body>
 <div id="top">
   <button id="bSb" title="Show or hide the recipe list">☰</button><strong>Recipe editor</strong>
   <button id="bNew">+ New recipe</button>
+  <button id="bIng" title="Standard ingredient list: categories, allergens, substitutes, nutrition">Ingredients</button>
   <button id="bUndo" disabled>↶ Undo</button>
   <button id="bDiscard">Discard my changes</button>
   <button id="bLoad">Open saved changes…</button><input type="file" id="file" accept=".json" hidden>
@@ -145,10 +153,13 @@
   <label for="nCat">Chapter</label><select id="nCat"></select>
   <p style="text-align:right"><button value="cancel" class="btn" type="button" id="nCancel">Cancel</button><button class="btn" id="nOk" value="ok">Create</button></p>
 </form></dialog>
+<dialog id="ingDlg"><div id="ingBox"></div></dialog>
+<datalist id="ingList"></datalist>
 <script>/*LIB*/</script>
 <script>
 const RECIPES = /*DATA*/null;
 const SAVED = /*CORRECTIONS*/null;
+const CATALOG = /*CATALOG*/null;
 const BOOK = /*BOOK*/null;
 const KEY = 'recipe-review-corrections-v2'; // same store as review.html, so edits made in either page show up in both
 const $ = (s, el = document) => el.querySelector(s);
@@ -173,8 +184,93 @@ function normRows(arr) {
   assignRowIds(rows);
   return rows.map((r) => compactRow(r));
 }
+// ----- ingredient catalog: standard list shared by every recipe; edits live in state.ingredients -----
+const ING_ALLERGENS = ['dairy', 'eggs', 'gluten', 'peanuts', 'tree nuts', 'soy', 'fish', 'shellfish', 'sesame'];
+const ING_CATS = ['produce', 'meat & seafood', 'dairy & eggs', 'grains & baking', 'canned & jarred', 'oils & condiments', 'spices & seasonings', 'nuts & seeds', 'sweeteners', 'beverages & alcohol', 'frozen', 'other'];
+const ING_STORE = ['', 'spice cabinet', 'pantry', 'fridge', 'freezer', 'produce', 'counter'];
+const NUTR = [['calories', 'Calories (kcal)'], ['protein', 'Protein (g)'], ['fat', 'Fat (g)'], ['carbs', 'Carbs (g)'], ['fiber', 'Fiber (g)'], ['sugar', 'Sugar (g)'], ['sodium', 'Sodium (mg)']];
+function ingEntries() {
+  const m = new Map(CATALOG.map((e) => [e.id, { ...e }]));
+  for (const [id, s] of Object.entries(state.ingredients || {})) {
+    const e = m.get(id) || { id, name: s.name || id, category: 'other', storage: '', allergens: [], aliases: [], forms: [], uses: 0, recipes: 0, substitutes: [], nutrition: null, notes: '', status: 'custom' };
+    Object.assign(e, s); m.set(id, e);
+  }
+  return [...m.values()].sort((a, b) => a.name.localeCompare(b.name));
+}
+function ingLookup(name) {
+  const id = ingId(canonBase(String(name || '').toLowerCase()));
+  const all = ingEntries();
+  return all.find((e) => e.id === id) || all.find((e) => (e.aliases || []).some((a) => ingId(a) === id)) || null;
+}
+function unknownIng(i) {
+  if (!i.name || i.alternativeTo?.length || ingLookup(i.name)) return '';
+  return `<button class="hint" data-newing="${esc(i.name)}" title="This name is not in the standard ingredient list yet. Add it so it can carry allergens, substitutes and nutrition.">not in ingredient list · + add</button>`;
+}
+function fillIngList() {
+  const names = new Set(); for (const e of ingEntries()) { names.add(e.name); for (const a of e.aliases || []) names.add(a); }
+  $('#ingList').innerHTML = [...names].map((n) => `<option value="${esc(n)}">`).join('');
+}
+function containsOf(r) {
+  const a = new Set(); for (const i of rowsOf(r)) { if (i.alternativeTo?.length) continue; const e = ingLookup(i.name); for (const x of (e ? e.allergens : i.allergens) || []) a.add(x); }
+  return [...a].sort();
+}
+let ingFilter = { q: '', f: '' }, ingEdit = null;
+function openIng(id) { ingEdit = id; renderIng(); if (!$('#ingDlg').open) $('#ingDlg').showModal(); }
+function renderIng() {
+  const box = $('#ingBox'), all = ingEntries();
+  if (ingEdit) {
+    const e = ingEdit === '+' ? { id: '', name: ingEdit.name || '', category: 'other', storage: '', allergens: [], aliases: [], substitutes: [], nutrition: null, notes: '', status: 'custom', isNew: true, ...(ingEdit.seed || {}) } : all.find((x) => x.id === ingEdit);
+    const nu = e.nutrition || {};
+    box.innerHTML = `<h3>${e.isNew ? 'New ingredient' : esc(e.name)}</h3>
+    <form id="ingForm" data-id="${esc(e.id)}"><div class="ingf">
+      <div><label>Name (the plain thing you buy, e.g. cheddar cheese)</label><input name="name" value="${esc(e.name)}" required ${e.isNew ? '' : 'readonly'}></div>
+      <div><label>Category</label><select name="category">${ING_CATS.map((c) => `<option ${c === e.category ? 'selected' : ''}>${c}</option>`).join('')}</select></div>
+      <div><label>Kept in</label><select name="storage">${ING_STORE.map((c) => `<option ${c === (e.storage || '') ? 'selected' : ''}>${c}</option>`).join('')}</select></div>
+      <div class="full"><label>Contains (allergens)</label><div class="chk">${ING_ALLERGENS.map((a) => `<label><input type="checkbox" name="al" value="${a}" ${(e.allergens || []).includes(a) ? 'checked' : ''}> ${a}</label>`).join('')}</div></div>
+      <div class="full"><label>Other names, comma separated (e.g. catsup, ketchup)</label><input name="aliases" value="${esc((e.aliases || []).join(', '))}"></div>
+      <div class="full"><label>Can be swapped for (comma separated, optional ratio in brackets, e.g. margarine (1:1))</label><input name="subs" value="${esc((e.substitutes || []).map((s) => s.name + (s.ratio ? ' (' + s.ratio + ')' : '')).join(', '))}"></div>
+      <div class="full"><label>Nutrition per 100 g (optional)</label><div class="nut">${NUTR.map(([k, l]) => `<span><small>${l}</small><input name="n_${k}" inputmode="decimal" value="${esc(nu[k] ?? '')}"></span>`).join('')}</div></div>
+      <div class="full"><label>Notes</label><input name="notes" value="${esc(e.notes || '')}"></div>
+    </div>
+    <p class="ingbtn"><button type="button" class="btn" data-ingback="1">← All ingredients</button><button class="btn primary" value="ok">${e.isNew ? 'Add ingredient' : 'Save (marks as confirmed)'}</button></p></form>`;
+    return;
+  }
+  const q = ingFilter.q.toLowerCase(), f = ingFilter.f;
+  const list = all.filter((e) => (!q || e.name.toLowerCase().includes(q) || (e.aliases || []).some((a) => a.toLowerCase().includes(q))) && (!f || (f === 'other' ? e.category === 'other' : f === 'unconfirmed' ? e.status === 'auto' : f === 'nonutrition' ? !e.nutrition : f === 'custom' ? e.status === 'custom' : true)));
+  box.innerHTML = `<h3>Ingredients <small>${all.length} in the standard list · ${all.filter((e) => e.status !== 'auto').length} confirmed</small></h3>
+  <div class="ingtool"><input id="ingQ" type="search" placeholder="Search…" value="${esc(ingFilter.q)}"><select id="ingF"><option value="">All</option><option value="other" ${f === 'other' ? 'selected' : ''}>No category yet</option><option value="unconfirmed" ${f === 'unconfirmed' ? 'selected' : ''}>Not confirmed</option><option value="nonutrition" ${f === 'nonutrition' ? 'selected' : ''}>No nutrition</option><option value="custom" ${f === 'custom' ? 'selected' : ''}>Added by me</option></select><button class="btn" data-ingnew="1">+ New ingredient</button><button class="btn" onclick="this.closest('dialog').close()">Close</button></div>
+  <div class="inglist">${list.slice(0, 400).map((e) => `<button class="ingrow" data-ingopen="${esc(e.id)}"><b>${esc(e.name)}</b><span>${esc(e.category)}</span><span>${(e.allergens || []).join(', ') || '–'}</span><span>${e.uses ? e.uses + '×' : 'new'}</span><span>${e.status}</span></button>`).join('') || '<p><i>Nothing matches.</i></p>'}${list.length > 400 ? `<p><i>${list.length - 400} more: narrow the search.</i></p>` : ''}</div>`;
+}
+function saveIng(form) {
+  const fd = new FormData(form), name = String(fd.get('name') || '').trim().toLowerCase(); if (!name) return;
+  const id = form.dataset.id || ingId(canonBase(name)); if (!id) return;
+  const nutrition = {}; for (const [k] of NUTR) { const v = parseFloat(fd.get('n_' + k)); if (!Number.isNaN(v)) nutrition[k] = v; }
+  const list = (v) => String(v || '').split(',').map((x) => x.trim()).filter(Boolean);
+  snap(true);
+  state.ingredients[id] = {
+    name, category: fd.get('category'), storage: fd.get('storage'), allergens: fd.getAll('al').sort(), allergensChecked: true,
+    aliases: list(fd.get('aliases')).map((a) => a.toLowerCase()),
+    substitutes: list(fd.get('subs')).map((x) => { const m = x.match(/^(.*?)\s*\((.*)\)$/); return { name: (m ? m[1] : x).toLowerCase(), ratio: m ? m[2] : '', note: '', source: 'you', confidence: 'high' }; }),
+    nutrition: Object.keys(nutrition).length ? nutrition : null, notes: String(fd.get('notes') || ''),
+    status: CATALOG.some((e) => e.id === id) ? 'confirmed' : 'custom',
+  };
+  persist(); fillIngList(); ingEdit = null; renderIng(); renderMain(); toast('Ingredient saved. Every recipe that uses it picks this up.');
+}
+document.addEventListener('click', (e) => {
+  const b = e.target.closest('button'); if (!b) return; const d = b.dataset;
+  if (d.ingopen) { ingEdit = d.ingopen; renderIng(); }
+  else if (d.ingback) { ingEdit = null; renderIng(); }
+  else if (d.ingnew) { ingEdit = '+'; renderIng(); }
+  else if (d.newing) { ingEdit = '+'; const nm = d.newing; renderIng(); const f = $('#ingForm'); if (f) f.elements.name.value = nm; $('#ingDlg').showModal(); }
+});
+document.addEventListener('submit', (e) => { if (e.target.id === 'ingForm') { e.preventDefault(); saveIng(e.target); } });
+document.addEventListener('input', (e) => { if (e.target.id === 'ingQ') { ingFilter.q = e.target.value; const p = e.target.selectionStart; renderIng(); const n = $('#ingQ'); n.focus(); n.setSelectionRange(p, p); } });
+document.addEventListener('change', (e) => { if (e.target.id === 'ingF') { ingFilter.f = e.target.value; renderIng(); } });
+$('#bIng').onclick = () => { ingEdit = null; renderIng(); $('#ingDlg').showModal(); };
+$('#ingDlg').addEventListener('close', () => { renderMain(); });
+
 function normState(st) {
-  st.splitBefore ||= []; st.nameMerges ||= {}; st.recipes ||= {};
+  st.splitBefore ||= []; st.nameMerges ||= {}; st.recipes ||= {}; st.ingredients ||= {};
   for (const c of Object.values(st.recipes)) if (c.ingredients) c.ingredients = normRows(c.ingredients);
   return st;
 }
@@ -314,12 +410,12 @@ function rowHtml(r, rows, n) {
       <span class="mv"><button data-up="${n}" title="Move up" aria-label="Move ingredient up" tabindex="-1">▲</button><button data-down="${n}" title="Move down" aria-label="Move ingredient down" tabindex="-1">▼</button></span>
       <input ${inp('quantity', fmtQty(i.quantity), 'placeholder="Amt" aria-label="Amount" inputmode="text"')}>
       <select data-rf="unit" aria-label="Unit">${OPTIONS(UNITS, i.unit, '')}</select>
-      <input ${inp('name', i.name, 'placeholder="Ingredient" aria-label="Ingredient"')}>
+      <input ${inp('name', i.name, 'placeholder="Ingredient" aria-label="Ingredient" list="ingList"')}>
       <input ${inp('prep', i.prep, 'placeholder="Notes" aria-label="Notes"')}>
       <span class="o" title="${esc(rowOrigTitle(i))}">${reset ? esc(i.original) : '<i>added</i>'}</span>
       <span><button class="ib" data-more="${n}" title="More details" tabindex="-1">⋯</button>${reset ? `<button class="ib" data-reset="${n}" title="Go back to the imported text" tabindex="-1">↺</button>` : ''}<button class="ib del" data-del="${n}" title="Delete this ingredient" aria-label="Delete ingredient" tabindex="-1">✕</button></span>
     </div>
-    <div class="meta">${bought(i)}${hints.map((h, k) => `<button class="hint" data-hint="${n}:${k}" title="${esc(h.why)}">${esc(h.label)}?</button>`).join('')}${orig?.pkg && !C(r.id).ingredients ? ` <span class="pk ${orig.pkg.basis}">${orig.pkg.size ? esc(orig.pkg.size + ' ' + orig.pkg.container) : 'package size to look up'}</span>` : ''}${(orig?.comments || []).map((c) => `<div class="cmt">💬 ${esc(c.text)}</div>`).join('')}</div>
+    <div class="meta">${bought(i)}${unknownIng(i)}${hints.map((h, k) => `<button class="hint" data-hint="${n}:${k}" title="${esc(h.why)}">${esc(h.label)}?</button>`).join('')}${orig?.pkg && !C(r.id).ingredients ? ` <span class="pk ${orig.pkg.basis}">${orig.pkg.size ? esc(orig.pkg.size + ' ' + orig.pkg.container) : 'package size to look up'}</span>` : ''}${(orig?.comments || []).map((c) => `<div class="cmt">💬 ${esc(c.text)}</div>`).join('')}</div>
     ${more.has(r.id + ':' + n) ? `<div class="more">
       <div><label>Kind / variety</label><input ${inp('variant', i.variant)}></div><div><label>Brand</label><input ${inp('brand', i.brand)}></div>
       <div><label>Package size (e.g. 10.5 oz)</label><input ${inp('size', i.size)}></div><div><label>Up to (for “2 to 3”)</label><input ${inp('quantityMax', fmtQty(i.quantityMax))}></div>
@@ -334,7 +430,12 @@ const bought = (i) => {
   return (b ? `<span class="pk" title="${esc(b)}: a convenience form. The ingredient stays “${esc(canonBase(i.name))}”. Edit under ⋯">also sold ${esc(b)}</span> ` : '') + (pn ? `<span class="pk" title="${esc(pn)}">ⓘ measure differs</span> ` : '');
 };
 const rowOrigTitle = (i) => (i.original && i.original !== '(added by hand)' ? 'Word file: ' + i.original + '\n' : 'Added by you\n') + 'Reads as: ' + (rowText(i) || '(empty)') + ((i.alternativeTo || []).length ? '\n(an “or” alternative)' : '');
-const updReads = (rowEl, row) => { const o = rowEl.querySelector('.o'); if (o) o.title = rowOrigTitle(row); };
+const updReads = (rowEl, row) => {
+  const o = rowEl.querySelector('.o'); if (o) o.title = rowOrigTitle(row);
+  const meta = rowEl.querySelector('.meta'); if (!meta) return;
+  meta.querySelector('[data-newing]')?.remove();
+  const h = unknownIng(row); if (h) meta.insertAdjacentHTML('afterbegin', h);
+};
 const more = new Set();
 function stepHtml(r, steps, n, rows, an) {
   const s = steps[n];
@@ -399,7 +500,7 @@ function renderMain() {
     <button class="nav" data-nav="1" title="Next recipe (Alt + .)">▶</button>
     <label><input type="checkbox" id="rev" ${c.reviewed ? 'checked' : ''}> Looks right</label><label title="Not a real recipe, or a duplicate"><input type="checkbox" id="del" ${c.delete ? 'checked' : ''}> Remove</label>
     ${r.isNew ? '' : `<label><input type="checkbox" id="cmp" ${wo ? 'checked' : ''}> Original</label>`}
-    ${r.yield ? `<small>${esc(r.yield)}</small>` : ''}</div></div>
+    ${r.yield ? `<small>${esc(r.yield)}</small>` : ''}${containsOf(r).length ? `<small title="From the standard ingredient list">Contains: ${containsOf(r).join(', ')}</small>` : ''}</div></div>
   ${todoHtml(r)}
   <div class="cols ${wo ? 'withorig' : ''}">
     <div class="col"><div class="card grid"><h3>Ingredients <small style="text-transform:none;letter-spacing:0;font-weight:400">${rows.length}</small></h3>${rows.map((_, n) => rowHtml(r, rows, n)).join('') || '<p><i>No ingredients yet.</i></p>'}<button class="btn" data-addrow="1">+ Add ingredient</button></div></div>
@@ -525,6 +626,7 @@ $('#file').onchange = async (e) => {
 };
 function exportState() {
   const out = { splitBefore: state.splitBefore, nameMerges: state.nameMerges || {}, recipes: {} };
+  if (state.ingredients && Object.keys(state.ingredients).length) out.ingredients = state.ingredients;
   if (state.archived && Object.keys(state.archived).length) out.archived = state.archived;
   if (state.packageSizes && Object.keys(state.packageSizes).length) out.packageSizes = state.packageSizes;
   if (state.lineAnswers && Object.keys(state.lineAnswers).length) out.lineAnswers = state.lineAnswers;
@@ -590,7 +692,7 @@ document.addEventListener('keydown', (e) => {
     persist(); renderList(); renderMain(); document.querySelector(`textarea[data-st="${n + 1}"]`)?.focus();
   }
 });
-stat(); renderList(); renderMain();
+fillIngList(); stat(); renderList(); renderMain();
 </script>
 </body>
 </html>

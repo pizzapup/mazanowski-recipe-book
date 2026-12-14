@@ -39,7 +39,7 @@ const SIZE_WORDS = { sm: 'small', small: 'small', med: 'medium', medium: 'medium
 
 const NUM = String.raw`\d+\s+\d+\/\d+|\d+\/\d+|\d+(?:\.\d+)?`;
 const QTY_RE = new RegExp(String.raw`^(${NUM})(?:\s*(?:-|–|to|or)\s*(${NUM}))?(?![\d/])\.?\s*(.*)$`, 'i');
-const toNum = (s) =>
+export const toNum = (s) =>
   s == null
     ? null
     : Math.round(

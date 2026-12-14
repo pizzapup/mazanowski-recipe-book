@@ -20,6 +20,15 @@ const PREFIX_FORMS = ['ground', 'dried', 'fresh', 'canned', 'frozen', 'smoked', 
 const T = (re, o) => ({ re, ...o });
 // First match wins. storage/category/tags for a name; the order matters (specific before general).
 const RULES = [
+  T(/\b(bay leaf|bay leave)\b/i, { storage: 'spice cabinet', category: 'spices & seasonings' }),
+  T(/\b(caper|kidney|lima|butterscotch|fat)\b/i, { storage: 'pantry', category: 'canned & jarred' }),
+  T(/\b(currants?|mandarin|apples?)\b/i, { storage: 'pantry', category: 'produce' }),
+  T(/\b(amaretto|kahlua|grand marnier|marnier|burgundy|champagne|7-?up|coke|cola|punch|creamer|eggnog|liqueur|schnapps)\b/i, { storage: 'pantry', category: 'beverages & alcohol' }),
+  T(/\b(feta|gouda|monterey|jack|velveeta|swiss|provolone|romano|colby|brie|havarti|asiago|muenster|gruyere)\b/i, { storage: 'fridge', category: 'dairy & eggs' }),
+  T(/\b(hamburger|stew meat|fryer|hen|brisket|tenderloin|ground chuck|flank|sirloin|drumstick)\b/i, { storage: 'fridge', category: 'meat & seafood' }),
+  T(/\b(horseradish|tabasco|teriyaki|taco sauce|liquid smoke|miracle whip|ranch|catsup|cocktail sauce|rotel|pimento|hominy|lentil|tahini|crisco)\b/i, { storage: 'pantry', category: 'oils & condiments' }),
+  T(/\b(oreo|ladyfinger|pretzel|popcorn|bisquick|cornbread|croissant|rotini|pie shell|pastry shell|crepe|baking bar|morsel|caramel|paraffin)\b/i, { storage: 'pantry', category: 'grains & baking' }),
+  T(/\b(jalapeno|romaine|chiles?|chilis?|chill)\b/i, { storage: 'produce', category: 'produce' }),
   T(/\b(peanut|almond|apple|cashew|sunflower seed) butter\b/i, { storage: 'pantry', category: 'canned & jarred' }),
   T(/\b(lemon|lime|orange) (juice|zest|peel)\b|\b(juice|zest|peel)\b.*\b(lemon|lime|orange)\b/i, { storage: 'fridge', category: 'produce' }),
   T(/\b(salt|(?:^|(?:black|white|ground|cracked|lemon|cayenne) )pepper\b|peppercorn|paprika|cayenne|cinnamon|nutmeg|cloves?\b(?!\s+garlic)|ginger\s+(?:ground|powder)|allspice|cumin|coriander|turmeric|curry|chili powder|oregano|basil|thyme|rosemary|sage|marjoram|dill|tarragon|bay leaf|bay leaves|parsley flakes|garlic (?:powder|salt)|onion (?:powder|salt|flakes)|seasoning|seasoned|italian seasoning|mustard (?:powder|seed)|cardamom|saffron|fennel seed|poppy seed|celery (?:seed|salt)|red pepper flakes|spice|chives?)\b/i,
@@ -67,7 +76,8 @@ export function guessEntry(name, variant = '') {
     family = m[2];
     form = form || m[1];
   }
-  const rule = RULES.find((r) => r.re.test(full)) || null;
+  const single = full.split(/\s+/).map((w) => (w.length > 3 ? w.replace(/ies$/, 'y').replace(/(ch|sh|x|ss)es$/, '$1').replace(/([^s])s$/, '$1').replace(/leave$/, 'leaf') : w)).join(' ');
+  const rule = RULES.find((r) => r.re.test(full)) || RULES.find((r) => r.re.test(single)) || null;
   const tags = ALLERGENS.filter(([, re]) => re.test(full)).map(([t]) => t);
   // "peanut butter" is peanuts, not dairy; "coconut milk", "almond milk" etc. are not dairy
   const cleaned = tags.filter((t) => !(t === 'dairy' && /\b(peanut|almond|coconut|soy|rice|oat|cashew) (milk|butter|cream)\b|cocoa butter|butter bean|cream of tartar/i.test(full)));

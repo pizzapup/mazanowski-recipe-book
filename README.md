@@ -251,3 +251,15 @@ In the editor, anything the pipeline detects in plain step text (ingredients, ti
 - **Dismiss:** ✕ on a chip, or emptying an auto field, adds a `[x: g:sausage]` / `[x: d:20 min]` tag to the step so it is not re-added. `↺ N removed` restores them; "Detect again" clears all dismissals in the recipe.
 - **Coverage:** steps with at least one ingredient link rose 896 → 1015 of 2052 (category words like cheese/meat/seasonings, head-word and singular/plural matching; ambiguous words stay unlinked).
 - **Preparation model:** ingredient = base item (`cheddar`), `prep` = shredded/grated/sliced…. `boughtAs` is an optional hint ("pre-shredded (bagged)") that never changes the canonical ingredient, so shopping, scaling and search treat shredded and block cheddar as the same. `prepNote` flags (never converts) that a cup of shredded cheese differs from a block by weight. Changes are recorded in `fixes` (kind `prep`) with the original line kept. Both appear in the ingredients CSV (`bought_as`, `prep_measure_note`).
+
+## Ingredient catalog (standard ingredient list)
+
+Every ingredient row points to one standard entry (`ingredientId`): the base item, e.g. "cheddar", "beef". Variant (ground), prep (shredded) and the original text stay on the recipe row, so "shredded cheddar" and "cheddar block" are the same ingredient for shopping, scaling, substitution and search.
+
+- Built by `scripts/catalog.mjs` during `npm run parse`; outputs `data/ingredient-catalog.{json,csv,md}` and `site/data/ingredients.json`.
+- Entry fields: name, category, storage, allergens, aliases, forms seen, substitutes, nutrition (per 100 g: calories, protein, fat, carbs, fiber, sugar, sodium), notes, status (`auto` guessed, `confirmed` edited by a person, `custom` created by a person).
+- Name cleanup (`standardizeRows`): "butter or margarine" becomes butter + an "or" alternative row, "plus 1 tbsp" and "(9 in.)" move to notes, "to 16 oz" becomes a range, stray `?` and cut-off parentheses are removed, singular/plural pairs merge. Each change is recorded in the row's `fixes` (kind `name`, with original, reason, confidence). Names that still look wrong are flagged "Ingredient check".
+- Substitutes: a small seed list (medium confidence) plus the book's own "or" pairs (high confidence).
+- Editor: the **Ingredients** button opens the manager (search, filters for no category / not confirmed / no nutrition / added by me, edit, add). Ingredient name boxes autocomplete from the list (including aliases); a name not in the list shows "not in ingredient list · + add". New ingredients work immediately in rows and step detection. Recipe headers show "Contains: …" from the list.
+- Edits are saved in `corrections.json` under `ingredients` and applied on the next parse (category, storage and allergens flow to every recipe).
+- Allergens are guesses from the name until an entry is confirmed; nutrition is empty until entered.
