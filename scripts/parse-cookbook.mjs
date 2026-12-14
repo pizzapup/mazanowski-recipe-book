@@ -1005,6 +1005,16 @@ const bookAnswers = existsSync(answersFile) ? JSON.parse(readFileSync(answersFil
 const bc = buildBookCheck({ recipes, packageLines, answers: bookAnswers });
 for (const inf of bc.inferred) { const rr = recipes.find((x) => x.id === inf.recipeId); if (rr) rr.inferred = { ...(rr.inferred || {}), [inf.field]: { value: inf.value, from: inf.from, confidence: inf.confidence } }; }
 writeFileSync(resolve(root, 'data/book-check.json'), JSON.stringify({ generatedFrom: 'src/assets/cookbook.docx', recipeCount: recipes.length, questions: bc.questions, inferred: bc.inferred }, null, 1) + '\n');
+// Friendly editor page (no login): same corrections store as review.html
+const slim = ({ id, title, category, bookOrder, rawText, ingredients, steps, stepMarkup, base, reviewFlags, reviewScore, comments, yield: y }) => ({ id, title, category, bookOrder, rawText, ingredients, steps, stepMarkup, base, reviewFlags, reviewScore, comments, yield: y });
+writeFileSync(
+  resolve(root, 'data/editor.html'),
+  readFileSync(resolve(root, 'scripts/editor-page.html'), 'utf8')
+    .replace('/*LIB*/', () => inlineLib())
+    .replace('/*DATA*/null', () => safeJson([...recipes].sort((a, b) => a.bookOrder - b.bookOrder).map(slim)))
+    .replace('/*BOOK*/null', () => safeJson(bc.questions.map((q) => ({ recipeId: q.recipeId, id: q.id, kind: q.kind, question: q.question, original: q.original, answered: q.answered }))))
+    .replace('/*CORRECTIONS*/null', () => safeJson({ splitBefore: corrections.splitBefore || [], nameMerges: corrections.nameMerges || {}, recipes: corrections.recipes || {}, archived: corrections.archived || {}, packageSizes: corrections.packageSizes || {} }))
+);
 console.log(`Book check: ${bc.questions.length} questions in ${new Set(bc.questions.map((q) => q.recipeId)).size} recipes`);
 
 // Diff against the previous 245-recipe parse

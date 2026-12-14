@@ -1,0 +1,466 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Recipe editor</title>
+<style>
+  * { box-sizing: border-box; }
+  body { font: 16px/1.45 system-ui, sans-serif; margin: 0; background: #f4f1ea; color: #222; }
+  button { font: inherit; cursor: pointer; }
+  input, select, textarea { font: inherit; padding: .3rem .4rem; border: 1px solid #bbb; border-radius: 6px; background: #fff; max-width: 100%; }
+  #top { position: sticky; top: 0; z-index: 10; background: #b2452c; color: #fff; padding: .5rem 1rem; display: flex; flex-wrap: wrap; gap: .5rem; align-items: center; }
+  #top button { background: #fff; color: #8a2f1b; border: 0; border-radius: 6px; padding: .4rem .8rem; font-weight: 600; }
+  #top button.primary { background: #ffd34d; color: #3a2a00; }
+  #top button:disabled { opacity: .5; cursor: default; }
+  #top .stat { font-size: .9rem; margin-left: auto; }
+  #layout { display: grid; grid-template-columns: 320px minmax(0, 1fr); min-height: calc(100vh - 3rem); }
+  #side { background: #fff; border-right: 1px solid #ddd; padding: .6rem; overflow: auto; max-height: calc(100vh - 3rem); position: sticky; top: 3rem; align-self: start; }
+  #side input[type=search], #side select { width: 100%; margin-bottom: .4rem; }
+  #side h4 { margin: .8rem 0 .2rem; font-size: .8rem; text-transform: uppercase; color: #777; }
+  .ri { display: block; width: 100%; text-align: left; background: none; border: 0; border-radius: 6px; padding: .3rem .4rem; }
+  .ri:hover { background: #f4f1ea; } .ri.on { background: #ffe6b0; font-weight: 600; }
+  .pill { font-size: .72rem; border-radius: 99px; padding: 0 .4rem; margin-left: .2rem; background: #eee; white-space: nowrap; }
+  .pill.flag { background: #f9d6cb; color: #8a2f1b; } .pill.cmt { background: #fff0b0; } .pill.q { background: #fde4c8; } .pill.ed { background: #d7efd7; } .pill.done { background: #d7efd7; }
+  #main { padding: 1rem; min-width: 0; }
+  .card { background: #fff; border: 1px solid #ddd; border-radius: 10px; padding: .8rem 1rem; margin-bottom: 1rem; }
+  .card h3 { margin: 0 0 .5rem; font-size: 1.05rem; }
+  .head { display: grid; grid-template-columns: 1fr 16rem; gap: .6rem; }
+  .head input.title { font-size: 1.3rem; font-weight: 700; width: 100%; }
+  .head label { font-size: .8rem; color: #666; display: block; }
+  .head select { width: 100%; }
+  .todo { background: #fff8dc; border-color: #e6cf6e; }
+  .todo li { margin: .25rem 0; }
+  .todo .orig { font: 13px ui-monospace, Menlo, monospace; background: #fff; padding: 0 .3rem; border-radius: 4px; }
+  .two { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); gap: 1rem; }
+  @media (max-width: 1100px) { .two { grid-template-columns: 1fr; } #layout { grid-template-columns: 1fr; } #side { position: static; max-height: 18rem; } }
+  .orig-col { background: #faf7f0; border: 1px dashed #cdbf9d; border-radius: 8px; padding: .5rem .7rem; font-size: .88rem; align-self: start; }
+  .orig-col h4 { margin: .1rem 0 .3rem; } .orig-col ul { margin: 0; padding-left: 1.1rem; } .orig-col li { margin: .1rem 0; }
+  .orig-col pre { white-space: pre-wrap; font: 12px ui-monospace, Menlo, monospace; margin: 0; max-height: 18rem; overflow: auto; }
+  .row { border-top: 1px solid #eee; padding: .4rem 0; }
+  .row .line { display: grid; grid-template-columns: auto 4.2rem 6.2rem minmax(8rem, 1fr) minmax(8rem, 1fr) auto; gap: .3rem; align-items: center; }
+  .row.low { background: #fff3ee; } .row.alt { background: #eef5ff; }
+  .row .meta { font-size: .8rem; color: #666; margin: .15rem 0 0 2.4rem; }
+  .row .meta .reads { color: #2d6a4f; }
+  .mv { display: inline-flex; flex-direction: column; } .mv button, .ib { border: 1px solid #ccc; background: #f6f6f6; border-radius: 5px; padding: 0 .4rem; line-height: 1.2; }
+  .ib.del { color: #a00; } .ib.on { background: #ffe6b0; }
+  .more { margin: .3rem 0 0 2.4rem; display: grid; grid-template-columns: repeat(auto-fill, minmax(11rem, 1fr)); gap: .3rem; }
+  .more label { font-size: .75rem; color: #666; display: block; }
+  .grp { margin: .6rem 0 0; font-weight: 700; color: #4a5b3f; }
+  .step { border-top: 1px solid #eee; padding: .5rem 0; }
+  .step .top { display: flex; gap: .4rem; align-items: center; margin-bottom: .2rem; }
+  .step textarea { width: 100%; min-height: 3.2rem; resize: vertical; }
+  .step .opts { display: flex; flex-wrap: wrap; gap: .4rem .8rem; font-size: .85rem; margin-top: .3rem; align-items: center; }
+  .step .opts label { color: #555; } .step .opts input { width: 9rem; }
+  .chip { display: inline-block; background: #e2eefc; border-radius: 99px; padding: 0 .5rem; margin: 1px; font-size: .8rem; }
+  .chip.auto { background: #eee; } .chip button { border: 0; background: none; color: #555; }
+  .sechead { display: flex; gap: .4rem; align-items: center; border-top: 2px solid #b8c8ac; padding-top: .5rem; margin-top: .4rem; } .sechead input { flex: 1; font-weight: 700; background: #eef4ea; }
+  .hint { background: #fff0c2; border: 1px solid #e0c36a; border-radius: 99px; padding: 0 .5rem; font-size: .8rem; margin-right: .3rem; }
+  .btn { background: #f6efe3; border: 1px solid #d7c9ab; border-radius: 6px; padding: .3rem .7rem; margin: .4rem .3rem 0 0; }
+  .cmt { background: #fff3c4; border: 1px solid #e6cf6e; border-radius: 6px; padding: .1rem .4rem; margin: .2rem 0; font-size: .85rem; }
+  .pk { font-size: .75rem; background: #e3eefc; border-radius: 99px; padding: 0 .4rem; }
+  .pk.LOOKUP { background: #fde4c8; }
+  .warn { color: #b00; font-size: .85rem; }
+  #toast { position: fixed; bottom: 1rem; left: 50%; transform: translateX(-50%); background: #333; color: #fff; padding: .5rem 1rem; border-radius: 8px; display: none; z-index: 20; }
+  dialog { border: 1px solid #999; border-radius: 10px; padding: 1rem 1.2rem; max-width: 32rem; } dialog label { display: block; margin: .5rem 0 .1rem; font-size: .85rem; }
+  dialog input, dialog select { width: 100%; }
+  .help { font-size: .9rem; }
+</style>
+</head>
+<body>
+<div id="top">
+  <strong>Recipe editor</strong>
+  <button id="bNew">+ New recipe</button>
+  <button id="bUndo" disabled>↶ Undo</button>
+  <button id="bDiscard">Discard my changes</button>
+  <button id="bLoad">Open saved changes…</button><input type="file" id="file" accept=".json" hidden>
+  <button id="bSave" class="primary">⬇ Save my changes</button>
+  <span class="stat" id="stat"></span>
+</div>
+<div id="layout">
+  <nav id="side">
+    <input type="search" id="q" placeholder="Search recipes or ingredients…" aria-label="Search recipes">
+    <select id="filter" aria-label="Show">
+      <option value="all">Show all recipes</option>
+      <option value="flag">Needs a look (flagged)</option>
+      <option value="book">Has a book question</option>
+      <option value="edited">I changed these</option>
+      <option value="new">New recipes</option>
+      <option value="notdone">Not marked “looks right”</option>
+    </select>
+    <div id="rlist"></div>
+  </nav>
+  <main id="main"></main>
+</div>
+<div id="toast"></div>
+<dialog id="newDlg"><form method="dialog" id="newForm">
+  <h3>New recipe</h3>
+  <label for="nTitle">Title</label><input id="nTitle" required>
+  <label for="nCat">Chapter</label><select id="nCat"></select>
+  <p style="text-align:right"><button value="cancel" class="btn" type="button" id="nCancel">Cancel</button><button class="btn" id="nOk" value="ok">Create</button></p>
+</form></dialog>
+<script>/*LIB*/</script>
+<script>
+const RECIPES = /*DATA*/null;
+const SAVED = /*CORRECTIONS*/null;
+const BOOK = /*BOOK*/null;
+const KEY = 'recipe-review-corrections-v2'; // same store as review.html, so edits made in either page show up in both
+const $ = (s, el = document) => el.querySelector(s);
+const esc = (s) => String(s ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const clone = (o) => JSON.parse(JSON.stringify(o));
+const slug = (t) => t.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+const CATS = [...new Set(RECIPES.map((r) => r.category))];
+
+function parseQty(t) {
+  t = String(t ?? '').trim(); if (!t) return null;
+  let tot = 0;
+  for (const p of t.split(/\s+/)) {
+    const m = p.match(/^(\d+)\/(\d+)$/);
+    const v = m ? +m[1] / +m[2] : +p;
+    if (Number.isNaN(v) || (m && +m[2] === 0)) return NaN;
+    tot += v;
+  }
+  return Math.round(tot * 1000) / 1000;
+}
+function normRows(arr) {
+  const rows = arr.flatMap((l) => (typeof l === 'string' ? parseIngredientLine(l, null, l) : [{ ...migrateRow(l) }]));
+  assignRowIds(rows);
+  return rows.map((r) => compactRow(r));
+}
+function normState(st) {
+  st.splitBefore ||= []; st.nameMerges ||= {}; st.recipes ||= {};
+  for (const c of Object.values(st.recipes)) if (c.ingredients) c.ingredients = normRows(c.ingredients);
+  return st;
+}
+let state = normState(JSON.parse(localStorage.getItem(KEY) || 'null') || clone(SAVED));
+let selected = null, dirtySinceSave = false;
+const undo = [];
+let lastSnap = 0;
+function snap(force) {
+  const now = Date.now();
+  if (!force && now - lastSnap < 1500) return;
+  lastSnap = now; undo.push(JSON.stringify(state)); if (undo.length > 80) undo.shift();
+  $('#bUndo').disabled = false;
+}
+function persist() { localStorage.setItem(KEY, JSON.stringify(state)); dirtySinceSave = true; stat(); }
+function toast(msg) { const t = $('#toast'); t.textContent = msg; t.style.display = 'block'; clearTimeout(toast.t); toast.t = setTimeout(() => (t.style.display = 'none'), 2600); }
+
+// ----- recipes (including ones made here) -----
+function virtual() {
+  return Object.entries(state.recipes).filter(([id, c]) => c.new && !RECIPES.some((r) => r.id === id)).map(([id, c]) => ({
+    id, title: c.title || id, category: c.category || (RECIPES.find((r) => r.id === c.after) || {}).category || CATS[0], bookOrder: '+', rawText: '', ingredients: [], steps: [], stepMarkup: [],
+    reviewFlags: [], reviewScore: 0, comments: [], base: { title: '', ingredients: [], steps: [] }, after: c.after, isNew: true,
+  }));
+}
+function allRecipes() {
+  const out = [], v = virtual();
+  for (const r of RECIPES) { out.push(r); out.push(...v.filter((x) => x.after === r.id)); }
+  out.push(...v.filter((x) => !RECIPES.some((r) => r.id === x.after) && !out.includes(x)));
+  return out;
+}
+const findRec = (id) => allRecipes().find((r) => r.id === id);
+const C = (id) => state.recipes[id] || {};
+const rowsOf = (r) => C(r.id).ingredients || normRows(r.ingredients);
+const stepsOf = (r) => C(r.id).steps || r.stepMarkup || r.steps;
+const titleOf = (r) => C(r.id).title ?? r.title;
+const catOf = (r) => C(r.id).category ?? r.category;
+function editRows(id) { const r = findRec(id), c = (state.recipes[id] ||= {}); return (c.ingredients ||= normRows(r.ingredients)); }
+function editSteps(id) { const r = findRec(id), c = (state.recipes[id] ||= {}); return (c.steps ||= [...(r.stepMarkup || r.steps)]); }
+const nextId = (rows) => 'i' + (rows.reduce((n, r) => Math.max(n, +(/^i(\d+)$/.exec(r.id || '') || [0, 0])[1]), 0) + 1);
+const bookQs = (id) => BOOK.filter((q) => q.recipeId === id && !q.answered);
+const isEdited = (id) => { const c = state.recipes[id]; return !!c && Object.keys(c).some((k) => !['reviewed'].includes(k)); };
+const needsLook = (r) => (r.reviewFlags || []).length > 0 || (r.comments || []).length > 0 || rowsOf(r).some((x) => x.confidence === 'low');
+
+// ----- step markup <-> friendly fields -----
+// A step is stored as text with {ingredient} / [d: time] / [u: utensil] / [p: preheat] / [t: temp]. The editor never shows that syntax.
+const TOK = /\{\{[^{}]*\}\}|\{\s*([dupt])\s*:\s*([^{}]*)\}|\[\s*([dupt])\s*:\s*([^\]]*)\]|\{([^{}=]*?)\}/g;
+function splitStep(markup, rows = []) {
+  const f = { text: '', tags: [], d: [], u: [], p: [], t: [] };
+  let last = 0, out = '';
+  const m0 = String(markup ?? '');
+  for (let m; (m = TOK.exec(m0)); ) {
+    out += m0.slice(last, m.index); last = TOK.lastIndex;
+    const key = m[1] || m[3];
+    if (key) { f[key].push((m[2] ?? m[4]).trim()); continue; }
+    if (m[5] != null) {
+      const i = m[5].indexOf(':');
+      const label = (i < 0 ? m[5] : m[5].slice(0, i)).trim(), amount = i < 0 ? '' : m[5].slice(i + 1).trim();
+      const byId = rows.find((x) => x.id && x.id.toLowerCase() === label.toLowerCase());
+      const disp = byId ? byId.name : label;
+      f.tags.push({ label, amount, byId: !!byId, shown: amount ? amount + ' ' + disp : disp }); out += amount ? amount + ' ' + disp : disp; continue;
+    }
+    out += m[0]; // components {{...}} stay as they are
+  }
+  f.text = (out + m0.slice(last)).replace(/\s+/g, ' ').trim();
+  return f;
+}
+function joinStep(f) {
+  let text = f.text, masked = text.replace(/\{\{[^{}]*\}\}/g, (x) => '\0'.repeat(x.length));
+  for (const t of f.tags) {
+    const needle = t.shown || t.label;
+    const at = masked.toLowerCase().indexOf(needle.toLowerCase());
+    if (at < 0) continue;
+    const found = text.slice(at, at + needle.length);
+    const wrapped = t.amount ? `{${t.label}: ${t.amount}}` : t.byId ? `{${t.label}}` : `{${found}}`;
+    text = text.slice(0, at) + wrapped + text.slice(at + needle.length);
+    masked = masked.slice(0, at) + '\0'.repeat(wrapped.length) + masked.slice(at + needle.length);
+  }
+  const tail = [...f.d.map((x) => `[d: ${x}]`), ...f.u.map((x) => `[u: ${x}]`), ...f.p.map((x) => `[p: ${x}]`), ...f.t.map((x) => `[t: ${x}]`)];
+  return [text, ...tail].join(' ').trim();
+}
+const stepForm = (id, n) => splitStep(editSteps(id)[n], rowsOf(findRec(id)));
+function setStep(id, n, f) { editSteps(id)[n] = joinStep(f); }
+
+// ----- rendering -----
+const OPTIONS = (list, cur, blank) => `<option value="">${blank}</option>` + list.map((u) => `<option ${u === cur ? 'selected' : ''}>${esc(u)}</option>`).join('');
+function listHtml() {
+  const q = $('#q').value.trim().toLowerCase(), f = $('#filter').value;
+  const out = []; let lastCat = null, n = 0;
+  for (const r of allRecipes()) {
+    const c = C(r.id);
+    if (c.delete && f !== 'all') continue;
+    if (q) {
+      const hay = (titleOf(r) + ' ' + catOf(r) + ' ' + rowsOf(r).map((x) => x.name + ' ' + (x.original || '')).join(' ')).toLowerCase();
+      if (!hay.includes(q)) continue;
+    }
+    if (f === 'flag' && !needsLook(r)) continue;
+    if (f === 'book' && !bookQs(r.id).length) continue;
+    if (f === 'edited' && !isEdited(r.id)) continue;
+    if (f === 'new' && !(r.isNew || c.new)) continue;
+    if (f === 'notdone' && c.reviewed) continue;
+    n++;
+    if (catOf(r) !== lastCat) { out.push(`<h4>${esc(catOf(r))}</h4>`); lastCat = catOf(r); }
+    const bq = bookQs(r.id).length, nc = (r.comments || []).length;
+    out.push(`<button class="ri ${r.id === selected ? 'on' : ''}" data-open="${esc(r.id)}">${esc(titleOf(r))}${c.delete ? ' <span class="pill">deleted</span>' : ''}${needsLook(r) ? '<span class="pill flag" title="Needs a look">⚑</span>' : ''}${nc ? `<span class="pill cmt" title="Your Word comments">💬${nc}</span>` : ''}${bq ? `<span class="pill q" title="Open book questions">❓${bq}</span>` : ''}${isEdited(r.id) ? '<span class="pill ed">edited</span>' : ''}${c.reviewed ? '<span class="pill done">✓</span>' : ''}</button>`);
+  }
+  return out.join('') || '<p>No recipes match.</p>';
+}
+function renderList() { const s = $('#side').scrollTop; $('#rlist').innerHTML = listHtml(); $('#side').scrollTop = s; }
+function stat() {
+  const n = Object.keys(state.recipes).filter((id) => isEdited(id) || state.recipes[id]?.reviewed).length + Object.keys(state.packageSizes || {}).length;
+  $('#stat').textContent = n ? `${n} change${n > 1 ? 's' : ''} kept in this browser${dirtySinceSave ? ' — remember to “Save my changes”' : ''}` : 'No changes yet';
+}
+function todoHtml(r) {
+  const items = [];
+  for (const c of (r.comments || [])) items.push(`<li>💬 <b>Your Word comment</b>${c.kind === 'title' ? '' : ` on <span class="orig">${esc(c.line)}</span>`}: ${esc(c.text)}</li>`);
+  for (const f of (r.reviewFlags || [])) items.push(`<li>⚑ ${esc(f)}</li>`);
+  for (const q of bookQs(r.id)) if (q.kind !== 'comment') items.push(`<li>❓ <b>Book question:</b> ${esc(q.question)}${q.original ? ` <span class="orig">${esc(q.original)}</span>` : ''}</li>`);
+  return items.length ? `<div class="card todo"><h3>Things to check in the book</h3><ul>${items.join('')}</ul><div class="help">When you know the answer, fix it below. These notes stay until you tick “This recipe looks right”.</div></div>` : '';
+}
+function originalHtml(r) {
+  if (r.isNew) return '<div class="orig-col"><h4>Original</h4>This recipe was added by hand — there is no original.</div>';
+  const b = r.base || { ingredients: [], steps: [] };
+  const ings = (b.ingredients || []).map((i) => `<li>${esc(i.original || rowText(i))}</li>`).join('');
+  const steps = (b.steps || []).map((s) => (isHeader(s) ? `<li><b>${esc(headerTitle(s))}</b></li>` : `<li>${esc(compileStep(s, []).text)}</li>`)).join('');
+  return `<div class="orig-col"><h4>As it was imported</h4><b>Ingredients</b><ul>${ings || '<li><i>none</i></li>'}</ul><b>Steps</b><ol>${steps || '<li><i>none</i></li>'}</ol>
+    ${r.rawText ? `<details><summary>Raw text from the Word file</summary><pre>${esc(r.rawText)}</pre></details>` : ''}</div>`;
+}
+function rowHtml(r, rows, n) {
+  const i = rows[n], prevG = n ? rows[n - 1].group : null;
+  const orig = (r.ingredients || []).find((x) => x.id === i.id);
+  const low = !C(r.id).ingredients && orig && orig.confidence === 'low';
+  const hints = rowHints(i);
+  const inp = (f, v, extra = '') => `data-rf="${f}" value="${esc(v ?? '')}" ${extra}`;
+  const alt = (i.alternativeTo || []).length;
+  return (i.group && i.group !== prevG ? `<div class="grp">${esc(i.group)}</div>` : '') + `<div class="row ${low ? 'low' : ''} ${alt ? 'alt' : ''}" data-n="${n}">
+    <div class="line">
+      <span class="mv"><button data-up="${n}" title="Move up" aria-label="Move ingredient up">▲</button><button data-down="${n}" title="Move down" aria-label="Move ingredient down">▼</button></span>
+      <input ${inp('quantity', fmtQty(i.quantity), 'placeholder="Amount" aria-label="Amount" inputmode="text"')}>
+      <select data-rf="unit" aria-label="Unit">${OPTIONS(UNITS, i.unit, '(no unit)')}</select>
+      <input ${inp('name', i.name, 'placeholder="Ingredient" aria-label="Ingredient"')}>
+      <input ${inp('prep', i.prep, 'placeholder="Notes (e.g. chopped)" aria-label="Notes"')}>
+      <span><button class="ib" data-more="${n}" title="More details">⋯</button> <button class="ib del" data-del="${n}" title="Delete this ingredient" aria-label="Delete ingredient">🗑</button></span>
+    </div>
+    <div class="meta">${alt ? 'Alternative (“or”) · ' : ''}<span class="reads">Reads as: ${esc(rowText(i) || '(empty)')}</span>
+      ${i.original && i.original !== '(added by hand)' ? ` · Word file: <i>${esc(i.original)}</i> <button class="ib" data-reset="${n}" title="Go back to the imported text">reset</button>` : ' · added by you'}
+      ${hints.map((h, k) => ` <button class="hint" data-hint="${n}:${k}" title="${esc(h.why)}">Did you mean ${esc(h.label)}?</button>`).join('')}
+      ${orig?.pkg && !C(r.id).ingredients ? ` <span class="pk ${orig.pkg.basis}">${orig.pkg.size ? esc(orig.pkg.size + ' ' + orig.pkg.container) : 'package size to look up'}</span>` : ''}
+      ${(orig?.comments || []).map((c) => `<div class="cmt">💬 ${esc(c.text)}</div>`).join('')}</div>
+    ${more.has(r.id + ':' + n) ? `<div class="more">
+      <div><label>Kind / variety</label><input ${inp('variant', i.variant)}></div><div><label>Brand</label><input ${inp('brand', i.brand)}></div>
+      <div><label>Package size (e.g. 10.5 oz)</label><input ${inp('size', i.size)}></div><div><label>Up to (for “2 to 3”)</label><input ${inp('quantityMax', fmtQty(i.quantityMax))}></div>
+      <div><label>Amount note</label><select data-rf="amountMode">${OPTIONS(AMOUNT_MODES, i.amountMode, '(none)')}</select></div><div><label>Part of recipe (e.g. Gravy)</label><input ${inp('group', i.group)}></div>
+      <div><label>Extra note</label><input ${inp('note', i.note)}></div></div>` : ''}
+  </div>`;
+}
+const more = new Set();
+function stepHtml(r, steps, n, rows, an) {
+  const s = steps[n];
+  if (isHeader(s)) return `<div class="sechead"><span class="mv"><button data-supn="${n}" aria-label="Move up">▲</button><button data-sdown="${n}" aria-label="Move down">▼</button></span><input data-hd="${n}" value="${esc(headerTitle(s))}" aria-label="Section heading" placeholder="Section heading"><button class="ib del" data-sdel="${n}" title="Delete heading">🗑</button></div>`;
+  const f = splitStep(s, rows);
+  const k = steps.slice(0, n).filter((x) => !isHeader(x)).length;
+  const c = compileStep(s, rows);
+  return `<div class="step" data-sn="${n}">
+    <div class="top"><span class="mv"><button data-sup="${n}" title="Move up" aria-label="Move step up">▲</button><button data-sdown="${n}" title="Move down" aria-label="Move step down">▼</button></span><b>Step ${k + 1}</b><button class="ib del" data-sdel="${n}" title="Delete this step" aria-label="Delete step">🗑</button></div>
+    <textarea data-st="${n}" aria-label="Step ${k + 1}">${esc(f.text)}</textarea>
+    <div class="opts">
+      <span>Ingredients in this step: <span data-chips>${chipsHtml(n, c)}</span>
+        <select data-addtag="${n}" aria-label="Mark an ingredient"><option value="">+ mark an ingredient…</option>${rows.filter((x) => x.name && !x.alternativeTo?.length).map((x) => `<option>${esc(x.name)}</option>`).join('')}</select></span>
+      <label>⏱ Time <input data-sf="d" data-n="${n}" value="${esc(f.d.join(', '))}" placeholder="e.g. 20 min"></label>
+      <label>🍳 Dish / tool <input data-sf="u" data-n="${n}" value="${esc(f.u.join(', '))}" placeholder="e.g. skillet"></label>
+      <label>🔥 Preheat oven to <input data-sf="p" data-n="${n}" value="${esc(f.p.join(', '))}" placeholder="e.g. 350°F"></label>
+      <label>🌡 Cook at <input data-sf="t" data-n="${n}" value="${esc(f.t.join(', '))}" placeholder="e.g. 400°F"></label>
+    </div>${c.warnings.map((w) => `<div class="warn">${esc(w)}</div>`).join('')}</div>`;
+}
+// refresh only the ingredient chips of one step so typing / tabbing never loses focus
+function refreshChips(n) {
+  const r = findRec(selected), box = document.querySelector(`.step[data-sn="${n}"] [data-chips]`); if (!box) return;
+  const rows = rowsOf(r), s = stepsOf(r)[n], c = compileStep(s, rows);
+  box.innerHTML = chipsHtml(n, c);
+}
+const chipsHtml = (n, c) => c.refs.map((x) => `<span class="chip ${x.auto ? 'auto' : ''}" title="${x.auto ? 'found automatically' : 'marked by you'}">${esc(x.label)}${x.auto ? '' : ` <button data-untag="${n}:${esc(x.label)}" aria-label="Remove">✕</button>`}</span>`).join('') || '<i>none found</i>';
+function renderMain() {
+  const r = findRec(selected);
+  if (!r) { $('#main').innerHTML = '<div class="card help"><h3>Welcome</h3><p>Pick a recipe on the left. Everything you change is kept in this browser automatically; click <b>Save my changes</b> to download a small file you can give back to whoever updates the site. No login needed.</p><ul><li><b>Needs a look</b> in the drop-down lists recipes that were flagged.</li><li>Each ingredient has an Amount, Unit, Ingredient and Notes box. The ⋯ button shows more boxes.</li><li>Use ▲▼ to reorder and 🗑 to delete. <b>Undo</b> brings back the last change.</li><li>The left column of each recipe shows what was imported, so you can compare.</li></ul></div>'; return; }
+  const c = C(r.id), rows = rowsOf(r), steps = stepsOf(r);
+  const an = analyzeSteps(steps, rows);
+  $('#main').innerHTML = `
+  <div class="card"><div class="head"><div><label for="t">Title</label><input id="t" class="title" value="${esc(titleOf(r))}"></div>
+    <div><label for="cat">Chapter</label><select id="cat">${[...new Set([...CATS, catOf(r)])].map((x) => `<option ${x === catOf(r) ? 'selected' : ''}>${esc(x)}</option>`).join('')}</select></div></div>
+    <p style="margin:.5rem 0 0"><label><input type="checkbox" id="rev" ${c.reviewed ? 'checked' : ''}> This recipe looks right</label> &nbsp; <label><input type="checkbox" id="del" ${c.delete ? 'checked' : ''}> Remove this recipe (not a real recipe / duplicate)</label>
+    ${r.yield ? ` &nbsp; <small>${esc(r.yield)}</small>` : ''}</p></div>
+  ${todoHtml(r)}
+  <div class="two">${originalHtml(r)}
+    <div>
+      <div class="card"><h3>Ingredients</h3>${rows.map((_, n) => rowHtml(r, rows, n)).join('') || '<p><i>No ingredients yet.</i></p>'}<button class="btn" data-addrow="1">+ Add ingredient</button></div>
+      <div class="card"><h3>Steps</h3>${steps.map((_, n) => stepHtml(r, steps, n, rows, an)).join('') || '<p><i>No steps yet.</i></p>'}<button class="btn" data-addstep="1">+ Add step</button><button class="btn" data-addhead="1">+ Add section heading</button></div>
+    </div></div>`;
+}
+function select(id, scroll) { selected = id; renderList(); renderMain(); if (scroll !== false) scrollTo(0, 0); }
+
+// ----- editing -----
+document.addEventListener('click', (e) => {
+  const t = e.target.closest('button'); if (!t) return;
+  const d = t.dataset, id = selected;
+  if (d.open) return select(d.open);
+  if (!id) return;
+  const rows = () => editRows(id), steps = () => editSteps(id);
+  const redo = () => { persist(); renderList(); renderMain(); };
+  const swap = (a, i, j) => { if (j < 0 || j >= a.length) return false; [a[i], a[j]] = [a[j], a[i]]; return true; };
+  if (d.up != null) { snap(true); swap(rows(), +d.up, +d.up - 1); return redo(); }
+  if (d.down != null) { snap(true); swap(rows(), +d.down, +d.down + 1); return redo(); }
+  if (d.sup != null || d.supn != null) { const n = +(d.sup ?? d.supn); snap(true); swap(steps(), n, n - 1); return redo(); }
+  if (d.sdown != null) { snap(true); swap(steps(), +d.sdown, +d.sdown + 1); return redo(); }
+  if (d.del != null) {
+    snap(true);
+    const rs = rows(), gone = rs.splice(+d.del, 1)[0];
+    rs.forEach((x) => { x.alternativeTo = (x.alternativeTo || []).filter((a) => a !== gone.id); });
+    redo(); return toast('Ingredient deleted. Undo brings it back.');
+  }
+  if (d.sdel != null) { snap(true); steps().splice(+d.sdel, 1); redo(); return toast('Step deleted. Undo brings it back.'); }
+  if (d.addrow) { snap(true); const rs = rows(); rs.push({ id: nextId(rs), name: '', original: '(added by hand)' }); redo(); const last = $('.row:last-of-type [data-rf=quantity]'); return last?.focus(); }
+  if (d.addstep) { snap(true); steps().push(''); redo(); return $$last('textarea[data-st]'); }
+  if (d.addhead) { snap(true); steps().push('## New section'); return redo(); }
+  if (d.more != null) { const k = id + ':' + d.more; more.has(k) ? more.delete(k) : more.add(k); return renderMain(); }
+  if (d.reset != null) {
+    snap(true); const rs = rows(), old = rs[+d.reset];
+    const fresh = parseIngredientLine(old.original, old.group, old.original)[0];
+    if (fresh) rs[+d.reset] = { ...compactRow({ ...fresh, id: old.id, alternativeTo: old.alternativeTo, altKind: old.altKind }) };
+    return redo();
+  }
+  if (d.hint) { snap(true); const [n, k] = d.hint.split(':').map(Number), row = rows()[n]; Object.assign(row, rowHints(row)[k].patch); return redo(); }
+  if (d.untag) {
+    const [n, label] = d.untag.split(/:(.*)/s); snap(true);
+    const f = stepForm(id, +n); f.tags = f.tags.filter((x) => x.label !== label && x.shown !== label); setStep(id, +n, f); return redo();
+  }
+});
+function $$last(sel) { setTimeout(() => { const l = [...document.querySelectorAll(sel)].pop(); l?.focus(); }, 0); }
+document.addEventListener('input', (e) => {
+  const t = e.target, id = selected;
+  if (t.id === 't') { snap(); (state.recipes[id] ||= {}).title = t.value.trim(); persist(); renderList(); return; }
+  if (!id) return;
+  if (t.dataset.rf) {
+    snap(); const row = editRows(id)[+t.closest('.row').dataset.n], f = t.dataset.rf; let v = t.value;
+    if (f === 'quantity' || f === 'quantityMax') {
+      v = parseQty(v); t.style.borderColor = Number.isNaN(v) ? '#c00' : ''; t.title = Number.isNaN(v) ? 'Use numbers like 1, 1 1/2 or 3/4' : '';
+      if (Number.isNaN(v)) return;
+    } else v = f === 'unit' || f === 'amountMode' ? v || null : v.trim();
+    row[f] = v === '' ? null : v;
+    if ((f === 'name' || f === 'variant') && row[f]) row[f] = row[f].toLowerCase();
+    persist(); t.closest('.row').querySelector('.reads').textContent = 'Reads as: ' + (rowText(row) || '(empty)'); return;
+  }
+  if (t.dataset.st != null) { snap(); const n = +t.dataset.st, f = stepForm(id, n); f.text = t.value; setStep(id, n, f); persist(); return; }
+  if (t.dataset.hd != null) { snap(); editSteps(id)[+t.dataset.hd] = '## ' + t.value; persist(); return; }
+  if (t.dataset.sf) {
+    snap(); const n = +t.dataset.n, f = stepForm(id, n);
+    f[t.dataset.sf] = t.value.split(/\s*,\s*/).filter(Boolean); setStep(id, n, f); persist();
+  }
+});
+document.addEventListener('change', (e) => {
+  const t = e.target, id = selected;
+  if (t.id === 'cat') { snap(true); (state.recipes[id] ||= {}).category = t.value; persist(); return renderList(); }
+  if (t.id === 'rev' || t.id === 'del') {
+    snap(true); const c = (state.recipes[id] ||= {});
+    if (t.id === 'rev') c.reviewed = t.checked; else c.delete = t.checked;
+    persist(); return renderList();
+  }
+  if (t.dataset.rf === 'unit' || t.dataset.rf === 'amountMode') {
+    snap(true); const row = editRows(id)[+t.closest('.row').dataset.n]; row[t.dataset.rf] = t.value || null; persist();
+    t.closest('.row').querySelector('.reads').textContent = 'Reads as: ' + (rowText(row) || '(empty)'); return;
+  }
+  if (t.dataset.st != null) return refreshChips(+t.dataset.st);
+  if (t.dataset.sf) return;
+  if (t.dataset.addtag != null && t.value) {
+    const n = +t.dataset.addtag, f = stepForm(id, n), needle = t.value;
+    if (!f.text.toLowerCase().includes(needle.toLowerCase())) { toast(`“${needle}” is not written in that step. Type it into the step first.`); t.value = ''; return; }
+    snap(true); if (!f.tags.some((x) => x.label.toLowerCase() === needle.toLowerCase())) f.tags.push({ label: needle, amount: '' });
+    setStep(id, n, f); persist(); renderMain();
+  }
+});
+$('#q').oninput = $('#filter').onchange = renderList;
+$('#bUndo').onclick = () => {
+  const p = undo.pop(); if (!p) return;
+  state = JSON.parse(p); persist(); if (!undo.length) $('#bUndo').disabled = true; renderList(); renderMain();
+};
+$('#bDiscard').onclick = () => {
+  if (!confirm('Throw away all changes made in this browser and go back to the saved version?')) return;
+  snap(true); localStorage.removeItem(KEY); state = normState(clone(SAVED)); dirtySinceSave = false; selected = null; stat(); renderList(); renderMain(); toast('Changes discarded. Undo brings them back.');
+};
+$('#bLoad').onclick = () => $('#file').click();
+$('#file').onchange = async (e) => {
+  const f = e.target.files[0]; if (!f) return;
+  try { snap(true); state = normState(JSON.parse(await f.text())); persist(); renderList(); renderMain(); toast('Opened ' + f.name); }
+  catch { toast('That file could not be read.'); }
+};
+function exportState() {
+  const out = { splitBefore: state.splitBefore, nameMerges: state.nameMerges || {}, recipes: {} };
+  if (state.archived && Object.keys(state.archived).length) out.archived = state.archived;
+  if (state.packageSizes && Object.keys(state.packageSizes).length) out.packageSizes = state.packageSizes;
+  if (state.lineAnswers && Object.keys(state.lineAnswers).length) out.lineAnswers = state.lineAnswers;
+  for (const [id, c] of Object.entries(state.recipes)) {
+    const r = findRec(id), o = {};
+    if (c.new) { o.new = true; o.after = c.after; }
+    if (c.title && r && (c.new || c.title !== r.base.title) && c.title !== r.title) o.title = c.title;
+    if (c.ingredients && r && (c.new || JSON.stringify(c.ingredients) !== JSON.stringify(normRows(r.base.ingredients)))) o.ingredients = c.ingredients.filter((x) => x.name || x.original !== '(added by hand)').map(compactRow);
+    if (c.steps && r && (c.new || c.steps.join('\n') !== r.base.steps.join('\n'))) o.steps = c.steps.filter((s) => s.trim());
+    if (c.category && r && c.category !== r.category) o.category = c.category;
+    for (const k of Object.keys(c)) if (!['title', 'ingredients', 'steps', 'new', 'after', 'category'].includes(k) && c[k] !== false) o[k] = c[k];
+    if (Object.keys(o).length) out.recipes[id] = o;
+  }
+  return out;
+}
+$('#bSave').onclick = () => {
+  const out = exportState(), n = Object.keys(out.recipes).length;
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(new Blob([JSON.stringify(out, null, 2) + '\n'], { type: 'application/json' }));
+  a.download = 'corrections.json'; a.click();
+  dirtySinceSave = false; stat(); toast(`Saved ${n} recipe${n === 1 ? '' : 's'} to corrections.json (check your Downloads folder).`);
+};
+$('#bNew').onclick = () => {
+  $('#nCat').innerHTML = CATS.map((c) => `<option>${esc(c)}</option>`).join(''); $('#nTitle').value = ''; $('#newDlg').showModal(); $('#nTitle').focus();
+};
+$('#nCancel').onclick = () => $('#newDlg').close();
+$('#newForm').onsubmit = (e) => {
+  if (e.submitter?.value !== 'ok') return;
+  const title = $('#nTitle').value.trim(); if (!title) return;
+  const cat = $('#nCat').value;
+  const after = [...RECIPES].reverse().find((r) => r.category === cat);
+  let nid = slug(title) || 'new-recipe'; while (findRec(nid) || state.recipes[nid]) nid += '-2';
+  snap(true); state.recipes[nid] = { new: true, after: after.id, title, ingredients: [], steps: [] };
+  persist(); select(nid);
+};
+window.addEventListener('beforeunload', (e) => { if (dirtySinceSave && Object.keys(state.recipes).length) { e.preventDefault(); e.returnValue = ''; } });
+stat(); renderList(); renderMain();
+</script>
+</body>
+</html>
