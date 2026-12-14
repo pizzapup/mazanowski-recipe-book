@@ -175,14 +175,6 @@
   ],
   "auto": true
  },
- "and diced butternut squash": {
-  "family": "and diced butternut squash",
-  "form": "",
-  "storage": "produce",
-  "category": "produce",
-  "tags": [],
-  "auto": true
- },
  "apple": {
   "family": "apple",
   "form": "",
@@ -212,6 +204,14 @@
   "form": "",
   "storage": "pantry",
   "category": "other",
+  "tags": [],
+  "auto": true
+ },
+ "around beef": {
+  "family": "around beef",
+  "form": "",
+  "storage": "fridge",
+  "category": "meat & seafood",
   "tags": [],
   "auto": true
  },
@@ -395,6 +395,24 @@
   "tags": [],
   "auto": true
  },
+ "bay scallop": {
+  "family": "bay scallop",
+  "form": "",
+  "storage": "fridge",
+  "category": "meat & seafood",
+  "tags": [
+   "shellfish"
+  ],
+  "auto": true
+ },
+ "bean sprouts": {
+  "family": "bean sprouts",
+  "form": "",
+  "storage": "pantry",
+  "category": "canned & jarred",
+  "tags": [],
+  "auto": true
+ },
  "beans": {
   "family": "beans",
   "form": "",
@@ -424,6 +442,14 @@
   "form": "",
   "storage": "pantry",
   "category": "canned & jarred",
+  "tags": [],
+  "auto": true
+ },
+ "beef chuck": {
+  "family": "beef chuck",
+  "form": "",
+  "storage": "fridge",
+  "category": "meat & seafood",
   "tags": [],
   "auto": true
  },
@@ -522,6 +548,14 @@
   "form": "",
   "storage": "pantry",
   "category": "beverages & alcohol",
+  "tags": [],
+  "auto": true
+ },
+ "boneless": {
+  "family": "boneless",
+  "form": "",
+  "storage": "pantry",
+  "category": "other",
   "tags": [],
   "auto": true
  },
@@ -735,6 +769,14 @@
   "tags": [
    "dairy"
   ],
+  "auto": true
+ },
+ "butternut squash": {
+  "family": "butternut squash",
+  "form": "",
+  "storage": "produce",
+  "category": "produce",
+  "tags": [],
   "auto": true
  },
  "butterscotch morsel": {
@@ -1027,6 +1069,14 @@
   "tags": [],
   "auto": true
  },
+ "chicken breast halve": {
+  "family": "chicken breast halve",
+  "form": "",
+  "storage": "fridge",
+  "category": "meat & seafood",
+  "tags": [],
+  "auto": true
+ },
  "chicken breasts halve": {
   "family": "chicken breasts halve",
   "form": "",
@@ -1067,6 +1117,14 @@
   "tags": [
    "gluten"
   ],
+  "auto": true
+ },
+ "chicken piece": {
+  "family": "chicken piece",
+  "form": "",
+  "storage": "fridge",
+  "category": "meat & seafood",
+  "tags": [],
   "auto": true
  },
  "chicken stock": {
@@ -1257,19 +1315,11 @@
   ],
   "auto": true
  },
- "chopped basil": {
-  "family": "basil",
+ "chopped tomato": {
+  "family": "tomato",
   "form": "chopped",
-  "storage": "spice cabinet",
-  "category": "spices & seasonings",
-  "tags": [],
-  "auto": true
- },
- "chopped basil (fresh)": {
-  "family": "basil",
-  "form": "fresh",
   "storage": "produce",
-  "category": "spices & seasonings",
+  "category": "produce",
   "tags": [],
   "auto": true
  },
@@ -1489,6 +1539,14 @@
   "tags": [
    "dairy"
   ],
+  "auto": true
+ },
+ "cooked chicken": {
+  "family": "cooked chicken",
+  "form": "",
+  "storage": "fridge",
+  "category": "meat & seafood",
+  "tags": [],
   "auto": true
  },
  "cool whip": {
@@ -1891,6 +1949,14 @@
   "tags": [],
   "auto": true
  },
+ "dried great northern white beans": {
+  "family": "great northern white beans",
+  "form": "dried",
+  "storage": "pantry",
+  "category": "canned & jarred",
+  "tags": [],
+  "auto": true
+ },
  "dry milk": {
   "family": "dry milk",
   "form": "",
@@ -2033,6 +2099,16 @@
   "storage": "produce",
   "category": "produce",
   "tags": [],
+  "auto": true
+ },
+ "elbow macaroni": {
+  "family": "elbow macaroni",
+  "form": "",
+  "storage": "pantry",
+  "category": "grains & baking",
+  "tags": [
+   "gluten"
+  ],
   "auto": true
  },
  "evaporated milk": {
@@ -2240,24 +2316,12 @@
   "tags": [],
   "auto": true
  },
- "freshly grated parmesan": {
-  "family": "freshly grated parmesan",
-  "form": "",
-  "storage": "fridge",
-  "category": "dairy & eggs",
-  "tags": [
-   "dairy"
-  ],
-  "auto": true
- },
- "freshly grated romano cheese": {
-  "family": "freshly grated romano cheese",
-  "form": "",
-  "storage": "fridge",
-  "category": "dairy & eggs",
-  "tags": [
-   "dairy"
-  ],
+ "fresh spinach": {
+  "family": "spinach",
+  "form": "fresh",
+  "storage": "produce",
+  "category": "produce",
+  "tags": [],
   "auto": true
  },
  "fritos corn chips": {
@@ -2266,6 +2330,32 @@
   "storage": "pantry",
   "category": "grains & baking",
   "tags": [],
+  "auto": true
+ },
+ "frozen hash brown potato": {
+  "family": "hash brown potato",
+  "form": "frozen",
+  "storage": "freezer",
+  "category": "frozen",
+  "tags": [],
+  "auto": true
+ },
+ "fryer": {
+  "family": "fryer",
+  "form": "",
+  "storage": "pantry",
+  "category": "other",
+  "tags": [],
+  "auto": true
+ },
+ "fusilli pasta": {
+  "family": "fusilli pasta",
+  "form": "",
+  "storage": "pantry",
+  "category": "grains & baking",
+  "tags": [
+   "gluten"
+  ],
   "auto": true
  },
  "garbanzo beans": {
@@ -2358,6 +2448,16 @@
   "tags": [],
   "auto": true
  },
+ "gorgonzola cheese": {
+  "family": "gorgonzola cheese",
+  "form": "",
+  "storage": "fridge",
+  "category": "dairy & eggs",
+  "tags": [
+   "dairy"
+  ],
+  "auto": true
+ },
  "gouda || swiss": {
   "family": "gouda || swiss",
   "form": "",
@@ -2442,6 +2542,38 @@
   "tags": [],
   "auto": true
  },
+ "ground beef": {
+  "family": "beef",
+  "form": "ground",
+  "storage": "fridge",
+  "category": "meat & seafood",
+  "tags": [],
+  "auto": true
+ },
+ "ground beef or bulk sausage": {
+  "family": "ground beef or bulk",
+  "form": "sausage",
+  "storage": "fridge",
+  "category": "meat & seafood",
+  "tags": [],
+  "auto": true
+ },
+ "ground beef-browned and": {
+  "family": "beef-browned and",
+  "form": "ground",
+  "storage": "fridge",
+  "category": "meat & seafood",
+  "tags": [],
+  "auto": true
+ },
+ "ground chuck": {
+  "family": "chuck",
+  "form": "ground",
+  "storage": "fridge",
+  "category": "meat & seafood",
+  "tags": [],
+  "auto": true
+ },
  "ground pepper": {
   "family": "pepper",
   "form": "ground",
@@ -2455,6 +2587,14 @@
   "form": "fresh",
   "storage": "produce",
   "category": "spices & seasonings",
+  "tags": [],
+  "auto": true
+ },
+ "ground turkey or lamb": {
+  "family": "turkey or lamb",
+  "form": "ground",
+  "storage": "fridge",
+  "category": "meat & seafood",
   "tags": [],
   "auto": true
  },
@@ -2481,6 +2621,14 @@
   "form": "lean, low-salt",
   "storage": "spice cabinet",
   "category": "spices & seasonings",
+  "tags": [],
+  "auto": true
+ },
+ "hamburger": {
+  "family": "hamburger",
+  "form": "",
+  "storage": "pantry",
+  "category": "other",
   "tags": [],
   "auto": true
  },
@@ -2634,14 +2782,6 @@
   "tags": [],
   "auto": true
  },
- "ib. sliced ham": {
-  "family": "ib. sliced",
-  "form": "ham",
-  "storage": "fridge",
-  "category": "meat & seafood",
-  "tags": [],
-  "auto": true
- },
  "iceberg lettuce": {
   "family": "iceberg lettuce",
   "form": "",
@@ -2693,6 +2833,14 @@
   "form": "",
   "storage": "produce",
   "category": "produce",
+  "tags": [],
+  "auto": true
+ },
+ "italian sausage": {
+  "family": "italian",
+  "form": "sausage",
+  "storage": "fridge",
+  "category": "meat & seafood",
   "tags": [],
   "auto": true
  },
@@ -2812,461 +2960,19 @@
   ],
   "auto": true
  },
- "lb.apple": {
-  "family": "lb.apple",
-  "form": "",
-  "storage": "produce",
-  "category": "produce",
-  "tags": [],
-  "auto": true
- },
- "lb.around beef": {
-  "family": "lb.around beef",
-  "form": "",
-  "storage": "fridge",
-  "category": "meat & seafood",
-  "tags": [],
-  "auto": true
- },
- "lb.bacon": {
-  "family": "lb.bacon",
-  "form": "",
-  "storage": "fridge",
-  "category": "meat & seafood",
-  "tags": [],
-  "auto": true
- },
- "lb.bay scallop": {
-  "family": "lb.bay scallop",
-  "form": "",
-  "storage": "fridge",
-  "category": "meat & seafood",
-  "tags": [
-   "shellfish"
-  ],
-  "auto": true
- },
- "lb.bean sprouts": {
-  "family": "lb.bean sprouts",
-  "form": "",
-  "storage": "pantry",
-  "category": "canned & jarred",
-  "tags": [],
-  "auto": true
- },
- "lb.beef chuck": {
-  "family": "lb.beef chuck",
-  "form": "",
-  "storage": "fridge",
-  "category": "meat & seafood",
-  "tags": [],
-  "auto": true
- },
- "lb.boneless": {
-  "family": "lb.boneless",
-  "form": "",
-  "storage": "pantry",
-  "category": "other",
-  "tags": [],
-  "auto": true
- },
- "lb.butter": {
-  "family": "lb.butter",
-  "form": "",
-  "storage": "fridge",
-  "category": "dairy & eggs",
-  "tags": [
-   "dairy"
-  ],
-  "auto": true
- },
- "lb.butter or margarine": {
-  "family": "lb.butter or margarine",
-  "form": "",
-  "storage": "fridge",
-  "category": "dairy & eggs",
-  "tags": [
-   "dairy"
-  ],
-  "auto": true
- },
- "lb.chicken": {
-  "family": "lb.chicken",
-  "form": "",
-  "storage": "fridge",
-  "category": "meat & seafood",
-  "tags": [],
-  "auto": true
- },
- "lb.chicken breast": {
-  "family": "lb.chicken",
-  "form": "breast",
-  "storage": "fridge",
-  "category": "meat & seafood",
-  "tags": [],
-  "auto": true
- },
- "lb.chicken breast halve": {
-  "family": "lb.chicken breast halve",
-  "form": "",
-  "storage": "fridge",
-  "category": "meat & seafood",
-  "tags": [],
-  "auto": true
- },
- "lb.chicken piece": {
-  "family": "lb.chicken piece",
-  "form": "",
-  "storage": "fridge",
-  "category": "meat & seafood",
-  "tags": [],
-  "auto": true
- },
- "lb.chopped tomato": {
-  "family": "lb.chopped tomato",
-  "form": "",
-  "storage": "produce",
-  "category": "produce",
-  "tags": [],
-  "auto": true
- },
- "lb.cooked chicken": {
-  "family": "lb.cooked chicken",
-  "form": "",
-  "storage": "fridge",
-  "category": "meat & seafood",
-  "tags": [],
-  "auto": true
- },
- "lb.dried great northern white beans": {
-  "family": "lb.dried great northern white beans",
-  "form": "",
-  "storage": "pantry",
-  "category": "canned & jarred",
-  "tags": [],
-  "auto": true
- },
- "lb.elbow macaroni": {
-  "family": "lb.elbow macaroni",
-  "form": "",
-  "storage": "pantry",
-  "category": "grains & baking",
-  "tags": [
-   "gluten"
-  ],
-  "auto": true
- },
- "lb.fresh spinach": {
-  "family": "lb.fresh spinach",
-  "form": "",
-  "storage": "produce",
-  "category": "produce",
-  "tags": [],
-  "auto": true
- },
- "lb.frozen hash brown potato": {
-  "family": "lb.frozen hash brown potato",
-  "form": "",
-  "storage": "freezer",
-  "category": "frozen",
-  "tags": [],
-  "auto": true
- },
- "lb.fryer": {
-  "family": "lb.fryer",
-  "form": "",
-  "storage": "pantry",
-  "category": "other",
-  "tags": [],
-  "auto": true
- },
- "lb.fusilli pasta": {
-  "family": "lb.fusilli pasta",
-  "form": "",
-  "storage": "pantry",
-  "category": "grains & baking",
-  "tags": [
-   "gluten"
-  ],
-  "auto": true
- },
- "lb.gorgonzola cheese": {
-  "family": "lb.gorgonzola cheese",
-  "form": "",
-  "storage": "fridge",
-  "category": "dairy & eggs",
-  "tags": [
-   "dairy"
-  ],
-  "auto": true
- },
- "lb.grated sharp cheddar cheese": {
-  "family": "lb.grated sharp cheddar cheese",
-  "form": "",
-  "storage": "fridge",
-  "category": "dairy & eggs",
-  "tags": [
-   "dairy"
-  ],
-  "auto": true
- },
- "lb.green beans": {
-  "family": "lb.green beans",
-  "form": "",
-  "storage": "pantry",
-  "category": "canned & jarred",
-  "tags": [],
-  "auto": true
- },
- "lb.ground beef": {
-  "family": "lb.ground beef",
-  "form": "",
-  "storage": "fridge",
-  "category": "meat & seafood",
-  "tags": [],
-  "auto": true
- },
- "lb.ground beef or bulk sausage": {
-  "family": "lb.ground beef or bulk",
-  "form": "sausage",
-  "storage": "fridge",
-  "category": "meat & seafood",
-  "tags": [],
-  "auto": true
- },
- "lb.ground beef-browned and": {
-  "family": "lb.ground beef-browned and",
-  "form": "",
-  "storage": "fridge",
-  "category": "meat & seafood",
-  "tags": [],
-  "auto": true
- },
- "lb.ground chuck": {
-  "family": "lb.ground chuck",
-  "form": "",
-  "storage": "fridge",
-  "category": "meat & seafood",
-  "tags": [],
-  "auto": true
- },
- "lb.ground turkey or lamb": {
-  "family": "lb.ground turkey or lamb",
-  "form": "",
-  "storage": "fridge",
-  "category": "meat & seafood",
-  "tags": [],
-  "auto": true
- },
- "lb.ham": {
-  "family": "lb.ham",
-  "form": "",
-  "storage": "fridge",
-  "category": "meat & seafood",
-  "tags": [],
-  "auto": true
- },
- "lb.hamburger": {
-  "family": "lb.hamburger",
-  "form": "",
-  "storage": "pantry",
-  "category": "other",
-  "tags": [],
-  "auto": true
- },
- "lb.italian sausage": {
-  "family": "lb.italian",
-  "form": "sausage",
-  "storage": "fridge",
-  "category": "meat & seafood",
-  "tags": [],
-  "auto": true
- },
- "lb.lean ground beef": {
-  "family": "lb.lean ground beef",
-  "form": "",
-  "storage": "fridge",
-  "category": "meat & seafood",
-  "tags": [],
-  "auto": true
- },
- "lb.margarine": {
-  "family": "lb.margarine",
-  "form": "",
-  "storage": "fridge",
-  "category": "dairy & eggs",
-  "tags": [
-   "dairy"
-  ],
-  "auto": true
- },
- "lb.marshmallow": {
-  "family": "lb.marshmallow",
-  "form": "",
-  "storage": "pantry",
-  "category": "grains & baking",
-  "tags": [],
-  "auto": true
- },
- "lb.mild sausage": {
-  "family": "lb.mild",
-  "form": "sausage",
-  "storage": "fridge",
-  "category": "meat & seafood",
-  "tags": [],
-  "auto": true
- },
- "lb.mushroom": {
-  "family": "lb.mushroom",
-  "form": "",
-  "storage": "produce",
-  "category": "produce",
-  "tags": [],
-  "auto": true
- },
- "lb.pork tenderloin": {
-  "family": "lb.pork",
-  "form": "tenderloin",
-  "storage": "fridge",
-  "category": "meat & seafood",
-  "tags": [],
-  "auto": true
- },
- "lb.powder sugar": {
-  "family": "lb.powder sugar",
-  "form": "",
-  "storage": "pantry",
-  "category": "sweeteners",
-  "tags": [],
-  "auto": true
- },
- "lb.powdered sugar": {
-  "family": "lb.powdered sugar",
-  "form": "",
-  "storage": "pantry",
-  "category": "sweeteners",
-  "tags": [],
-  "auto": true
- },
- "lb.provolone cheese": {
-  "family": "lb.provolone cheese",
-  "form": "",
-  "storage": "fridge",
-  "category": "dairy & eggs",
-  "tags": [
-   "dairy"
-  ],
-  "auto": true
- },
- "lb.sausage": {
-  "family": "lb.sausage",
-  "form": "",
-  "storage": "fridge",
-  "category": "meat & seafood",
-  "tags": [],
-  "auto": true
- },
- "lb.sharp cheddar": {
-  "family": "lb.sharp cheddar",
-  "form": "",
-  "storage": "fridge",
-  "category": "dairy & eggs",
-  "tags": [
-   "dairy"
-  ],
-  "auto": true
- },
- "lb.shelled": {
-  "family": "lb.shelled",
-  "form": "",
-  "storage": "pantry",
-  "category": "other",
-  "tags": [],
-  "auto": true
- },
- "lb.small uncooked shrimp": {
-  "family": "lb.small uncooked shrimp",
-  "form": "",
-  "storage": "fridge",
-  "category": "meat & seafood",
-  "tags": [
-   "shellfish"
-  ],
-  "auto": true
- },
- "lb.stewed chicken": {
-  "family": "lb.stewed chicken",
-  "form": "",
-  "storage": "fridge",
-  "category": "meat & seafood",
-  "tags": [],
-  "auto": true
- },
- "lb.sweet italian sausage": {
-  "family": "lb.sweet italian",
-  "form": "sausage",
-  "storage": "fridge",
-  "category": "meat & seafood",
-  "tags": [],
-  "auto": true
- },
- "lb.thinly sliced prosciutto ham": {
-  "family": "lb.thinly sliced prosciutto",
-  "form": "ham",
-  "storage": "fridge",
-  "category": "meat & seafood",
-  "tags": [],
-  "auto": true
- },
- "lb.thinnest sliced ham": {
-  "family": "lb.thinnest sliced",
-  "form": "ham",
-  "storage": "fridge",
-  "category": "meat & seafood",
-  "tags": [],
-  "auto": true
- },
- "lb.thinnest sliced swiss cheese": {
-  "family": "lb.thinnest sliced swiss cheese",
-  "form": "",
-  "storage": "fridge",
-  "category": "dairy & eggs",
-  "tags": [
-   "dairy"
-  ],
-  "auto": true
- },
- "lb.velveeta": {
-  "family": "lb.velveeta",
-  "form": "",
-  "storage": "pantry",
-  "category": "other",
-  "tags": [],
-  "auto": true
- },
- "lb.velveeta cheese": {
-  "family": "lb.velveeta cheese",
-  "form": "",
-  "storage": "fridge",
-  "category": "dairy & eggs",
-  "tags": [
-   "dairy"
-  ],
-  "auto": true
- },
- "lb.zucchini": {
-  "family": "lb.zucchini",
-  "form": "",
-  "storage": "produce",
-  "category": "produce",
-  "tags": [],
-  "auto": true
- },
  "leaf lettuce": {
   "family": "leaf lettuce",
   "form": "",
   "storage": "produce",
   "category": "produce",
+  "tags": [],
+  "auto": true
+ },
+ "lean ground beef": {
+  "family": "lean ground beef",
+  "form": "",
+  "storage": "fridge",
+  "category": "meat & seafood",
   "tags": [],
   "auto": true
  },
@@ -3608,6 +3314,14 @@
   "tags": [],
   "auto": true
  },
+ "mild sausage": {
+  "family": "mild",
+  "form": "sausage",
+  "storage": "fridge",
+  "category": "meat & seafood",
+  "tags": [],
+  "auto": true
+ },
  "milk": {
   "family": "milk",
   "form": "",
@@ -3636,22 +3350,6 @@
   "tags": [
    "dairy"
   ],
-  "auto": true
- },
- "minced basil": {
-  "family": "basil",
-  "form": "minced",
-  "storage": "spice cabinet",
-  "category": "spices & seasonings",
-  "tags": [],
-  "auto": true
- },
- "minced basil (fresh)": {
-  "family": "basil",
-  "form": "fresh",
-  "storage": "produce",
-  "category": "spices & seasonings",
-  "tags": [],
   "auto": true
  },
  "miracle whip": {
@@ -4276,6 +3974,14 @@
   "tags": [],
   "auto": true
  },
+ "pork tenderloin": {
+  "family": "pork",
+  "form": "tenderloin",
+  "storage": "fridge",
+  "category": "meat & seafood",
+  "tags": [],
+  "auto": true
+ },
  "portobello mushroom": {
   "family": "portobello mushroom",
   "form": "",
@@ -4297,6 +4003,14 @@
   "form": "",
   "storage": "spice cabinet",
   "category": "spices & seasonings",
+  "tags": [],
+  "auto": true
+ },
+ "powder sugar": {
+  "family": "powder sugar",
+  "form": "",
+  "storage": "pantry",
+  "category": "sweeteners",
   "tags": [],
   "auto": true
  },
@@ -4322,6 +4036,24 @@
   "storage": "fridge",
   "category": "meat & seafood",
   "tags": [],
+  "auto": true
+ },
+ "prosciutto ham": {
+  "family": "prosciutto",
+  "form": "ham",
+  "storage": "fridge",
+  "category": "meat & seafood",
+  "tags": [],
+  "auto": true
+ },
+ "provolone cheese": {
+  "family": "provolone cheese",
+  "form": "",
+  "storage": "fridge",
+  "category": "dairy & eggs",
+  "tags": [
+   "dairy"
+  ],
   "auto": true
  },
  "pumpkin": {
@@ -4662,14 +4394,12 @@
   ],
   "auto": true
  },
- "sharp cheddar": {
-  "family": "sharp cheddar",
+ "shelled": {
+  "family": "shelled",
   "form": "",
-  "storage": "fridge",
-  "category": "dairy & eggs",
-  "tags": [
-   "dairy"
-  ],
+  "storage": "pantry",
+  "category": "other",
+  "tags": [],
   "auto": true
  },
  "sherry": {
@@ -4711,6 +4441,16 @@
   "category": "nuts & seeds",
   "tags": [
    "tree nuts"
+  ],
+  "auto": true
+ },
+ "small uncooked shrimp": {
+  "family": "small uncooked shrimp",
+  "form": "",
+  "storage": "fridge",
+  "category": "meat & seafood",
+  "tags": [
+   "shellfish"
   ],
   "auto": true
  },
@@ -4801,14 +4541,6 @@
   "tags": [],
   "auto": true
  },
- "spinach (frozen, chopped)": {
-  "family": "spinach",
-  "form": "frozen, chopped",
-  "storage": "freezer",
-  "category": "frozen",
-  "tags": [],
-  "auto": true
- },
  "spinach (frozen)": {
   "family": "spinach",
   "form": "frozen",
@@ -4822,6 +4554,14 @@
   "form": "",
   "storage": "pantry",
   "category": "other",
+  "tags": [],
+  "auto": true
+ },
+ "stewed chicken": {
+  "family": "stewed chicken",
+  "form": "",
+  "storage": "fridge",
+  "category": "meat & seafood",
   "tags": [],
   "auto": true
  },
@@ -4870,6 +4610,14 @@
   "form": "",
   "storage": "pantry",
   "category": "sweeteners",
+  "tags": [],
+  "auto": true
+ },
+ "sweet italian sausage": {
+  "family": "sweet italian",
+  "form": "sausage",
+  "storage": "fridge",
+  "category": "meat & seafood",
   "tags": [],
   "auto": true
  },
@@ -5265,6 +5013,16 @@
   "storage": "pantry",
   "category": "other",
   "tags": [],
+  "auto": true
+ },
+ "velveeta cheese": {
+  "family": "velveeta cheese",
+  "form": "",
+  "storage": "fridge",
+  "category": "dairy & eggs",
+  "tags": [
+   "dairy"
+  ],
   "auto": true
  },
  "vermicelli noodles": {

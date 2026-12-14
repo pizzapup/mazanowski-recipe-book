@@ -6,7 +6,7 @@ import { execFileSync } from 'node:child_process';
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { parseIngredientLine, rowFromFields, migrateRow, compactRow, rowHints, rowText, suggestMerges, UNITS, AMOUNT_MODES, unknownNoteKeys } from './ingredients.mjs';
+import { parseIngredientLine, rowFromFields, migrateRow, compactRow, rowHints, rowText, suggestMerges, normalizePrep, canonBase, boughtAsHint, prepMeasureNote, UNITS, AMOUNT_MODES, unknownNoteKeys } from './ingredients.mjs';
 import { analyzeSteps, aggregateIngredients, assignRowIds, isHeader } from './steps.mjs';
 import { guessEntry, lookupEntry, dictKey, ALLERGEN_TAGS, STORAGE, CATEGORIES } from './dictionary.mjs';
 import { suggestFromName } from './notes.mjs';
@@ -818,6 +818,7 @@ for (const r of recipes) {
     if (n !== st) r.stepFixes.push({ step: si, from: st, to: n, why: 'temperatures and spacing written in one standard way', confidence: 'high' });
     return n;
   });
+  for (const row of r.ingredients) normalizePrep(row);
   const an = analyzeSteps(r.steps, r.ingredients);
   const plainMarkup = r.steps.filter((m) => !isHeader(m));
   r.stepMarkup = plainMarkup.length !== r.steps.length || plainMarkup.some((m, i) => m !== an.steps[i].text) ? [...r.steps] : undefined;
@@ -833,7 +834,9 @@ for (const r of recipes) {
   for (const row of r.ingredients) {
     if (!row.name) continue;
     const e = entryFor(row.name, row.variant);
-    row.family = e.family || row.name;
+    row.family = !e.auto ? e.family || row.name : canonBase(e.family || row.name).replace(/^lb\.\s*/, '');
+    if (!row.boughtAs) { const h = boughtAsHint(row); if (h) { row.boughtAs = h; row.boughtAsAuto = true; } }
+    const pm = prepMeasureNote(row); if (pm) row.prepNote = pm;
     row.form = e.form || '';
     row.storage = e.storage;
     row.category = e.category;
@@ -907,10 +910,10 @@ for (const r of recipes)
 writeFileSync(OUT_CSV, '\ufeff' + csvRows.map((row) => row.map(csvCell).join(',')).join('\r\n') + '\r\n');
 
 // One row per ingredient (qty / unit / ingredient / prep), for pandas or a spreadsheet
-const ingRows = [['recipe_id', 'recipe_title', 'row', 'id', 'group', 'quantity', 'quantity_max', 'unit', 'size', 'amount_mode', 'ingredient', 'variant', 'prep', 'tags', 'alt_kind', 'alternative_to', 'note', 'used_in_steps', 'family', 'form', 'storage', 'category', 'allergens', 'original_line', 'confidence', 'notes', 'word_comment', 'package_size', 'package_basis', 'package_note']];
+const ingRows = [['recipe_id', 'recipe_title', 'row', 'id', 'group', 'quantity', 'quantity_max', 'unit', 'size', 'amount_mode', 'ingredient', 'variant', 'prep', 'tags', 'alt_kind', 'alternative_to', 'note', 'used_in_steps', 'family', 'form', 'storage', 'category', 'allergens', 'original_line', 'confidence', 'notes', 'word_comment', 'package_size', 'package_basis', 'package_note', 'bought_as', 'prep_measure_note']];
 for (const r of recipes)
   r.ingredients.forEach((i, n) =>
-    ingRows.push([r.id, r.title, n + 1, i.id, i.group, i.quantity, i.quantityMax, i.unit, i.size, i.amountMode, i.name, i.variant, i.prep, (i.tags || []).join('; '), i.altKind, (i.alternativeTo || []).join('; '), i.note, (i.usedInSteps || []).join('; '), i.family, i.form, i.storage, i.category, (i.allergens || []).join('; '), i.original, i.confidence, i.notes.join('; '), (i.comments || []).map((id) => (recipes.find((x) => x.id === r.id).comments.find((c) => c.id === id) || {}).text).join(' | '), i.pkg ? i.pkg.size : '', i.pkg ? i.pkg.basis : '', i.pkg ? i.pkg.note : ''])
+    ingRows.push([r.id, r.title, n + 1, i.id, i.group, i.quantity, i.quantityMax, i.unit, i.size, i.amountMode, i.name, i.variant, i.prep, (i.tags || []).join('; '), i.altKind, (i.alternativeTo || []).join('; '), i.note, (i.usedInSteps || []).join('; '), i.family, i.form, i.storage, i.category, (i.allergens || []).join('; '), i.original, i.confidence, i.notes.join('; '), (i.comments || []).map((id) => (recipes.find((x) => x.id === r.id).comments.find((c) => c.id === id) || {}).text).join(' | '), i.pkg ? i.pkg.size : '', i.pkg ? i.pkg.basis : '', i.pkg ? i.pkg.note : '', i.boughtAs || '', i.prepNote || ''])
   );
 writeFileSync(OUT_ING_CSV, '\ufeff' + ingRows.map((row) => row.map(csvCell).join(',')).join('\r\n') + '\r\n');
 

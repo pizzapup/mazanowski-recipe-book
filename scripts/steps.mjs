@@ -1,6 +1,6 @@
 // Step markup: links steps to ingredients and records time / equipment / temperature.
 // No DOM or Node APIs here: the review page inlines this file (see parse-cookbook.mjs).
-import { parseIngredient, singular, fmtQty, rowLabel } from './ingredients.mjs';
+import { parseIngredient, singular, fmtQty, rowLabel, canonBase } from './ingredients.mjs';
 
 /*
 Markup inside a step (everything is optional; plain steps work and get auto-detected):
@@ -10,6 +10,7 @@ Markup inside a step (everything is optional; plain steps work and get auto-dete
   {{sauce}}                   a component (something made along the way) used here
   {{peppers + wine -> sauce}} this step turns those into "sauce"
   [d: 5 min]  [u: skillet]  [p: 350F]  [t: 400F]   duration, utensil/dish, preheat, temperature
+  [x: g:sausage]  [x: d:20 min]  [x: u:skillet]  [x: t:350°F]   an automatic detection the user removed (kept, so it is not added back)
 */
 
 const norm = (s) =>
@@ -72,7 +73,80 @@ export function detectMentions(text, rows) {
       out.push({ start, end, ids, key, text: m[0] });
     }
   }
+  // Second pass: single words that name an ingredient without matching its whole name
+  // ("sausage" for "hot Italian sausage roll", "cheese" for Cheddar + Swiss, "meats" for beef + pork).
+  const idx = fallbackIndex(real);
+  const wre = /[A-Za-z][A-Za-z'-]*/g;
+  for (let m; (m = wre.exec(text)); ) {
+    const [start, end] = [m.index, m.index + m[0].length];
+    if (taken.some(([a, b]) => start < b && end > a)) continue;
+    const key = singular(m[0].toLowerCase());
+    const ids = idx.lookup(key);
+    if (!ids.length) continue;
+    taken.push([start, end]);
+    out.push({ start, end, ids, key: 'word:' + key, text: m[0] });
+  }
   return out.sort((a, b) => a.start - b.start);
+}
+
+const SKIP_WORDS = new Set(('brown cool place purpose baking olive extra virgin light dark white black red green hot sweet good quality plus original whole fresh large small medium ' +
+  'ground piece chip roll cut mix mixture dry wet cold warm soft hard heavy thick thin self rising instant plain regular lean fat low free style mild sharp lb ib oz can cup tbsp tsp package pkg jar box bottle bag ' +
+  'and or the for with all other more some each into over until about then well cook heat bake serve stir top side cover remove add pour drain turn hand time aside bowl dish pan pot').split(' '));
+const TAIL_WORDS = new Set(['roll', 'piece', 'cube', 'granule', 'fillet', 'leaf', 'leave', 'stalk', 'clove', 'slice', 'strip', 'halve', 'heart', 'link', 'patty', 'wedge', 'sprig', 'bunch', 'head', 'mix', 'mixture']);
+const CUT_WORDS = new Set(['breast', 'thigh', 'leg', 'wing', 'tenderloin', 'drumstick', 'loin', 'chop']);
+const CATEGORY_WORDS = (() => {
+  const meat = /\b(beef|pork|sausage|bacon|ham|chicken|turkey|lamb|veal|steak|chuck|hot dog|pepperoni|salami|prosciutto|meatball|venison)\b/;
+  const spice = /\b(salt|pepper|paprika|cumin|oregano|basil|thyme|garlic powder|onion powder|chili powder|cayenne|cinnamon|nutmeg|rosemary|sage|coriander|curry|allspice|seasoning|parsley flakes|dill)\b/;
+  const o = {
+    cheese: /\b(cheese|cheddar|mozzarella|parmesan|swiss|feta|provolone|romano|monterey jack|colby|ricotta|velveeta|gouda|brie|american|gruyere)\b/,
+    meat, seasoning: spice, spice, herb: /\b(basil|parsley|oregano|thyme|rosemary|sage|cilantro|dill|chives?|mint|tarragon)\b/,
+    vegetable: /\b(onion|pepper|carrot|celery|broccoli|zucchini|tomato|mushroom|potato|corn|peas?|beans?|squash|spinach|cabbage|cucumber|lettuce|garlic)\b/,
+    nut: /\b(pecan|walnut|almond|cashew|peanut|pistachio|nuts?)\b/, noodle: /\b(noodle|pasta|spaghetti|macaroni|vermicelli|fettuccine|linguine|penne)\b/,
+  };
+  o.pasta = o.noodle;
+  return o;
+})();
+function coreOf(r) {
+  const w = norm(r.name).split(' ').map(singular).filter((x) => x && !/^\d/.test(x) && !SKIP_WORDS.has(x));
+  const cut = w.indexOf('in');
+  return cut > 0 ? w.slice(0, cut) : w;
+}
+// word -> ids of the rows it can stand for; ambiguous single words stay unlinked
+function fallbackIndex(real) {
+  const info = real.map((r) => {
+    const name = norm(r.name).split(' ').map(singular).filter((x) => x && !/^\d/.test(x) && !['lb', 'ib', 'oz', 'can'].includes(x));
+    const cut = name.indexOf('in');
+    const full = (cut > 0 ? name.slice(0, cut) : name);
+    const core = coreOf(r);
+    const nonTail = full.filter((x) => !TAIL_WORDS.has(x));
+    const heads = new Set();
+    if (!full.includes('of') && nonTail.length) {
+      heads.add(nonTail[nonTail.length - 1]);
+      if (nonTail.length > 1 && CUT_WORDS.has(nonTail[nonTail.length - 1])) heads.add(nonTail[0]);
+      if (nonTail.length > 1 && nonTail[nonTail.length - 1] === 'cheese') heads.add(nonTail[nonTail.length - 2]);
+    }
+    return { id: r.id, core, heads, text: norm(`${r.name} ${r.variant || ''}`) };
+  });
+  const cache = new Map();
+  return {
+    lookup(key) {
+      if (key.length < 3 || SKIP_WORDS.has(key)) return [];
+      if (cache.has(key)) return cache.get(key);
+      let ids = [];
+      const cat = CATEGORY_WORDS[key];
+      if (cat) ids = info.filter((i) => cat.test(i.text)).map((i) => i.id);
+      else {
+        const byHead = info.filter((i) => i.heads.has(key));
+        if (byHead.length && byHead.length <= 2) ids = byHead.map((i) => i.id);
+        else if (!byHead.length) {
+          const byCore = info.filter((i) => i.core.includes(key) && !i.core.includes('of'));
+          if (byCore.length === 1) ids = [byCore[0].id];
+        }
+      }
+      cache.set(key, ids);
+      return ids;
+    },
+  };
 }
 
 const UTENSILS = [
@@ -127,6 +201,7 @@ export function compileStep(markup, rows, opts = {}) {
   let last = 0;
   const durations = [], equipment = [], temps = [];
   let explicit = { d: false, u: false, t: false };
+  const dismissed = new Set(); // [x: g:sausage] / [x: d:20 min] / [x: u:skillet] / [x: t:350°F]: auto-detections the user removed
   for (let m; (m = TOK.exec(src)); ) {
     if (m.index > last) raw.push({ t: 'text', v: src.slice(last, m.index) });
     last = TOK.lastIndex;
@@ -150,6 +225,8 @@ export function compileStep(markup, rows, opts = {}) {
       } else if (k === 't' || k === 'temp') {
         explicit.t = true;
         temps.push(parseTemp(v, false));
+      } else if (k === 'x') {
+        dismissed.add(v.toLowerCase());
       } else warnings.push(`Unknown tag "${k}:" (use d: duration, u: utensil, p: preheat, t: temperature)`);
     } else {
       let c = stripQuotes(m[6]);
@@ -193,6 +270,7 @@ export function compileStep(markup, rows, opts = {}) {
     let pos = 0;
     for (const hit of detectMentions(seg.v, rows)) {
       if (hit.start > pos) segments.push({ t: 'text', v: seg.v.slice(pos, hit.start) });
+      if (dismissed.has('g:' + hit.text.toLowerCase())) { segments.push({ t: 'text', v: hit.text }); pos = hit.end; continue; }
       segments.push({ t: 'ing', label: hit.text, ids: hit.ids, amount: null, auto: true });
       pos = hit.end;
     }
@@ -201,7 +279,7 @@ export function compileStep(markup, rows, opts = {}) {
   const plainBits = segments.filter((s) => s.t === 'text').map((s) => s.v).join(' ');
   if (auto) {
     if (!explicit.d) {
-      for (const m of plainBits.matchAll(DUR_RE)) durations.push({ ...parseDuration(m[0]), auto: true });
+      for (const m of plainBits.matchAll(DUR_RE)) { const d = parseDuration(m[0]); if (!dismissed.has('d:' + d.text.toLowerCase())) durations.push({ ...d, auto: true }); }
       if (/overnight/i.test(plainBits)) durations.push({ ...parseDuration('overnight'), auto: true });
     }
     if (!explicit.u)
@@ -209,10 +287,10 @@ export function compileStep(markup, rows, opts = {}) {
         const before = plainBits.slice(Math.max(0, m.index - 12), m.index).toLowerCase();
         // "Whisk together" / "broil or grill" use the word as a verb, not a tool
         if (/^(?:whisk|grill|broiler|microwave|steamer)$/i.test(m[0]) && !/\b(?:the|a|an|on|in|your|under|to|use)\s+$/.test(before)) continue;
-        equipment.push(norm(m[0]));
+        if (!dismissed.has('u:' + norm(m[0]))) equipment.push(norm(m[0]));
       }
     if (!explicit.t) {
-      for (const m of plainBits.matchAll(TEMP_RE)) temps.push({ ...parseTemp(m[0], /preheat|heat (the )?oven/i.test(plainBits)), auto: true });
+      for (const m of plainBits.matchAll(TEMP_RE)) { const t = parseTemp(m[0], /preheat|heat (the )?oven/i.test(plainBits)); if (!dismissed.has((t.preheat ? 'p:' : 't:') + t.text.toLowerCase())) temps.push({ ...t, auto: true }); }
     }
   }
   // annotation: component tags after the last piece of prose are shown as small labels, not inline
@@ -237,7 +315,7 @@ export function compileStep(markup, rows, opts = {}) {
   return {
     markup: String(markup ?? ''), text, segments, refs,
     uses: uniq(comps.flatMap((c) => c.uses)), makes: comps.find((c) => c.makes)?.makes ?? null,
-    durations, equipment: uniq(equipment).filter((e, _, all) => !all.some((o) => o !== e && o.endsWith(' ' + e))), temps, warnings,
+    durations, equipment: uniq(equipment).filter((e, _, all) => !all.some((o) => o !== e && o.endsWith(' ' + e))), temps, warnings, dismissed: [...dismissed],
   };
 }
 
@@ -399,7 +477,7 @@ export function aggregateIngredients(rows, usage = new Map()) {
   const groups = new Map();
   for (const r of rows) {
     if (r.altKind || !r.name) continue;
-    const key = phraseKey(r.name) + '|' + phraseKey(r.variant || '');
+    const key = phraseKey(canonBase(r.name)) + '|' + phraseKey(r.variant || '');
     if (!groups.has(key)) groups.set(key, { key, name: r.name, variant: r.variant || '', rows: [], buckets: new Map(), modes: new Set() });
     const g = groups.get(key);
     g.rows.push(r);

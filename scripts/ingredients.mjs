@@ -310,13 +310,14 @@ export function rowText(r) {
 }
 
 // Fields a person can edit; everything else on a row is derived.
-export const ROW_FIELDS = ['id', 'group', 'quantity', 'quantityMax', 'unit', 'amountMode', 'size', 'name', 'variant', 'prep', 'brand', 'tags', 'note', 'altKind', 'alternativeTo', 'original'];
+export const ROW_FIELDS = ['id', 'group', 'quantity', 'quantityMax', 'unit', 'amountMode', 'size', 'name', 'variant', 'prep', 'brand', 'tags', 'note', 'altKind', 'alternativeTo', 'original', 'boughtAs'];
 // Compact form stored in corrections.json: empty values are left out.
 export function compactRow(r) {
   const o = {};
   for (const k of ROW_FIELDS) {
     const v = r[k];
     if (v == null || v === '' || (Array.isArray(v) && !v.length)) continue;
+    if (k === 'boughtAs' && r.boughtAsAuto) continue; // a suggestion, not something a person entered
     o[k] = Array.isArray(v) ? [...v] : v;
   }
   return o;
@@ -329,7 +330,7 @@ export function rowFromFields(f) {
     id: f.id || null, group: f.group || null, quantity: n(f.quantity), quantityMax: n(f.quantityMax),
     unit: f.unit && UNITS.includes(f.unit) ? f.unit : null,
     amountMode: AMOUNT_MODES.includes(f.amountMode) ? f.amountMode : null, size: f.size || null,
-    name: (f.name || '').trim(), variant: (f.variant || '').trim(), prep: (f.prep || '').trim(), brand: (f.brand || '').trim(),
+    name: (f.name || '').trim(), variant: (f.variant || '').trim(), prep: (f.prep || '').trim(), brand: (f.brand || '').trim(), boughtAs: (f.boughtAs || '').trim(),
     tags: Array.isArray(f.tags) ? f.tags : [], note: f.note || '',
     altKind: f.altKind || null, alternativeTo: Array.isArray(f.alternativeTo) ? f.alternativeTo : [],
     original: f.original ?? '', confidence: 'ok', notes: [], edited: true,
@@ -550,4 +551,90 @@ export function suggestMerges(counts) {
       else if (a.length >= 6 && b.length >= 6 && lev(a, b, 2) <= (a.length >= 10 ? 2 : 1)) add(a, b, 'spelling is very close (possible OCR error)');
     }
   return out.sort((x, y) => counts.get(y.names[0]) + counts.get(y.names[1]) - counts.get(x.names[0]) - counts.get(x.names[1]));
+}
+
+// ----- preparation vs. ingredient -----
+// "shredded Cheddar" is Cheddar (the ingredient you buy) + shredded (what you do to it). The ingredient name, family and
+// shopping/scaling/search all use the plain item; `prep` holds the preparation; `boughtAs` is an optional hint that the
+// prepared form is commonly sold ("pre-shredded") and never changes the ingredient. Material measure differences
+// (1 cup shredded vs. 4 oz block) are only flagged, via prepMeasureNote(), never converted.
+const PREP_ONLY = 'shredded|grated|sliced|chopped|diced|minced|cubed|crumbled|julienned|peeled';
+const PREP_LEAD_RE = new RegExp(`^((?:(?:freshly|finely|thinly|coarsely|roughly|thinnest|and|fresh)\\s+)*(?:${PREP_ONLY}))\\s+(?!and\\b)(.+)$`, 'i');
+const PREP_WORD_RE = new RegExp(`\\b(?:${PREP_ONLY})\\b`, 'i');
+export const KNOWN_CHEESES = ['cheddar', 'swiss', 'parmesan', 'mozzarella', 'monterey jack', 'pepper jack', 'provolone', 'romano', 'feta', 'colby', 'american', 'gouda', 'havarti', 'brie', 'gruyere', 'velveeta', 'ricotta', 'asiago', 'muenster'];
+const CHEESE_LEAD = new Set(['sharp', 'mild', 'medium', 'extra sharp', 'aged', 'soft', 'low fat', 'low-fat']);
+// plain item a name stands for: "cheddar cheese" -> "cheddar"
+export function canonBase(name) {
+  const n = String(name || '').toLowerCase().trim();
+  const m = n.match(/^(.+?)\s+cheese$/);
+  return m && KNOWN_CHEESES.includes(m[1]) ? m[1] : n;
+}
+const BOUGHT = [
+  [new RegExp(`^(${KNOWN_CHEESES.join('|')}|cheese|mexican blend|italian blend)$`), { shredded: 'pre-shredded (bagged)', grated: 'pre-grated or pre-shredded', sliced: 'pre-sliced (deli or packaged slices)' }],
+  [/^(onion|green onion|celery|green pepper|bell pepper|red pepper|mushroom|mushrooms)$/, { chopped: 'pre-chopped (refrigerated or frozen)', diced: 'pre-diced (refrigerated or frozen)', sliced: 'pre-sliced' }],
+  [/^garlic$/, { minced: 'jarred minced garlic', chopped: 'jarred chopped garlic' }],
+  [/^(carrot|carrots|cabbage|lettuce)$/, { shredded: 'pre-shredded (bagged)', grated: 'pre-shredded (bagged)' }],
+  [/^potato$/, { shredded: 'frozen hash browns', grated: 'frozen hash browns' }],
+  [/^(pecans|walnuts|nuts|almonds|peanuts)$/, { chopped: 'pre-chopped nuts' }],
+];
+// -> "pre-shredded (bagged)" or '' when the prepared form is not a usual shop item
+export function boughtAsHint(row) {
+  const base = canonBase(row.name).replace(/^lb\.\s*/, '');
+  const prep = String(row.prep || '').toLowerCase();
+  for (const [re, forms] of BOUGHT) if (re.test(base)) for (const [k, v] of Object.entries(forms)) if (new RegExp(`\\b${k}\\b`).test(prep)) return v;
+  return '';
+}
+// A flagged note when pre-prepared and whole forms are measured differently; null when there is nothing to say.
+export function prepMeasureNote(row) {
+  const base = canonBase(row.name);
+  const prep = String(row.prep || '').toLowerCase();
+  if (!KNOWN_CHEESES.includes(base) && base !== 'cheese') return null;
+  if (!/\b(shredded|grated)\b/.test(prep)) return null;
+  const hard = /parmesan|romano|asiago/.test(base);
+  const perCup = hard ? 3 : 4;
+  if (row.unit === 'cup') return `Measured shredded: 1 cup is about ${perCup} oz (${hard ? '3/4' : '1/4'} lb) of block cheese. Bagged pre-shredded cheese is sold by weight, so check the bag.`;
+  if (row.unit === 'oz' || row.unit === 'lb') {
+    const oz = row.unit === 'lb' ? row.quantity * 16 : row.quantity;
+    return oz ? `Written by weight: about ${fmtQty(Math.round((oz / perCup) * 4) / 4)} cups once shredded (1 cup is about ${perCup} oz).` : null;
+  }
+  return null;
+}
+// Moves preparation words out of the ingredient name/variant into `prep` and records every change in row.fixes.
+export function normalizePrep(row) {
+  if (row.edited || !row.name) return [];
+  const changes = [];
+  const before = rowText(row);
+  const note = (why, confidence = 'high') => changes.push({ why, confidence });
+  // "lb.chicken", "ib.ham": the unit stuck to the name
+  let m = row.name.match(/^(lb|ib|oz)\.\s*(.+)$/i);
+  if (m && !row.unit) { row.unit = /^oz$/i.test(m[1]) ? 'oz' : 'lb'; row.name = m[2].trim(); note(`"${m[1]}." was the unit (written without a space)`, /^ib$/i.test(m[1]) ? 'medium' : 'high'); }
+  // "shredded Cheddar", "finely chopped onion", "and diced squash"
+  const lead = row.name.match(PREP_LEAD_RE);
+  if (lead && !/^(canned|frozen)$/i.test(row.variant || '') && !/\b(tomato|olive)/i.test(row.name)) {
+    const p = lead[1].replace(/^(?:and|fresh)\s+/i, '').toLowerCase();
+    row.prep = [p, row.prep].filter(Boolean).join(', ');
+    row.name = lead[2].trim();
+    note(`"${lead[1]}" is a preparation, not part of the ingredient name`);
+  }
+  // variant "shredded" / "frozen, chopped": preparation words belong in prep
+  if (row.variant && PREP_WORD_RE.test(row.variant)) {
+    const keep = [], moved = [];
+    for (const v of row.variant.split(/\s*,\s*/)) (PREP_WORD_RE.test(v) ? moved : keep).push(v.toLowerCase());
+    const have = String(row.prep || '').split(/\s*,\s*/).filter(Boolean);
+    row.variant = keep.join(', ');
+    row.prep = [...have, ...moved.filter((x) => !have.includes(x))].join(', ');
+    note(`"${moved.join(', ')}" is a preparation (prep), not a kind of product (variant)`);
+  }
+  // "sharp cheddar" / "cheddar cheese": plain item + variant
+  const cm = row.name.match(/^(sharp|mild|medium|extra sharp|aged|soft)\s+(.+?)(?:\s+cheese)?$/i);
+  if (cm && KNOWN_CHEESES.includes(cm[2].toLowerCase())) {
+    row.variant = [cm[1].toLowerCase(), row.variant].filter(Boolean).join(', ');
+    row.name = cm[2].toLowerCase();
+    note(`"${cm[1]}" is a kind of ${row.name} (variant)`);
+  }
+  if (changes.length) {
+    row.text = rowText(row);
+    row.fixes = [...(row.fixes || []), { kind: 'prep', from: before, to: row.text, why: changes.map((c) => c.why).join('; '), confidence: changes.some((c) => c.confidence === 'medium') ? 'medium' : 'high' }];
+  }
+  return changes;
 }
